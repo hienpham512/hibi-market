@@ -65,6 +65,10 @@ func test_chase_catch_keep_and_sell() -> void:
 	var coins: int = game.coins
 	var sold: BackendResult = _ask(&"sell_catch", {"find": String(game.catches[0])})
 	assert_true(sold.accepted and game.coins == coins + int(sold.data.paid), "sold for coins")
+	assert_true(int(sold.data.paid) >= 120 and int(sold.data.kokoro) >= 2, "D1182: more coins, and kokorozuke too")
+	var pet_id: String = String(kept.data.pet)
+	assert_eq(_ask(&"release_pet", {"pet": "a04_cat"}).error, &"bad_request", "D1182: the farm's cat stays")
+	assert_true(_ask(&"release_pet", {"pet": pet_id}).accepted and not game.pets.has(pet_id), "D1182: released to the wild")
 	game.free()
 
 

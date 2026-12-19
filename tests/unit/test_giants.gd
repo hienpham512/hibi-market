@@ -42,8 +42,8 @@ func _arrived() -> GiantData:
 
 func test_the_nightly_plan() -> void:
 	_setup()
-	game.level = 7
-	assert_eq(_ask(&"giant_plan").error, &"locked", "from Town level 8")
+	game.level = 2
+	assert_eq(_ask(&"giant_plan").error, &"locked", "from Town level 3 (D1182)")
 	game.level = 9
 	var r: BackendResult = _ask(&"giant_plan")
 	assert_true(r.accepted, "planned")

@@ -408,6 +408,9 @@ msgstr "%sは時間切れでもお腹をすかせたまま去っていった。"
 msgid "%s went away hungry"
 msgstr "%sはお腹をすかせて帰った"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%sは野に帰りました。さようなら！"
+
 msgid "%s · %s"
 msgstr "%s・%s"
 
@@ -513,9 +516,6 @@ msgstr "売るたびに10%多くの銭"
 msgid "10% more from each thing gathered a rank."
 msgstr "ランクごとに採集物が10%増えます。"
 
-msgid "2 skill points to spend!"
-msgstr "スキルポイントが2つ！"
-
 msgid "2% more XP from everything a rank."
 msgstr "ランクごとに経験値が2%増えます。"
 
@@ -530,6 +530,9 @@ msgstr "採集物が20%増えます。"
 
 msgid "30% more from each thing gathered."
 msgstr "採集物が30%増えます。"
+
+msgid "5 skill points to spend!"
+msgstr "スキルポイント5つ獲得！"
 
 msgid "7 in 10"
 msgstr "10回に7回"
@@ -5088,6 +5091,9 @@ msgstr "伝説"
 msgid "Let go"
 msgstr "やめてもらう"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "野に帰します。ハートも一緒に消えます。"
+
 msgid "Let the seller change the list to restock"
 msgstr "売り子が品書きを替えて補充してよい"
 
@@ -5931,8 +5937,8 @@ msgstr "まだお店がありません。市場で建ててください（建築
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "祠もお寺もまだありません：市場に建てましょう（飾り、施設）。"
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "スキルポイントがありません：町レベルごとに2つ、特大報酬パックでさらに1つ。"
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "スキルポイントがありません：町のレベルが上がるたびに5つ、大きなごほうび袋でもう1つもらえます。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "まだ屋台もお店もありません。市場で建てましょう（建てる）。"
@@ -7686,8 +7692,8 @@ msgstr "売りますか？"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "高い品や料理を売りましょう：お客の支払いが数えられます。"
 
-msgid "Sell · %d銭"
-msgstr "売る · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "売る · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "売りますか？"
@@ -8022,6 +8028,9 @@ msgstr "売り切れ：倉庫に入ったらすぐ補充"
 msgid "Sold: +%d銭"
 msgstr "売れた：+%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "売れた：+%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "頼み事のある客もいます：クリックして「受ける」、そのあと「注文」から届けます。"
 
@@ -8342,6 +8351,9 @@ msgstr "沈んだ提灯"
 
 msgid "Sunken treasure chest"
 msgstr "沈んだ宝箱"
+
+msgid "Sure? Release"
+msgstr "本当に？野に帰す"
 
 msgid "Sushi bench"
 msgstr "寿司台"

@@ -46,15 +46,16 @@ func test_points_and_order() -> void:
 	assert_eq(game.skill_points(), 0, "none at level 1")
 	assert_eq(_ask(&"learn_skill", {"id": "farming_1"}).error, &"no_skill_points", "a point first")
 	game.level = 2
-	assert_eq(game.skill_points(), 2, "two a level from level 2 (D1132)")
+	assert_eq(game.skill_points(), 5, "five a level from level 2 (D1132: two; D1182: five)")
 	game.bonus_skill_points = 1
-	assert_eq(game.skill_points(), 3, "one more from a grand reward pack")
+	assert_eq(game.skill_points(), 6, "one more from a grand reward pack")
+	game.bonus_skill_points = 0
 	assert_eq(_ask(&"learn_skill", {"id": "farming_2"}).error, &"needs_skill", "the node before it first")
 	assert_true(_ask(&"learn_skill", {"id": "farming_1"}).accepted, "learned")
 	assert_eq(MarketRules.skill_rank(game, "farming_1"), 1, "rank 1")
 	assert_eq(_ask(&"learn_skill", {"id": "farming_2"}).error, &"needs_points", "two points in the branch first")
 	assert_true(_ask(&"learn_skill", {"id": "farming_1"}).accepted and MarketRules.skill_rank(game, "farming_1") == 2, "rank 2")
-	assert_true(_ask(&"learn_skill", {"id": "farming_2"}).accepted and game.skill_points() == 0, "then the next node; no points left")
+	assert_true(_ask(&"learn_skill", {"id": "farming_2"}).accepted and game.skill_points() == 2, "then the next node; two points left")
 	game.level = 10
 	game.skills = ["farming_1", "farming_1", "farming_1"]
 	assert_eq(_ask(&"learn_skill", {"id": "farming_1"}).error, &"maxed", "three ranks at most")

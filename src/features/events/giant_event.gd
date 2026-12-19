@@ -3,7 +3,7 @@ extends Node
 ## The giant spirits in the market (docs/events.md Phase 2; D1126): what the player sees and does. Every change goes
 ## through GiantRules as a request; sounds and the reward follow an accepted result (rule 7).
 ##
-## From Town level 8 a giant comes every night at a random hour (GiantRules.plan_for: which one, its window, its
+## From Town level 3 (D1182) a giant comes every night at a random hour (GiantRules.plan_for: which one, its window, its
 ## strength; the forecast shows it). At dusk a notice names it, its window and its liked goods with how many the player
 ## has; 30 game minutes before, a warning with the tip about shrines. In its window, with the player at the market, it
 ## walks in from the market's edge (about 35 s); no customers come and those near it run (D1151). Its meter over its

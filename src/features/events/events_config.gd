@@ -2,8 +2,8 @@ class_name EventsConfig
 extends Resource
 ## The market events' shared numbers (docs/events.md "Rules for every event"; D1117), tuned here, never in code.
 
-## Thieves come from this Town level (the request: 5).
-@export var thief_level: int = 5
+## Thieves come from this Town level (the request: 5; D1182, the owner: from level 3).
+@export var thief_level: int = 3
 ## How many thieves a game day: a random number in this range, at seeded times (the request: 3–6).
 @export var thieves_per_day: Vector2i = Vector2i(3, 6)
 ## The game hours thieves come in (D1122, the owner: "the thief can come at night too": all day and night).
@@ -21,8 +21,8 @@ extends Resource
 @export var guard_radius: float = 12.0
 @export var guard_run_pace: float = 2.6
 @export var guard_reach: float = 1.3
-## Giants come every night from this Town level (Phase 2, D1126).
-@export var giant_level: int = 8
+## Giants come every night from this Town level (Phase 2, D1126: 8; D1182, the owner: from level 3).
+@export var giant_level: int = 3
 ## The nightly arrival window: it starts between these game hours, and lasts this many game hours.
 @export var giant_start_hours: Vector2 = Vector2(19.0, 22.5)
 ## D1138 (the owner: "the giant comes every night at a random time"): or after midnight, in these hours of the day (its

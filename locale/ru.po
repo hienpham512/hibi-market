@@ -408,6 +408,9 @@ msgstr "Когда время вышло, %s был всё ещё голоден
 msgid "%s went away hungry"
 msgstr "%s ушёл голодным"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%s вернулся в дикую природу. Прощай!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -513,9 +516,6 @@ msgstr "На 10% больше монет за каждую продажу"
 msgid "10% more from each thing gathered a rank."
 msgstr "На 10% больше с каждой находки за ранг."
 
-msgid "2 skill points to spend!"
-msgstr "2 очка навыков на выбор!"
-
 msgid "2% more XP from everything a rank."
 msgstr "На 2% больше опыта за всё за ранг."
 
@@ -530,6 +530,9 @@ msgstr "На 20% больше с каждой находки."
 
 msgid "30% more from each thing gathered."
 msgstr "На 30% больше с каждой находки."
+
+msgid "5 skill points to spend!"
+msgstr "5 очков навыков!"
 
 msgid "7 in 10"
 msgstr "7 из 10"
@@ -5088,6 +5091,9 @@ msgstr "Легендарный"
 msgid "Let go"
 msgstr "Отпустить"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "Отпустить на волю. Его сердечки уйдут вместе с ним."
+
 msgid "Let the seller change the list to restock"
 msgstr "Продавец может менять список для пополнения"
 
@@ -5931,8 +5937,8 @@ msgstr "Лавок пока нет: постройте на рынке (Стро
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Пока нет ни святилища, ни храма: постройте на рынке (Украшения, Службы)."
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "Очков навыков нет: два за каждый уровень города, ещё одно за большой набор наград."
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "Очков навыков нет: пять за каждый уровень города, ещё одно — с большим наградным набором."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Пока нет лавок и магазинов: постройте их на рынке (Строить)."
@@ -7686,8 +7692,8 @@ msgstr "Продать?"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Продавайте товары и блюда подороже: считается, сколько платят."
 
-msgid "Sell · %d銭"
-msgstr "Продать · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "Продать · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "Продать?"
@@ -8022,6 +8028,9 @@ msgstr "Распродано: пополнят, как только на скл�
 msgid "Sold: +%d銭"
 msgstr "Продано: +%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "Продано: +%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "Некоторые покупатели о чём-то просят: щёлкните, «Взять» заказ, потом доставьте из «Заказов»."
 
@@ -8342,6 +8351,9 @@ msgstr "Затонувший фонарь"
 
 msgid "Sunken treasure chest"
 msgstr "Затонувший сундук"
+
+msgid "Sure? Release"
+msgstr "Точно? Отпустить"
 
 msgid "Sushi bench"
 msgstr "Суши-стойка"

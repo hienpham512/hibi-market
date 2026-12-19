@@ -408,6 +408,9 @@ msgstr "时间到了%s还饿着，走掉了。"
 msgid "%s went away hungry"
 msgstr "%s饿着肚子走了"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%s回到了野外。再见！"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -513,9 +516,6 @@ msgstr "每次售卖多得10%金币"
 msgid "10% more from each thing gathered a rank."
 msgstr "每级采集所得多10%。"
 
-msgid "2 skill points to spend!"
-msgstr "有2个技能点可用！"
-
 msgid "2% more XP from everything a rank."
 msgstr "每级所有经验多2%。"
 
@@ -530,6 +530,9 @@ msgstr "采集所得多20%。"
 
 msgid "30% more from each thing gathered."
 msgstr "采集所得多30%。"
+
+msgid "5 skill points to spend!"
+msgstr "获得5个技能点！"
 
 msgid "7 in 10"
 msgstr "十次七次"
@@ -5088,6 +5091,9 @@ msgstr "传说"
 msgid "Let go"
 msgstr "辞退"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "让它回到野外。它的爱心也会一起消失。"
+
 msgid "Let the seller change the list to restock"
 msgstr "允许店员更换清单来补货"
 
@@ -5931,8 +5937,8 @@ msgstr "还没有店铺：去市场建一座（建造，店铺）。"
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "还没有神社或寺庙：在市场里建一座（装饰、设施）。"
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "没有技能点了：每升一级城镇等级得2点，豪华奖励包再得1点。"
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "没有技能点了：小镇每升一级得5点，大奖励包再多1点。"
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "还没有摊位或店铺：去集市建一个吧（建造）。"
@@ -7686,8 +7692,8 @@ msgstr "要卖掉吗？"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "卖更贵的商品和菜：顾客付的钱都算。"
 
-msgid "Sell · %d銭"
-msgstr "出售 · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "出售 · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "要出售吗？"
@@ -8022,6 +8028,9 @@ msgstr "售罄：仓库一有货就补上"
 msgid "Sold: +%d銭"
 msgstr "已售出：+%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "已售出：+%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "有些客人会提要求：点他们、接下订单，再从“订单”里送去。"
 
@@ -8342,6 +8351,9 @@ msgstr "沉没的灯笼"
 
 msgid "Sunken treasure chest"
 msgstr "沉没的宝箱"
+
+msgid "Sure? Release"
+msgstr "确定？放生"
 
 msgid "Sushi bench"
 msgstr "寿司台"

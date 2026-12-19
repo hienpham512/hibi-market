@@ -408,6 +408,9 @@ msgstr "%s avait encore faim quand son temps a expiré et s'en est allé."
 msgid "%s went away hungry"
 msgstr "%s est reparti affamé"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%s est retourné à la nature. Adieu !"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -513,9 +516,6 @@ msgstr "10 % de pièces en plus à chaque vente"
 msgid "10% more from each thing gathered a rank."
 msgstr "10 % de plus par récolte, par rang."
 
-msgid "2 skill points to spend!"
-msgstr "2 points de compétence à dépenser !"
-
 msgid "2% more XP from everything a rank."
 msgstr "2 % d'XP en plus sur tout, par rang."
 
@@ -530,6 +530,9 @@ msgstr "20 % de plus par récolte."
 
 msgid "30% more from each thing gathered."
 msgstr "30 % de plus par récolte."
+
+msgid "5 skill points to spend!"
+msgstr "5 points de compétence à dépenser !"
 
 msgid "7 in 10"
 msgstr "7 sur 10"
@@ -5088,6 +5091,9 @@ msgstr "Légendaire"
 msgid "Let go"
 msgstr "Renvoyer"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "Le rendre à la nature. Ses cœurs partent avec lui."
+
 msgid "Let the seller change the list to restock"
 msgstr "Laisser le vendeur changer la liste pour réapprovisionner"
 
@@ -5931,8 +5937,8 @@ msgstr "Pas encore de boutique : construisez-en une au marché (Construire, Bout
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Aucun sanctuaire ni temple : construisez-en un au marché (Décorations, Services)."
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "Plus de points de compétence : deux à chaque niveau de ville, un de plus avec un grand pack de récompenses."
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "Plus de points de compétence : cinq à chaque niveau de la ville, un de plus avec un grand paquet de récompenses."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Pas encore de stand ni de boutique : construisez-en un au marché (Construire)."
@@ -7686,8 +7692,8 @@ msgstr "Le vendre ?"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Vendez vos produits et plats plus chers : ce que paient les clients compte."
 
-msgid "Sell · %d銭"
-msgstr "Vendre · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "Vendre · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "Vendre ?"
@@ -8022,6 +8028,9 @@ msgstr "Épuisé : réapprovisionné dès que l'entrepôt en a"
 msgid "Sold: +%d銭"
 msgstr "Vendu : +%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "Vendu : +%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "Certains clients demandent quelque chose : cliquez-les, Acceptez la commande, puis livrez-la depuis Commandes."
 
@@ -8342,6 +8351,9 @@ msgstr "Lanterne engloutie"
 
 msgid "Sunken treasure chest"
 msgstr "Coffre au trésor englouti"
+
+msgid "Sure? Release"
+msgstr "Sûr ? Relâcher"
 
 msgid "Sushi bench"
 msgstr "Comptoir à sushis"

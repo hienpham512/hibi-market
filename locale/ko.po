@@ -408,6 +408,9 @@ msgstr "시간이 다 돼도 %s은(는) 배고픈 채로 떠났어요."
 msgid "%s went away hungry"
 msgstr "%s은(는) 배고픈 채로 떠났어요"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%s(이)가 야생으로 돌아갔어요. 잘 가!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -513,9 +516,6 @@ msgstr "판매마다 코인 10% 더"
 msgid "10% more from each thing gathered a rank."
 msgstr "랭크마다 채집물이 10% 늘어나요."
 
-msgid "2 skill points to spend!"
-msgstr "스킬 포인트 2개를 쓸 수 있어요!"
-
 msgid "2% more XP from everything a rank."
 msgstr "랭크마다 모든 경험치가 2% 늘어나요."
 
@@ -530,6 +530,9 @@ msgstr "채집물이 20% 늘어나요."
 
 msgid "30% more from each thing gathered."
 msgstr "채집물이 30% 늘어나요."
+
+msgid "5 skill points to spend!"
+msgstr "스킬 포인트 5개 획득!"
 
 msgid "7 in 10"
 msgstr "10번에 7번"
@@ -5088,6 +5091,9 @@ msgstr "전설"
 msgid "Let go"
 msgstr "내보내기"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "야생으로 돌려보내요. 하트도 함께 사라져요."
+
 msgid "Let the seller change the list to restock"
 msgstr "판매원이 목록을 바꿔 채우도록 허용"
 
@@ -5931,8 +5937,8 @@ msgstr "아직 가게가 없어요: 시장에서 지으세요(건설, 가게)."
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "아직 사당도 절도 없어요: 시장에 지으세요 (장식, 시설)."
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "스킬 포인트가 없어요: 마을 레벨마다 2개, 특별 보상 팩에서 1개 더."
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "스킬 포인트가 없어요: 마을 레벨이 오를 때마다 5개, 큰 보상 꾸러미로 1개 더 받아요."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "아직 노점도 가게도 없어요. 시장에서 지어 보세요(건설)."
@@ -7686,8 +7692,8 @@ msgstr "팔까요?"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "비싼 물건과 요리를 파세요: 손님이 낸 돈이 세져요."
 
-msgid "Sell · %d銭"
-msgstr "팔기 · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "판매 · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "팔까요?"
@@ -8022,6 +8028,9 @@ msgstr "품절: 창고에 들어오면 바로 채워요"
 msgid "Sold: +%d銭"
 msgstr "판매: +%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "판매: +%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "부탁하는 손님도 있어요: 클릭해서 주문을 받고, 주문에서 배달하세요."
 
@@ -8342,6 +8351,9 @@ msgstr "가라앉은 등불"
 
 msgid "Sunken treasure chest"
 msgstr "가라앉은 보물상자"
+
+msgid "Sure? Release"
+msgstr "정말? 놓아주기"
 
 msgid "Sushi bench"
 msgstr "초밥대"

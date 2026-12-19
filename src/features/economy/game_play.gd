@@ -2637,7 +2637,7 @@ func _reason(error: StringName) -> String:
 		&"maxed":
 			return tr("That skill is at its highest rank.")
 		&"no_skill_points":
-			return tr("No skill points left: two come with each Town level, one more with a grand reward pack.")
+			return tr("No skill points left: five come with each Town level, one more with a grand reward pack.")
 		&"not_here":
 			return tr("A tree can't grow here: choose open grass.")
 		&"not_enough_materials":
@@ -2825,7 +2825,7 @@ func open_books(tab: int = 0) -> void:
 		w.tabs.append([String(Books.TAB_ICONS[book]), tr(String(Books.NAMES[book])),
 			func(win: CatalogWindow) -> void: _fill_book(win, b), func() -> bool: return Books.claimable(game, b) > 0])  # (D802)
 	# D1136 (the request, Phase 5: "Wanted posters: thieves caught, by type; one page per giant: times met, fed, pushed
-	# away, strongest night, favourite goods it was given"): from Town level 5 and 8
+	# away, strongest night, favourite goods it was given"): from Town level 3 (D1182)
 	if game.level >= ThiefRules.config().thief_level:
 		w.tabs.append(["guard", tr("Wanted posters"), _fill_wanted])
 	if game.level >= ThiefRules.config().giant_level:
@@ -3867,6 +3867,18 @@ func open_pet(farm: FarmBase, id: String) -> void:
 	card.on_pet = func() -> void:
 		await _pet(farm, id)
 		open_pet(farm, id)
+	card.can_release = not house_pet  # (D1182: a kept animal can go back to the wild; the cat and dog stay)
+	card.on_release = func() -> void:
+		var shown: String = _pet_name(id)
+		var r: BackendResult = await ask(&"release_pet", {"pet": id})
+		if r.accepted:
+			var node: Node3D = farm.life.wild.get(id) as Node3D if farm.life != null else null
+			if node != null and is_instance_valid(node):
+				farm.float_text(node.position + Vector3(0, 1.6, 0), "♥", Color("ff7a9a"))
+			_sound(&"chime")
+			hud.toast(tr("%s went back to the wild. Farewell!") % shown)
+			if farm.life != null:
+				farm.life.refresh_pets()
 	card.on_rename = func(n: String) -> void:
 		var r: BackendResult = await ask(&"rename_pet", {"pet": id, "name": n})
 		if r.accepted:
@@ -9282,7 +9294,8 @@ func open_catch(find: ForestFindData) -> void:
 	if t != null:
 		card.tier_text = tr(t.display_name)
 		card.tier_colour = t.colour.lightened(0.2)
-	card.price = CatchRules.SELL[clampi(int(find.tier), 0, CatchRules.SELL.size() - 1)]
+	card.price = CatchRules.sell_coins(find)
+	card.kokoro = CatchRules.sell_kokoro(find)  # (D1182: night coins too)
 	var id: String = String(find.id)
 	card.on_keep = func() -> void:
 		var r: BackendResult = await ask(&"keep_catch", {"find": id})
@@ -9298,7 +9311,7 @@ func open_catch(find: ForestFindData) -> void:
 		var r: BackendResult = await ask(&"sell_catch", {"find": id})
 		if r.accepted:
 			_sound(&"coin")
-			hud.toast(Money.t(tr("Sold: +%d銭")) % int(r.data.paid))
+			hud.toast(Money.t(tr("Sold: +%d銭 +%d心付")) % [int(r.data.paid), int(r.data.get("kokoro", 0))])
 	add_child(card)
 
 
@@ -18389,7 +18402,7 @@ func _clock_at(unix: int) -> String:
 
 
 ## The night's giant in a forecast card: its portrait, name, window and strength, its liked goods (picture, name, how
-## many the player has, a star on favourites). Nothing below Town level 8.
+## many the player has, a star on favourites). Nothing below the giants' Town level (3, D1182).
 func _forecast_giant(day: int, i: int) -> Control:
 	if game.level < ThiefRules.config().giant_level:
 		return null

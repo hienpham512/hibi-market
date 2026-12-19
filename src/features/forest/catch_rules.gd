@@ -21,8 +21,11 @@ const ANIMAL_FIRST: float = 0.15
 const ANIMAL_STEP: float = 0.1
 const ANIMAL_MOST: float = 0.6
 const ANIMAL_ESCAPE: float = 0.2
-## What a caught animal sells for, by its tier (common … mythic).
-const SELL: Array[int] = [40, 80, 150, 300, 600, 1000]
+## What a caught animal sells for, by its tier (common … mythic). D1182 (the owner: "selling an animal caught in the
+## forest should give night coins and more coins, now it is too low"): three times the coins it was (40 … 1000), and
+## kokorozuke too (SELL_KOKORO), now that an animal takes several tries and a trap use each.
+const SELL: Array[int] = [120, 240, 450, 900, 1800, 3000]
+const SELL_KOKORO: Array[int] = [2, 4, 6, 10, 16, 25]
 ## What it may leave behind when it gets away, by place.
 const LEFT_BEHIND: Dictionary = {"forest": ["wood", "bamboo"], "mountain": ["stone", "wood"], "island": ["driftwood", "sea_glass"]}
 const MAX_PETS: int = 12
@@ -35,7 +38,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"chase", &"keep_catch", &"sell_catch", &"rename_pet"]:
+	for action: StringName in [&"chase", &"keep_catch", &"sell_catch", &"rename_pet", &"release_pet"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -173,7 +176,30 @@ func _sell_catch(r: BackendRequest) -> BackendResult:
 	if find == null:
 		return _no(&"bad_request")
 	game.catches.erase(String(find.id))
-	var paid: int = SELL[clampi(int(find.tier), 0, SELL.size() - 1)]
+	var paid: int = sell_coins(find)
+	var kokoro: int = sell_kokoro(find)
 	game.coins += paid
-	game.earn("catches", paid)
-	return BackendResult.accept("", {"paid": paid})
+	game.kokorozuke += kokoro
+	game.earn("catches", paid, kokoro)
+	return BackendResult.accept("", {"paid": paid, "kokoro": kokoro})
+
+
+## D1182: a caught animal's price in coins and in kokorozuke, by its tier.
+static func sell_coins(find: ForestFindData) -> int:
+	return SELL[clampi(int(find.tier), 0, SELL.size() - 1)]
+
+
+static func sell_kokoro(find: ForestFindData) -> int:
+	return SELL_KOKORO[clampi(int(find.tier), 0, SELL_KOKORO.size() - 1)]
+
+
+## D1182 (the owner: "in the farm, in the pet card, the player can release them"): a kept animal goes back to the
+## wild: gone from the farm, its hearts with it (nothing paid). The farm's own cat and dog stay.
+func _release_pet(r: BackendRequest) -> BackendResult:
+	var id := String(r.payload.get("pet", ""))
+	if not id.begins_with("wild_") or not game.pets.has(id):
+		return _no(&"bad_request")
+	var kind: String = String((game.pets[id] as Dictionary).get("kind", ""))
+	game.pets.erase(id)
+	game.record(&"pet_released")
+	return BackendResult.accept("", {"pet": id, "kind": kind})

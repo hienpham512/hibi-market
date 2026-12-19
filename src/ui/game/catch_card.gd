@@ -11,6 +11,7 @@ var title_text: String = ""
 var tier_text: String = ""
 var tier_colour: Color = Color.WHITE
 var price: int = 0
+var kokoro: int = 0  # (D1182: what it also brings in kokorozuke)
 var on_keep: Callable
 var on_sell: Callable
 
@@ -71,8 +72,8 @@ func _ready() -> void:
 			on_keep.call()
 		close())
 	row.add_child(keep)
-	var sell: Button = UiStyle.night_button(Money.t(tr("Sell · %d銭")) % price, 12)
-	sell.custom_minimum_size = Vector2(140, 42)
+	var sell: Button = UiStyle.night_button(Money.t(tr("Sell · %d銭 +%d心付")) % [price, kokoro], 12)
+	sell.custom_minimum_size = Vector2(170, 42)
 	sell.pressed.connect(func() -> void:
 		if on_sell.is_valid():
 			on_sell.call()

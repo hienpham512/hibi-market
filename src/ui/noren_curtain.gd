@@ -6,10 +6,19 @@ extends CanvasLayer
 signal covered
 signal finished
 
-const NOREN: String = "res://assets/textures/cards/noren_indigo.png"
+## D1182 (the owner: "this loading picture looks stretched"): the square noren picture was stretched over the wide
+## screen, its round crest an oval; now the cloth alone stretches (its folds run up and down) and the crest is its own
+## picture, kept round, on the middle panel.
+const NOREN: String = "res://assets/textures/cards/noren_indigo_cloth.png"
+const CREST: String = "res://assets/textures/cards/noren_crest.png"
+## The middle panel and the crest's place in the 512 px cloth picture (x from, x to; the crest's middle and size, y).
+const MIDDLE_PANEL: Vector2 = Vector2(174.0, 338.0)
+const CREST_Y: float = 245.5
+const CREST_SIZE: float = 183.0
 const SWEEP_SECONDS: float = 0.45
 
 var _cloth: TextureRect
+var _crest: TextureRect
 var _fade: ColorRect
 ## D961: while true the curtain stays across (the place behind it still being built or shown), then sweeps on.
 var hold: bool = false
@@ -24,6 +33,12 @@ func _ready() -> void:
 	_cloth.mouse_filter = Control.MOUSE_FILTER_STOP
 	_cloth.visible = false
 	add_child(_cloth)
+	_crest = TextureRect.new()
+	_crest.texture = load(CREST) as Texture2D
+	_crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_crest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cloth.add_child(_crest)
 	_fade = ColorRect.new()
 	_fade.color = Color(0.13, 0.15, 0.22, 0.0)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -59,6 +74,12 @@ func play() -> void:
 		return
 	_cloth.size = size * Vector2(1.08, 1.0)
 	_cloth.position = Vector2(-_cloth.size.x, 0)
+	# (the crest: as tall as it was in the picture, at most the middle panel's width, round whatever the screen)
+	var panel_w: float = _cloth.size.x * (MIDDLE_PANEL.y - MIDDLE_PANEL.x) / 512.0
+	var side: float = minf(_cloth.size.y * CREST_SIZE / 512.0, panel_w * 0.9)
+	var mid := Vector2(_cloth.size.x * (MIDDLE_PANEL.x + MIDDLE_PANEL.y) * 0.5 / 512.0, _cloth.size.y * CREST_Y / 512.0)
+	_crest.size = Vector2(side, side)
+	_crest.position = mid - _crest.size * 0.5
 	_cloth.visible = true
 	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.tween_property(_cloth, ^"position:x", -size.x * 0.04, SWEEP_SECONDS)

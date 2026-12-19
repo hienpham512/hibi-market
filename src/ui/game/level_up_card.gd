@@ -72,7 +72,7 @@ func _ready() -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(col)
 	if skill_point:  # (D608: the skill point first; D622: inside the scrolling part, with the way to the tree)
-		var sp: Label = UiStyle.title(tr("2 skill points to spend!"), 14)
+		var sp: Label = UiStyle.title(tr("5 skill points to spend!"), 14)
 		sp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(sp)
 		var why: Label = UiStyle.label(tr("Learn a skill in the skill tree: each one makes your farm or market better."), 10, UiStyle.MUTED)

@@ -408,6 +408,9 @@ msgstr "%s war noch hungrig, als die Zeit ablief, und ging fort."
 msgid "%s went away hungry"
 msgstr "%s ging hungrig fort"
 
+msgid "%s went back to the wild. Farewell!"
+msgstr "%s ist in die Wildnis zurückgekehrt. Lebwohl!"
+
 msgid "%s · %s"
 msgstr "%s · %s"
 
@@ -513,9 +516,6 @@ msgstr "10 % mehr Münzen pro Verkauf"
 msgid "10% more from each thing gathered a rank."
 msgstr "10 % mehr pro Sammelfund je Rang."
 
-msgid "2 skill points to spend!"
-msgstr "2 Fertigkeitspunkte zu vergeben!"
-
 msgid "2% more XP from everything a rank."
 msgstr "2 % mehr EP aus allem je Rang."
 
@@ -530,6 +530,9 @@ msgstr "20 % mehr pro Sammelfund."
 
 msgid "30% more from each thing gathered."
 msgstr "30 % mehr pro Sammelfund."
+
+msgid "5 skill points to spend!"
+msgstr "5 Fertigkeitspunkte zu vergeben!"
 
 msgid "7 in 10"
 msgstr "7 von 10"
@@ -5088,6 +5091,9 @@ msgstr "Legendär"
 msgid "Let go"
 msgstr "Entlassen"
 
+msgid "Let it go back to the wild. Its hearts go with it."
+msgstr "In die Wildnis zurücklassen. Seine Herzen gehen mit."
+
 msgid "Let the seller change the list to restock"
 msgstr "Verkäufer darf die Liste zum Auffüllen ändern"
 
@@ -5931,8 +5937,8 @@ msgstr "Noch keine Läden: Bau einen auf dem Markt (Bauen, Läden)."
 msgid "No shrine or temple yet: build one in the market (Decorations, Services)."
 msgstr "Noch kein Schrein oder Tempel: Baue einen auf dem Markt (Dekoration, Dienste)."
 
-msgid "No skill points left: two come with each Town level, one more with a grand reward pack."
-msgstr "Keine Fertigkeitspunkte mehr: zwei pro Stadtstufe, einer mehr aus einem großen Belohnungspaket."
+msgid "No skill points left: five come with each Town level, one more with a grand reward pack."
+msgstr "Keine Fertigkeitspunkte mehr: fünf mit jeder Stadtstufe, einer mehr mit einem großen Belohnungspaket."
 
 msgid "No stalls or stores yet: build one at the market (Build)."
 msgstr "Noch keine Stände oder Läden: Bau einen auf dem Markt (Bauen)."
@@ -7686,8 +7692,8 @@ msgstr "Verkaufen?"
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Verkaufe deine teureren Waren und Gerichte: was Kunden zahlen, zählt."
 
-msgid "Sell · %d銭"
-msgstr "Verkaufen · %d銭"
+msgid "Sell · %d銭 +%d心付"
+msgstr "Verkaufen · %d銭 +%d心付"
 
 msgid "Sell?"
 msgstr "Verkaufen?"
@@ -8022,6 +8028,9 @@ msgstr "Ausverkauft: wird aufgefüllt, sobald das Lager etwas hat"
 msgid "Sold: +%d銭"
 msgstr "Verkauft: +%d銭"
 
+msgid "Sold: +%d銭 +%d心付"
+msgstr "Verkauft: +%d銭 +%d心付"
+
 msgid "Some customers ask for something: click them, Take the order, then deliver it from Orders."
 msgstr "Manche Kunden wünschen sich etwas: klicke sie an, Annehmen, dann über Aufträge liefern."
 
@@ -8342,6 +8351,9 @@ msgstr "Versunkene Laterne"
 
 msgid "Sunken treasure chest"
 msgstr "Versunkene Schatztruhe"
+
+msgid "Sure? Release"
+msgstr "Sicher? Freilassen"
 
 msgid "Sushi bench"
 msgstr "Sushi-Theke"

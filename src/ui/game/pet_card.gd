@@ -19,6 +19,9 @@ var can_pet: bool = false
 var on_feed: Callable
 var on_pet: Callable
 var on_rename: Callable  # (new_name: String) -> void
+## D1182 (the owner: "in the pet card, the player can release them"): a kept animal's Release; asks once, then lets it go.
+var can_release: bool = false
+var on_release: Callable
 
 
 func _ready() -> void:
@@ -37,7 +40,7 @@ func _ready() -> void:
 	card.anchor_bottom = 0.5
 	card.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
-	card.custom_minimum_size = Vector2(360, 0)
+	card.custom_minimum_size = Vector2(420, 0)
 	add_child(card)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 8)
@@ -100,6 +103,20 @@ func _ready() -> void:
 		if on_pet.is_valid():
 			on_pet.call())
 	row.add_child(pat)
+	if can_release:
+		var free_it: Button = UiStyle.button(tr("Release"), 11)
+		free_it.tooltip_text = tr("Let it go back to the wild. Its hearts go with it.")
+		free_it.custom_minimum_size = Vector2(110, 38)
+		var asked: Array[bool] = [false]
+		free_it.pressed.connect(func() -> void:
+			if not asked[0]:  # (the first press asks: a release can't be undone)
+				asked[0] = true
+				free_it.text = tr("Sure? Release")
+				return
+			if on_release.is_valid():
+				on_release.call()
+			close())
+		row.add_child(free_it)
 	var tip: Label = UiStyle.label(tr("Tip: move the mouse in a circle over a pet to pet it. Fed lately, its first pat of the day brings a gift."), 9, Color(UiPanel.TEXT, 0.65))
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	tip.custom_minimum_size = Vector2(320, 0)

@@ -3,7 +3,7 @@ extends RefCounted
 ## The giant spirits, rules side (docs/events.md Phase 2; D1126). Every change is a request with a validated result
 ## (architecture rule 6); the game (GiantEvent) shows what was accepted.
 ##   giant_plan {}               tonight's seeded plan: which giant (its conditions met; the fallback otherwise), its
-##                               arrival window, its strength (calm, normal, strong); from Town level 8
+##                               arrival window, its strength (calm, normal, strong); from Town level 3 (D1182)
 ##   giant_come {}               the giant arrives (in its window, one at a time): the visit starts
 ##   giant_end {items, how}      one batch for the whole visit (the request's rule): every liked item thrown is taken
 ##                               from the storehouse; how "full" (its meter filled: the reward), "rampage" (it sat in

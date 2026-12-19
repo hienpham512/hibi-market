@@ -63,8 +63,8 @@ func test_the_plan() -> void:
 func test_not_below_the_level_but_at_night_too() -> void:  # (D1122: thieves come day and night)
 	_setup()
 	_due("pickpocket")
-	game.level = 4
-	assert_eq(_ask(&"thief_come", {"store": "vegetable"}).error, &"not_ready", "below Town level 5")
+	game.level = 2
+	assert_eq(_ask(&"thief_come", {"store": "vegetable"}).error, &"not_ready", "below Town level 3 (D1182)")
 	game.level = 9
 	clock.time = MarketRules.day_start(MarketRules.game_day(game.now())) + 22 * 60
 	game.thief_day.times = [game.now()]

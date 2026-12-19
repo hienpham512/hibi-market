@@ -11775,3 +11775,22 @@ changes (`dress_level`), on load and after an upgrade. Not done: bespoke level-2
 which would read better from the default camera than the dressing does.
 Probe tools/smoke/d1181_shrine_levels.gd (test copy, on a copy of the owner's save, restored after): shots of levels
 1–3 and the moment.
+
+## D1182 — Thieves and giants from level 3; release a pet; a catch sells for more and kokorozuke; 5 skill points a level; the noren curtain kept round (19 Dec 2026)
+The owner: "make the thief and giant appear from level 3; in the farm, in the pet card, the player can release them;
+selling an animal caught in the forest should give night coins and more coins, now it is too low", then "for each
+level up the player gets 3 skill points instead of 2", then "5 instead of 2", and a screenshot of the place switch's
+curtain: "this loading picture needs fixing, it looks stretched".
+- events.tres: thief_level and giant_level 3 (were 5 and 8). The thief kinds keep their order two levels sooner:
+  pickpocket 3, cat burglar 4, tanuki trickster 5, master thief 7.
+- `release_pet {pet}` (CatchRules): a kept animal (wild_<n>) goes back to the wild, its hearts with it, nothing
+  paid; the farm's cat and dog can't be released. The pet card shows Release for kept animals; the first press asks
+  ("Sure? Release"), the second lets it go (a heart over it, a farewell toast, the farm's pets refreshed).
+- `sell_catch` pays three times the coins (120, 240, 450, 900, 1800, 3000 by tier) and kokorozuke (2, 4, 6, 10, 16,
+  25), the night currency; the catch card's Sell button and the toast show both.
+- GameState.SKILL_POINTS_A_LEVEL 5 (was 2, D1132); the level-up card and the no-points words say five.
+- NorenCurtain: the 512 px square noren picture was stretched over the 16:9 screen, its round crest an oval. Now the
+  cloth alone (noren_indigo_cloth.png, the left panel copied over the middle one) stretches, and the crest
+  (noren_crest.png, redrawn with a full ring at 4×) is its own picture kept round on the middle panel.
+Tests: test_thieves and test_giants (locked below level 3), test_catch (price, kokorozuke, release; the cat stays),
+test_skills (five a level). Probe tools/probes/d1182_noren.gd in the test copy: shot at 1600×900.
