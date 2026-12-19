@@ -1296,6 +1296,7 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)
 		var claim: Callable = e.claim
 		var b: Button = Icons.round_button("coin", tr("Claim"), 38.0, &"primary")
+		b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS  # (D1238)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(func() -> void: claim.call())
 		row.add_child(b)
@@ -1316,6 +1317,9 @@ func _reward_button(e: Dictionary) -> Button:
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if ready:
 		var claim: Callable = e.claim
+		# (D1238, the owner: "the pack's button: sometimes it takes several clicks"): it hops (scale) while ready; a
+		# release after the hop moved it away was lost: it fires on the press now
+		b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 		b.pressed.connect(func() -> void: claim.call())
 		var pulse := b.create_tween().set_loops()
 		pulse.tween_property(b, ^"modulate", Color(1.4, 1.25, 0.85), 0.5)

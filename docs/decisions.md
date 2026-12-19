@@ -12396,3 +12396,10 @@ player to collect". With the pack claimed, the challenges card showed only "Star
 a reward still to claim went with the rest. They stay now, above the new-list row, each with its claim. And a
 reward earned is never lost to the next list: daily_new and daily_again give the unclaimed ones first (`given`, said
 in a toast). Test test_unclaimed_task_reward_kept.
+
+## D1238 — A pack's claim: one click opens it, once (19 Dec 2026)
+The owner: "the pack reward's button: I have to click several times; sometimes it opens a second reward card after
+the first". The ready claim button hops (scale, D1188): a click released after the hop moved it away was lost (a
+Button fires on release); the chapters' and challenges' claim buttons fire on the press now. Each click (and the
+chapter row's own click) queued another _open_pack: a second card after the first; _open_pack takes no other while
+one is open or on its way (_pack_opening). Probe tools/smoke/d1238_pack_once.gd: three clicks, one card; closed, none.

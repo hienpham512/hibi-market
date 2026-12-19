@@ -15981,7 +15981,15 @@ func _open_chapter_pack(chapter: int) -> void:
 
 ## D991, D997: three cards (the packs and what they hold), Start shuffles them, a pick claims the pack (`action`): the
 ## rules draw it at its odds and give it then; closed before a pick, nothing is claimed and the pack still waits.
+## D1238 (the owner: "clicked several times, a second reward card opens after the first"): a pack being opened (its
+## card up, or on its way) takes no other click; one at a time.
+var _pack_opening: bool = false
+
+
 func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> void:
+	if _pack_opening:
+		return
+	_pack_opening = true
 	var card := PackPick.new()
 	card.subtitle = subtitle
 	card.contents = _pack_contents
@@ -16004,6 +16012,7 @@ func _open_pack(action: StringName, payload: Dictionary, subtitle: String) -> vo
 			got.append(["star", tr("+%d skill point") % int(r.data.skill)])
 		return {"pack": String(r.data.pack), "got": got}
 	await _show_overlay(card, card.closed)
+	_pack_opening = false
 	_day_sig = ""
 	_show_goals()
 
