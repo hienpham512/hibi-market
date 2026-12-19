@@ -12193,3 +12193,10 @@ every accepted request (many actions: still one save a second).
 ## D1217 — The level-up card no longer comes back (19 Dec 2026)
 The owner: "remove the reopening of the level-up modal". D1021 undone: the card's Skill tree and Hire now open their
 window and the card is gone; closing that window leaves the player in the game (GamePlay._until_closed removed).
+
+## D1218 — A good at 0 in a shop is always replaced, priority and sale alike (19 Dec 2026)
+The owner: "when a good on the shop's list is at 0, the staff don't refill it: with the switch on, refill it, whether it
+is first or on sale". Two ways it stayed at 0: D1215 kept Helpers-first and sale goods; and a good the storehouse had
+but held for orders (MarketRules.held_for_orders) counted as "not sold out", so it was neither restocked nor swapped.
+Now a good on the list at 0 with none to spare (count less held) gives its place to another of the kind, or leaves the
+list till it is back (D1215), whatever its priority or sale. Test test_seller_drops_and_brings_back updated.

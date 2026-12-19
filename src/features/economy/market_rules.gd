@@ -1676,10 +1676,9 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 	var dropped: Array = setup.get("dropped", [])
 	if in_id.is_empty():  # (D1215, the owner: "remove the 0 quantity from the list; add it back whenever it is back,
 		# except the ones in priority and on sale"): a good sold out, none in the storehouse, off the list, remembered
-		if not order.has(out_id) or int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0:
+		if not order.has(out_id) or int(shelf.get(out_id, 0)) > 0 \
+				or game.count(StringName(out_id)) - held_for_orders(game, out_id) > 0:  # (D1218: first or on sale alike)
 			return _no(&"not_ready")
-		if PriorityRules.sale_pct(game, out_id) > 0 or game.helpers_first.has(out_id):
-			return _no(&"not_allowed")
 		order.erase(out_id)
 		qty.erase(out_id)
 		shelf.erase(out_id)
@@ -1703,7 +1702,8 @@ func _seller_swap(r: BackendRequest) -> BackendResult:
 	else:
 		if not order.has(out_id):
 			return _no(&"bad_request")
-		if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) > 0 or game.count(item.id) <= 0:
+		if int(shelf.get(out_id, 0)) > 0 or game.count(StringName(out_id)) - held_for_orders(game, out_id) > 0 \
+				or game.count(item.id) <= 0:  # (D1218: none to spare for it)
 			return _no(&"not_ready")
 		order[order.find(out_id)] = in_id
 		qty[in_id] = maxi(1, int(qty.get(out_id, 1)))

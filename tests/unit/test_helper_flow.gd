@@ -72,7 +72,7 @@ func test_seller_drops_and_brings_back() -> void:
 	assert_true(r.accepted, "sold out, none stored: off the list")
 	assert_false((game.setups[store].order as Array).has("daikon"), "gone from the list")
 	assert_true((game.setups[store].dropped as Array).has("daikon"), "remembered")
-	assert_eq(_ask(&"seller_swap", {"store": store, "out": "cabbage", "in": "", "by": "s03_shizu"}).error, &"not_allowed", "a priority good stays")
+	assert_true(_ask(&"seller_swap", {"store": store, "out": "cabbage", "in": "", "by": "s03_shizu"}).accepted, "a priority good too (D1218)")
 	game.add_item(&"daikon", 3)
 	assert_true(_ask(&"seller_swap", {"store": store, "out": "", "in": "daikon", "by": "s03_shizu"}).accepted, "back on the list")
 	assert_false((game.setups[store].dropped as Array).has("daikon"), "no longer dropped")

@@ -1640,8 +1640,10 @@ func _helpers_restock() -> void:
 		if set_up and not game.seller_fixed.has(key):
 			var gone: String = ""
 			for id: Variant in planned:
-				if int(shelf.get(String(id), 0)) <= 0 and game.count(StringName(String(id))) <= 0 \
-						and PriorityRules.sale_pct(game, String(id)) <= 0 and not game.helpers_first.has(String(id)):  # (D1215: those stay)
+				# (D1218, the owner: "a good at 0 in the shop isn't refilled: refill it when allowed, first or on sale alike"):
+				# none to spare (none stored, or all held for orders), whatever its priority or sale
+				if int(shelf.get(String(id), 0)) <= 0 \
+						and game.count(StringName(String(id))) - MarketRules.held_for_orders(game, String(id)) <= 0:
 					gone = String(id)
 					break
 			if not gone.is_empty():
