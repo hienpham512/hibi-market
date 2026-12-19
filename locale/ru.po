@@ -1017,11 +1017,8 @@ msgstr "Все воды"
 msgid "All the waters are yours."
 msgstr "Все воды ваши."
 
-msgid "Allow rushing with coins"
-msgstr "Разрешить ускорять за монеты"
-
-msgid "Allowance for tools"
-msgstr "Деньги на инструменты"
+msgid "Allow rushing"
+msgstr "Разрешить ускорение"
 
 msgid "Already at its highest level."
 msgstr "Уже максимальный уровень."
@@ -2100,8 +2097,8 @@ msgstr "Инструмент расчистки"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Убирает дерево или камень на своей земле в режиме стройки; за дерево вернётся половина цены."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения — инструментами со склада, затем купленными на свои карманные. Работает 2 часа, отдыхает 30 минут; получает плату за день, как все помощники. Открывается на 8-м уровне города."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Расчищает лес: деревья, камни, бамбук, раскопки и растения, инструментами со склада, затем инструментами, купленными на ваши монеты (или кокородзукэ). Работает 2 часа, отдыхает 30 минут; оплата посуточно, как у всех помощников. Открывается на 8 уровне города."
 
 msgid "Click Build (G) to start building."
 msgstr "Нажмите «Строить» (G), чтобы начать."
@@ -2336,12 +2333,6 @@ msgstr "Кошелёк"
 
 msgid "Coins"
 msgstr "Монеты"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "Сколько монет в день хранитель заказов может тратить на ускорение"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "Монеты, на которые помощник покупает инструменты, когда их нет на складе; остаток вернётся, если вы его отпустите"
 
 msgid "Cold"
 msgstr "Холод"
@@ -9696,9 +9687,6 @@ msgstr "До"
 msgid "Until the next lantern-lit night!"
 msgstr "До следующей ночи фонариков!"
 
-msgid "Up to"
-msgstr "До"
-
 msgid "Upgrade"
 msgstr "Улучшить"
 
@@ -9752,6 +9740,9 @@ msgstr "Используется для"
 
 msgid "Uses before it wears out"
 msgstr "Применений до износа"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Сначала использует инструменты со склада, потом докупает на ваши монеты, а если монет не хватает — на кокородзукэ. Если нет ни того, ни другого, ждёт."
 
 msgid "Uses you have left"
 msgstr "Осталось применений"
@@ -9954,8 +9945,8 @@ msgstr "Пшеница"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "Колесо — масштаб · перетаскивание — сдвиг · щелчок — выбрать участок"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "Если разрешено, ответственный за заказы ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), не больше этого за 24 минуты."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), и покупает нужные семена: на ваши монеты, а если их не хватает — на кокородзукэ. Если нет ни того, ни другого, ждёт."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Когда будет готово, снова нажмите на верстак, чтобы забрать."
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "есть ×%d"
 
-msgid "per 24 minutes"
-msgstr "за 24 минуты"
-
 msgid "pick it from the orchard"
 msgstr "соберите в саду"
 
@@ -10799,9 +10787,6 @@ msgstr "зонты"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "потрачено %d за 24 мин"
 
 msgid "vegetable"
 msgstr "овощ"

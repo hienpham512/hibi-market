@@ -1017,11 +1017,8 @@ msgstr "모든 물가"
 msgid "All the waters are yours."
 msgstr "모든 물가가 당신 것이에요."
 
-msgid "Allow rushing with coins"
-msgstr "코인으로 서두르기 허용"
-
-msgid "Allowance for tools"
-msgstr "도구 용돈"
+msgid "Allow rushing"
+msgstr "재촉 허용"
 
 msgid "Already at its highest level."
 msgstr "이미 최고 레벨이에요."
@@ -2100,8 +2097,8 @@ msgstr "정리 도구"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "건설 모드에서 내 땅의 나무나 바위를 치워요. 나무는 값의 절반을 돌려받아요."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "숲을 정리해요: 나무, 바위, 대나무, 파내기, 풀꽃. 창고의 도구를 쓰고, 다 쓰면 용돈으로 사요. 2시간 일하고 30분 쉬어요. 다른 도우미처럼 일당을 받아요. 마을 레벨 8에 열려요."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "숲을 정리해요: 나무, 바위, 대나무, 파내기와 풀꽃. 창고의 도구를 쓰고, 없으면 당신의 동전(또는 마음값)으로 도구를 사요. 2시간 일하고 30분 쉬며, 다른 도우미처럼 일당을 받아요. 마을 레벨 8에 열려요."
 
 msgid "Click Build (G) to start building."
 msgstr "건설(G)을 눌러 짓기를 시작하세요."
@@ -2336,12 +2333,6 @@ msgstr "동전 주머니"
 
 msgid "Coins"
 msgstr "동전"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "주문 담당이 하루에 재촉에 쓸 수 있는 돈"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "창고에 도구가 없을 때 이 도우미가 도구를 살 돈; 내보내면 남은 돈은 돌아옵니다"
 
 msgid "Cold"
 msgstr "추위"
@@ -9696,9 +9687,6 @@ msgstr "까지"
 msgid "Until the next lantern-lit night!"
 msgstr "다음 등불 밤에 만나요!"
 
-msgid "Up to"
-msgstr "최대"
-
 msgid "Upgrade"
 msgstr "업그레이드"
 
@@ -9752,6 +9740,9 @@ msgstr "재료로 쓰이는 곳"
 
 msgid "Uses before it wears out"
 msgstr "닳기 전까지 사용 횟수"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "먼저 창고의 도구를 쓰고, 다 쓰면 당신의 동전으로, 동전이 모자라면 마음값으로 더 사요. 둘 다 없으면 기다려요."
 
 msgid "Uses you have left"
 msgstr "남은 사용 횟수"
@@ -9954,8 +9945,8 @@ msgstr "밀"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "휠로 확대 · 드래그로 이동 · 클릭해서 구역 선택"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "허용하면 주문 담당이 주문이 기다리는 것(작물, 제작, 동물, 나무)을 재촉해요. 24분 동안 이 금액을 넘지 않아요."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "허용하면 주문 담당이 주문에 필요한 것(작물, 작업, 동물, 나무)을 재촉하고 필요한 씨앗을 사요: 당신의 동전으로, 모자라면 마음값으로. 둘 다 없으면 기다려요."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "다 되면 작업대를 다시 클릭해 받으세요."
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "보유 ×%d"
 
-msgid "per 24 minutes"
-msgstr "24분마다"
-
 msgid "pick it from the orchard"
 msgstr "과수원에서 따세요"
 
@@ -10799,9 +10787,6 @@ msgstr "우산"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "최근 24분 동안 %d 사용"
 
 msgid "vegetable"
 msgstr "채소"

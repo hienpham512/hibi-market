@@ -2751,17 +2751,21 @@ func _rush(r: BackendRequest) -> BackendResult:
 		return _no(&"not_ready")
 	var price: Vector2i = rush_price(game, kind, key)
 	var by := String(r.payload.get("by", ""))
-	if not by.is_empty():  # (D499: the order keeper, allowed to, with coins, up to his day's limit)
-		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)) or pay != "coins":
+	if not by.is_empty():  # (D499: the order keeper, allowed to)
+		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)):
 			return _no(&"not_allowed")
+		# (D1187, the owner: "no limit for the order keeper and the gatherer, as long as the player has coins and night
+		# coins; with neither they just wait"): no cap; coins, else kokorozuke (the rush's own kokorozuke price)
 		var s: Dictionary = game.staff[by]
-		# (D941, the owner: "today means 24 minutes, right? if not, make it 24 minutes"): the limit over the last 24
-		# minutes, whatever the clock's day
-		if keeper_rush_spent(game, by) + price.x > int(s.get("rush_cap", KEEPER_RUSH_CAP)):
-			return _no(&"rush_cap")
+		if game.coins >= price.x:
+			pay = "coins"
+		elif game.kokorozuke >= price.y:
+			pay = "kokorozuke"
+		else:
+			return _no(&"not_enough_coins")
 		var rl: Array = s.get("rush_log", [])
-		rl.append([game.now(), price.x])
-		s["rush_log"] = rl
+		rl.append([game.now(), price.x if pay == "coins" else 0])
+		s["rush_log"] = rl.slice(-40)
 	if pay == "kokorozuke":
 		if game.kokorozuke < price.y:
 			return _no(&"not_enough_fox")
@@ -3007,6 +3011,24 @@ func _learn_skill(r: BackendRequest) -> BackendResult:
 	game.record(&"skill")
 	game.notify()
 	return _ok()
+
+
+## D1187: a helper's purchase of `coins`: from the purse, else its worth in kokorozuke (KOKORO_AS_COINS each, as the
+## rush prices them: 6 coins a minute, a kokorozuke 5 minutes); false, and nothing taken, with neither.
+const KOKORO_AS_COINS: int = 30
+
+
+static func staff_pay(state: GameState, coins: int, kind: String) -> bool:
+	if state.coins >= coins:
+		state.coins -= coins
+		state.spend(kind, coins)
+		return true
+	var kz: int = maxi(1, int(ceil(float(coins) / KOKORO_AS_COINS)))
+	if state.kokorozuke >= kz:
+		state.kokorozuke -= kz
+		state.spend(kind, 0, kz)
+		return true
+	return false
 
 
 ## D499 (the owner: "the order keeper has an option, allow rush: he may use money to rush the goods"): off at first;
@@ -3886,10 +3908,14 @@ func _buy_seeds(r: BackendRequest) -> BackendResult:
 	if crop.rare or crop.seed_cost <= 0:  # (D1103: rare seeds are the rare corner's, for kokorozuke: never free for coins)
 		return _no(&"bad_request")
 	var cost: int = crop.seed_cost * n
-	if game.coins < cost:
-		return _no(&"not_enough_coins")
-	game.coins -= cost
-	game.spend("seeds", cost)
+	if not String(r.payload.get("by", "")).is_empty():  # (D1187: a helper: coins, else kokorozuke)
+		if not staff_pay(game, cost, "seeds"):
+			return _no(&"not_enough_coins")
+	else:
+		if game.coins < cost:
+			return _no(&"not_enough_coins")
+		game.coins -= cost
+		game.spend("seeds", cost)
 	game.seeds[String(crop.id)] = int(game.seeds.get(String(crop.id), 0)) + n
 	var out := _ok()
 	out.data = {"crop": String(crop.id), "count": n, "have": int(game.seeds[String(crop.id)])}

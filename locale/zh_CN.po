@@ -1017,11 +1017,8 @@ msgstr "所有水域"
 msgid "All the waters are yours."
 msgstr "所有水域都归你了。"
 
-msgid "Allow rushing with coins"
-msgstr "允许用金币加速"
-
-msgid "Allowance for tools"
-msgstr "工具零用钱"
+msgid "Allow rushing"
+msgstr "允许加速"
 
 msgid "Already at its highest level."
 msgstr "已是最高等级。"
@@ -2100,8 +2097,8 @@ msgstr "清理工具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "在建造模式下清除自己土地上的树或石头；树可退回一半价钱。"
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "清理森林：树木、岩石、竹子、挖掘和花草，先用仓库的工具，用完再用零用钱买。工作2小时，休息30分钟；和其他帮手一样按日付薪。城镇等级8开放。"
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "清理森林：树木、岩石、竹子、挖掘和花草，先用仓库的工具，再用你的金币（或心付）买工具。工作2小时，休息30分钟；和其他帮手一样按天付薪。小镇等级8解锁。"
 
 msgid "Click Build (G) to start building."
 msgstr "点击“建造”(G) 开始建造。"
@@ -2336,12 +2333,6 @@ msgstr "零钱袋"
 
 msgid "Coins"
 msgstr "钱币"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "订单员每天可用于加速的铜钱"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "留给这位帮手在仓库没有工具时买工具的钱；解雇时剩余部分会退回"
 
 msgid "Cold"
 msgstr "寒冷"
@@ -9696,9 +9687,6 @@ msgstr "直到"
 msgid "Until the next lantern-lit night!"
 msgstr "下一个灯笼之夜再见！"
 
-msgid "Up to"
-msgstr "最多"
-
 msgid "Upgrade"
 msgstr "升级"
 
@@ -9752,6 +9740,9 @@ msgstr "可用于制作"
 
 msgid "Uses before it wears out"
 msgstr "可用次数"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "先用仓库里的工具，用完后用你的金币购买，金币不够时用心付。两者都没有时就等待。"
 
 msgid "Uses you have left"
 msgstr "剩余次数"
@@ -9954,8 +9945,8 @@ msgstr "小麦"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "滚轮缩放 · 拖动移动 · 点击选择区块"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "允许后，订单管理员会加速订单等待的东西（作物、批次、动物、树），任意24分钟内不超过此金额。"
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "允许后，订单管理员会加速订单等待的东西（作物、批次、动物、树木）并购买需要的种子：用你的金币，金币不够时用心付。两者都没有时就等待。"
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "做好后，再点击手工台领取。"
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "已有 ×%d"
 
-msgid "per 24 minutes"
-msgstr "每24分钟"
-
 msgid "pick it from the orchard"
 msgstr "在果园采摘"
 
@@ -10799,9 +10787,6 @@ msgstr "伞"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "最近24分钟用了%d"
 
 msgid "vegetable"
 msgstr "蔬菜"

@@ -1017,11 +1017,8 @@ msgstr "Tutte le acque"
 msgid "All the waters are yours."
 msgstr "Tutte le acque sono tue."
 
-msgid "Allow rushing with coins"
-msgstr "Permetti di accelerare con monete"
-
-msgid "Allowance for tools"
-msgstr "Paghetta per gli attrezzi"
+msgid "Allow rushing"
+msgstr "Consenti di accelerare"
 
 msgid "Already at its highest level."
 msgstr "È già al livello massimo."
@@ -2100,8 +2097,8 @@ msgstr "Attrezzo da disbosco"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Sgombra un albero o una roccia sul tuo terreno in modalità costruzione; metà del prezzo dell'albero torna indietro."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "Ripulisce la foresta: alberi, rocce, bambù, scavi e piante, con gli attrezzi del magazzino, poi con quelli comprati con la sua paghetta. Lavora 2 ore, riposa 30 minuti; pagato a giornata come ogni aiutante. Si sblocca al livello 8 della città."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Ripulisce il bosco: alberi, rocce, bambù, scavi e piante, con gli attrezzi del magazzino, poi con attrezzi comprati con le tue monete (o kokorozuke). Lavora 2 ore, riposa 30 minuti; pagato a giornata come ogni aiutante. Si apre al livello del paese 8."
 
 msgid "Click Build (G) to start building."
 msgstr "Clicca Costruisci (G) per iniziare."
@@ -2336,12 +2333,6 @@ msgstr "Borsellino"
 
 msgid "Coins"
 msgstr "Monete"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "Monete al giorno che l'addetto agli ordini può spendere per accelerare"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "Monete messe da parte perché questo aiutante compri attrezzi quando il magazzino ne è privo; il resto torna se lo congedi"
 
 msgid "Cold"
 msgstr "Freddo"
@@ -9696,9 +9687,6 @@ msgstr "Fino a"
 msgid "Until the next lantern-lit night!"
 msgstr "Alla prossima notte di lanterne!"
 
-msgid "Up to"
-msgstr "Fino a"
-
 msgid "Upgrade"
 msgstr "Migliora"
 
@@ -9752,6 +9740,9 @@ msgstr "Serve per fare"
 
 msgid "Uses before it wears out"
 msgstr "Usi prima di consumarsi"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Usa prima gli attrezzi del magazzino, poi ne compra altri con le tue monete, o con i kokorozuke quando le monete finiscono. Senza nessuno dei due, aspetta."
 
 msgid "Uses you have left"
 msgstr "Usi rimasti"
@@ -9954,8 +9945,8 @@ msgstr "Grano"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "Rotella per lo zoom · trascina per spostare · clic per scegliere una parte"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "Se permesso, l'addetto agli ordini accelera ciò che un ordine attende (raccolto, lotto, animale, albero), mai più di questo in 24 minuti."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Se consentito, il gestore degli ordini accelera ciò che un ordine aspetta (un raccolto, un lotto, un animale, un albero) e compra i semi necessari: con le tue monete, o con i kokorozuke quando finiscono. Senza nessuno dei due, aspetta."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Quando è pronto, clicca di nuovo sul banco da lavoro per ritirarlo."
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "posseduti ×%d"
 
-msgid "per 24 minutes"
-msgstr "ogni 24 minuti"
-
 msgid "pick it from the orchard"
 msgstr "coglilo nel frutteto"
 
@@ -10799,9 +10787,6 @@ msgstr "ombrelli"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "%d usati negli ultimi 24 min"
 
 msgid "vegetable"
 msgstr "verdura"

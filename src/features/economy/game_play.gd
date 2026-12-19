@@ -1324,7 +1324,7 @@ const JOB_DETAILS: Dictionary = {
 	"orders": "Fills orders on the board with what is in the storehouse; may rush what an order waits on.",
 	"take_orders": "Takes the customers' orders for you.",
 	"fishing": "Fishes the waters you have opened and empties the fish traps.",
-	"gather": "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",
+	"gather": "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",
 	"storehouse": "Keeps the storehouse tidy and carries goods where they are needed.",
 	"errands": "Runs errands: carries goods between the farm and the market.",
 	"atmosphere": "Looks after the town's decorations: the atmosphere stays high."}
@@ -1335,7 +1335,7 @@ const _WORDS_JOB_DETAILS: Array = ["Has no job: rests at home.",  # i18n
 	"Starts the workshops' recipes from the storehouse and collects what they make.",  # i18n
 	"Fills orders on the board with what is in the storehouse; may rush what an order waits on.",  # i18n
 	"Takes the customers' orders for you.", "Fishes the waters you have opened and empties the fish traps.",  # i18n
-	"Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",  # i18n
+	"Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8.",  # i18n
 	"Keeps the storehouse tidy and carries goods where they are needed.",  # i18n
 	"Runs errands: carries goods between the farm and the market.",  # i18n
 	"Looks after the town's decorations: the atmosphere stays high."]  # i18n
@@ -12600,53 +12600,18 @@ func _fill_helper_info(w: CatalogWindow, who: String) -> void:
 	if String(s.get("job", "")) == "gather" or GatherHelper.allowance(game, who) > 0:  # (D808: his allowance, contract and shift)
 		_gatherer_rows(w, who)
 	if String(s.get("job", "")) == "orders":  # (D499: may the order keeper rush, and up to how much a day)
-		var rush_row := HBoxContainer.new()
-		rush_row.add_theme_constant_override(&"separation", 10)
+		# (D1187, the owner: "no limit: as long as the player has coins and night coins; with neither they wait"): on or
+		# off only; no cap
 		var on: bool = bool(s.get("rush", true))  # (D817, the owner: "this should be on by default")
-		var cap: int = int(s.get("rush_cap", MarketRules.KEEPER_RUSH_CAP))
 		var allow := CheckButton.new()
-		allow.text = tr("Allow rushing with coins")
+		allow.text = tr("Allow rushing")
 		allow.button_pressed = on
 		allow.focus_mode = Control.FOCUS_NONE
 		allow.toggled.connect(func(v: bool) -> void:
-			await ask(&"set_keeper_rush", {"who": who, "on": v, "cap": cap})
+			await ask(&"set_keeper_rush", {"who": who, "on": v})
 			_refresh_window())
-		rush_row.add_child(allow)
-		rush_row.add_child(_plain(tr("Up to"), 10, Color(UiPanel.TEXT, 0.7)))
-		# (D519, the owner: "the order keeper's rush: the player can type the amount"): coins a day, typed in
-		var amount := SpinBox.new()
-		amount.min_value = 0
-		amount.max_value = MarketRules.KEEPER_RUSH_CAP_MAX
-		amount.step = 10
-		amount.value = cap
-		# (D660, the owner: "can't type in this input, it doesn't focus": it was locked while rushing was off; the
-		# limit may be set any time, rushing on or off)
-		amount.editable = true
-		amount.get_line_edit().focus_mode = Control.FOCUS_ALL
-		amount.select_all_on_focus = true
-		amount.custom_minimum_size = Vector2(110, 30)
-		amount.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		amount.tooltip_text = tr("Coins a day the order keeper may spend on rushing")
-		var sending: Array = [false]
-		var send := func(v: float) -> void:
-			if sending[0] or int(v) == cap:
-				return
-			sending[0] = true
-			await ask(&"set_keeper_rush", {"who": who, "on": on, "cap": int(v)})
-			sending[0] = false
-			_refresh_window()
-		amount.get_line_edit().text_submitted.connect(func(_t: String) -> void:
-			amount.apply()
-			send.call(amount.value))
-		amount.get_line_edit().focus_exited.connect(func() -> void:
-			amount.apply()
-			send.call(amount.value))
-		rush_row.add_child(amount)
-		rush_row.add_child(Icons.amount("coin", tr("per 24 minutes"), 20.0, UiPanel.TEXT if on else Color(UiPanel.TEXT, 0.5)))
-		var spent: int = MarketRules.keeper_rush_spent(game, who)  # (D941: the last 24 minutes)
-		rush_row.add_child(_plain(tr("used %d in the last 24 min") % spent, 10, Color(UiPanel.TEXT, 0.6)))
-		w.row(rush_row)
-		w.note(tr("When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."))
+		w.row(allow)
+		w.note(tr("When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."))
 	var actions := HBoxContainer.new()  # (D423: their job, their settings, letting them go: all here)
 	actions.add_theme_constant_override(&"separation", 10)
 	if d.fixed_job.is_empty():
@@ -16298,46 +16263,9 @@ func _crew_work(p: PlaceBase, c: MarketCharacter, spot_node: Node3D, tool_id: St
 ## D808: on a gatherer's card: his allowance (typed in; coins move between the purse and it), what tools cost, his
 ## contract's time left (or Renew) and whether he works or rests.
 func _gatherer_rows(w: CatalogWindow, who: String) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 10)
-	row.add_child(_plain(tr("Allowance for tools"), 10, Color(UiPanel.TEXT, 0.8)))
-	var have: int = GatherHelper.allowance(game, who)
-	var amount := SpinBox.new()
-	amount.min_value = 0
-	amount.max_value = mini(GatherHelper.ALLOWANCE_MOST, have + game.coins)
-	amount.step = 10
-	amount.value = have
-	amount.get_line_edit().focus_mode = Control.FOCUS_ALL
-	amount.select_all_on_focus = true
-	amount.custom_minimum_size = Vector2(120, 30)
-	amount.tooltip_text = tr("Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go")
-	var sending: Array = [false]
-	var send := func(v: float) -> void:
-		if sending[0] or int(v) == GatherHelper.allowance(game, who):
-			return
-		sending[0] = true
-		var r: BackendResult = await ask(&"set_allowance", {"who": who, "coins": int(v)})
-		sending[0] = false
-		if r.accepted:
-			_gatherer_told.erase(who)
-			_sound(&"coin")
-		_refresh_window()
-	amount.get_line_edit().text_submitted.connect(func(_t: String) -> void:
-		amount.apply()
-		send.call(amount.value))
-	amount.get_line_edit().focus_exited.connect(func() -> void:
-		amount.apply()
-		send.call(amount.value))
-	row.add_child(amount)
-	row.add_child(Icons.amount("coin", Money.t("%d銭") % have, 20.0))
-	for add: int in [100, 500]:
-		var plus_sign: String = "+%d" % add
-		var b: Button = UiStyle.button(plus_sign, 10)
-		b.disabled = game.coins < add
-		var more: int = add
-		b.pressed.connect(func() -> void: send.call(float(GatherHelper.allowance(game, who) + more)))
-		row.add_child(b)
-	w.row(row)
+	# (D1187, the owner: "no limit for the gatherer: as long as the player has coins and night coins"): no allowance;
+	# the storehouse's tools first, then tools bought with your coins, or kokorozuke when the coins run out
+	w.note(tr("Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."))
 	var facts := HBoxContainer.new()
 	facts.add_theme_constant_override(&"separation", 18)
 	var st: String = GatherHelper.status(game, who)

@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## D808: the Gathering job: level 8, a one-day contract that ends on its own, 2 h work and 30 min rest, a pace by the
-## spot's kind, the storehouse's tools first, then one bought from the allowance; the allowance back when let go.
+## spot's kind, the storehouse's tools first, then one bought with the player's coins, or kokorozuke (D1187).
 
 var clock: FixedUtcClock
 var game: GameState
@@ -57,16 +57,17 @@ func test_gathering_job() -> void:
 	assert_false(sp.is_empty(), "a forest spot to clear")
 	var f: ForestFindData = sp[1]
 	game.farm_items.erase(String(f.tool))
-	var no: BackendResult = _ask(&"gather_turn", {"by": who, "spot": sp[0]})
-	assert_eq(no.error, &"needs_allowance", "no tool, no allowance: refused")
-	var purse0: int = game.coins
-	assert_true(_ask(&"set_allowance", {"who": who, "coins": 1000}).accepted, "an allowance given")
-	assert_eq(game.coins, purse0 - 1000, "taken from the purse")
-	var coins_after: int = game.coins
+	# (D1187, the owner: "no limit: as long as the player has coins and night coins; with neither he waits")
+	var price: int = (game.farm_item_types[f.tool] as FarmItemData).price
+	var keep_coins: int = game.coins
+	game.coins = 0
+	game.kokorozuke = 0
+	assert_eq(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error, &"not_enough_coins", "no tool, no coins, no kokorozuke: he waits")
+	game.coins = keep_coins
+	var coins_before: int = game.coins
 	var t: BackendResult = _ask(&"gather_turn", {"by": who, "spot": sp[0]})
-	assert_true(t.accepted and bool(t.data.bought), "a tool bought from the allowance")
-	assert_eq(GatherHelper.allowance(game, who), 1000 - (game.farm_item_types[f.tool] as FarmItemData).price, "paid from the allowance")
-	assert_eq(game.coins, coins_after, "not from the purse")
+	assert_true(t.accepted and bool(t.data.bought), "a tool bought from the purse")
+	assert_eq(game.coins, coins_before - price, "paid with coins")
 	if String(f.group) == "tree":
 		assert_eq(int(t.data.seconds), 15, "a tree: 15 s at level 1")
 	assert_eq(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error, &"not_ready", "his pace")
@@ -77,8 +78,5 @@ func test_gathering_job() -> void:
 	# (D1062: paid by the day like every helper, his job renews itself: a day later he still works his shifts)
 	assert_true(GatherHelper.status(game, who) in ["", "resting"], "still on the job a day later")
 	assert_true(_ask(&"gather_turn", {"by": who, "spot": sp[0]}).error != &"contract_over", "no contract to run out")
-	var left: int = GatherHelper.allowance(game, who)
-	var purse: int = game.coins
 	assert_true(_ask(&"let_go", {"who": who}).accepted, "let go")
-	assert_eq(game.coins, purse + left, "what is left of the allowance comes back")
 	_teardown()

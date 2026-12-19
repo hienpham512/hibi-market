@@ -1017,11 +1017,8 @@ msgstr "すべての水辺"
 msgid "All the waters are yours."
 msgstr "水辺はすべてあなたのものです。"
 
-msgid "Allow rushing with coins"
-msgstr "お金で急がせてよい"
-
-msgid "Allowance for tools"
-msgstr "道具のお小遣い"
+msgid "Allow rushing"
+msgstr "急がせるのを許可"
 
 msgid "Already at its highest level."
 msgstr "すでに最高レベルです。"
@@ -2100,8 +2097,8 @@ msgstr "伐採道具"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "建築モードで自分の土地の木や岩を片付ける。木なら値段の半分が戻ります。"
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "森を切り開く：木、岩、竹、掘り出し、草花。倉庫の道具を使い、尽きたらお小遣いで買います。2時間働き30分休憩、ほかの手伝いと同じく日払い。町レベル8で解放。"
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "森を片づけます：木、岩、竹、掘り出し、草花。倉庫の道具を使い、なくなればあなたのお金（または心付け）で道具を買います。2時間働いて30分休み、ほかの手伝いと同じく日払い。町レベル8で解放。"
 
 msgid "Click Build (G) to start building."
 msgstr "「建てる」(G) をクリックして建築を始めましょう。"
@@ -2336,12 +2333,6 @@ msgstr "小銭入れ"
 
 msgid "Coins"
 msgstr "銭"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "注文係が1日に急がせるのに使える銭"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "倉庫に道具がない時、この手伝いが道具を買うための銭。解雇すると残りは戻ります"
 
 msgid "Cold"
 msgstr "寒い"
@@ -9696,9 +9687,6 @@ msgstr "まで"
 msgid "Until the next lantern-lit night!"
 msgstr "また提灯の灯る夜に！"
 
-msgid "Up to"
-msgstr "上限"
-
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -9752,6 +9740,9 @@ msgstr "使い道"
 
 msgid "Uses before it wears out"
 msgstr "壊れるまでの回数"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "まず倉庫の道具を使い、なくなればあなたのお金で、お金が足りなければ心付けで買い足します。どちらもなければ待ちます。"
 
 msgid "Uses you have left"
 msgstr "残り回数"
@@ -9954,8 +9945,8 @@ msgstr "小麦"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "ホイールで拡大・ドラッグで移動・クリックで区画を選ぶ"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "許可すると、注文係は注文が待っているもの（作物、製造、動物、木）を急がせます。24分間でこの額を超えることはありません。"
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "許可すると、注文係は注文に必要なもの（作物、仕込み、動物、木）を急がせ、必要な種を買います：あなたのお金で、足りなければ心付けで。どちらもなければ待ちます。"
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "できあがったら、もう一度作業台をクリックして受け取ります。"
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "持ち物 ×%d"
 
-msgid "per 24 minutes"
-msgstr "24分ごと"
-
 msgid "pick it from the orchard"
 msgstr "果樹園で摘む"
 
@@ -10799,9 +10787,6 @@ msgstr "傘"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "直近24分で%d使用"
 
 msgid "vegetable"
 msgstr "野菜"

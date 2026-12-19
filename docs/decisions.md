@@ -11878,3 +11878,17 @@ the temple"; "the bag card should show the thief's avatar".
   passes, so a cherry tree in front doesn't hide it.
 - ThiefBagCard.face: the caught thief's portrait over the bag.
 Probes tools/smoke/d1186_*.gd (test copy, a copy of the owner's save).
+
+## D1187 — The order keeper and the gatherer spend without a limit: coins, else kokorozuke; with neither they wait (19 Dec 2026)
+The owner: "remove the limits for the farm helpers, the order keeper and gathering: as long as the player has coins
+and night coins; if not, they don't do anything until the player has; make sure helpers are buying and rushing even
+with night coins".
+- `rush` by a helper: no daily cap (D499's rush_cap, D941's 24 minutes, gone; the toggle stays, on by default); paid
+  with coins, else its kokorozuke price; neither: refused not_enough_coins, and the keeper waits (no pop-up).
+- MarketRules.staff_pay(state, coins, kind): a helper's purchase, from the purse, else its worth in kokorozuke
+  (KOKORO_AS_COINS 30, as the rush prices them). `buy_seeds` by a helper and the gatherer's tools use it.
+- The gatherer: no allowance; tools from the storehouse, then bought with staff_pay; an old save's allowance goes back
+  to the purse on his next turn. His card: a note instead of the allowance box; the keeper's card: Allow rushing and a
+  note, no limit box.
+Tests: test_keeper_rush (kokorozuke when the coins are out, no cap), test_gather_helper (bought from the purse; with
+neither, he waits).

@@ -105,17 +105,21 @@ func _gather_turn(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_ready")
 	var tool := String(find.tool)
 	var bought: bool = false
-	if MarketRules.tool_uses(game, tool) <= 0:  # (none in the storehouse: one from his allowance)
+	if allowance(game, who) > 0:  # (D1187: no allowance any more: what was set aside goes back to the purse)
+		game.coins += allowance(game, who)
+		game.staff[who]["allowance"] = 0
+	if MarketRules.tool_uses(game, tool) <= 0:  # (none in the storehouse: one bought)
 		var data: FarmItemData = game.farm_item_types.get(StringName(tool)) as FarmItemData
 		if data == null:
 			return BackendResult.refuse("", &"bad_request")
-		if allowance(game, who) < data.price:
-			var no := BackendResult.refuse("", &"needs_allowance")
+		# (D1187, the owner: "no limit: as long as the player has coins and night coins; with neither he waits"): from
+		# the purse, else kokorozuke
+		if not MarketRules.staff_pay(game, data.price, "tools"):
+			var no := BackendResult.refuse("", &"not_enough_coins")
 			no.data = {"tool": tool}
 			return no
-		game.staff[who]["allowance"] = allowance(game, who) - data.price
 		game.farm_items[tool] = int(game.farm_items.get(tool, 0)) + 1
-		bought = true  # (paid from coins already set aside: not spent again from the purse)
+		bought = true
 	game.staff[who]["clear_next"] = game.now() + seconds_for(game, who, find)
 	game.notify()
 	return BackendResult.accept("", {"tool": tool, "bought": bought, "seconds": seconds_for(game, who, find)})

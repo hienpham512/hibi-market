@@ -49,11 +49,16 @@ func test_keeper_rushes_only_when_allowed_and_within_the_limit() -> void:
 	backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": false, "cap": 1}))  # (D817: on by default)
 	assert_eq((ask.call() as BackendResult).error, &"not_allowed", "not allowed when turned off")
 	assert_true(backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": true, "cap": 1})).accepted, "allowed")
-	assert_eq((ask.call() as BackendResult).error, &"rush_cap", "over his day's limit")
-	backend.submit(BackendRequest.new(&"set_keeper_rush", {"who": "h_keeper", "on": true, "cap": 100000}))
-	assert_true((ask.call() as BackendResult).accepted, "within the limit: rushed")
-	var spent: int = MarketRules.keeper_rush_spent(game, "h_keeper")
-	assert_true(spent > 0, "counted in the last 24 minutes (D941)")
-	clock.time += MarketRules.WORK_LOG_SECONDS + 1
-	assert_eq(MarketRules.keeper_rush_spent(game, "h_keeper"), 0, "24 minutes on: free again")
+	# (D1187, the owner: "no limit, as long as the player has coins and night coins; with neither they wait")
+	game.coins = 0
+	game.kokorozuke = 0
+	assert_eq((ask.call() as BackendResult).error, &"not_enough_coins", "no coins, no kokorozuke: he waits")
+	game.kokorozuke = 100
+	var kz: int = MarketRules.rush_price(game, "tree", key).y
+	assert_true((ask.call() as BackendResult).accepted, "no coins: rushed with kokorozuke (no cap)")
+	assert_eq(game.kokorozuke, 100 - kz, "its kokorozuke price")
+	_tree()
+	game.coins = 100000
+	assert_true((ask.call() as BackendResult).accepted, "with coins: rushed with coins, no daily limit")
+	assert_eq(game.kokorozuke, 100 - kz, "kokorozuke kept while coins last")
 	_teardown()

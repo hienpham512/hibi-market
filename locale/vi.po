@@ -1017,11 +1017,8 @@ msgstr "Mọi vùng nước"
 msgid "All the waters are yours."
 msgstr "Mọi vùng nước đều là của bạn."
 
-msgid "Allow rushing with coins"
-msgstr "Cho phép tăng tốc bằng xu"
-
-msgid "Allowance for tools"
-msgstr "Tiền mua dụng cụ"
+msgid "Allow rushing"
+msgstr "Cho phép làm nhanh"
 
 msgid "Already at its highest level."
 msgstr "Đã ở cấp cao nhất."
@@ -2100,8 +2097,8 @@ msgstr "Dụng cụ dọn"
 msgid "Clears a tree or rock on your own land in build mode; half the tree's price back."
 msgstr "Dọn cây hoặc đá trên đất của bạn trong chế độ xây dựng; được trả lại nửa giá cây."
 
-msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought from their allowance. Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
-msgstr "Dọn rừng: cây, đá, tre, đào bới và cây cỏ, dùng dụng cụ trong kho, hết thì mua bằng tiền tiêu vặt. Làm 2 giờ, nghỉ 30 phút; được trả lương theo ngày như mọi người giúp việc. Mở ở cấp thị trấn 8."
+msgid "Clears the forest: trees, rocks, bamboo, digging and plants, with the storehouse's tools, then tools bought with your coins (or kokorozuke). Works 2 hours, rests 30 minutes; paid by the day like every helper. Opens at Town level 8."
+msgstr "Dọn rừng: cây, đá, tre, đào bới và cây cỏ, dùng dụng cụ trong kho, hết thì mua bằng tiền của bạn (hoặc tiền đêm). Làm 2 giờ, nghỉ 30 phút; được trả lương theo ngày như mọi người giúp việc. Mở ở cấp thị trấn 8."
 
 msgid "Click Build (G) to start building."
 msgstr "Nhấn Xây dựng (G) để bắt đầu."
@@ -2336,12 +2333,6 @@ msgstr "Túi tiền"
 
 msgid "Coins"
 msgstr "Tiền"
-
-msgid "Coins a day the order keeper may spend on rushing"
-msgstr "Số xu mỗi ngày người giữ đơn được dùng để thúc nhanh"
-
-msgid "Coins set aside for this helper to buy tools when the storehouse has none; what is left comes back if you let them go"
-msgstr "Tiền dành cho người giúp mua dụng cụ khi kho hết; phần còn lại sẽ trả về nếu bạn cho nghỉ"
 
 msgid "Cold"
 msgstr "Lạnh"
@@ -9696,9 +9687,6 @@ msgstr "Đến khi"
 msgid "Until the next lantern-lit night!"
 msgstr "Hẹn đêm đèn lồng tới nhé!"
 
-msgid "Up to"
-msgstr "Tối đa"
-
 msgid "Upgrade"
 msgstr "Nâng cấp"
 
@@ -9752,6 +9740,9 @@ msgstr "Dùng để làm"
 
 msgid "Uses before it wears out"
 msgstr "Số lần dùng trước khi mòn"
+
+msgid "Uses the storehouse's tools first, then buys more with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Dùng dụng cụ trong kho trước, hết thì mua thêm bằng tiền của bạn, hoặc tiền đêm khi hết tiền. Không có cả hai thì chờ."
 
 msgid "Uses you have left"
 msgstr "Số lần dùng còn lại"
@@ -9954,8 +9945,8 @@ msgstr "Lúa mì"
 msgid "Wheel to zoom · drag to move · click a part to choose it"
 msgstr "Cuộn để phóng to · kéo để di chuyển · nhấn để chọn phần"
 
-msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree), never more than this in any 24 minutes."
-msgstr "Khi cho phép, người lo đơn sẽ thúc nhanh những gì đơn đang chờ (cây trồng, mẻ hàng, con vật, cây), không quá số này trong 24 phút."
+msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
+msgstr "Khi được phép, người giữ đơn sẽ làm nhanh những gì đơn hàng đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả) và mua hạt giống cần thiết: bằng tiền của bạn, hoặc tiền đêm khi hết tiền. Không có cả hai thì chờ."
 
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Khi xong, nhấn lại vào bàn thủ công để nhận."
@@ -10683,9 +10674,6 @@ msgstr "orders"
 msgid "owned ×%d"
 msgstr "đang có ×%d"
 
-msgid "per 24 minutes"
-msgstr "mỗi 24 phút"
-
 msgid "pick it from the orchard"
 msgstr "hái trong vườn cây"
 
@@ -10799,9 +10787,6 @@ msgstr "ô"
 
 msgid "upgrade_town"
 msgstr "upgrade_town"
-
-msgid "used %d in the last 24 min"
-msgstr "đã dùng %d trong 24 phút qua"
 
 msgid "vegetable"
 msgstr "rau"
