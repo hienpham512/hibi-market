@@ -4695,6 +4695,9 @@ msgstr "Non può stare lì sopra"
 msgid "It comes back in %s."
 msgstr "Torna tra %s."
 
+msgid "It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves."
+msgstr "Cucina ogni piatto in anticipo sullo scaffale, fino a %d, con gli ingredienti caricati. I piatti in magazzino ci vanno da soli."
+
 msgid "It eats one crop from your storehouse."
 msgstr "Mangia un raccolto del tuo magazzino."
 
@@ -5271,6 +5274,9 @@ msgstr "Soggiorno"
 msgid "Loach"
 msgstr "Cobite"
 
+msgid "Load"
+msgstr "Carica"
+
 msgid "Load %d"
 msgstr "Carica %d"
 
@@ -5285,9 +5291,6 @@ msgstr "Carica tutte le casse: un bonus di %d心付 e un seme raro."
 
 msgid "Load everything"
 msgstr "Carica tutto"
-
-msgid "Load what it takes: each one is made when a customer buys it."
-msgstr "Carica ciò che serve: ognuno viene fatto quando un cliente lo compra."
 
 msgid "Loaded"
 msgstr "Caricata"
@@ -7190,6 +7193,9 @@ msgstr "Esporne di più (fino a %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Esponi ciò che questo posto aveva ieri, per quanto lo permette il magazzino."
+
+msgid "Put the stored ones on the shelf now"
+msgstr "Metti ora quelli in magazzino sullo scaffale"
 
 msgid "Queue"
 msgstr "Fila"
@@ -10863,6 +10869,9 @@ msgstr "pronto presso: %s, ritiralo"
 msgid "ready in your storehouse at once"
 msgstr "subito nel tuo magazzino"
 
+msgid "ready on the shelf %d/%d"
+msgstr "pronti sullo scaffale %d/%d"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10907,6 +10916,9 @@ msgstr "speciale ×%d"
 
 msgid "stored %d"
 msgstr "in magazzino %d"
+
+msgid "stored %d  ·  its ingredients make %d more"
+msgstr "in magazzino %d  ·  gli ingredienti ne fanno altri %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "in magazzino %d · sugli scaffali %d"

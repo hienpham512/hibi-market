@@ -18659,7 +18659,10 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	var store := String(slot.id)
 	var town: TownBuildingData = game.lot_type(slot.id)
 	var shelf: Dictionary = game.stock.get(store, {})
-	w.note(tr("Load what it takes: each one is made when a customer buys it."))  # (D529: umbrellas and masks too, not only dishes)
+	var most: int = StallKitchen.ready_most(game, store)
+	# (D1239, the owner: "have 8 in the storehouse but the shop shows 0: this window should say how many are in stock,
+	# and the staff fill it themselves"): it cooks ahead (D1233) and loads the stored dishes by itself
+	w.note(tr("It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves.") % most)
 	# (D763, the owner: "restaurants and stores should have sale too": each dish its own row, with its Sale button)
 	# (D767, the owner: "the numbered list too: what is first, and on sale, sells first": the dishes in the player's
 	# order, a number each (tap: first); the locked ones after)
@@ -18675,7 +18678,9 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 			continue
 		var locked: bool = r.unlock_level > game.level
 		var n: int = 0 if locked else StallKitchen.portions(shelf, r)
-		var line: String = (tr("Level %d") % r.unlock_level) if locked else ("×%d" % n)
+		var ready_n: int = int(shelf.get(String(it.id), 0))
+		var stored_n: int = game.count(it.id)
+		var line: String = (tr("Level %d") % r.unlock_level) if locked else "%d/%d" % [ready_n, most]
 		var dish_row := HBoxContainer.new()
 		dish_row.add_theme_constant_override(&"separation", 12)
 		var at: int = order.find(String(it.id))
@@ -18691,9 +18696,24 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 				_refresh_window())
 			dish_row.add_child(num)
 		var link: Control = _good_link(Icons.amount(String(it.id), "%s  %s" % [tr(it.display_name), line], 30.0,
-			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id))  # (D454)
-		link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			Color(UiPanel.TEXT, 0.45) if locked else (Color("8fd694") if ready_n > 0 else Color(UiPanel.TEXT, 0.75))), String(it.id))  # (D454)
 		dish_row.add_child(link)
+		var info := VBoxContainer.new()  # (D1239: ready / stored / what the ingredients make more)
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		info.add_theme_constant_override(&"separation", 0)
+		if not locked:
+			info.add_child(_plain(tr("ready on the shelf %d/%d") % [ready_n, most], 10, Color("8fd694") if ready_n > 0 else Color(UiPanel.TEXT, 0.75)))
+			info.add_child(_plain(tr("stored %d  ·  its ingredients make %d more") % [stored_n, n], 9, Color(UiPanel.TEXT, 0.6)))
+		dish_row.add_child(info)
+		if not locked and stored_n > 0 and ready_n < most:
+			var put: Button = UiStyle.button(tr("Load"), 10)
+			put.tooltip_text = tr("Put the stored ones on the shelf now")
+			var dish_put: String = String(it.id)
+			put.pressed.connect(func() -> void:
+				await ask(&"stock", {"store": store, "item": dish_put, "count": game.count(StringName(dish_put)), "level": slot.level})
+				_refresh_window())
+			dish_row.add_child(put)
 		if not locked:
 			dish_row.add_child(_sale_button(it))
 			dish_row.add_child(_price_label(it))  # (D764, the owner: "stores like this don't show the price")
@@ -18702,6 +18722,9 @@ func _fill_stall_ingredients(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot
 	all.add_theme_constant_override(&"separation", 10)
 	var load_all: Button = UiStyle.button(tr("Load everything"), 11)
 	load_all.pressed.connect(func() -> void:
+		for dish: String in StallKitchen.dish_order(game, store):  # (D1239: the stored dishes too)
+			if game.count(StringName(dish)) > 0:
+				await ask(&"stock", {"store": store, "item": dish, "count": game.count(StringName(dish)), "level": slot.level})
 		for id: Variant in StallKitchen.ingredients(game, town.id):
 			if game.count(StringName(id)) > 0:
 				await ask(&"stock", {"store": store, "item": String(id), "count": game.count(StringName(id)), "level": slot.level})

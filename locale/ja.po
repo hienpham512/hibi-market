@@ -4695,6 +4695,9 @@ msgstr "それの上には置けません"
 msgid "It comes back in %s."
 msgstr "%sで戻ってきます。"
 
+msgid "It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves."
+msgstr "積んだ材料で、料理を一品ずつ%d個まで先に作って並べます。蔵にある料理は自動で並びます。"
+
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
 
@@ -5271,6 +5274,9 @@ msgstr "居間"
 msgid "Loach"
 msgstr "ドジョウ"
 
+msgid "Load"
+msgstr "並べる"
+
 msgid "Load %d"
 msgstr "%d 個"
 
@@ -5285,9 +5291,6 @@ msgstr "すべての箱を積むと：%d心付とレアな種のボーナス。"
 
 msgid "Load everything"
 msgstr "すべて並べる"
-
-msgid "Load what it takes: each one is made when a customer buys it."
-msgstr "必要なものを並べる：お客さんが買うたびに一つ作ります。"
 
 msgid "Loaded"
 msgstr "積み込み済み"
@@ -7190,6 +7193,9 @@ msgstr "増やす（%d個まで）"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "昨日このお店に並べたものを、蔵にある分だけ並べます。"
+
+msgid "Put the stored ones on the shelf now"
+msgstr "蔵の分を今すぐ並べる"
 
 msgid "Queue"
 msgstr "行列"
@@ -10863,6 +10869,9 @@ msgstr "%sでできています：受け取って"
 msgid "ready in your storehouse at once"
 msgstr "すぐに蔵へ"
 
+msgid "ready on the shelf %d/%d"
+msgstr "棚にできあがり %d/%d"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10907,6 +10916,9 @@ msgstr "特売 ×%d"
 
 msgid "stored %d"
 msgstr "蔵に%d"
+
+msgid "stored %d  ·  its ingredients make %d more"
+msgstr "蔵に %d  ·  材料であと%d個"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "蔵に%d ・ 棚に%d"

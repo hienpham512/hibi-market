@@ -12403,3 +12403,12 @@ the first". The ready claim button hops (scale, D1188): a click released after t
 Button fires on release); the chapters' and challenges' claim buttons fire on the press now. Each click (and the
 chapter row's own click) queued another _open_pack: a second card after the first; _open_pack takes no other while
 one is open or on its way (_pack_opening). Probe tools/smoke/d1238_pack_once.gd: three clicks, one card; closed, none.
+
+## D1239 — A food stall's window tells what is ready, stored and makeable; stored dishes load (19 Dec 2026)
+The owner (8 goma dango in the storehouse; the Dango café's Ingredients tab "×0" then "×3"): "it should say how many
+are in stock, and the staff fill it themselves when it's in stock". The tab's "×n" was only what the shelf's
+ingredients made (D416), not the dishes cooked and ready (D1233); the café had loaded the stored ones meanwhile (the
+save: goma dango 4/4 on the shelf, 2 stored). Each dish row now: "ready on the shelf n/most", "stored n · its
+ingredients make n more", a Load button for the stored ones (while there is room), Sale; the note says it cooks ahead
+up to the most and stored dishes go on by themselves (each restock round, D1233); Load everything loads the stored
+dishes too. Probe tools/smoke/d1239_kitchen_tab.gd.

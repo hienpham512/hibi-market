@@ -4695,6 +4695,9 @@ msgstr "그 위에는 놓을 수 없어요"
 msgid "It comes back in %s."
 msgstr "%s 후에 돌아와요."
 
+msgid "It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves."
+msgstr "넣어 둔 재료로 요리마다 %d개까지 미리 만들어 진열해요. 창고에 있는 요리는 저절로 올라가요."
+
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
 
@@ -5271,6 +5274,9 @@ msgstr "거실"
 msgid "Loach"
 msgstr "미꾸라지"
 
+msgid "Load"
+msgstr "올리기"
+
 msgid "Load %d"
 msgstr "%d개"
 
@@ -5285,9 +5291,6 @@ msgstr "모든 상자를 실으면: %d心付와 희귀한 씨앗 보너스."
 
 msgid "Load everything"
 msgstr "모두 채우기"
-
-msgid "Load what it takes: each one is made when a customer buys it."
-msgstr "필요한 것을 올려 두세요: 손님이 살 때마다 하나씩 만듭니다."
 
 msgid "Loaded"
 msgstr "실음"
@@ -7190,6 +7193,9 @@ msgstr "늘리기 (%d개까지)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "창고에 있는 만큼, 이 가게가 어제 내놓았던 것을 내놓아요."
+
+msgid "Put the stored ones on the shelf now"
+msgstr "창고에 있는 것을 지금 진열"
 
 msgid "Queue"
 msgstr "줄"
@@ -10863,6 +10869,9 @@ msgstr "%s에서 완성: 거두세요"
 msgid "ready in your storehouse at once"
 msgstr "곧바로 창고로"
 
+msgid "ready on the shelf %d/%d"
+msgstr "진열대에 준비 %d/%d"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10907,6 +10916,9 @@ msgstr "특가 ×%d"
 
 msgid "stored %d"
 msgstr "창고 %d"
+
+msgid "stored %d  ·  its ingredients make %d more"
+msgstr "창고 %d  ·  재료로 %d개 더"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "창고 %d · 진열 %d"

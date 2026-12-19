@@ -4695,6 +4695,9 @@ msgstr "Это туда не поставить"
 msgid "It comes back in %s."
 msgstr "Вернётся через %s."
 
+msgid "It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves."
+msgstr "Каждое блюдо готовится заранее на полку, до %d, из загруженных продуктов. Блюда со склада выставляются сами."
+
 msgid "It eats one crop from your storehouse."
 msgstr "Съедает один урожай со склада."
 
@@ -5271,6 +5274,9 @@ msgstr "Гостиная"
 msgid "Loach"
 msgstr "Вьюн"
 
+msgid "Load"
+msgstr "Выставить"
+
 msgid "Load %d"
 msgstr "Загрузить %d"
 
@@ -5285,9 +5291,6 @@ msgstr "Погрузите все ящики: награда %d心付 и ред�
 
 msgid "Load everything"
 msgstr "Загрузить всё"
-
-msgid "Load what it takes: each one is made when a customer buys it."
-msgstr "Положите нужное: каждый предмет делается, когда его покупают."
 
 msgid "Loaded"
 msgstr "Погружено"
@@ -7190,6 +7193,9 @@ msgstr "Выставить больше (до %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Выложить то, что здесь было вчера, насколько хватит склада."
+
+msgid "Put the stored ones on the shelf now"
+msgstr "Выставить со склада сейчас"
 
 msgid "Queue"
 msgstr "Очередь"
@@ -10863,6 +10869,9 @@ msgstr "готово (%s): заберите"
 msgid "ready in your storehouse at once"
 msgstr "сразу на вашем складе"
 
+msgid "ready on the shelf %d/%d"
+msgstr "готово на полке %d/%d"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10907,6 +10916,9 @@ msgstr "акция ×%d"
 
 msgid "stored %d"
 msgstr "на складе %d"
+
+msgid "stored %d  ·  its ingredients make %d more"
+msgstr "на складе %d  ·  продуктов ещё на %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "на складе %d · на полках %d"

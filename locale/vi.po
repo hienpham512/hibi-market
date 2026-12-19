@@ -4695,6 +4695,9 @@ msgstr "Không đặt lên đó được"
 msgid "It comes back in %s."
 msgstr "Quay lại sau %s."
 
+msgid "It cooks each dish ahead onto the shelf, up to %d, from the ingredients you load. Dishes in your storehouse go on by themselves."
+msgstr "Mỗi món được nấu sẵn lên kệ, tối đa %d, từ nguyên liệu bạn nạp. Món trong kho tự được bày lên."
+
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
 
@@ -5271,6 +5274,9 @@ msgstr "Phòng khách"
 msgid "Loach"
 msgstr "Cá chạch"
 
+msgid "Load"
+msgstr "Nạp"
+
 msgid "Load %d"
 msgstr "Chất %d"
 
@@ -5285,9 +5291,6 @@ msgstr "Chất đủ mọi thùng: thưởng %d心付 và một hạt giống hi
 
 msgid "Load everything"
 msgstr "Chất tất cả"
-
-msgid "Load what it takes: each one is made when a customer buys it."
-msgstr "Bày những thứ cần: mỗi món được làm khi khách mua."
 
 msgid "Loaded"
 msgstr "Đã chất"
@@ -7190,6 +7193,9 @@ msgstr "Bày nhiều hơn (tối đa %d)"
 
 msgid "Put out what this place had yesterday, as far as the storehouse allows."
 msgstr "Bày ra những gì nơi này có hôm qua, trong phạm vi kho cho phép."
+
+msgid "Put the stored ones on the shelf now"
+msgstr "Bày ngay những món trong kho lên kệ"
 
 msgid "Queue"
 msgstr "Hàng chờ"
@@ -10863,6 +10869,9 @@ msgstr "đã xong ở %s: hãy thu"
 msgid "ready in your storehouse at once"
 msgstr "có ngay trong kho"
 
+msgid "ready on the shelf %d/%d"
+msgstr "sẵn trên kệ %d/%d"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10907,6 +10916,9 @@ msgstr "đặc biệt ×%d"
 
 msgid "stored %d"
 msgstr "trong kho %d"
+
+msgid "stored %d  ·  its ingredients make %d more"
+msgstr "trong kho %d  ·  nguyên liệu làm thêm %d"
 
 msgid "stored %d  ·  on shelves %d"
 msgstr "trong kho %d · trên kệ %d"
