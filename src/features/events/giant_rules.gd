@@ -100,6 +100,31 @@ static func fits(state: GameState, g: GiantData, at: int) -> bool:
 	return true
 
 
+## D1190: the nights of a week; each giant once in them.
+const WEEK: int = 7
+
+
+## D1190: the town's week of giants: every giant it can have, in an order seeded by the town (the same week after
+## week, so a giant is a week from its last visit).
+static func week_order(state: GameState) -> Array[GiantData]:
+	var ids: Array = giants().keys()
+	ids.sort()
+	var out: Array[GiantData] = []
+	for k: Variant in ids:
+		var g: GiantData = giants()[k]
+		if g.weight <= 0.0 or (g.needs_sea and not state.waters_open.has("sea")):
+			continue
+		out.append(g)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("giant_week:%s" % state.town_name)
+	for i: int in range(out.size() - 1, 0, -1):
+		var j: int = rng.randi_range(0, i)
+		var t: GiantData = out[i]
+		out[i] = out[j]
+		out[j] = t
+	return out.slice(0, WEEK)
+
+
 ## D1134: a night's plan, the same whenever it is asked (seeded by the day: the forecast shows it days ahead, and the
 ## night keeps it): {day, giant, from, to, strength}; {} none (no giant at all).
 static func plan_for(state: GameState, day: int) -> Dictionary:
@@ -114,27 +139,16 @@ static func plan_for(state: GameState, day: int) -> Dictionary:
 	var hour: float = cfg.giant_start_hours.x + pick if pick < eve else cfg.giant_early_hours.x + (pick - eve)
 	var from: int = start + int(hour * 60.0)
 	var to: int = from + int(cfg.giant_window_hours * 60.0)
-	var pool: Array[GiantData] = []
-	var total: float = 0.0
-	var fallback: GiantData = null
-	var ids: Array = giants().keys()
-	ids.sort()
-	for k: Variant in ids:
-		var g: GiantData = giants()[k]
-		if g.fallback:
-			fallback = g
-		if fits(state, g, from) and g.weight > 0.0:
-			pool.append(g)
-			total += g.weight
-	var chosen: GiantData = fallback
-	var roll: float = rng.randf() * total
-	for g: GiantData in pool:
-		roll -= g.weight
-		if roll <= 0.0:
-			chosen = g
-			break
-	if chosen == null:
-		return {}
+	# D1190 (the owner: "don't let a giant come twice within 7 days; a few giants never come"): each giant had its own
+	# season, weather or moon (Mikoshi only on cloudy autumn nights, Yuki on snowy winter ones, Bakekujira on full
+	# moons…), so most nights fell back to Daidarabotchi. Now a week of WEEK nights: each giant the town can have (the
+	# sea open for Umibōzu) once, in an order of the town's own, the rest quiet nights; the same giant comes back only
+	# a week later.
+	var order: Array[GiantData] = week_order(state)
+	var slot: int = posmod(day, WEEK)
+	var chosen: GiantData = order[slot] if slot < order.size() else null
+	if chosen == null:  # (a quiet night: no giant; the plan says so, so the night isn't asked again)
+		return {"day": day, "giant": "", "from": from, "to": to, "strength": 0}
 	var w: Vector3 = cfg.giant_strength_weights
 	var s_roll: float = rng.randf() * (w.x + w.y + w.z)
 	var strength: int = 0 if s_roll < w.x else (1 if s_roll < w.x + w.y else 2)

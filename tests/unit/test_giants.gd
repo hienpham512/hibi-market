@@ -34,6 +34,7 @@ func _ask(action: StringName, payload: Dictionary = {}) -> BackendResult:
 ## Tonight's giant here now (its window opened at this moment).
 func _arrived() -> GiantData:
 	_ask(&"giant_plan")
+	game.giant_night.giant = "daidarabotchi"  # (D1190: the week's giant may be another, or none: this one for the tests)
 	game.giant_night.from = game.now()
 	game.giant_night.to = game.now() + 90
 	assert_true(_ask(&"giant_come").accepted, "it comes in its window")
@@ -414,3 +415,22 @@ func test_every_prayer_place_guards() -> void:
 	for pid: String in TempleRules.TEMPLES:
 		var d: DefenceData = GiantRules.defence_of_piece(pid)
 		assert_true(d != null and d.guardian, "%s guards against the giants" % pid)
+
+
+## D1190 (the owner: "don't let a giant come twice within 7 days; a few giants never come"): every giant the town can
+## have comes once a week; never the same one twice within 7 nights.
+func test_a_week_of_different_giants() -> void:
+	_setup()
+	game.waters_open.append("sea")
+	var last: Dictionary = {}
+	var seen: Dictionary = {}
+	for day: int in range(700, 760):
+		var id: String = String(GiantRules.plan_for(game, day).get("giant", ""))
+		if id.is_empty():
+			continue
+		if last.has(id):
+			assert_true(day - int(last[id]) >= 7, "%s came again after %d nights" % [id, day - int(last[id])])
+		last[id] = day
+		seen[id] = true
+	assert_eq(seen.size(), GiantRules.giants().size(), "every giant came (%s)" % [seen.keys()])
+	_teardown()

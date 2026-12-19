@@ -11928,3 +11928,16 @@ the window, tab and blinking card:
 - "Sold at" opened the shop with nothing blinking: now the good blinks on its list; "Made at" a workshop: its recipe
   blinks (_go_workshop / _go_farm_building `blink`); the fish trap line: the trap's card blinks in Tama's store.
 The others were right (Tama's tabs, the port, Iwao's tools, the land office, the town hall, priorities, Build's cards).
+
+## D1191 — A week of giants: each one once in 7 nights, never twice (19 Dec 2026)
+The owner: "for the giants coming, don't duplicate them in the next 7 days; I see a few giants missing, check".
+Found: each giant had its own season, weather or moon (Mikoshi-nyūdō cloudy autumn nights, Ōgama rainy spring and
+summer ones, Yuki-nyūdō snowy winter ones, Bakekujira full moons and once a season, Umibōzu rain with the sea open):
+most nights fell back to Daidarabotchi, and in winter it came night after night.
+- GiantRules.plan_for: a week of 7 nights (WEEK); week_order(state): every giant the town can have (the sea open for
+  Umibōzu), shuffled once per town; night n of the week its n-th giant, the remaining nights quiet ({giant: ""}). The
+  same order every week: a giant comes back exactly 7 nights later. The time of night and the strength stay random
+  per night. Seasons, weathers and the full moon no longer decide who comes (still each giant's own look).
+- Six giants for seven nights: one quiet night a week (two without the sea).
+Tests: test_a_week_of_different_giants (60 nights: none twice within 7, every giant comes); the visit tests use
+Daidarabotchi.
