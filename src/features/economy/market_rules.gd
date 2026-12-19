@@ -3138,16 +3138,30 @@ static func keeper_queue(state: GameState) -> Array:
 		if ta != tb:
 			return ta
 		return int((a as Dictionary).get("ends", 0)) < int((b as Dictionary).get("ends", 0)))
-	var out: Array = []
+	var t_list: Array = []
 	for o: Variant in taken:
-		out.append({"kind": "taken", "id": String(o.id), "items": _still(o)})  # (D818: what it still needs)
+		t_list.append({"kind": "taken", "id": String(o.id), "items": _still(o)})  # (D818: what it still needs)
 	var who_list: Array = state.requests.keys()
 	who_list.sort()
+	var r_list: Array = []
 	for who: Variant in who_list:
 		var ask: Dictionary = state.requests[who]
-		out.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
+		if bool(ask.get("told", true)):  # (D1194: a wish not told yet is not known)
+			r_list.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
+	var b_list: Array = []
 	for o: Variant in state.orders:
-		out.append({"kind": "board", "id": String(o.id), "items": _still(o)})
+		b_list.append({"kind": "board", "id": String(o.id), "items": _still(o)})
+	# (D1200, the owner: "the order keeper: taken orders first, two taken orders, then one neighbour's, then one of the
+	# board"): woven 2 : 1 : 1 while each list lasts, the rest of the longest after
+	var out: Array = []
+	while not (t_list.is_empty() and r_list.is_empty() and b_list.is_empty()):
+		for i: int in 2:
+			if not t_list.is_empty():
+				out.append(t_list.pop_front())
+		if not r_list.is_empty():
+			out.append(r_list.pop_front())
+		if not b_list.is_empty():
+			out.append(b_list.pop_front())
 	return out
 
 
@@ -4831,6 +4845,14 @@ func _fish(r: BackendRequest) -> BackendResult:
 		return _no(&"not_ready")
 	if bool(r.payload.get("rod", false)) and tool_uses(game, "tool_rod") <= 0:
 		return _no(&"no_tool")
+	# (D1200, the owner: "the fisher needs rods; out of rods, buy one from the store"): a helper at a water part uses the
+	# storehouse's rods; none left: one bought (coins, else kokorozuke: staff_pay); neither: he waits
+	var helper_rod: bool = not by.is_empty() and not part.is_valid_int()
+	if helper_rod and tool_uses(game, "tool_rod") <= 0:
+		var rod: FarmItemData = game.farm_item_types.get(&"tool_rod") as FarmItemData
+		if rod == null or not staff_pay(game, rod.price, "tools"):
+			return _no(&"no_tool")
+		game.farm_items["tool_rod"] = int(game.farm_items.get("tool_rod", 0)) + 1
 	var roll: int = hash(spot + str(game.now()) + by)
 	var quality := String(r.payload.get("timing", "good"))
 	# D662 (the owner: "fishing like Hibi Town"): what bites was chosen when the line went in (cast_line: its shadow
@@ -4862,7 +4884,7 @@ func _fish(r: BackendRequest) -> BackendResult:
 		game.fished[spot] = game.now()
 	elif game.staff.has(by):
 		game.staff[by]["fish_next"] = game.now() + helper_fish_seconds(int(game.staff[by].get("level", 1)))
-	if bool(r.payload.get("rod", false)):
+	if bool(r.payload.get("rod", false)) or helper_rod:
 		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)
 	game.record(&"fish")

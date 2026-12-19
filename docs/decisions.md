@@ -12028,3 +12028,24 @@ orders"; "the day report is not in the centre of the screen".
 The owner ("All order slots are full: deliver one first", the order taker having filled them): "always leave slots for
 the orders the player takes by talking, max 2". MarketRules.PLAYER_SLOTS 2: an order taker's take_order is refused
 (no_order_slot) once only that many of the order room are left; the player's own take still fills them.
+
+## D1200 — The helpers' flows checked against the owner's list; Bakekujira lower (19 Dec 2026)
+The owner: "check the order helpers: they are stuck in one place doing nothing"; "the fisher switches place every 12
+catches and always stays near the water"; then the whole list: crops, factory, animals, orchard, fisher, order keeper,
+gathering, sellers, order taker, resting; "Bakekujira flies too high: lower, near the ground, its bar too".
+Traced on the owner's save (tools/smoke/d1199_keeper_trace.gd, d1200_fisher_trace.gd): the two order keepers worked
+the whole day (harvest, craft, fill, deliver); by night, as day staff, they are hidden and off shift; a still moment is
+their 30 s rest after 120 s of work (D476), kept as it is.
+- Crops: a bare plot is sown (and its seeds bought when none) even with nothing wanted and nothing grown there before.
+- Order keeper: keeper_queue woven 2 taken : 1 neighbour : 1 board (the rest after); a wish not told yet (D1194) is
+  not on it. From the storehouse first, then collect / craft / grow, and rush the taken orders last, as before.
+- Fisher: his own water part, a new one after FISH_SWITCH (12) catches; between catches he waits on its shore (his
+  turn no longer releases him to roam). A helper at a water part uses the storehouse's rods; none: one bought
+  (staff_pay: coins, else kokorozuke); neither: he waits.
+- Gatherer: after each clearing the spots another tool clears come first (no long runs of one material); the
+  storehouse's tools all used before one is bought, as before.
+- Checked as asked, unchanged: the animal keeper (collect, feed, make feed, grow its crops), the factory keeper (keep
+  making, grow what is short), the orchard keeper (care, pick), sellers (restock at 1, the swap rule), the order taker
+  (an order deliverable now first, then the most filled, its settings), rests (2 h work, 30 min rest).
+- Bakekujira's float_m 1.5 (was 6): near the ground; its bar over it follows.
+Tests test_helper_flow (the 2:1:1 queue; the fisher buys a rod, or waits).

@@ -11213,6 +11213,12 @@ func _helpers_round() -> void:
 			_helper_turn(String(who), job, farm, times)
 
 
+## D1200: the farm fisher's water part and his catches there (a new part after FISH_SWITCH).
+const FISH_SWITCH: int = 12
+var _fisher_part: Dictionary = {}
+var _fish_count: Dictionary = {}
+
+
 func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
 	if farm == null or farm.layout == null:
 		return
@@ -11228,7 +11234,7 @@ func _helper_turn(who: String, job: String, farm: FarmBase, times: int) -> void:
 		await _helper_work(who, job, farm)
 	if not is_inside_tree() or not is_instance_valid(farm):
 		return
-	if farm.life != null:
+	if farm.life != null and job != "fishing":  # (D1200: the fisher stays by his water between catches)
 		farm.life.release(who)
 	_claims.erase(who)
 	_helper_busy.erase(who)
@@ -11384,8 +11390,8 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 					if rp.accepted:
 						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (pit.seed_cost * pn))
 						return
-				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) == "" \
-						and _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want) != "":
+				elif g < 0.0 and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) == "" \
+						and _seeds_to_buy(key, k == PlacePiece.Kind.PADDY, want) != "":  # (D1200: on any bare plot)
 					# (D402, the owner: "the crop keeper buys seeds himself when they run out, as long as the player has
 					# enough coins": the same request as the shop's; the rules check the coins and the level)
 					var by_kind: Dictionary = _crop_kinds(who, want_factory, want_orders)
@@ -11404,7 +11410,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_staff_float(farm, farm.piece_nodes[i].position, "-%d" % (it.seed_cost * n))
 					_weighted_done(who, CROP_WEIGHTS, String(by_kind.get(buy, "")) if rb.accepted else "")
 					return
-				elif g < 0.0 and (game.field_last.has(key) or not want.is_empty()) and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":
+				elif g < 0.0 and _crop_to_plant(key, k == PlacePiece.Kind.PADDY, want) != "":  # (D1200: any bare plot)
 					var kinds_now: Dictionary = _crop_kinds(who, want_factory, want_orders)
 					var crop_now: String = _crop_to_plant(key, k == PlacePiece.Kind.PADDY, kinds_now)
 					if not _claim_spot(who, farm.piece_nodes[i].position):  # (D429: another helper is on it already)
@@ -11467,14 +11473,29 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						return
 			# D651 (the owner: "a farm helper hired for fishing just stands there, I don't see any fishing"): the farm
 			# has no fishing spots but ponds; the parts of its water the player owns are, fished from their shore
-			for part: String in _owned_farm_parts():
+			# D1200 (the owner: "the fisher keeps fishing in his water place, switches place every 12 catches, always stays
+			# near the water"): his own part, kept until FISH_SWITCH catches there, then the next one; between catches he
+			# waits on its shore (never wandering off: _helper_turn keeps him there)
+			var parts: Array[String] = _owned_farm_parts().filter(func(pt: String) -> bool:
+				return game.waters_open.has(String(MarketRules.farm_water_plots(farm.terrain)[pt].water)))
+			if not parts.is_empty():
+				var mine: String = String(_fisher_part.get(who, ""))
+				if not parts.has(mine) or int(_fish_count.get(who, 0)) >= FISH_SWITCH:
+					mine = parts[(parts.find(mine) + 1) % parts.size()] if parts.has(mine) else parts[0]
+					_fisher_part[who] = mine
+					_fish_count[who] = 0
+				parts = [mine]
+			for part: String in parts:
 				var water: String = String(MarketRules.farm_water_plots(farm.terrain)[part].water)
 				var key: String = "fishing:" + part
-				if not game.waters_open.has(water) or MarketRules.helper_fish_left(game, who) > 0:
-					continue  # (D659: each helper's own catch time, shorter with their level, not the spot's rest)
 				var shore: Vector3 = _part_shore(farm, part)
 				if shore == Vector3.INF or not _claim_spot(who, shore):
 					continue
+				if MarketRules.helper_fish_left(game, who) > 0:  # (D659: his own catch time: he waits by the water)
+					if places.current == &"farm" and farm.life != null and not farm.life.arrived(who):
+						var c0: Vector2 = MarketRules.farm_water_plots(farm.terrain)[part].centre
+						farm.life.send(who, shore, Vector3(c0.x, LookDev.WATER_LEVEL, c0.y))
+					return
 				var c2: Vector2 = MarketRules.farm_water_plots(farm.terrain)[part].centre
 				var into: Vector3 = Vector3(c2.x, LookDev.WATER_LEVEL, c2.y)
 				await _go_work(who, farm, shore, into)
@@ -11485,6 +11506,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 				_fisher_rise(farm, who, rig)
 				var r4: BackendResult = await _staff_ask(&"fish", {"spot": key, "water": water}, who)
 				if r4.accepted:
+					_fish_count[who] = int(_fish_count.get(who, 0)) + 1
 					_staff_float(farm, shore + Vector3(0, 1.8, 0), "+%d" % int(r4.data.count))
 					return
 		"gather":  # (polish-01 item 26: the gatherers work in the forest; its layout is read even while it isn't shown)
@@ -11912,8 +11934,8 @@ func _crop_to_plant(field: String, paddy: bool, want: Dictionary) -> String:
 	var last := String(game.field_last.get(field, ""))
 	if not last.is_empty() and int(game.seeds.get(last, 0)) > 0 and _sowable(game.items.get(StringName(last)) as ItemData, paddy):
 		return last
-	if last.is_empty() and want.is_empty():
-		return ""
+	# (D1200, the owner: "crops: keep planting; no seeds, buy seeds": a bare plot is sown even with nothing wanted and
+	# nothing grown there before: the seeds held the most)
 	# D1104: a rare crop wanted, or grown here last, its seeds run out and the kokorozuke there: its seeds are bought
 	# (the rare corner: _seeds_to_buy) rather than another crop sown in its place
 	for id: Variant in want.keys() + [last]:
@@ -16134,6 +16156,9 @@ func _to_storehouse(id: String) -> Callable:
 var _gatherer_told: Dictionary = {}  # who -> "stuck" / "ended": what the player was told
 
 
+var _gather_last_tool: Dictionary = {}  # (D1200: who -> the tool of their last clearing)
+
+
 func _gatherer_turn(who: String) -> void:
 	var st: String = GatherHelper.status(game, who)
 	if st == "contract_over" or st == "no_contract":  # (D1067: renewed by itself, as every helper's: never taken off)
@@ -16161,6 +16186,17 @@ func _gatherer_turn(who: String) -> void:
 			var da: float = from.distance_to(na.position) if na != null else INF
 			var db: float = from.distance_to(nb.position) if nb != null else INF
 			return da < db)
+	# (D1200, the owner: "keep switching tools and objects, not just farming one material"): the spots another tool
+	# clears first (a tree after a rock, a rock after a plant…), nearest first within each; the storehouse's tools all
+	# used before one is bought (the two passes)
+	var last_tool: String = String(_gather_last_tool.get(who, ""))
+	if not last_tool.is_empty():
+		var other: Array = []
+		var same: Array = []
+		for i1: int in order:
+			var f1: ForestFindData = MarketRules.forest_find(game, gather_key(i1, &"forest"))
+			(same if f1 != null and String(f1.tool) == last_tool else other).append(i1)
+		order = other + same
 	var short: Array[String] = []
 	for pass_n: int in 2:  # (0: tools in the storehouse; 1: one bought)
 		for i: int in order:
@@ -16182,6 +16218,7 @@ func _gatherer_turn(who: String) -> void:
 				_crew_busy.erase(who)
 			var r: BackendResult = await _staff_ask(&"gather", {"spot": key}, who)
 			if r.accepted:
+				_gather_last_tool[who] = String(find.tool)  # (D1200)
 				_gatherer_told.erase(who)
 				# D1087 (the owner: "the gathering helper only seems to work when I'm in the forest; I only get the found
 				# notices there"): what each clearing gives is told wherever the player is, as their own finds are
