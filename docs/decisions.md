@@ -11997,3 +11997,9 @@ its shape"; "the animation for this (the pack picker) when the pack closes too";
 - PackPick.close: what the picked pack gave flies from its card to the storehouse and the counters.
 - The giant's pack: coins (750 + 80 a level) × the pack's size × the night's strength (was 300 + 30), kokorozuke
   25 / 60 / 150 (was 10 / 25 / 60), twice the rolls of goods.
+
+## D1196 — A sold-out good's note says who refills it now (19 Dec 2026)
+The owner (a sweets stall with only a night seller, by day: "Sold out: refilled as soon as the storehouse has some"):
+"it is day and the shop has no day staff, so it should say something else". The shelf plan's sold-out line: with a
+seller there on this shift, as before; without one, "no seller here by day (by night): fill the shelf yourself, or
+hire a day (night) seller".

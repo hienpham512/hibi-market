@@ -8079,6 +8079,12 @@ msgstr "ここで%d個 · %s"
 msgid "Sold out"
 msgstr "売り切れ"
 
+msgid "Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"
+msgstr "売り切れ：昼はここに店員がいません。自分で並べるか、昼の店員を雇いましょう"
+
+msgid "Sold out: no seller here by night: fill the shelf yourself, or hire a night seller"
+msgstr "売り切れ：夜はここに店員がいません。自分で並べるか、夜の店員を雇いましょう"
+
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "売り切れ：倉庫に入ったらすぐ補充"
 

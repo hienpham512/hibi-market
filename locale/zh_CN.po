@@ -8079,6 +8079,12 @@ msgstr "此处售出%d件 · %s"
 msgid "Sold out"
 msgstr "售罄"
 
+msgid "Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"
+msgstr "售罄：白天这里没有店员，自己补货，或雇一名白班店员"
+
+msgid "Sold out: no seller here by night: fill the shelf yourself, or hire a night seller"
+msgstr "售罄：夜里这里没有店员，自己补货，或雇一名夜班店员"
+
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "售罄：仓库一有货就补上"
 

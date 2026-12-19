@@ -8079,6 +8079,12 @@ msgstr "여기서 %d개 · %s"
 msgid "Sold out"
 msgstr "품절"
 
+msgid "Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"
+msgstr "품절: 낮에는 여기 점원이 없어요. 직접 채우거나 낮 점원을 고용하세요"
+
+msgid "Sold out: no seller here by night: fill the shelf yourself, or hire a night seller"
+msgstr "품절: 밤에는 여기 점원이 없어요. 직접 채우거나 밤 점원을 고용하세요"
+
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "품절: 창고에 들어오면 바로 채워요"
 

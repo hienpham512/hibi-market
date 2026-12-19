@@ -8079,6 +8079,12 @@ msgstr "Bán ở đây %d · %s"
 msgid "Sold out"
 msgstr "Hết hàng"
 
+msgid "Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"
+msgstr "Hết hàng: ban ngày ở đây không có người bán: tự xếp hàng lên kệ, hoặc thuê người bán ca ngày"
+
+msgid "Sold out: no seller here by night: fill the shelf yourself, or hire a night seller"
+msgstr "Hết hàng: ban đêm ở đây không có người bán: tự xếp hàng lên kệ, hoặc thuê người bán ca đêm"
+
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "Hết hàng: sẽ bày lại ngay khi kho có"
 

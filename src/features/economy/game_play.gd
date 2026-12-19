@@ -5082,7 +5082,14 @@ func _setup_row(slot: BuildingSlot, item: ItemData, at: int, plan: Array, space:
 	col.add_child(_plain(tr(item.display_name), 12))
 	col.add_child(_plain(tr("Storehouse %d") % game.count(item.id), 9, Color(UiPanel.TEXT, 0.6)))
 	if on_shelf <= 0 and not game.sellers_at(String(slot.id), true).is_empty():  # (D523: kept on the list at 0)
-		var out_l: Label = _wrapped(tr("Sold out: refilled as soon as the storehouse has some"), 9, Color("ffb070"))
+		# (D1196, the owner: "it is day and the shop has no day staff: it should say something else"): with nobody on
+		# this shift, who would refill it, and when
+		var on_shift: bool = not game.sellers_at(String(slot.id)).is_empty()
+		var night_now: bool = not GameState.is_day_hour(GameClock.hour())
+		var why: String = tr("Sold out: refilled as soon as the storehouse has some") if on_shift \
+			else (tr("Sold out: no seller here by night: fill the shelf yourself, or hire a night seller") if night_now
+				else tr("Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"))
+		var out_l: Label = _wrapped(why, 9, Color("ffb070"))
 		out_l.custom_minimum_size.x = 110.0  # (D775: wraps, so the row never pushes the window past the screen)
 		col.add_child(out_l)
 	var n: int = int(plan[at][1])

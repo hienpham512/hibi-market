@@ -8079,6 +8079,12 @@ msgstr "Hier verkauft %d · %s"
 msgid "Sold out"
 msgstr "Ausverkauft"
 
+msgid "Sold out: no seller here by day: fill the shelf yourself, or hire a day seller"
+msgstr "Ausverkauft: tagsüber kein Verkäufer hier: füll das Regal selbst oder stell einen Tagesverkäufer ein"
+
+msgid "Sold out: no seller here by night: fill the shelf yourself, or hire a night seller"
+msgstr "Ausverkauft: nachts kein Verkäufer hier: füll das Regal selbst oder stell einen Nachtverkäufer ein"
+
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "Ausverkauft: wird aufgefüllt, sobald das Lager etwas hat"
 
