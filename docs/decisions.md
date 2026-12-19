@@ -11941,3 +11941,16 @@ most nights fell back to Daidarabotchi, and in winter it came night after night.
 - Six giants for seven nights: one quiet night a week (two without the sea).
 Tests: test_a_week_of_different_giants (60 nights: none twice within 7, every giant comes); the visit tests use
 Daidarabotchi.
+
+## D1192 — Empty shops' goods first for the helpers (on their seller's shift), after the player's own priorities (19 Dec 2026)
+The owner: "when a shop is out of stock, the helpers make its goods first, the goods, their ingredients… (not put in
+the Priority tab); what the player puts in Priority stays first", then "only for a shop with staff on this shift, by
+day or by night".
+- GamePlay._auto_first: each market shop with an empty shelf and a seller at work there now (sellers_at, their shift):
+  its shelf plan's goods (not rare, ones the farm grows or makes), else up to AUTO_PER_SHOP (3) goods of its kind the
+  farm can bring in; a food stall, its ingredients. Not stored, not in the Priority window.
+- _helper_first / _first_in_turn: the player's marked goods (each in turn) first, then the empty shops' (each in turn).
+  The factory keeper's workshop order and recipe pick, the crop keeper's sowing and seeds (their crops, as for a
+  marked good), the orchard and animal keepers all read it.
+Probe tools/smoke/d1192_auto_first.gd on the owner's save: the tea shop empty with Shizu on shift: its four teas after
+the player's noodle dough.

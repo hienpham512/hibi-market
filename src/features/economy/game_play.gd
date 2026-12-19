@@ -11532,7 +11532,7 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 			if shops.is_empty():
 				return
 			for ws0: String in shops.duplicate():  # (D817: a workshop making a marked good first)
-				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return PriorityRules.active_first(game).has(String(rc.output))):
+				if _recipes_for(ws0).any(func(rc: RecipeData) -> bool: return _helper_first().has(String(rc.output))):
 					shops.erase(ws0)
 					shops.push_front(ws0)
 			# D1002: a marked good its workshop can't make for want of crops: those crops grown first (their seeds bought
@@ -11983,7 +11983,7 @@ func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -
 	var pick: RecipeData = null
 	var kind: String = ""
 	for recipe0: RecipeData in makeable:  # (D817: a good marked for the helpers comes first)
-		if PriorityRules.active_first(game).has(String(recipe0.output)):
+		if _helper_first().has(String(recipe0.output)):
 			pick = recipe0
 			break
 	for k: Variant in (_weighted_order(who, FACTORY_WEIGHTS) if pick == null else []):
@@ -12132,10 +12132,83 @@ var _first_turn: int = 0
 
 func _first_in_turn() -> Array:
 	var active: Array = PriorityRules.active_first(game)
-	if active.size() < 2:
-		return active
-	var at: int = _first_turn % active.size()
-	return active.slice(at) + active.slice(0, at)
+	var auto: Array = _auto_first().filter(func(id: Variant) -> bool: return not active.has(id))
+	# (D1192: the player's marked goods first, each in turn; then what the empty shops need, each in turn)
+	return _rotated(active) + _rotated(auto)
+
+
+func _rotated(list: Array) -> Array:
+	if list.size() < 2:
+		return list
+	var at: int = _first_turn % list.size()
+	return list.slice(at) + list.slice(0, at)
+
+
+## D1192: what the helpers do first: the player's marked goods (Priority, Helpers first), then the empty shops' goods.
+func _helper_first() -> Array:
+	var active: Array = PriorityRules.active_first(game)
+	return active + _auto_first().filter(func(id: Variant) -> bool: return not active.has(id))
+
+
+## D1192 (the owner: "when a shop is out of stock the helpers make its goods first: the goods, their ingredients… (not
+## put in the Priority tab); what the player puts in Priority stays first"; "only for a shop with staff on this shift,
+## by day or by night"): the goods of each market shop with an empty shelf and a seller at work there now: its shelf
+## plan's goods, else up to AUTO_PER_SHOP goods of its kind the farm grows or makes; a food stall, its ingredients.
+## Their crops come with them (the crop keeper's _crops_for), as for a marked good.
+const AUTO_PER_SHOP: int = 3
+
+
+func _auto_first() -> Array:
+	var out: Array = []
+	var market := places.places.get(&"market") as MarketBase if places != null else null
+	if market == null or market.layout == null:
+		return out
+	for slot: BuildingSlot in market.layout.buildings:
+		var key := String(slot.id)
+		var t: TownBuildingData = game.lot_type(slot.id)
+		if t == null or t.kind != TownBuildingData.Kind.SHOP or not slot.in_menu:
+			continue
+		if game.stock_total(slot.id) > 0 or game.sellers_at(key).is_empty():  # (on their shift now: by day or by night)
+			continue
+		var goods: Array = []
+		if StallKitchen.is_kitchen(game, t.id):
+			goods = StallKitchen.ingredients(game, t.id).keys()
+		else:
+			var plan: Dictionary = (game.setups.get(key, {}) as Dictionary).get("qty", {})
+			for id: Variant in plan:
+				var pit: ItemData = game.items.get(StringName(String(id))) as ItemData
+				if int(plan[id]) > 0 and pit != null and not pit.rare and _farm_can_make(String(id)):
+					goods.append(String(id))
+			if goods.is_empty():
+				var fam: String = game.family_of(key)
+				var mine: Array = []
+				for it: ItemData in game.items.values():
+					if String(it.store) == fam and it.unlock_level <= game.level and not it.rare and _farm_can_make(String(it.id)):
+						mine.append(it)
+				mine.sort_custom(func(a: ItemData, b: ItemData) -> bool: return a.unlock_level < b.unlock_level or (a.unlock_level == b.unlock_level and String(a.id) < String(b.id)))
+				for it2: ItemData in mine.slice(0, AUTO_PER_SHOP):
+					goods.append(String(it2.id))
+		for id2: Variant in goods:
+			if not out.has(String(id2)):
+				out.append(String(id2))
+	return out
+
+
+## D1192: a good the farm's helpers can bring in: a crop, a fruit, an animal's product, or made in a workshop.
+func _farm_can_make(id: String) -> bool:
+	var it: ItemData = game.items.get(StringName(id)) as ItemData
+	if it == null:
+		return false
+	if it.kind == ItemData.Kind.CROP or it.kind == ItemData.Kind.FRUIT:
+		return true
+	for pen: Variant in MarketRules.ANIMALS:
+		if String(MarketRules.ANIMALS[pen].product) == id:
+			return true
+	for rv: Variant in game.recipes.values():
+		var rc := rv as RecipeData
+		if rc != null and String(rc.output) == id and rc.unlock_level <= game.level and String(rc.stall).is_empty():
+			return true
+	return false
 
 
 func _first_wants() -> Dictionary:
