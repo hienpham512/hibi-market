@@ -262,6 +262,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	meter = (load("res://src/features/events/giant_meter.gd") as GDScript).new()  # (D1138: its satisfaction overhead)
 	meter.set(&"height", cast.height_m * SIZE * RarityPlate.HEIGHT_FACTOR + RarityPlate.HEIGHT_OFFSET + 0.6 + g.float_m)
 	meter.set(&"giant_name", tr(g.display_name))
+	meter.set(&"base_float", g.float_m)  # (D1207: it follows the giant's float)
 	meter.set(&"strength", int(r.data.get("strength", 1)))
 	meter.set(&"almost", ThiefRules.config().giant_almost)
 	c.add_child(meter)

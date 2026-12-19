@@ -59,9 +59,19 @@ static func liked_now(state: GameState, g: GiantData) -> Dictionary:
 	var out: Dictionary = {}
 	for k: Variant in g.liked:
 		var it: ItemData = state.items.get(StringName(String(k))) as ItemData
-		if it != null and OrderRules.in_season(state, it):
+		if it != null and OrderRules.in_season(state, it) and feeds_giant(state, it):
 			out[String(k)] = float(g.liked[k])
 	return out
+
+
+## D1207 (the owner: "giants are fed only crops and the trees' products"): a crop, a fruit, or what a tree gives.
+static func feeds_giant(state: GameState, it: ItemData) -> bool:
+	if it.kind == ItemData.Kind.CROP or it.kind == ItemData.Kind.FRUIT:
+		return true
+	for t: TreeData in state.tree_types.values():
+		if t.fruit == it.id or t.also == it.id:
+			return true
+	return false
 
 
 ## How much one of `id` fills a giant's meter (favourites more).

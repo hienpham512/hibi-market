@@ -20,6 +20,9 @@ const GOLD: Color = Color(1.0, 0.82, 0.48)
 
 ## Set before it enters the tree.
 var height: float = 3.0
+## D1207 (the owner: "with Ōgama on top of the shop the bar should be on top of him too: stick to the giant"): the
+## float its height was set for; the bar rises and falls with the giant's own float (a hop, sitting on a roof).
+var base_float: float = 0.0
 var giant_name: String = ""
 var strength: int = 1
 var almost: float = 0.6
@@ -144,6 +147,9 @@ func set_time_left(seconds: int) -> void:
 
 
 func _process(delta: float) -> void:
+	var body: Node = get_parent()
+	if body != null and &"float_height" in body:
+		position.y = height + float(body.get(&"float_height")) - base_float
 	if _bar == null or absf(_share - _target) < 0.001:
 		return
 	_share = move_toward(_share, _target, delta * 0.6)

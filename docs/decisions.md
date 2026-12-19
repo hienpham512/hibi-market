@@ -12110,3 +12110,14 @@ instant; remove these (25 / 50 / 75 % faster), keep only Instant for now; make i
 - MakePicker and GrowPicker show Instant only; the Crops / Orchard / Animals tabs offer it on every good, growing or
   not; GrowPicker counts goods (up to 99, +5 / +10).
 Test test_priority_grow: Instant adds the goods and takes its kokorozuke (at least the least).
+
+## D1207 — A giant's bar follows its body; giants eat only crops and the trees' products (19 Dec 2026)
+The owner: "when Ōgama is on top of the shop, its health bar should be on top of it too: make sure the bar sticks on
+top of the giant"; "for giant feed, only crops and tree products".
+- GiantMeter.base_float: the bar's height follows the giant's own float each frame (a hop, Ōgama sitting on a roof at
+  3 m), above the float its height was set for.
+- GiantRules.feeds_giant: a crop, a fruit, or a tree's good; liked_now keeps only those. The liked lists (data):
+  Bakekujira golden rice★, white strawberry, biwa, mikan, ume (was jam, honey, tsukemono, golden rice, golden ayu★);
+  Mikoshi-nyūdō tea leaves★, persimmon, kuwa, yuzu (was honey, jam too); Ōgama strawberry, watermelon★, momo, cucumber
+  (honey★ was); Umibōzu cucumber★, eggplant, edamame, sesame (was five fish); Yuki-nyūdō daikon, cabbage, napa
+  cabbage, mikan★, yuzu (candle★, charcoal were); Daidarabotchi unchanged. Test test_giants_eat_crops_and_fruit.

@@ -434,3 +434,16 @@ func test_a_week_of_different_giants() -> void:
 		seen[id] = true
 	assert_eq(seen.size(), GiantRules.giants().size(), "every giant came (%s)" % [seen.keys()])
 	_teardown()
+
+
+## D1207 (the owner: "giants are fed only crops and the trees' products"): every giant's liked goods are so.
+func test_giants_eat_crops_and_fruit() -> void:
+	_setup()
+	for k: Variant in GiantRules.giants():
+		var g: GiantData = GiantRules.giants()[k]
+		for id: Variant in g.liked:
+			var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+			assert_true(it != null and GiantRules.feeds_giant(game, it), "%s likes %s: a crop or a tree's" % [k, id])
+		for f: String in g.favourites:
+			assert_true(g.liked.has(f), "%s's favourite %s is liked" % [k, f])
+	_teardown()
