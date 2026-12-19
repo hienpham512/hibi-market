@@ -12419,3 +12419,11 @@ mark was the line heart icon tinted pink (read as an outline) and only in the ch
 draws one solid red heart (a darker rim, a soft shine), used by the name in the chat, Customers, Customers in town,
 the profile, Customers' orders, the Neighbours' wishes and Taken orders, and on the name plate over their head in the
 market (RarityPlate.set_full, at the plate's left, kept up to date with the markers). Probe tools/smoke/d1240_full_heart.gd.
+
+## D1241 — The pharmacy away from the town hall (20 Dec 2026)
+The owner (the pharmacy against the town hall, Midori-sensei standing inside the hall): "put the pharmacy far away
+from the town hall: sensei stands inside the town hall". It was seeded beside the hall (D216) facing it; its keeper
+stands out from its door (D216), in the hall. Town extras step 11 (_pharmacy_away): a pharmacy within PHARMACY_CLEAR
+(12) cells of the hall moves (uid kept) to the nearest place to PHARMACY_AT (31, 37) at least that far, that the grid
+takes, the player's own land first; a new game seeds it there. The owner's save: (22, 24) → (35, 41), the sensei at its
+door by the bridge. Probe tools/smoke/d1241_pharmacy.gd.

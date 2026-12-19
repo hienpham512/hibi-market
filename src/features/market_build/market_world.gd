@@ -635,7 +635,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 10
+const TOWN_EXTRAS: int = 11
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -665,6 +665,8 @@ func _seed_extras() -> void:
 		_remove_default_decor()
 	if game.town_extras < 10:  # (D985: the town hall off the main street's first tiles; D1096 again, to its left)
 		_town_hall_off_paths()
+	if game.town_extras < 11:  # (D1241: the pharmacy away from the town hall)
+		_pharmacy_away()
 
 
 ## D985 (the owner: "the town hall still stands on the tiles: put it aside"): the hall was seeded beside the main
@@ -725,6 +727,66 @@ func _town_hall_off_paths() -> void:
 				p["x"] = at.x
 				p["z"] = at.y
 		found = true
+	grid.town_seeding = false
+	grid.owned = owned_before
+
+
+## D1241 (the owner: "put the pharmacy far away from the town hall: the sensei is standing inside the town hall"): the
+## pharmacy was seeded beside the hall, facing it, and Midori-sensei stands out from its door: inside the hall. It moves
+## (its uid kept) to the nearest place to PHARMACY_AT at least PHARMACY_CLEAR cells from the hall that the grid takes
+## (its front on a path), on the player's own land first; none found: it stays.
+const PHARMACY_AT := Vector2i(31, 37)
+const PHARMACY_CLEAR: int = 12
+
+
+func _pharmacy_away() -> void:
+	var ph: String = ""
+	var hall := Vector2i(-1000, -1000)
+	for p: Variant in game.market_pieces:
+		if String(p.id) == "pharmacy":
+			ph = String(p.uid)
+		elif String(p.id) == "town_hall":
+			hall = Vector2i(int(p.x), int(p.z))
+	if ph.is_empty() or not grid.pieces.has(ph):
+		return
+	var e: Dictionary = grid.pieces[ph]
+	var at0: Vector2i = e.at
+	if maxi(absi(at0.x - hall.x), absi(at0.y - hall.y)) >= PHARMACY_CLEAR:
+		return  # (already well away)
+	var d: BuildPieceData = e.data
+	var owned_before: Array = grid.owned
+	grid.town_seeding = true
+	var done: bool = false
+	for lands: Array in [owned_before, MarketGrid.PLOTS.keys()]:  # (the player's own land first)
+		if done:
+			break
+		grid.owned = lands
+		for dist: int in 15:
+			if done:
+				break
+			for dy: int in range(-dist, dist + 1):
+				for dx: int in range(-dist, dist + 1):
+					if done or maxi(absi(dx), absi(dy)) != dist:
+						continue
+					var at: Vector2i = PHARMACY_AT + Vector2i(dx, dy)
+					if maxi(absi(at.x - hall.x), absi(at.y - hall.y)) < PHARMACY_CLEAR:
+						continue
+					for t: int in 4:
+						if done:
+							break
+						var bad: bool = false
+						for c: Vector2i in grid.cells_of(d, at, t):
+							bad = bad or TUTORIAL_SPOT.has_point(c)
+						if bad or grid.check(d, at, t, ph) != &"":
+							continue
+						grid.remove(ph)
+						grid.add(ph, d, at, t, false)
+						for q: Variant in game.market_pieces:
+							if String(q.uid) == ph:
+								q["x"] = at.x
+								q["z"] = at.y
+								q["turn"] = t
+						done = true
 	grid.town_seeding = false
 	grid.owned = owned_before
 
@@ -846,7 +908,7 @@ func _seed_extras_1() -> void:
 	var owned_before: Array = grid.owned
 	grid.owned = MarketGrid.PLOTS.keys()
 	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)
-	_seed_near("pharmacy", Vector2i(24, 23), 4)  # (beside the town hall, on the main street's head)
+	_seed_near("pharmacy", PHARMACY_AT, 6)  # (D1241: away from the town hall, past the guard post)
 	# (D777: no default decorations)
 	grid.owned = owned_before
 
