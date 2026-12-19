@@ -194,6 +194,11 @@ func _near_notice(g: GiantData) -> void:
 func _arrive(market: MarketBase, g: GiantData) -> void:
 	_face(g)
 	_busy = true
+	# (D1230, the owner: "a thief can't come when the giant is there": one in town runs off first, its notice gone
+	# before the giant's)
+	var thieves: Node = play.get_node_or_null(^"ThiefEvent")
+	if thieves != null and thieves.has_method(&"flee_from_giant") and not play.game.thief.is_empty():
+		await thieves.call(&"flee_from_giant")
 	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_come", {}))
 	_busy = false
 	if not r.accepted:

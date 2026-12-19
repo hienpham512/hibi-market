@@ -8808,6 +8808,9 @@ msgstr "%s ослепляет: %s ненадолго останавливает�
 msgid "The %s got away with %d goods."
 msgstr "%s сбежал с товарами: %d."
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "%s в страхе сбежал, когда пришёл великан, и бросил украденное (%d товаров возвращено)."
+
 msgid "The %s's bag"
 msgstr "Мешок: %s"
 

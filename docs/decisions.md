@@ -12324,3 +12324,12 @@ In the game (_dress_guardians → _level_model) a level with its model shows it 
 level 1 shows them again), with a warm light at level 3; the old dressing is kept only for a building with no level
 model. Previews in docs/screenshots (Blender renders of 1–3 each, the market's camera on the placed temple and Inari
 shrine). Probe tools/smoke/d1229_shrine_models.gd.
+
+## D1230 — A thief runs off when a giant comes (19 Dec 2026)
+The owner: "a thief can't come when the giant is there". D1183 kept a new thief from starting while a giant is in town,
+but one already there when the giant arrived stayed (both at once on the owner's save). Now, as a giant arrives
+(GiantEvent._arrive, before giant_come), a thief in town runs off in fright: thief_flee {} puts everything it stole
+back in the storehouse and ends it; ThiefEvent.flee_from_giant lets its notice go (before the giant's is shown), sends
+it running to the gate and tells the player ("…ran off in fright when the giant came, dropping what it stole").
+Test test_thief_flees_the_giant; probe tools/smoke/d1230_thief_giant.gd (the owner's save had a thief in town: gone,
+the giant's notice up).

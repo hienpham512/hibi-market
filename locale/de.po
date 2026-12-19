@@ -8808,6 +8808,9 @@ msgstr "%s blendet %s: Es bleibt eine Weile stehen."
 msgid "The %s got away with %d goods."
 msgstr "%s ist mit %d Waren entkommen."
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "Der %s ist vor dem Riesen geflohen und hat seine Beute fallen lassen (%d Waren zurück)."
+
 msgid "The %s's bag"
 msgstr "Beutel von: %s"
 

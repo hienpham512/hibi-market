@@ -38,7 +38,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"thief_plan", &"thief_come", &"thief_steal", &"thief_click", &"thief_caught",
-			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard", &"thief_arrive", &"thief_bag_open"]:
+			&"thief_escaped", &"thief_tidy", &"thief_debug", &"thief_debug_guard", &"thief_arrive", &"thief_bag_open", &"thief_flee"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -292,6 +292,21 @@ func _thief_escaped(r: BackendRequest) -> BackendResult:
 	game.thief = {}
 	game.notify()
 	return BackendResult.accept("", out)
+
+
+## D1230 (the owner: "a thief can't come when the giant is there"): thief_flee {}: a giant arrives while a thief is in
+## town: the thief drops everything it stole (back to the storehouse) and runs off scared. {kind, returned}.
+func _thief_flee(_r: BackendRequest) -> BackendResult:
+	if game.thief.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	var kind := String(game.thief.get("kind", ""))
+	var back: Dictionary = (game.thief.get("stolen", {}) as Dictionary).duplicate()
+	for k: Variant in back:
+		game.add_item(StringName(String(k)), int(back[k]))
+	game.record(&"thief_fled_giant")
+	game.thief = {}
+	game.notify()
+	return BackendResult.accept("", {"kind": kind, "returned": back})
 
 
 func _thief_tidy(_r: BackendRequest) -> BackendResult:

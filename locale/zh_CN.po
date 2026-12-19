@@ -8808,6 +8808,9 @@ msgstr "%s的光让%s眼花，停了一会儿。"
 msgid "The %s got away with %d goods."
 msgstr "%s带着%d件商品逃走了。"
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "巨人来了，%s吓得逃走，丢下了偷的东西（取回%d件）。"
+
 msgid "The %s's bag"
 msgstr "%s的袋子"
 

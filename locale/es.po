@@ -8808,6 +8808,9 @@ msgstr "%s deslumbra a %s: se detiene un rato."
 msgid "The %s got away with %d goods."
 msgstr "%s escapó con %d productos."
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "El %s huyó asustado al llegar el gigante y soltó lo robado (%d productos recuperados)."
+
 msgid "The %s's bag"
 msgstr "El saco de: %s"
 

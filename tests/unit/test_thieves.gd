@@ -83,6 +83,22 @@ func test_no_thief_while_a_giant_is_here() -> void:
 	_teardown()
 
 
+## D1230 (the owner: "a thief can't come when the giant is there"): one already in town runs off when a giant comes,
+## dropping what it stole.
+func test_thief_flees_the_giant() -> void:
+	_setup()
+	_due("pickpocket")
+	assert_true(_ask(&"thief_come", {"store": "vegetable"}).accepted, "a thief comes")
+	game.thief["stolen"] = {"daikon": 3}
+	var had: int = game.count(&"daikon")
+	var r: BackendResult = _ask(&"thief_flee")
+	assert_true(r.accepted and int(r.data.returned.daikon) == 3, "it drops what it stole")
+	assert_eq(game.count(&"daikon"), had + 3, "back in the storehouse")
+	assert_true(game.thief.is_empty(), "gone")
+	assert_eq(_ask(&"thief_flee").error, &"bad_request", "none left to run")
+	_teardown()
+
+
 func test_steal_caught_once() -> void:
 	_setup()
 	_due("pickpocket")

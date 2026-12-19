@@ -708,6 +708,30 @@ func _escaped() -> void:
 		_go_away()
 
 
+## D1230: a giant is arriving: a thief in town drops what it stole and runs off (the notice says so).
+func flee_from_giant() -> void:
+	if play.game.thief.is_empty():
+		return
+	while _busy:
+		await get_tree().process_frame
+	_busy = true
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"thief_flee", {}))
+	_busy = false
+	if not r.accepted:
+		return
+	play.hud.release_toast()
+	var fled: ThiefData = ThiefRules.kind_of(String(r.data.get("kind", "")))
+	var n: int = 0
+	for k: Variant in (r.data.get("returned", {}) as Dictionary):
+		n += int(r.data.returned[k])
+	play.notify("thief", tr("The %s ran off in fright when the giant came, dropping what it stole (%d goods back).")
+		% [tr(fled.display_name) if fled != null else "", n])
+	if thief != null and is_instance_valid(thief) and _market() != null:
+		_go_away()
+	else:
+		_clear()
+
+
 func _go_away() -> void:
 	if thief == null:
 		return

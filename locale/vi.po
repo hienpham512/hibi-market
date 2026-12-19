@@ -8808,6 +8808,9 @@ msgstr "%s làm %s chói mắt: nó dừng lại một lúc."
 msgid "The %s got away with %d goods."
 msgstr "%s đã chạy thoát với %d món hàng."
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "%s hoảng sợ bỏ chạy khi người khổng lồ đến, đánh rơi đồ đã trộm (%d món được trả lại)."
+
 msgid "The %s's bag"
 msgstr "Túi của %s"
 

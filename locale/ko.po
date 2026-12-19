@@ -8808,6 +8808,9 @@ msgstr "%s의 빛에 %s이(가) 눈부셔 잠시 멈춰요."
 msgid "The %s got away with %d goods."
 msgstr "%s이(가) 물건 %d개를 가지고 도망쳤어요."
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "거인이 오자 %s이(가) 놀라 도망치며 훔친 것을 떨어뜨렸어요 (%d개 돌아옴)."
+
 msgid "The %s's bag"
 msgstr "%s의 자루"
 

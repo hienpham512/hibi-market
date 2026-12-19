@@ -8808,6 +8808,9 @@ msgstr "%sの光に%sは目がくらみ、しばらく立ち止まる。"
 msgid "The %s got away with %d goods."
 msgstr "%sは%d個の品を持って逃げた。"
 
+msgid "The %s ran off in fright when the giant came, dropping what it stole (%d goods back)."
+msgstr "巨人が来て、%sは驚いて逃げ出し、盗んだ物を落としていきました（%d個戻りました）。"
+
 msgid "The %s's bag"
 msgstr "%sの袋"
 
