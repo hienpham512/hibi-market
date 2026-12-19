@@ -10,13 +10,16 @@ var recipe: RecipeData
 var count: int = 1
 var speed: int = 100
 var on_pick: Callable
+## D1231: where it is made (the workshop's name), said under the good's name.
+var place_name: String = ""
 var _body: VBoxContainer
 
 
-static func open(from: Node, state: GameState, rc: RecipeData, picked: Callable) -> void:
+static func open(from: Node, state: GameState, rc: RecipeData, picked: Callable, where: String = "") -> void:
 	var p := MakePicker.new()
 	p.game = state
 	p.recipe = rc
+	p.place_name = where
 	p.count = maxi(1, rc.output_count)
 	p.on_pick = picked
 	var host: Node = from
@@ -29,70 +32,97 @@ static func open(from: Node, state: GameState, rc: RecipeData, picked: Callable)
 func _ready() -> void:
 	ModalGate.join(self)  # (D709: one pop-up at a time)
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.03, 0.08, 0.45)
+	shade.color = Color(0.03, 0.03, 0.08, 0.5)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(shade)
-	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(22, 16, 22, 18))
-	panel.anchor_left = 0.5
-	panel.anchor_right = 0.5
-	panel.anchor_top = 0.5
-	panel.anchor_bottom = 0.5
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	panel.offset_left = -300
-	panel.offset_right = 300
-	panel.offset_top = -230
-	panel.offset_bottom = 230
-	add_child(panel)
+	var centre := CenterContainer.new()
+	centre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	centre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(centre)
+	var panel: UiPanel = UiPanel.make(&"sheet", Vector4(26, 20, 26, 22))
+	panel.custom_minimum_size = Vector2(520, 0)
+	centre.add_child(panel)
 	_body = VBoxContainer.new()
-	_body.add_theme_constant_override(&"separation", 10)
+	_body.add_theme_constant_override(&"separation", 14)
 	panel.add_child(_body)
 	_fill()
+	UiMotion.pop_in(panel, 0.94)
 
 
+## D1231 (the owner: "change Priority order to a word that fits, and make this window look better"): Make now: the
+## good large with its name and workshop; how many (− n + Max); what it uses, each a tile with have/need (what is
+## short is made too, said); one price panel; one button with the price on it.
 func _fill() -> void:
 	for c: Node in _body.get_children():
 		_body.remove_child(c)
 		c.queue_free()
 	var item: ItemData = game.items.get(recipe.output) as ItemData
+	var good_name: String = tr(item.display_name) if item != null else String(recipe.output)
+	# the good: its picture large in a soft ring, its name, where it is made
 	var head := HBoxContainer.new()
-	head.add_theme_constant_override(&"separation", 10)
+	head.add_theme_constant_override(&"separation", 14)
+	var ring := PanelContainer.new()
+	var rb := StyleBoxFlat.new()
+	rb.bg_color = Color(1.0, 0.85, 0.55, 0.1)
+	rb.border_color = Color(1.0, 0.82, 0.48, 0.55)
+	rb.set_border_width_all(2)
+	rb.set_corner_radius_all(40)
+	rb.content_margin_left = 8
+	rb.content_margin_right = 8
+	rb.content_margin_top = 8
+	rb.content_margin_bottom = 8
+	ring.add_theme_stylebox_override(&"panel", rb)
 	var pic := TextureRect.new()
 	pic.texture = Icons.best(String(recipe.output))
-	pic.custom_minimum_size = Vector2(44, 44)
+	pic.custom_minimum_size = Vector2(62, 62)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	head.add_child(pic)
-	var t: Label = UiStyle.title(tr("Priority order: %s") % (tr(item.display_name) if item != null else String(recipe.output)), 15)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(t)
+	ring.add_child(pic)
+	head.add_child(ring)
+	var names := VBoxContainer.new()
+	names.add_theme_constant_override(&"separation", 2)
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.alignment = BoxContainer.ALIGNMENT_CENTER
+	names.add_child(UiStyle.label(tr("Make now"), 10, Color("ffd27a")))
+	var t: Label = UiStyle.title(good_name, 18)
+	t.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	names.add_child(t)
+	var sub: Label = UiStyle.label((tr("Made at %s") % place_name + "  ·  " if not place_name.is_empty() else "")
+		+ tr("ready in your storehouse at once"), 10, Color(UiPanel.TEXT, 0.7))
+	sub.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	names.add_child(sub)
+	head.add_child(names)
 	var x: Button = UiStyle.close_button()
+	x.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	x.pressed.connect(queue_free)
 	head.add_child(x)
 	_body.add_child(head)
-	_body.add_child(UiStyle.label(tr("It gets a place of its own in the workshop, beside what is making there."), 10, Color(UiPanel.TEXT, 0.8)))
+	_body.add_child(_rule())
 	# how many
 	var step: int = maxi(1, recipe.output_count)
 	var made: int = PriorityRules.batches(recipe, count) * recipe.output_count
 	var qty := HBoxContainer.new()
-	qty.add_theme_constant_override(&"separation", 10)
-	qty.add_child(UiStyle.label(tr("How many"), 12))
+	qty.add_theme_constant_override(&"separation", 12)
+	qty.alignment = BoxContainer.ALIGNMENT_CENTER
+	var how: Label = UiStyle.label(tr("How many"), 12, Color(UiPanel.TEXT, 0.8))
+	how.custom_minimum_size = Vector2(96, 0)
+	qty.add_child(how)
 	var minus_sign: String = "−"
 	var plus_sign: String = "+"
-	var less: Button = UiStyle.button(minus_sign, 13)
-	less.custom_minimum_size = Vector2(40, 0)
+	var less: Button = UiStyle.button(minus_sign, 14)
+	less.custom_minimum_size = Vector2(44, 40)
 	less.disabled = count <= step
 	less.pressed.connect(func() -> void:
 		count = maxi(step, count - step)
 		_fill())
 	qty.add_child(less)
-	var n: Label = UiStyle.title(str(made), 16)
-	n.custom_minimum_size = Vector2(48, 0)
+	var n: Label = UiStyle.title(str(made), 20)
+	n.custom_minimum_size = Vector2(56, 0)
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	qty.add_child(n)
-	var more: Button = UiStyle.button(plus_sign, 13)
-	more.custom_minimum_size = Vector2(40, 0)
+	var more: Button = UiStyle.button(plus_sign, 14)
+	more.custom_minimum_size = Vector2(44, 40)
 	more.disabled = count + step > PriorityRules.MAX_COUNT
 	more.pressed.connect(func() -> void:
 		count = mini(PriorityRules.MAX_COUNT, count + step)
@@ -111,7 +141,7 @@ func _fill() -> void:
 		most = c
 		c += step
 	var max_b: Button = UiStyle.button(tr("Max"), 12)
-	max_b.custom_minimum_size = Vector2(64, 0)
+	max_b.custom_minimum_size = Vector2(70, 40)
 	max_b.tooltip_text = tr("As many as your storehouse has what it takes for")
 	max_b.disabled = most == count
 	max_b.pressed.connect(func() -> void:
@@ -119,88 +149,75 @@ func _fill() -> void:
 		_fill())
 	qty.add_child(max_b)
 	_body.add_child(qty)
-	# what it takes
+	# what it uses
 	var need: Dictionary = PriorityRules.needs(recipe, count)
-	var takes := HFlowContainer.new()
-	takes.add_theme_constant_override(&"h_separation", 14)
-	takes.add_child(UiStyle.label(tr("It takes"), 10, Color(UiPanel.TEXT, 0.75)))
+	var uses := VBoxContainer.new()
+	uses.add_theme_constant_override(&"separation", 6)
+	uses.add_child(UiStyle.label(tr("It uses"), 10, Color(UiPanel.TEXT, 0.7)))
+	var tiles := HFlowContainer.new()
+	tiles.alignment = FlowContainer.ALIGNMENT_CENTER
+	tiles.add_theme_constant_override(&"h_separation", 18)
 	var have_all: bool = true
 	for k: Variant in need:
 		var have: int = game.count(StringName(String(k)))
 		var ok: bool = have >= int(need[k])
 		have_all = have_all and ok
-		takes.add_child(Icons.amount(String(k), "%d/%d" % [mini(have, int(need[k])), int(need[k])], 26.0,
+		tiles.add_child(Icons.item_tile(String(k), "%d/%d" % [mini(have, int(need[k])), int(need[k])], 44.0,
 			UiStyle.GOOD if ok else Color("ffb070")))
-	_body.add_child(takes)
-	# D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): Instant rushes what is short
+	uses.add_child(tiles)
+	# D1039 (the owner: "this can be instant, counting the rush for the ingredients as well"): what is short is made too
 	var rush_short: bool = not have_all and PriorityRules.short_seconds(game, recipe, count) >= 0
-	# how fast
-	var speeds := HBoxContainer.new()
-	speeds.add_theme_constant_override(&"separation", 8)
-	var whole: int = PriorityRules.normal_seconds(game, recipe, count)
-	for s: int in [100]:  # (D1206, the owner: "remove the faster ones, keep only Instant")
-		var cost: Vector2i = PriorityRules.price(game, recipe, count, s)
-		var time_text: String = tr("Instant") if s >= 100 else _time(maxi(5, int(round(whole * (100 - s) / 100.0))))
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(128, 112 if rush_short else 96)  # (D1066: room for "with what's missing", no overflow)
-		b.focus_mode = Control.FOCUS_NONE
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var chosen: bool = s == speed
-		for state: String in ["normal", "hover", "pressed", "focus"]:
-			var box := StyleBoxFlat.new()
-			box.bg_color = Color(0.32, 0.22, 0.1, 0.85) if chosen else Color(0.1, 0.1, 0.2, 0.6 if state != "hover" else 0.85)
-			box.border_color = Color(1.0, 0.82, 0.48, 1.0 if chosen or state == "hover" else 0.25)
-			box.set_border_width_all(2 if chosen or state == "hover" else 1)
-			box.set_corner_radius_all(10)
-			box.draw_center = state != "focus"
-			b.add_theme_stylebox_override(state, box)
-		var inner := VBoxContainer.new()
-		inner.set_anchors_preset(Control.PRESET_FULL_RECT)
-		inner.alignment = BoxContainer.ALIGNMENT_CENTER
-		inner.add_theme_constant_override(&"separation", 3)
-		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(inner)
-		var top: Label = UiStyle.label(tr("Instant") if s >= 100 else tr("%d%% faster") % s, 11, Color("ffd27a") if chosen else UiPanel.TEXT)
-		top.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		inner.add_child(top)
-		if s >= 100 and rush_short:
-			var with_l: Label = UiStyle.label(tr("with what's missing"), 9, Color(UiPanel.TEXT, 0.75))
-			with_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			with_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			inner.add_child(with_l)
-		if s < 100:
-			var tl: Label = UiStyle.label(time_text, 9, Color(UiPanel.TEXT, 0.75))
-			tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			inner.add_child(tl)
-		var coins: Control = Icons.amount("coin", str(cost.x), 20.0, UiPanel.TEXT if game.coins >= cost.x else Color("ffb070"))
-		coins.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		coins.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		inner.add_child(coins)
-		if cost.y > 0:
-			var k: Control = Icons.amount("kokorozuke", str(cost.y), 20.0, UiPanel.TEXT if game.fox >= cost.y else Color("ffb070"))
-			k.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			k.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			inner.add_child(k)
-		var pick: int = s
-		b.pressed.connect(func() -> void:
-			speed = pick
-			_fill())
-		speeds.add_child(b)
-	_body.add_child(speeds)
-	var cost_now: Vector2i = PriorityRules.price(game, recipe, count, speed)
-	var go: Button = UiStyle.button(tr("Order"), 13)
+	if rush_short:
+		var note: Label = UiStyle.label(tr("What you don't have is made too, in the price."), 9, Color("ffd27a"))
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		uses.add_child(note)
+	_body.add_child(uses)
+	_body.add_child(_rule())
+	# the price
+	var cost: Vector2i = PriorityRules.price(game, recipe, count, 100)
+	var price := PanelContainer.new()
+	var pb := StyleBoxFlat.new()
+	pb.bg_color = Color(0.3, 0.2, 0.08, 0.55)
+	pb.border_color = Color(1.0, 0.82, 0.48, 0.7)
+	pb.set_border_width_all(1)
+	pb.set_corner_radius_all(12)
+	pb.content_margin_left = 18
+	pb.content_margin_right = 18
+	pb.content_margin_top = 10
+	pb.content_margin_bottom = 10
+	price.add_theme_stylebox_override(&"panel", pb)
+	var prow := HBoxContainer.new()
+	prow.add_theme_constant_override(&"separation", 22)
+	prow.alignment = BoxContainer.ALIGNMENT_CENTER
+	prow.add_child(UiStyle.label(tr("Price"), 11, Color(UiPanel.TEXT, 0.8)))
+	prow.add_child(Icons.amount("coin", str(cost.x), 28.0, UiPanel.TEXT if game.coins >= cost.x else Color("ffb070")))
+	if cost.y > 0:
+		prow.add_child(Icons.amount("kokorozuke", str(cost.y), 28.0, UiPanel.TEXT if game.fox >= cost.y else Color("ffb070")))
+	price.add_child(prow)
+	_body.add_child(price)
+	# the button
+	var can_make: bool = have_all or rush_short
+	var go: Button = UiStyle.button(tr("Make %d now") % made, 14)
 	UiStyle.kind(go, &"primary")
-	var can_make: bool = have_all or (speed >= 100 and rush_short)
-	go.disabled = not can_make or game.coins < cost_now.x or game.fox < cost_now.y
+	go.custom_minimum_size = Vector2(220, 46)
+	go.disabled = not can_make or game.coins < cost.x or game.fox < cost.y
 	if not can_make:
-		go.tooltip_text = tr("Not enough in the storehouse to make it") + ("\n" + tr("Instant rushes what's missing too") if rush_short else "")
+		go.tooltip_text = tr("Not enough in the storehouse to make it")
+	elif game.coins < cost.x or game.fox < cost.y:
+		go.tooltip_text = tr("Not enough coins or kokorozuke")
 	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	go.pressed.connect(func() -> void:
 		queue_free()
-		on_pick.call(count, speed))
+		on_pick.call(count, 100))
 	_body.add_child(go)
+
+
+func _rule() -> ColorRect:
+	var r := ColorRect.new()
+	r.color = Color(UiPanel.GLOW, 0.2)
+	r.custom_minimum_size = Vector2(0, 1)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
 
 
 ## A time: "1:05:00" past an hour, else "5:00".

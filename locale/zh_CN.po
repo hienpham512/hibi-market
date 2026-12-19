@@ -4650,9 +4650,6 @@ msgstr "放在同一个房间里，离开墙"
 msgid "Instant"
 msgstr "立即"
 
-msgid "Instant rushes what's missing too"
-msgstr "立即完成也会加急补齐缺少的材料"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "立即：任何物品马上获得，无论是否在生长：按所需时间和要买的种子，用金币（×1.25）和心付支付。"
 
@@ -4707,9 +4704,6 @@ msgstr "它飞到另一棵树上了！快追。"
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "它飞到另一棵树上了：点击那棵树来捕捉。"
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "它在工坊里有自己的位置，和正在做的东西同时进行。"
-
 msgid "It glows, and lights the room round it."
 msgstr "会发光，照亮周围的房间。"
 
@@ -4758,14 +4752,14 @@ msgstr "它跑开躲起来了！快追。"
 msgid "It ran off into the undergrowth."
 msgstr "它跑进灌木丛里了。"
 
-msgid "It takes"
-msgstr "需要"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "需要山林许可证：在下方申请。"
 
 msgid "It takes:"
 msgstr "需要："
+
+msgid "It uses"
+msgstr "所需材料"
 
 msgid "It would block a path"
 msgstr "会挡住道路"
@@ -5367,6 +5361,9 @@ msgstr "Lv%d · 快%d%%"
 msgid "Mackerel"
 msgstr "鲭鱼"
 
+msgid "Made at %s"
+msgstr "在%s制作"
+
 msgid "Made at the %s"
 msgstr "在%s制作"
 
@@ -5391,6 +5388,9 @@ msgstr "制作"
 msgid "Make %d %s"
 msgstr "制作%d个%s"
 
+msgid "Make %d now"
+msgstr "立即制作%d个"
+
 msgid "Make at %s"
 msgstr "在%s制作"
 
@@ -5408,6 +5408,12 @@ msgstr "扩建房子"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "在点心坊做麻糬"
+
+msgid "Make now"
+msgstr "立即制作"
+
+msgid "Make now…"
+msgstr "立即制作…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "让小镇像从前一样美丽，我们就能再次点亮大灯笼。"
@@ -6144,6 +6150,9 @@ msgstr "还没抓到。城镇等级%d起出现。"
 msgid "Not enough coins for what is in the cart."
 msgstr "钱不够买购物车里的东西。"
 
+msgid "Not enough coins or kokorozuke"
+msgstr "铜钱或心付不足"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "仓库里的材料不够"
 
@@ -6612,9 +6621,6 @@ msgstr "果园之眼"
 msgid "Orchard keeper"
 msgstr "果园管理员"
 
-msgid "Order"
-msgstr "下单"
-
 msgid "Order board"
 msgstr "订单板"
 
@@ -7077,6 +7083,9 @@ msgstr "按一个键…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "把蜂巢压成蜂蜜和蜂蜡。"
 
+msgid "Price"
+msgstr "价格"
+
 msgid "Priorities"
 msgstr "所有优先"
 
@@ -7091,12 +7100,6 @@ msgstr "已下优先订单：%s后完成"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "优先订单：%d个%s，%s后完成。"
-
-msgid "Priority order: %s"
-msgstr "优先订单：%s"
-
-msgid "Priority order…"
-msgstr "优先订单…"
 
 msgid "Priority: %s"
 msgstr "优先：%s"
@@ -10062,6 +10065,9 @@ msgstr "购买时立即付款，东西会放在“已拥有”里。"
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "买的东西放在仓库：用建造（摆放…）来摆放。"
 
+msgid "What you don't have is made too, in the price."
+msgstr "缺少的材料也会一起制作（已计入价格）。"
+
 msgid "What's in it"
 msgstr "里面有什么"
 
@@ -10836,6 +10842,9 @@ msgstr "已完成"
 msgid "ready at the %s: collect it"
 msgstr "已在%s做好：去收取"
 
+msgid "ready in your storehouse at once"
+msgstr "立即存入仓库"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "工资每天 %d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "需要 %d ・ 已卖 %d ・ 库存 %d ・ 每个 %d銭"
-
-msgid "with what's missing"
-msgstr "含缺少的材料"
 
 msgid "you asked"
 msgstr "你要的"

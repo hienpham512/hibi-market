@@ -4650,9 +4650,6 @@ msgstr "In einem Raum, frei von den Wänden"
 msgid "Instant"
 msgstr "Sofort"
 
-msgid "Instant rushes what's missing too"
-msgstr "Sofort beschafft auch das Fehlende"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "Sofort: jede Ware jetzt, ob sie wächst oder nicht: die Zeit und das zu kaufende Saatgut, in Münzen (×1,25) und Kokorozuke."
 
@@ -4707,9 +4704,6 @@ msgstr "Es flog zu einem anderen Baum! Hinterher."
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "Es ist zu einem anderen Baum geflogen: Klicke auf diesen Baum, um es zu fangen."
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "Er bekommt einen eigenen Platz in der Werkstatt, neben dem, was dort entsteht."
-
 msgid "It glows, and lights the room round it."
 msgstr "Es leuchtet und erhellt den Raum ringsum."
 
@@ -4758,14 +4752,14 @@ msgstr "Es rannte weg und versteckte sich! Hinterher."
 msgid "It ran off into the undergrowth."
 msgstr "Es lief ins Unterholz."
 
-msgid "It takes"
-msgstr "Es braucht"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "Dafür braucht es eine Berggenehmigung: unten beantragen."
 
 msgid "It takes:"
 msgstr "Benötigt:"
+
+msgid "It uses"
+msgstr "Es braucht"
 
 msgid "It would block a path"
 msgstr "Es würde einen Weg blockieren"
@@ -5367,6 +5361,9 @@ msgstr "St.%d · %d%% schneller"
 msgid "Mackerel"
 msgstr "Makrele"
 
+msgid "Made at %s"
+msgstr "Hergestellt in: %s"
+
 msgid "Made at the %s"
 msgstr "Hergestellt im %s"
 
@@ -5391,6 +5388,9 @@ msgstr "Herstellen"
 msgid "Make %d %s"
 msgstr "Stelle %d %s her"
 
+msgid "Make %d now"
+msgstr "Jetzt %d herstellen"
+
 msgid "Make at %s"
 msgstr "Herstellen in: %s"
 
@@ -5408,6 +5408,12 @@ msgstr "Vergrößern"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Stelle Mochi in der Süßwarenküche her"
+
+msgid "Make now"
+msgstr "Jetzt herstellen"
+
+msgid "Make now…"
+msgstr "Jetzt herstellen…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Mach die Stadt so schön wie einst, dann entzünden wir die Große Laterne wieder."
@@ -6144,6 +6150,9 @@ msgstr "Noch nicht gefangen. Kommt ab Stadtstufe %d."
 msgid "Not enough coins for what is in the cart."
 msgstr "Nicht genug Münzen für den Korb."
 
+msgid "Not enough coins or kokorozuke"
+msgstr "Nicht genug Münzen oder Kokorozuke"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "Nicht genug im Lager, um es zu machen"
 
@@ -6612,9 +6621,6 @@ msgstr "Obstgartenblick"
 msgid "Orchard keeper"
 msgstr "Obstgartenhüter"
 
-msgid "Order"
-msgstr "Bestellen"
-
 msgid "Order board"
 msgstr "Auftragsbrett"
 
@@ -7077,6 +7083,9 @@ msgstr "Taste drücken…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Presst Waben zu Honig und Wachs."
 
+msgid "Price"
+msgstr "Preis"
+
 msgid "Priorities"
 msgstr "Vorränge"
 
@@ -7091,12 +7100,6 @@ msgstr "Vorrangauftrag erteilt: fertig in %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Vorrangauftrag: %d %s, fertig in %s."
-
-msgid "Priority order: %s"
-msgstr "Vorrangauftrag: %s"
-
-msgid "Priority order…"
-msgstr "Vorrangauftrag…"
 
 msgid "Priority: %s"
 msgstr "Vorrang: %s"
@@ -10062,6 +10065,9 @@ msgstr "Was du kaufst, wird sofort bezahlt und wartet unter „Im Besitz“."
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Was du kaufst, wartet im Lager: platziere es mit Bauen (Platzieren …)."
 
+msgid "What you don't have is made too, in the price."
+msgstr "Was dir fehlt, wird mit hergestellt, im Preis enthalten."
+
 msgid "What's in it"
 msgstr "Was drin ist"
 
@@ -10836,6 +10842,9 @@ msgstr "fertig"
 msgid "ready at the %s: collect it"
 msgstr "fertig (%s): abholen"
 
+msgid "ready in your storehouse at once"
+msgstr "sofort in deinem Lager"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "Löhne %d銭 pro Tag"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "gewünscht %d · verkauft %d · im Lager %d · je %d銭"
-
-msgid "with what's missing"
-msgstr "samt Fehlendem"
 
 msgid "you asked"
 msgstr "bestellt"

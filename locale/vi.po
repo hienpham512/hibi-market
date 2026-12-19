@@ -4650,9 +4650,6 @@ msgstr "Trong một phòng, không chạm tường"
 msgid "Instant"
 msgstr "Ngay lập tức"
 
-msgid "Instant rushes what's missing too"
-msgstr "Tức thì sẽ lo luôn phần còn thiếu"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "Tức thì: bất kỳ món nào ngay bây giờ, dù đang trồng hay không: thời gian và hạt giống cần mua, bằng tiền (×1.25) và tiền đêm."
 
@@ -4707,9 +4704,6 @@ msgstr "Nó bay sang cây khác! Đuổi theo."
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "Nó đã bay sang cây khác: bấm vào cây đó để bắt."
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "Nó có chỗ riêng trong xưởng, bên cạnh những thứ đang làm."
-
 msgid "It glows, and lights the room round it."
 msgstr "Nó phát sáng và chiếu sáng căn phòng xung quanh."
 
@@ -4758,14 +4752,14 @@ msgstr "Nó chạy trốn rồi! Đuổi theo."
 msgid "It ran off into the undergrowth."
 msgstr "Nó chạy vào bụi rậm rồi."
 
-msgid "It takes"
-msgstr "Cần"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "Cần giấy phép núi: hãy xin ở bên dưới."
 
 msgid "It takes:"
 msgstr "Cần có:"
+
+msgid "It uses"
+msgstr "Cần dùng"
 
 msgid "It would block a path"
 msgstr "Sẽ chắn mất đường"
@@ -5367,6 +5361,9 @@ msgstr "Cấp %d · nhanh hơn %d%%"
 msgid "Mackerel"
 msgstr "Cá thu"
 
+msgid "Made at %s"
+msgstr "Làm tại %s"
+
 msgid "Made at the %s"
 msgstr "Làm tại %s"
 
@@ -5391,6 +5388,9 @@ msgstr "Làm"
 msgid "Make %d %s"
 msgstr "Làm %d %s"
 
+msgid "Make %d now"
+msgstr "Làm ngay %d món"
+
 msgid "Make at %s"
 msgstr "Làm ở %s"
 
@@ -5408,6 +5408,12 @@ msgstr "Mở rộng"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Làm mochi ở bếp bánh kẹo"
+
+msgid "Make now"
+msgstr "Làm ngay"
+
+msgid "Make now…"
+msgstr "Làm ngay…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Hãy làm thị trấn đẹp như xưa, và ta sẽ lại thắp Đại Đèn Lồng."
@@ -6144,6 +6150,9 @@ msgstr "Chưa bắt được. Xuất hiện từ cấp thị trấn %d."
 msgid "Not enough coins for what is in the cart."
 msgstr "Không đủ tiền cho những thứ trong giỏ."
 
+msgid "Not enough coins or kokorozuke"
+msgstr "Không đủ xu hoặc kokorozuke"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "Trong kho không đủ để làm"
 
@@ -6612,9 +6621,6 @@ msgstr "Mắt vườn cây"
 msgid "Orchard keeper"
 msgstr "Người chăm vườn cây"
 
-msgid "Order"
-msgstr "Đặt"
-
 msgid "Order board"
 msgstr "Bảng đơn hàng"
 
@@ -7077,6 +7083,9 @@ msgstr "Nhấn một phím…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Ép tổ ong thành mật và sáp."
 
+msgid "Price"
+msgstr "Giá"
+
 msgid "Priorities"
 msgstr "Các ưu tiên"
 
@@ -7091,12 +7100,6 @@ msgstr "Đã đặt đơn ưu tiên: xong sau %s"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Đơn ưu tiên: %d %s, xong sau %s."
-
-msgid "Priority order: %s"
-msgstr "Đơn ưu tiên: %s"
-
-msgid "Priority order…"
-msgstr "Đơn ưu tiên…"
 
 msgid "Priority: %s"
 msgstr "Ưu tiên: %s"
@@ -10062,6 +10065,9 @@ msgstr "Đồ bạn mua được trả tiền ngay và nằm trong mục “Đan
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Đồ bạn mua chờ trong kho: đặt chúng bằng Xây dựng (Đặt…)."
 
+msgid "What you don't have is made too, in the price."
+msgstr "Những gì bạn thiếu cũng sẽ được làm, đã tính vào giá."
+
 msgid "What's in it"
 msgstr "Có gì bên trong"
 
@@ -10836,6 +10842,9 @@ msgstr "xong"
 msgid "ready at the %s: collect it"
 msgstr "đã xong ở %s: hãy thu"
 
+msgid "ready in your storehouse at once"
+msgstr "có ngay trong kho"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "lương %d銭 mỗi ngày"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "cần %d · đã bán %d · trong kho %d · %d銭 mỗi món"
-
-msgid "with what's missing"
-msgstr "kèm phần thiếu"
 
 msgid "you asked"
 msgstr "bạn đã đặt"

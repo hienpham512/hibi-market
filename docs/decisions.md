@@ -12333,3 +12333,15 @@ back in the storehouse and ends it; ThiefEvent.flee_from_giant lets its notice g
 it running to the gate and tells the player ("…ran off in fright when the giant came, dropping what it stole").
 Test test_thief_flees_the_giant; probe tools/smoke/d1230_thief_giant.gd (the owner's save had a thief in town: gone,
 the giant's notice up).
+
+## D1231 — "Make now" in place of "Priority order"; its window redone; the Orders window's sections by name (19 Dec 2026)
+The owner: "change Priority order to 'rush buying' or a word that fits; make this window look better"; and (the goal
+guide's "Neighbours' wishes →") "this needs to open the right window and section".
+- With only Instant left (D1206), the button makes the good at once into the storehouse: "Make now…". Its window
+  (MakePicker) is a centred sheet: the good large in a ring with "Make now", its name and where it is made; How many
+  (− n + Max, larger); "It uses" as item tiles with have/need (what is short "is made too, in the price"); one price
+  panel; one button "Make n now" (disabled with its reason when the money or the goods are short).
+- D1220's Customers' orders moved the Orders window's sections down one: the guide's Neighbours' wishes (and the
+  board's links: the farm's order board, the board demo, the export/import guides) opened the section before theirs.
+  The sections are named now (GamePlay.ORDERS_TAKEN, _CUSTOMERS, _NEIGHBOURS, _BOARD, _TODAY) and every link uses them.
+Probe tools/smoke/d1231_make_now.gd.

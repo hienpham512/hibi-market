@@ -4650,9 +4650,6 @@ msgstr "В одной комнате, не у стены"
 msgid "Instant"
 msgstr "Сразу"
 
-msgid "Instant rushes what's missing too"
-msgstr "Мгновенно — с недостающим тоже"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "Мгновенно: любой товар сейчас, растёт он или нет: время и семена для покупки, монетами (×1,25) и кокородзукэ."
 
@@ -4707,9 +4704,6 @@ msgstr "Перелетел на другое дерево! За ним."
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "Он перелетел на другое дерево: нажмите на то дерево, чтобы поймать его."
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "Он получает своё место в мастерской, рядом с тем, что там делается."
-
 msgid "It glows, and lights the room round it."
 msgstr "Светится и освещает комнату вокруг."
 
@@ -4758,14 +4752,14 @@ msgstr "Убежал и спрятался! За ним."
 msgid "It ran off into the undergrowth."
 msgstr "Убежал в заросли."
 
-msgid "It takes"
-msgstr "Нужно"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "Нужно горное разрешение: запросите его ниже."
 
 msgid "It takes:"
 msgstr "Нужно:"
+
+msgid "It uses"
+msgstr "Нужно"
 
 msgid "It would block a path"
 msgstr "Это перекроет дорожку"
@@ -5367,6 +5361,9 @@ msgstr "Ур.%d · на %d%% быстрее"
 msgid "Mackerel"
 msgstr "Скумбрия"
 
+msgid "Made at %s"
+msgstr "Делается в: %s"
+
 msgid "Made at the %s"
 msgstr "Делают в «%s»"
 
@@ -5391,6 +5388,9 @@ msgstr "Сделать"
 msgid "Make %d %s"
 msgstr "Сделайте %d: %s"
 
+msgid "Make %d now"
+msgstr "Сделать %d сейчас"
+
 msgid "Make at %s"
 msgstr "Сделать: %s"
 
@@ -5408,6 +5408,12 @@ msgstr "Расширить"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "Сделайте моти на кухне сладостей"
+
+msgid "Make now"
+msgstr "Сделать сейчас"
+
+msgid "Make now…"
+msgstr "Сделать сейчас…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "Сделайте город прекрасным, как прежде, и мы снова зажжём Великий фонарь."
@@ -6144,6 +6150,9 @@ msgstr "Ещё не пойман. Появляется с уровня горо�
 msgid "Not enough coins for what is in the cart."
 msgstr "Не хватает монет на покупки в корзине."
 
+msgid "Not enough coins or kokorozuke"
+msgstr "Не хватает монет или кокородзукэ"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "На складе не хватает, чтобы это сделать"
 
@@ -6612,9 +6621,6 @@ msgstr "Глаз садовника"
 msgid "Orchard keeper"
 msgstr "Смотритель сада"
 
-msgid "Order"
-msgstr "Заказать"
-
 msgid "Order board"
 msgstr "Доска заказов"
 
@@ -7077,6 +7083,9 @@ msgstr "Нажмите клавишу…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "Отжимает соты в мёд и воск."
 
+msgid "Price"
+msgstr "Цена"
+
 msgid "Priorities"
 msgstr "Приоритеты"
 
@@ -7091,12 +7100,6 @@ msgstr "Приоритетный заказ сделан: готов через 
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "Срочный заказ: %d %s, готово через %s."
-
-msgid "Priority order: %s"
-msgstr "Срочный заказ: %s"
-
-msgid "Priority order…"
-msgstr "Срочный заказ…"
 
 msgid "Priority: %s"
 msgstr "Приоритет: %s"
@@ -10062,6 +10065,9 @@ msgstr "Покупка оплачивается сразу и ждёт в раз
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "Покупки ждут на складе: ставьте их через «Строить» («Поставить…»)."
 
+msgid "What you don't have is made too, in the price."
+msgstr "Чего не хватает, тоже будет сделано, это входит в цену."
+
 msgid "What's in it"
 msgstr "Что внутри"
 
@@ -10836,6 +10842,9 @@ msgstr "готово"
 msgid "ready at the %s: collect it"
 msgstr "готово (%s): заберите"
 
+msgid "ready in your storehouse at once"
+msgstr "сразу на вашем складе"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "жалованье %d銭 в день"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "нужно %d · продано %d · на складе %d · %d銭 за штуку"
-
-msgid "with what's missing"
-msgstr "с недостающим"
 
 msgid "you asked"
 msgstr "заказано"

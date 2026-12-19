@@ -4650,9 +4650,6 @@ msgstr "한 방 안에, 벽에서 떨어지게"
 msgid "Instant"
 msgstr "즉시"
 
-msgid "Instant rushes what's missing too"
-msgstr "즉시 완성은 부족한 재료도 서둘러 마련해요"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "즉시: 자라고 있든 아니든 지금 바로: 걸리는 시간과 살 씨앗만큼 동전(×1.25)과 마음값으로."
 
@@ -4707,9 +4704,6 @@ msgstr "다른 나무로 날아갔어요! 쫓아가요."
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "다른 나무로 날아갔어요. 그 나무를 클릭해 잡으세요."
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "공방에서 만들고 있는 것과 별도로 자기 자리에서 만들어집니다."
-
 msgid "It glows, and lights the room round it."
 msgstr "빛나며 주변 방을 밝혀요."
 
@@ -4758,14 +4752,14 @@ msgstr "도망가서 숨었어요! 쫓아가요."
 msgid "It ran off into the undergrowth."
 msgstr "덤불 속으로 도망쳤어요."
 
-msgid "It takes"
-msgstr "필요한 것"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "산 허가증이 필요해요: 아래에서 신청하세요."
 
 msgid "It takes:"
 msgstr "필요한 것:"
+
+msgid "It uses"
+msgstr "필요한 재료"
 
 msgid "It would block a path"
 msgstr "길을 막아요"
@@ -5367,6 +5361,9 @@ msgstr "Lv%d · %d%% 더 빠름"
 msgid "Mackerel"
 msgstr "고등어"
 
+msgid "Made at %s"
+msgstr "%s에서 만들어요"
+
 msgid "Made at the %s"
 msgstr "%s에서 만들어요"
 
@@ -5391,6 +5388,9 @@ msgstr "만들기"
 msgid "Make %d %s"
 msgstr "%d개의 %s 만들기"
 
+msgid "Make %d now"
+msgstr "지금 %d개 만들기"
+
 msgid "Make at %s"
 msgstr "%s에서 만들기"
 
@@ -5408,6 +5408,12 @@ msgstr "집 넓히기"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "과자 공방에서 모찌 만들기"
+
+msgid "Make now"
+msgstr "지금 만들기"
+
+msgid "Make now…"
+msgstr "지금 만들기…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "마을을 옛날처럼 아름답게 만들면, 큰 등불을 다시 밝힐 수 있어요."
@@ -6144,6 +6150,9 @@ msgstr "아직 못 잡았어요. 마을 레벨 %d부터 나타나요."
 msgid "Not enough coins for what is in the cart."
 msgstr "장바구니 물건을 살 돈이 부족해요."
 
+msgid "Not enough coins or kokorozuke"
+msgstr "동전이나 마음씨가 부족해요"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "창고에 재료가 부족합니다"
 
@@ -6612,9 +6621,6 @@ msgstr "과수원의 눈"
 msgid "Orchard keeper"
 msgstr "과수원 관리인"
 
-msgid "Order"
-msgstr "주문"
-
 msgid "Order board"
 msgstr "주문 게시판"
 
@@ -7077,6 +7083,9 @@ msgstr "키를 누르세요…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "벌집을 짜서 꿀과 밀랍을 만들어요."
 
+msgid "Price"
+msgstr "가격"
+
 msgid "Priorities"
 msgstr "우선 목록"
 
@@ -7091,12 +7100,6 @@ msgstr "우선 주문 완료: %s 후 완성"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "우선 주문: %d개의 %s, %s 후 완성."
-
-msgid "Priority order: %s"
-msgstr "우선 주문: %s"
-
-msgid "Priority order…"
-msgstr "우선 주문…"
 
 msgid "Priority: %s"
 msgstr "우선: %s"
@@ -10062,6 +10065,9 @@ msgstr "산 물건은 바로 결제되고 '보유'에 들어가요."
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "산 물건은 창고에 있어요: 건설(배치…)로 배치하세요."
 
+msgid "What you don't have is made too, in the price."
+msgstr "없는 재료도 함께 만들어요 (가격에 포함)."
+
 msgid "What's in it"
 msgstr "안에 든 것"
 
@@ -10836,6 +10842,9 @@ msgstr "완성"
 msgid "ready at the %s: collect it"
 msgstr "%s에서 완성: 거두세요"
 
+msgid "ready in your storehouse at once"
+msgstr "곧바로 창고로"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "급여 하루 %d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "필요 %d · 판매 %d · 창고 %d · 개당 %d銭"
-
-msgid "with what's missing"
-msgstr "부족한 재료 포함"
 
 msgid "you asked"
 msgstr "부탁한 것"

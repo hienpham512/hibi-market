@@ -1379,6 +1379,15 @@ func _give(who: String) -> void:
 	_heart_gift_told(who, r.data.get("heart_gift", {}))  # (D1220: their gift, as a customer's)
 
 
+## D1231 (the owner: "this needs to open the right window and section": Customers' orders (D1220) moved the others
+## down one): the Orders window's sections by name, never by a bare number.
+const ORDERS_TAKEN: int = 0
+const ORDERS_CUSTOMERS: int = 1
+const ORDERS_NEIGHBOURS: int = 2
+const ORDERS_BOARD: int = 3
+const ORDERS_TODAY: int = 4
+
+
 func open_orders(tab: int = -1) -> void:
 	guide("orders")
 	for who: Variant in game.requests:
@@ -1398,7 +1407,8 @@ func open_orders(tab: int = -1) -> void:
 		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0],
 		["goals", tr("Today's tasks"), _fill_today, func() -> bool: return DailyQuests.claimable(game) > 0]]  # (D493)
 	var told: bool = game.offers.keys().any(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))
-	w.tab = tab if tab >= 0 else (0 if not game.taken.is_empty() else (1 if told else (2 if not game.requests.is_empty() else 3)))
+	w.tab = tab if tab >= 0 else (ORDERS_TAKEN if not game.taken.is_empty() else (ORDERS_CUSTOMERS if told
+		else (ORDERS_NEIGHBOURS if not game.requests.is_empty() else ORDERS_BOARD)))
 	open_window(w)
 
 
@@ -2504,7 +2514,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if hit.type == "piece" and (hit.piece as PlacePiece).model != null \
 			and (hit.piece as PlacePiece).model.resource_path.ends_with("farm_order_board.glb"):  # (D131: the farm's order board)
-		open_orders(2)  # (polish-02 #23: on its own tab)
+		open_orders(ORDERS_BOARD)  # (polish-02 #23: on its own tab)
 		return
 	if hit.type == "piece" and _decor_id(hit.piece as PlacePiece) != "":
 		return  # (polish-04 #37: a decoration in the world opens nothing; its details are in the store and the inventory)
@@ -5640,7 +5650,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 		for pair: Array in list:
 			var item: ItemData = pair[0]
 			var recipe: RecipeData = pair[1]
-			var b: Button = UiStyle.button(tr("Priority order…"), 11)
+			var b: Button = UiStyle.button(tr("Make now…"), 11)  # (D1231: "Priority order…" before)
 			b.custom_minimum_size.x = PRIORITY_BUTTON_W  # (D923; D931: one fixed width in every row)
 			b.clip_text = true
 			b.pressed.connect(func() -> void:
@@ -5657,7 +5667,7 @@ func _fill_priority_make(w: CatalogWindow) -> void:
 						if not got.is_empty():
 							_reward_card(got, "" if bool(r.data.get("instant", false))
 								else tr("Priority order placed: ready in %s") % MakePicker._time(int(r.data.seconds)))
-					_refresh_window()))
+					_refresh_window(), String(nm)))
 			var both2 := HBoxContainer.new()
 			both2.add_theme_constant_override(&"separation", 8)
 			_add_first(both2, String(item.id))  # (D817; D1003: its Until box when marked)
@@ -15281,7 +15291,7 @@ func _task_go_list(t: Dictionary) -> Array:
 		"orders", "export", "import":
 			goes.append([tr("Orders"), "orders", func() -> void:
 				close_window()
-				open_orders(2 if String(t.kind) != "orders" else 0)])
+				open_orders(ORDERS_BOARD if String(t.kind) != "orders" else ORDERS_TAKEN)])
 			if String(t.kind) == "orders":  # (D986: an order keeper fills them for you: Staff, Farm helpers)
 				goes.append([tr("Hire an order keeper"), "person", func() -> void:
 					close_window()
@@ -15289,7 +15299,7 @@ func _task_go_list(t: Dictionary) -> Array:
 		"requests":
 			goes.append([tr("Neighbours' wishes"), "heart", func() -> void:
 				close_window()
-				open_orders(1)])
+				open_orders(ORDERS_NEIGHBOURS)])
 		"feed", "care", "plots":
 			goes.append([tr("Go to the farm"), "farm", func() -> void:
 				close_window()
@@ -17834,7 +17844,7 @@ func overnight_shot(name: String) -> void:
 					var o: Dictionary = OrderRules.make_board_order(game, rng)
 					if not o.is_empty():
 						game.orders.append(o)
-				open_orders(2))
+				open_orders(ORDERS_BOARD))
 		"hud_menus":  # (polish-02 #17, #18: the burger's menu and the dock unfolded)
 			places.switch_to(&"market")
 			Later.after(self, 1.5).connect(func() -> void:

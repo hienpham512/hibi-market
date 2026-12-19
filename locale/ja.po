@@ -4650,9 +4650,6 @@ msgstr "ひとつの部屋の中、壁から離して"
 msgid "Instant"
 msgstr "即時"
 
-msgid "Instant rushes what's missing too"
-msgstr "即時なら足りない材料も急いで用意します"
-
 msgid "Instant: any good now, growing or not: the time it takes and the seeds to buy, in coins (×1.25) and kokorozuke."
 msgstr "即時：育っていてもいなくても今すぐ：かかる時間と買う種の分を、お金（×1.25）と心付けで。"
 
@@ -4707,9 +4704,6 @@ msgstr "別の木に飛び移った！追いかけよう。"
 msgid "It flew to another tree: click that tree to catch it."
 msgstr "別の木へ飛んでいきました。その木をクリックして捕まえましょう。"
 
-msgid "It gets a place of its own in the workshop, beside what is making there."
-msgstr "工房で作っているものとは別に、専用の場所で作ります。"
-
 msgid "It glows, and lights the room round it."
 msgstr "光って、まわりの部屋を照らします。"
 
@@ -4758,14 +4752,14 @@ msgstr "逃げて隠れた！追いかけよう。"
 msgid "It ran off into the undergrowth."
 msgstr "茂みの中へ逃げていった。"
 
-msgid "It takes"
-msgstr "必要なもの"
-
 msgid "It takes a Mountain permit: request one below."
 msgstr "山の許可証が必要です：下で申請しよう。"
 
 msgid "It takes:"
 msgstr "必要なもの："
+
+msgid "It uses"
+msgstr "使う材料"
 
 msgid "It would block a path"
 msgstr "道をふさいでしまいます"
@@ -5367,6 +5361,9 @@ msgstr "Lv%d・%d%%速い"
 msgid "Mackerel"
 msgstr "サバ"
 
+msgid "Made at %s"
+msgstr "%sで作る"
+
 msgid "Made at the %s"
 msgstr "%sで作る"
 
@@ -5391,6 +5388,9 @@ msgstr "作る"
 msgid "Make %d %s"
 msgstr "%d個の%sを作る"
 
+msgid "Make %d now"
+msgstr "今すぐ%d個作る"
+
 msgid "Make at %s"
 msgstr "%sで作る"
 
@@ -5408,6 +5408,12 @@ msgstr "家を広げる"
 
 msgid "Make mochi at the sweets kitchen"
 msgstr "菓子工房で餅を作る"
+
+msgid "Make now"
+msgstr "今すぐ作る"
+
+msgid "Make now…"
+msgstr "今すぐ作る…"
 
 msgid "Make the town as beautiful as it ever was, and we will light the Great Lantern again."
 msgstr "町を昔のように美しくしよう。そうすれば大提灯にまた火を灯せる。"
@@ -6144,6 +6150,9 @@ msgstr "まだ捕まえていません。町レベル%dから現れます。"
 msgid "Not enough coins for what is in the cart."
 msgstr "カートの品を買うお金が足りません。"
 
+msgid "Not enough coins or kokorozuke"
+msgstr "銭か心付けが足りません"
+
 msgid "Not enough in the storehouse to make it"
 msgstr "蔵の材料が足りません"
 
@@ -6612,9 +6621,6 @@ msgstr "果樹園の目"
 msgid "Orchard keeper"
 msgstr "果樹園の世話係"
 
-msgid "Order"
-msgstr "注文する"
-
 msgid "Order board"
 msgstr "注文板"
 
@@ -7077,6 +7083,9 @@ msgstr "キーを押す…"
 msgid "Presses honeycomb into honey and beeswax."
 msgstr "ハチの巣を絞って蜜と蜜ろうにします。"
 
+msgid "Price"
+msgstr "お代"
+
 msgid "Priorities"
 msgstr "優先一覧"
 
@@ -7091,12 +7100,6 @@ msgstr "優先注文しました：あと%sでできあがり"
 
 msgid "Priority order: %d %s, ready in %s."
 msgstr "優先注文：%d個の%s、%s後にできあがります。"
-
-msgid "Priority order: %s"
-msgstr "優先注文：%s"
-
-msgid "Priority order…"
-msgstr "優先注文…"
 
 msgid "Priority: %s"
 msgstr "優先：%s"
@@ -10062,6 +10065,9 @@ msgstr "買った物はその場で支払われ、「持ち物」に入ります
 msgid "What you buy waits in your storehouse: place it with Build (Place…)."
 msgstr "買ったものは倉庫に入ります：建築（置く…）で置きましょう。"
 
+msgid "What you don't have is made too, in the price."
+msgstr "足りない材料も作ります（お代に含みます）。"
+
 msgid "What's in it"
 msgstr "中身を見る"
 
@@ -10836,6 +10842,9 @@ msgstr "完成"
 msgid "ready at the %s: collect it"
 msgstr "%sでできています：受け取って"
 
+msgid "ready in your storehouse at once"
+msgstr "すぐに蔵へ"
+
 msgid "requests"
 msgstr "requests"
 
@@ -10934,9 +10943,6 @@ msgstr "給料 1日%d銭"
 
 msgid "wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each"
 msgstr "必要 %d ・ 売った %d ・ 蔵に %d ・ 1つ %d銭"
-
-msgid "with what's missing"
-msgstr "足りない分も"
 
 msgid "you asked"
 msgstr "頼んだ品"
