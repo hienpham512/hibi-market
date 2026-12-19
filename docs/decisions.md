@@ -12189,3 +12189,7 @@ again". The rules had marked it claimed at once (chapter_pack: "claimed"); the s
 and a game stopped from the editor gets no close request (the save on NOTIFICATION_WM_CLOSE_REQUEST never ran): the
 claim was lost, the pack waiting again. GameState.save_soon: a save within SAVE_SOON (1 s); GamePlay.ask calls it on
 every accepted request (many actions: still one save a second).
+
+## D1217 — The level-up card no longer comes back (19 Dec 2026)
+The owner: "remove the reopening of the level-up modal". D1021 undone: the card's Skill tree and Hire now open their
+window and the card is gone; closing that window leaves the player in the game (GamePlay._until_closed removed).

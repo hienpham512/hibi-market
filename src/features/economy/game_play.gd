@@ -179,9 +179,7 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 	card.skill_point = lv >= 2 and lv <= 3
 	card.skills_pressed.connect(func() -> void:
 		await get_tree().create_timer(0.2).timeout
-		open_skill_tree()
-		await _until_closed(func() -> bool: return _skill_screen != null and is_instance_valid(_skill_screen))
-		_show_level_card(lv, unlocked))
+		open_skill_tree())  # (D1217, the owner: "remove the reopening of the level-up card": D1021 undone)
 	card.staff = staff_unlocked_at(lv)
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
@@ -203,17 +201,8 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 				break
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
 		await get_tree().create_timer(0.2).timeout
-		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night)
-		await _until_closed(func() -> bool: return _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion())
-		_show_level_card(lv, unlocked))
+		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night))  # (D1217)
 	_show_overlay(card, card.closed)
-
-
-## D1021: waits while `open` says the window is still there (checked a few times a second).
-func _until_closed(open: Callable) -> void:
-	await get_tree().process_frame
-	while open.call():
-		await get_tree().create_timer(0.3).timeout
 
 
 ## Polish-04 #36 (the owner: "when a level unlocks hiring staff, the level-up card explains what that staff does"):
