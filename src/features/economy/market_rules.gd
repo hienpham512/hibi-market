@@ -1455,6 +1455,7 @@ func _close_market(_r: BackendRequest) -> BackendResult:
 	var waiting: Array = []
 	for o: Variant in game.taken:
 		waiting.append(String((o as Dictionary).who))
+		OrderRules.give_back(game, o)  # (D1223: what was filled goes back to the storehouse)
 	game.taken.clear()
 	game.offers.clear()
 	game.market_open_at = 0
@@ -1589,18 +1590,12 @@ func _fit_shelves(r: BackendRequest) -> BackendResult:
 
 ## D436: what the taken orders and the neighbours' requests still need of a good: a seller leaves that much in the
 ## storehouse for the order keeper (the order board's offers aren't held: they come and go).
-static func held_for_orders(state: GameState, item: String) -> int:
-	var n: int = 0
-	for o: Variant in state.taken:
-		n += int(((o as Dictionary).get("items", {}) as Dictionary).get(item, 0))
-	for who: Variant in state.requests:
-		var ask: Dictionary = state.requests[who]
-		if String(ask.item) == item:
-			n += int(ask.count)
-	if role_count(state, "orders") + role_count(state, "errands") > 0:  # (D440: with an order keeper, the board's too:
-		for o: Variant in state.orders:  # what he makes for them never goes onto a stall)
-			n += int(((o as Dictionary).get("items", {}) as Dictionary).get(item, 0))
-	return n
+static func held_for_orders(_state: GameState, _item: String) -> int:
+	# D1223 (the owner: "a Fill on every good of every kind of order: the player or the order keeper fills each good
+	# when it is there; filled, it leaves the storehouse, so it is in no shop nor anywhere; a good not filled is free for
+	# the staff to put in a shop"): nothing is kept back for an order any more; what an order needs is set aside by
+	# filling it (fill_order_item), out of the storehouse
+	return 0
 
 
 ## A place's setup for the market (game-flow 3.1, D111): which goods, in what order (the first sells first), how many
@@ -2336,9 +2331,9 @@ func _give_request(r: BackendRequest) -> BackendResult:
 	if not game.requests.has(who):
 		return _no(&"bad_request")
 	var ask: Dictionary = game.requests[who]
-	if game.count(StringName(ask.item)) < int(ask.count):
+	if game.count(StringName(ask.item)) < request_still(ask):  # (D1223: what is filled is in it already)
 		return _no(&"missing_ingredients")
-	game.add_item(StringName(ask.item), -int(ask.count))
+	game.add_item(StringName(ask.item), -request_still(ask))
 	game.requests.erase(who)
 	game.coins += int(ask.coins)
 	game.earn("requests", int(ask.coins))
@@ -2450,6 +2445,8 @@ func _sync_lots() -> void:
 	while game.residents.size() > game.housing():
 		var gone: String = String(game.residents.pop_back())
 		game.moved_out.append(gone)
+		if game.requests.has(gone):
+			OrderRules.give_back(game, game.requests[gone])  # (D1223: what was filled comes back)
 		game.requests.erase(gone)
 
 
@@ -3161,7 +3158,8 @@ static func keeper_queue(state: GameState) -> Array:
 	for who: Variant in who_list:
 		var ask: Dictionary = state.requests[who]
 		if bool(ask.get("told", true)):  # (D1194: a wish not told yet is not known)
-			r_list.append({"kind": "request", "id": String(who), "items": {String(ask.item): int(ask.count)}})
+			var left: int = request_still(ask)  # (D1223: what is still to fill)
+			r_list.append({"kind": "request", "id": String(who), "items": {String(ask.item): left} if left > 0 else {}})
 	var b_list: Array = []
 	for o: Variant in state.orders:
 		b_list.append({"kind": "board", "id": String(o.id), "items": _still(o)})
@@ -3634,6 +3632,8 @@ static func cancel_price(order: Dictionary) -> Dictionary:
 ## D816: fill_order_item {list: "orders" (the board) or "taken", id, item}: as many of it as the storehouse has and the
 ## order still needs go into the order (out of the storehouse: nobody else takes them now); refused when none.
 func _fill_order_item(r: BackendRequest) -> BackendResult:
+	if String(r.payload.get("list", "")) == "requests":
+		return _fill_request(String(r.payload.get("id", "")))
 	var list: Array = game.orders if String(r.payload.get("list", "orders")) == "orders" else game.taken
 	var id := String(r.payload.get("id", ""))
 	var item := String(r.payload.get("item", ""))
@@ -3653,6 +3653,30 @@ func _fill_order_item(r: BackendRequest) -> BackendResult:
 	game.notify()
 	var out := _ok()
 	out.data = {"item": item, "count": n, "left": OrderRules.still_needed(order, item)}
+	return out
+
+
+## D1223: fill_order_item {list: "requests", id: the resident}: a neighbour's wish filled as an order is: as many of
+## its good as the storehouse has and the wish still needs go into it (out of the storehouse).
+static func request_still(ask: Dictionary) -> int:
+	return maxi(0, int(ask.get("count", 0)) - int((ask.get("filled", {}) as Dictionary).get(String(ask.get("item", "")), 0)))
+
+
+func _fill_request(who: String) -> BackendResult:
+	if not game.requests.has(who):
+		return _no(&"bad_request")
+	var ask: Dictionary = game.requests[who]
+	var item := String(ask.item)
+	var n: int = mini(game.count(StringName(item)), request_still(ask))
+	if n <= 0:
+		return _no(&"missing_ingredients")
+	game.add_item(StringName(item), -n)
+	var f: Dictionary = ask.get("filled", {})
+	f[item] = int(f.get(item, 0)) + n
+	ask["filled"] = f
+	game.notify()
+	var out := _ok()
+	out.data = {"item": item, "count": n, "left": request_still(ask)}
 	return out
 
 

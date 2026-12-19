@@ -69,9 +69,6 @@ msgstr "%d只饿了"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "镇上有%d人。和他们聊聊：有订单或愿望的人会在聊天时告诉你。"
 
-msgid "%d kept for orders"
-msgstr "为订单保留%d个"
-
 msgid "%d left"
 msgstr "%d人离开"
 
@@ -3036,6 +3033,9 @@ msgstr "所有工坊"
 msgid "Every fish"
 msgstr "所有鱼"
 
+msgid "Every good of this order you have goes in now: they leave the storehouse, so no shop uses them"
+msgstr "把仓库里这个订单的货物现在都放进去：它们离开仓库，商店就不会用到"
+
 msgid "Every good sold counts, by day and by night."
 msgstr "日夜卖出的每件都算。"
 
@@ -3335,6 +3335,9 @@ msgstr "“补满货架”会把能卖的全摆上，每样尽量多，特价品
 
 msgid "Fill their hearts to put them in your collection: %d/10"
 msgstr "填满爱心即可加入收藏：%d/10"
+
+msgid "Fill what you have"
+msgstr "放入现有的"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "补满蔬菜摊的货架"
@@ -7847,9 +7850,6 @@ msgstr "在岗的店员和帮手"
 
 msgid "Sellers in stalls"
 msgstr "摊位店员"
-
-msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
-msgstr "店员会把它留在仓库，用于已接订单和邻居的心愿；你仍可以自己摆出来。"
 
 msgid "Selling"
 msgstr "销售中"

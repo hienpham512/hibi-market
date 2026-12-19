@@ -69,9 +69,6 @@ msgstr "голодных: %d"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "В городе %d. Поговорите с ними: у кого есть заказ или просьба, расскажут при разговоре."
 
-msgid "%d kept for orders"
-msgstr "%d отложено для заказов"
-
 msgid "%d left"
 msgstr "ушли: %d"
 
@@ -3036,6 +3033,9 @@ msgstr "Все мастерские"
 msgid "Every fish"
 msgstr "Все рыбы"
 
+msgid "Every good of this order you have goes in now: they leave the storehouse, so no shop uses them"
+msgstr "Все товары этого заказа, что есть, кладутся сейчас: они уходят со склада, и магазины их не возьмут"
+
 msgid "Every good sold counts, by day and by night."
 msgstr "Считается каждый проданный товар, днём и ночью."
 
@@ -3335,6 +3335,9 @@ msgstr "«Заполнить полку» выкладывает всё, что 
 
 msgid "Fill their hearts to put them in your collection: %d/10"
 msgstr "Заполните сердца для коллекции: %d/10"
+
+msgid "Fill what you have"
+msgstr "Положить что есть"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Заполните полку овощной лавки"
@@ -7847,9 +7850,6 @@ msgstr "Продавцы и помощники за работой"
 
 msgid "Sellers in stalls"
 msgstr "Продавцы в лавках"
-
-msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
-msgstr "Продавцы оставляют это на складе для принятых заказов и желаний соседей; выставить можно и самому."
 
 msgid "Selling"
 msgstr "Торгует"

@@ -23,12 +23,14 @@ func test_limits_and_held_goods() -> void:
 	game.stock[lot] = {}
 	game.add_item(&"daikon", 100)
 	game.taken = [{"id": "o1", "who": "c01_hana", "items": {"daikon": 95}, "ends": game.now() + 600}]
+	# (D1223: what an order needs is set aside by filling it; a good not filled is free for the shops)
+	assert_true(backend.submit(BackendRequest.new(&"fill_order_item", {"list": "taken", "id": "o1", "item": "daikon"})).accepted, "filled")
+	assert_eq(game.count(&"daikon"), 5, "the filled daikon left the storehouse")
 	var r: BackendResult = backend.submit(BackendRequest.new(&"stock", {"store": lot, "item": "daikon", "count": 100, "level": 1, "by": "s01_okane"}))
 	assert_true(r.accepted, "some stocked")
-	assert_eq(int(game.stock[lot].daikon), 5, "only what the order doesn't need")
-	assert_eq(game.count(&"daikon"), 95, "the order's daikon stays")
-	assert_eq(backend.submit(BackendRequest.new(&"stock", {"store": lot, "item": "daikon", "count": 5, "level": 1, "by": "s01_okane"})).error,
-		&"held_for_orders", "nothing more for the seller")
+	assert_eq(int(game.stock[lot].daikon), 5, "only what the order doesn't hold")
+	assert_eq(game.count(&"daikon"), 0, "the order's daikon is in the order")
+	assert_eq(int(game.taken[0].filled.daikon), 95, "still in it")
 	game.free()
 
 

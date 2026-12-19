@@ -1,21 +1,21 @@
 extends "res://tests/test_case.gd"
-## D816: an order's items filled one by one (out of the storehouse, so nobody else takes them), the rest with Fill all;
-## what is in an order comes back when it is changed.
+## D1223 (the owner 19 Dec: "a Fill on every good of every kind of order; filled, it leaves the storehouse and is in no
+## shop; a taken order that runs out undelivered: its filled goods go back to the storehouse, for the staff to put in
+## a shop if the order keeper doesn't fill another order with them").
 
-var clock: FixedUtcClock
 var game: GameState
 var backend: LocalBackend
 
 
 func _setup() -> void:
-	clock = FixedUtcClock.new()
+	var clock := FixedUtcClock.new()
 	clock.time = 1_800_000_000
 	UtcClock.set_shared(clock)
 	game = GameState.new()
 	game.saving = false
 	game.load_data()
-	game.level = 10
-	game.coins = 10000
+	game.today = DayRecord.fresh(0)
+	game.level = 20
 	backend = LocalBackend.new()
 	MarketRules.new(game).register(backend)
 
@@ -24,26 +24,38 @@ func _ask(action: StringName, payload: Dictionary) -> BackendResult:
 	return backend.submit(BackendRequest.new(action, payload))
 
 
-func test_fill_items_then_all() -> void:
+func test_a_wish_fills_and_gives() -> void:
 	_setup()
-	game.orders = [{"id": "o1", "items": {"daikon": 4, "cabbage": 2}, "coins": 100, "fox": 0, "xp": 5}]
-	game.storehouse = {"daikon": 3}
-	var r: BackendResult = _ask(&"fill_order_item", {"list": "orders", "id": "o1", "item": "daikon"})
-	assert_true(r.accepted and int(r.data.count) == 3, "the 3 in the storehouse go in")
-	assert_eq(game.count(&"daikon"), 0, "out of the storehouse: nobody else takes them")
-	assert_eq(OrderRules.still_needed(game.orders[0], "daikon"), 1, "one more needed")
-	assert_eq(_ask(&"fill_order_item", {"list": "orders", "id": "o1", "item": "cabbage"}).error, &"missing_ingredients", "none to put in")
-	assert_false(_ask(&"fill_order", {"order": "o1"}).accepted, "Fill all waits for the rest")
+	game.requests["c05_genzo"] = {"item": "daikon", "count": 3, "coins": 40}
+	game.add_item(&"daikon", 2 - game.count(&"daikon"))
+	var r: BackendResult = _ask(&"fill_order_item", {"list": "requests", "id": "c05_genzo", "item": "daikon"})
+	assert_true(r.accepted and int(r.data.count) == 2 and int(r.data.left) == 1, "two in, one to go")
+	assert_eq(game.count(&"daikon"), 0, "out of the storehouse")
+	assert_eq(_ask(&"give_request", {"resident": "c05_genzo"}).error, &"missing_ingredients", "one still missing")
 	game.add_item(&"daikon", 1)
-	game.add_item(&"cabbage", 2)
-	var coins: int = game.coins
-	assert_true(_ask(&"fill_order", {"order": "o1"}).accepted, "Fill all takes only what is still needed")
-	assert_eq(game.count(&"daikon"), 0, "the last daikon used")
-	assert_true(game.coins > coins, "paid")
-	game.orders = [{"id": "o2", "items": {"daikon": 2}, "coins": 50, "fox": 0, "xp": 5}]
-	game.add_item(&"daikon", 2)
-	_ask(&"fill_order_item", {"list": "orders", "id": "o2", "item": "daikon"})
-	assert_true(_ask(&"change_order", {"list": "orders", "id": "o2", "pay": "coins"}).accepted, "changed")
-	assert_eq(game.count(&"daikon"), 2, "what was put in comes back")
+	assert_true(_ask(&"give_request", {"resident": "c05_genzo"}).accepted, "given: the filled two and one more")
+	assert_eq(game.count(&"daikon"), 0, "only the one more taken")
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func test_ran_out_gives_back() -> void:
+	_setup()
+	game.add_item(&"daikon", 4 - game.count(&"daikon"))
+	game.taken = [{"id": "o1", "who": "c01_hana", "items": {"daikon": 6}, "coins": 10, "fox": 0, "xp": 1, "ends": game.now() + 600}]
+	assert_true(_ask(&"fill_order_item", {"list": "taken", "id": "o1", "item": "daikon"}).accepted, "filled 4")
+	assert_eq(game.count(&"daikon"), 0, "none left for a shop")
+	game.taken[0]["ends"] = game.now() - 1
+	_ask(&"expire_orders", {})
+	assert_eq(game.count(&"daikon"), 4, "ran out: the four back in the storehouse")
+	assert_true(game.taken.is_empty(), "gone")
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func test_nothing_kept_back_unfilled() -> void:
+	_setup()
+	game.requests["c05_genzo"] = {"item": "daikon", "count": 3, "coins": 40}
+	assert_eq(MarketRules.held_for_orders(game, "daikon"), 0, "a good not filled is free for the shops")
 	game.free()
 	UtcClock.set_shared(null)

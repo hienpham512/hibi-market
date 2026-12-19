@@ -1051,6 +1051,7 @@ func _drop_undoable() -> int:
 	for list: Array in [game.orders, game.taken]:
 		for i: int in range(list.size() - 1, -1, -1):
 			if not OrderRules.still_doable(game, (list[i] as Dictionary).items):
+				OrderRules.give_back(game, list[i])  # (D1223: what was filled comes back)
 				list.remove_at(i)
 				swapped += 1
 	for who: Variant in game.offers.keys():
@@ -1060,6 +1061,7 @@ func _drop_undoable() -> int:
 	for who: Variant in game.requests.keys():
 		var rq: Dictionary = game.requests[who]
 		if not OrderRules.still_doable(game, {String(rq.item): int(rq.count)}):
+			OrderRules.give_back(game, rq)  # (D1223)
 			game.requests.erase(who)
 			swapped += 1
 	return swapped
@@ -1264,8 +1266,9 @@ func open_request(p: PlaceBase, who: String) -> void:
 		if ask.is_empty():
 			return
 		var have: int = game.count(StringName(ask.item))
-		b.wish(String(ask.item), have, int(ask.count), [["coin", "+%d" % int(ask.coins)], ["heart", "+1"]])  # (D492: large)
-		b.action("heart", tr("Give"), func() -> void: _give(who), have >= int(ask.count), "", &"primary"))
+		var still: int = MarketRules.request_still(ask)  # (D1223: what is filled is in it already)
+		b.wish(String(ask.item), have + int(ask.count) - still, int(ask.count), [["coin", "+%d" % int(ask.coins)], ["heart", "+1"]])  # (D492: large)
+		b.action("heart", tr("Give"), func() -> void: _give(who), have >= still, "", &"primary"))
 
 
 ## D559: the jobs as the picker's cards: [name, picture] (a shop's own picture; a farm job's tool or good).
@@ -1391,7 +1394,7 @@ func open_orders(tab: int = -1) -> void:
 			return game.offers.keys().any(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))],
 		["heart", tr("Neighbours"), _orders_neighbours, func() -> bool:
 			return game.requests.values().any(func(ask: Variant) -> bool:
-				return game.count(StringName(String((ask as Dictionary).get("item", "")))) >= int((ask as Dictionary).get("count", 1)))],
+				return game.count(StringName(String((ask as Dictionary).get("item", "")))) >= MarketRules.request_still(ask))],
 		["orders", tr("Order board"), _orders_board, func() -> bool: return board_ready(game) > 0],
 		["goals", tr("Today's tasks"), _fill_today, func() -> bool: return DailyQuests.claimable(game) > 0]]  # (D493)
 	var told: bool = game.offers.keys().any(func(k: Variant) -> bool: return MarketRules.talked(game, String(k)))
@@ -1520,13 +1523,15 @@ func _orders_neighbours(w: CatalogWindow) -> void:
 		name_col.custom_minimum_size = Vector2(120, 0)
 		row.add_child(name_col)
 		var have: int = game.count(StringName(ask.item))
-		row.add_child(_good_link(Icons.amount(String(ask.item), "%d/%d" % [have, int(ask.count)], 40.0, UiStyle.GOOD if have >= int(ask.count) else UiStyle.ERROR, true), String(ask.item)))
+		# (D1223: a wish fills as an order does: its good with a Fill, and Fill what you have)
+		var as_order: Dictionary = {"id": String(who), "items": {String(ask.item): int(ask.count)}, "filled": ask.get("filled", {})}
+		row.add_child(_order_good("requests", as_order, String(ask.item)))
 		var spacer := Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
 		row.add_child(Icons.amount("coin", str(int(ask.coins)), 26.0))
 		var give: Button = Icons.round_button("heart", tr("Give"), 46.0, &"primary")
-		give.disabled = have < int(ask.count)
+		give.disabled = have < MarketRules.request_still(ask)
 		var resident := String(who)
 		give.pressed.connect(func() -> void: _give(resident))
 		row.add_child(give)
@@ -1554,6 +1559,7 @@ func _orders_board(w: CatalogWindow) -> void:
 		row.add_child(Icons.amount("coin", str(int(order.coins)), 26.0))
 		if int(order.fox) > 0:
 			row.add_child(Icons.amount("kokorozuke", str(int(order.fox)), 26.0))
+		row.add_child(_fill_have_button("orders", order))  # (D1223)
 		row.add_child(_change_buttons("orders", String(order.get("id", ""))))  # (polish-02 #46)
 		var b: Button = Icons.round_button("orders", tr("Fill all"), 46.0, &"primary")
 		b.disabled = not have
@@ -5078,17 +5084,10 @@ func _fill_stall_stock(w: CatalogWindow, _p: PlaceBase, slot: BuildingSlot) -> v
 		if String(item.store) != game.family_of(store) or _plan_index(plan, String(item.id)) >= 0 or game.count(item.id) <= 0:
 			continue
 		var have_text: String = "%s  ×%d" % [tr(item.display_name), game.count(item.id)]  # (D754, the owner: "this should have a name")
-		# (D1222, the owner: "staff, an empty place, the good in the storehouse: why don't they put it on the list?": it
-		# was kept for a neighbour's wish; said here, so the seller's choice is plain)
-		var held: int = MarketRules.held_for_orders(game, String(item.id))
-		if held > 0:
-			have_text += "  ·  " + tr("%d kept for orders") % held
 		var b: Button = UiStyle.button(have_text, 11)
 		b.icon = Icons.best(String(item.id))
 		b.add_theme_constant_override(&"icon_max_width", 30)
 		b.tooltip_text = tr("Put out %s") % tr(item.display_name) + "\n" + tr("Right-click: its details")
-		if held > 0:
-			b.tooltip_text += "\n" + tr("Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out.")
 		var info_id := String(item.id)
 		b.gui_input.connect(func(e: InputEvent) -> void:  # (D454: a right-click opens its details)
 			var mb := e as InputEventMouseButton
@@ -7740,6 +7739,7 @@ func _taken_row(o: Dictionary) -> Control:
 	var tools := VBoxContainer.new()
 	tools.add_theme_constant_override(&"separation", 4)
 	tools.alignment = BoxContainer.ALIGNMENT_CENTER
+	tools.add_child(_fill_have_button("taken", o))  # (D1223)
 	tools.add_child(_cancel_button(o))  # (D420; D437, the owner 13 Dec: "a taken order has no Change": only Cancel)
 	row.add_child(tools)
 	var b: Button = Icons.round_button("check", tr("Fill all and deliver"), 46.0, &"primary")
@@ -7753,6 +7753,29 @@ func _taken_row(o: Dictionary) -> Control:
 ## D816 (the owner: "orders need Fill all and a Fill on each item; once filled it leaves the storehouse, so the staff
 ## can't take it any more"): a good of an order: its picture with what is in the order / what it needs (✓ when it is
 ## all in), and under it Fill (as many as the storehouse has, up to what is still needed).
+## D1223 (the owner: "a fill button for every kind of order"): every good of this order the storehouse has goes in
+## now (not delivered: the order keeps them till it is done; out of the storehouse, so no shop takes them).
+func _fill_have_button(list: String, o: Dictionary) -> Button:
+	var b: Button = UiStyle.button(tr("Fill what you have"), 9)
+	b.tooltip_text = tr("Every good of this order you have goes in now: they leave the storehouse, so no shop uses them")
+	var can: bool = false
+	for item: Variant in (o.get("items", {}) as Dictionary):
+		can = can or (OrderRules.still_needed(o, String(item)) > 0 and game.count(StringName(String(item))) > 0)
+	b.disabled = not can
+	var id := String(o.get("id", ""))
+	var goods: Array = (o.get("items", {}) as Dictionary).keys()
+	b.pressed.connect(func() -> void:
+		var any: bool = false
+		for item: Variant in goods:
+			if game.count(StringName(String(item))) > 0:
+				var r: BackendResult = await ask(&"fill_order_item", {"list": list, "id": id, "item": String(item)})
+				any = any or r.accepted
+		if any:
+			_sound(&"pop")
+			_refresh_window())
+	return b
+
+
 func _order_good(list: String, o: Dictionary, item: String) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 2)
@@ -11989,19 +12012,22 @@ func _order_work(who: String, farm: FarmBase) -> void:
 	# D818 (the owner: "with Fill in the orders, the order keeper fills a good as soon as it is in stock, goes to
 	# prepare the others, fills again until it is done, then delivers it"): a good an order still needs that the
 	# storehouse has goes in first (then nobody else uses it), one a turn
+	# D1223 (the owner: "the order keeper fills every good of every order when it is there"): every good of every
+	# order and wish in the queue the storehouse has goes in, this turn (before the sellers take it to a shop)
+	var filled_any: bool = false
 	for e: Variant in MarketRules.keeper_queue(game):
 		var entry: Dictionary = e
-		if String(entry.kind) == "request":
-			continue
+		var list_name: String = {"taken": "taken", "request": "requests"}.get(String(entry.kind), "orders")
 		for id: Variant in (entry.items as Dictionary):
 			if game.count(StringName(String(id))) > 0:
-				var rf: BackendResult = await _staff_ask(&"fill_order_item", {"list": "taken" if String(entry.kind) == "taken" else "orders",
-					"id": String(entry.id), "item": String(id)}, who)
+				var rf: BackendResult = await _staff_ask(&"fill_order_item", {"list": list_name, "id": String(entry.id), "item": String(id)}, who)
 				if rf.accepted:
+					filled_any = true
 					var farm_n: Node3D = farm.building_nodes.get(&"farm_store") as Node3D if farm != null else null
 					if farm_n != null and places.current == &"farm":
 						_staff_float(farm, farm_n.position + Vector3(0, 2.0, 0), "%s ×%d" % [Icons.name_of(String(id)), int(rf.data.count)])
-					return
+	if filled_any:
+		return
 	var ready: Dictionary = MarketRules.keeper_ready(game)
 	if not ready.is_empty():
 		await _keeper_hand_over(who, ready)

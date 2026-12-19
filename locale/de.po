@@ -69,9 +69,6 @@ msgstr "%d hungrig"
 msgid "%d in town. Talk to them: those with an order or a wish tell it when you talk."
 msgstr "%d in der Stadt. Sprich mit ihnen: wer eine Bestellung oder einen Wunsch hat, sagt es im Gespräch."
 
-msgid "%d kept for orders"
-msgstr "%d für Aufträge reserviert"
-
 msgid "%d left"
 msgstr "%d gegangen"
 
@@ -3036,6 +3033,9 @@ msgstr "Alle Werkstätten"
 msgid "Every fish"
 msgstr "Alle Fische"
 
+msgid "Every good of this order you have goes in now: they leave the storehouse, so no shop uses them"
+msgstr "Jede Ware dieses Auftrags, die du hast, kommt jetzt hinein: Sie verlässt das Lager, kein Laden nutzt sie"
+
 msgid "Every good sold counts, by day and by night."
 msgstr "Jede verkaufte Ware zählt, tags und nachts."
 
@@ -3335,6 +3335,9 @@ msgstr "Regal füllen stellt alles aus, was der Ort verkauft, so viel wie geht, 
 
 msgid "Fill their hearts to put them in your collection: %d/10"
 msgstr "Fülle die Herzen für deine Sammlung: %d/10"
+
+msgid "Fill what you have"
+msgstr "Vorhandenes einfüllen"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Das Regal deines Gemüsestands füllen"
@@ -7847,9 +7850,6 @@ msgstr "Verkäufer und Helfer bei der Arbeit"
 
 msgid "Sellers in stalls"
 msgstr "Verkäufer an den Ständen"
-
-msgid "Sellers leave it in the storehouse for your taken orders and neighbours' wishes; you can still put it out."
-msgstr "Verkäufer lassen es für angenommene Aufträge und Nachbarwünsche im Lager; du kannst es trotzdem auslegen."
 
 msgid "Selling"
 msgstr "Verkauft"

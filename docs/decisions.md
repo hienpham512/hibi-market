@@ -12248,3 +12248,22 @@ sellers never take what taken orders and neighbours' wishes need); the list did 
 sweets (purin, senbei, castella). Setup's "Add from the storehouse" now says "N kept for orders" on such a good, and
 its tooltip why (the player can still put it out). The owner: "the talk icon is too big": the speech bubble at 55 %
 (TALK_MARKER). Probe tools/smoke/d1222_seller_fill.gd.
+
+## D1223 — Orders are filled, not held: a Fill on every kind; filled goods leave the storehouse (19 Dec 2026)
+The owner: "add a fill button to every kind of order's goods: the player or the order keeper fills each good when it
+is there; filled, it leaves the inventory and shows in no shop stock nor anywhere; a taken order that runs out
+undelivered gives its filled goods back to the stock, for the staff to put in a shop if the order keeper doesn't use
+them for the other orders".
+- Nothing is kept back for orders any more (MarketRules.held_for_orders is 0; D436/D440/D722's holding gone, and
+  D1222's "kept for orders" label with it): what an order needs is set aside by filling it, out of the storehouse; a
+  good not filled is free for the sellers and the helpers.
+- Neighbours' wishes fill too (fill_order_item {list: "requests", id: resident}; request.filled; give_request takes
+  only what is still missing; MarketRules.request_still). The Neighbours tab and the wish's bubble count what is in it.
+- "Fill what you have" on every taken order, board order (beside its Fill all, which delivers) and the per-good Fill
+  on a wish.
+- The order keeper fills every good of every order and wish in its queue that the storehouse has, in one turn
+  (before the sellers' restock in the same tick), then works on as before.
+- Filled goods come back whenever an order or wish goes without being delivered: a taken order running out (as D816),
+  cancelled or changed, the market closing (taken orders let go: they were lost before), a season's swap of undoable
+  orders and wishes, a resident moving out.
+Tests test_order_fill (new), test_stall_limits rewritten; probe tools/smoke/d1223_fill.gd.
