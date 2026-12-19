@@ -8022,8 +8022,8 @@ msgstr "技能点"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "有可用的技能点：你的城镇 → 技能"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "技能点：%d ・ 每级城镇等级2点"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "技能点：%d  ·  小镇每级%d点"
 
 msgid "Skill tree"
 msgstr "技能树"

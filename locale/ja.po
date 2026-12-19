@@ -8022,8 +8022,8 @@ msgstr "スキルポイント"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "使えるスキルポイントがあります：あなたの町 → スキル"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "スキルポイント：%d ・ 町レベルごとに2つ"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "スキルポイント：%d  ·  町のレベルごとに%d"
 
 msgid "Skill tree"
 msgstr "スキルの木"

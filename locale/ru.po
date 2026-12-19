@@ -8022,8 +8022,8 @@ msgstr "Очки навыков"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Есть очки навыков: Ваш город → Навыки"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "Очки навыков: %d  ·  два за уровень города"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "Очки навыков: %d  ·  %d за уровень города"
 
 msgid "Skill tree"
 msgstr "Древо навыков"

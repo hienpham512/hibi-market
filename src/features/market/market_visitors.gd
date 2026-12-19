@@ -709,15 +709,45 @@ func _open_umbrella(c: MarketCharacter, v: Dictionary, slot: BuildingSlot, item:
 
 
 ## D591: the wagasa in the hand: its grip in the fist, the forearm up, the canopy over the head.
-const UMBRELLA_LIFT: float = 0.32
+## D1201 (the owner: "after the umbrella went over the head its stick is no longer in the hand: keep it in the hand of
+## each character, their hands and heights differ"): the grip stays in the hand (D1198's lift up the shaft is gone);
+## once the arm is up, the umbrella is sized to that character: its canopy's lower edge HEAD_CLEAR over the top of
+## their head (never smaller than it was, at most UMBRELLA_GROW_MOST times).
+const HEAD_CLEAR: float = 0.06
+const UMBRELLA_GROW_MOST: float = 2.0
 
 
 func _umbrella_in_hand(c: MarketCharacter, umbrella: Node3D, tall: float) -> void:
 	var k: float = maxf(0.9, tall * 0.95)
-	# (D1198, the owner: "the umbrella should be over the character": the canopy sat at head height, a big head or ears
-	# through it): held higher up its shaft, the canopy clear over the head
-	umbrella.position = Vector3(0.0, UMBRELLA_LIFT, 0.0)
+	umbrella.position = Vector3(0.0, -0.09, 0.0)  # (the grip in the hand)
 	c.hold_item(umbrella.get_parent() as Node3D, umbrella, k, Vector3.ZERO, true)
+	_fit_umbrella(c, umbrella, tall)
+
+
+## D1201: the held umbrella sized so its canopy clears this character's head (measured in the world once the arm is up).
+func _fit_umbrella(c: MarketCharacter, umbrella: Node3D, tall: float) -> void:
+	await get_tree().create_timer(1.5).timeout  # (the arm up, the character grown in)
+	if not is_instance_valid(c) or not is_instance_valid(umbrella):
+		return
+	var held := umbrella.get_parent() as Node3D
+	if held == null or not (&"world_size" in held):
+		return  # (no hands: it stays where it was put)
+	var hand_y: float = held.global_position.y
+	var bottom: float = INF
+	for n: Node in umbrella.find_children("Canopy*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var box: AABB = mi.global_transform * mi.get_aabb()
+		bottom = minf(bottom, box.position.y)
+	if bottom == INF or bottom <= hand_y + 0.01:
+		return
+	var model_k: float = c.model.scale.y if c.model != null else 1.0
+	var head_top: float = c.global_position.y + (tall * model_k + maxf(0.0, c.float_height)) * c.global_basis.get_scale().y
+	var want: float = head_top + HEAD_CLEAR
+	if bottom >= want:
+		return
+	var ws: float = float(held.get(&"world_size"))
+	var grow: float = minf(UMBRELLA_GROW_MOST, (want - hand_y) / (bottom - hand_y))
+	held.set(&"world_size", ws * grow)
 
 
 ## A happy purchase (D106): a little hop, a smile, a note floating up, and a paper bag carried off.

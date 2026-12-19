@@ -8022,8 +8022,8 @@ msgstr "Puntos de habilidad"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Puntos de habilidad por gastar: Tu pueblo → Habilidades"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "Puntos de habilidad: %d  ·  dos por nivel del pueblo"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "Puntos de habilidad: %d  ·  %d por nivel del pueblo"
 
 msgid "Skill tree"
 msgstr "Árbol de habilidades"

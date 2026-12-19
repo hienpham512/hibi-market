@@ -8022,8 +8022,8 @@ msgstr "Điểm kỹ năng"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Có điểm kỹ năng để dùng: Thị trấn của bạn → Kỹ năng"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "Điểm kỹ năng: %d  ·  hai điểm mỗi cấp thị trấn"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "Điểm kỹ năng: %d  ·  %d mỗi cấp thị trấn"
 
 msgid "Skill tree"
 msgstr "Cây kỹ năng"

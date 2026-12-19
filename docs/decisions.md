@@ -12049,3 +12049,13 @@ their 30 s rest after 120 s of work (D476), kept as it is.
   (an order deliverable now first, then the most filled, its settings), rests (2 h work, 30 min rest).
 - Bakekujira's float_m 1.5 (was 6): near the ground; its bar over it follows.
 Tests test_helper_flow (the 2:1:1 queue; the fisher buys a rod, or waits).
+
+## D1201 — The umbrella's grip back in the hand, sized to each holder's head; the skill points line says 3 (19 Dec 2026)
+The owner: "after putting the umbrella over the head, its stick is not in the hand: each character's hand and height
+differ: fit it to them; a serious bug"; and the skill tree's header ("two each Town level").
+- D1198's UMBRELLA_LIFT (up the shaft, off the hand) is gone: the grip in the hand as before (-0.09). Once the arm is
+  up and the character grown in (1.5 s), MarketVisitors._fit_umbrella measures the canopy's lower edge against the top
+  of the holder's head (listed height × model scale + float, × the node's scale) and grows the held size (HeldUpright
+  world_size) just enough for HEAD_CLEAR 6 cm, at most ×2; never smaller. Measured (tools/smoke/d1201_umbrella.gd):
+  Fumi hand 1.14, canopy 2.12 over a 1.86 head; Mio 0.82 / 1.60 over 1.32; Shun, Kaito clear too.
+- The skill tree's line: "Skill points: %d · %d each Town level" with GameState.SKILL_POINTS_A_LEVEL.

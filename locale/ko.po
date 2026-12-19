@@ -8022,8 +8022,8 @@ msgstr "스킬 포인트"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "쓸 수 있는 스킬 포인트가 있어요: 우리 마을 → 스킬"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "스킬 포인트: %d ・ 마을 레벨마다 2개"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "스킬 포인트: %d  ·  마을 레벨마다 %d"
 
 msgid "Skill tree"
 msgstr "스킬 트리"

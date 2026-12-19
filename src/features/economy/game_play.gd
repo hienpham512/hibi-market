@@ -20898,7 +20898,7 @@ func _town_skills(w: CatalogWindow) -> void:
 	var holder := CenterContainer.new()
 	holder.add_child(open_tree)
 	w.row(holder)
-	w.note(tr("Skill points: %d  ·  two each Town level") % game.skill_points())
+	w.note(tr("Skill points: %d  ·  %d each Town level") % [game.skill_points(), GameState.SKILL_POINTS_A_LEVEL])  # (D1201)
 	for b: Array in SKILL_BRANCHES:
 		_town_line(w, String(b[2]), tr(String(b[1])), str(MarketRules.branch_spent(game, String(b[0]))))
 
@@ -20939,7 +20939,7 @@ func open_skill_tree() -> void:
 
 
 func _skills_title() -> String:
-	return tr("Skills") + "  ·  " + tr("Skill points: %d  ·  two each Town level") % game.skill_points()
+	return tr("Skills") + "  ·  " + tr("Skill points: %d  ·  %d each Town level") % [game.skill_points(), GameState.SKILL_POINTS_A_LEVEL]
 
 
 func _fill_skill_tree(view: SkillTreeView) -> void:

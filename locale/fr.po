@@ -8022,8 +8022,8 @@ msgstr "Points de compétence"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Points de compétence à dépenser : Votre ville → Compétences"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "Points de compétence : %d  ·  deux par niveau de ville"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "Points de compétence : %d  ·  %d par niveau de ville"
 
 msgid "Skill tree"
 msgstr "Arbre des compétences"

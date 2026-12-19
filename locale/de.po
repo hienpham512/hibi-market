@@ -8022,8 +8022,8 @@ msgstr "Fertigkeitspunkte"
 msgid "Skill points to spend: Your town → Skills"
 msgstr "Fähigkeitspunkte frei: Deine Stadt → Fähigkeiten"
 
-msgid "Skill points: %d  ·  two each Town level"
-msgstr "Fertigkeitspunkte: %d  ·  zwei pro Stadtstufe"
+msgid "Skill points: %d  ·  %d each Town level"
+msgstr "Fertigkeitspunkte: %d  ·  %d je Stadtstufe"
 
 msgid "Skill tree"
 msgstr "Fertigkeitenbaum"
