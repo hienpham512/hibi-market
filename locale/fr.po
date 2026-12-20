@@ -1833,6 +1833,9 @@ msgstr "Acheter met les graines en main : passez sur les parcelles vides."
 msgid "By day"
 msgstr "Le jour"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "De jour ou de nuit : les vendeurs tsukumo arrivent en premier et travaillent de 19 h à 5 h."
+
 msgid "By day, 5 am to 7 pm"
 msgstr "De jour, de 5 h à 19 h"
 
@@ -2232,6 +2235,9 @@ msgstr "Cliquez sur Remplir l'étagère : elle met en rayon ce que l'entrepôt c
 msgid "Click Place… to open the shop."
 msgstr "Cliquez sur Placer… pour ouvrir la boutique."
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "Cliquez sur Parler à côté de quelqu'un à qui vous n'avez pas encore parlé, ou sur un client au marché."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Cliquez une parcelle nue et choisissez Labourer à la houe."
 
@@ -2324,6 +2330,9 @@ msgstr "Cliquez sur le bureau foncier, ou sur un panneau À vendre autour de la 
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "Cliquez sur le prochain lieu en ruine de l'île : payez ce qu'il faut et Restaurez."
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "Cliquez sur le nombre de personnes en haut à droite : Clients en ville."
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "Cliquez le lieu et ouvrez son onglet Amélioration."
@@ -3020,6 +3029,9 @@ msgstr "Chaque titre délivré rend le suivant un peu plus cher."
 
 msgid "Each feeding counts."
 msgstr "Chaque repas compte."
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "Chaque première conversation donne de l'expérience, et ils vous disent leur commande ou leur souhait."
 
 msgid "Each good bought counts."
 msgstr "Chaque marchandise achetée compte."
@@ -4587,6 +4599,9 @@ msgstr "Engager le vieux Tetsu"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "Engager le vieux Tetsu : il le pêche pour vous"
 
+msgid "Hire a farm helper by day"
+msgstr "Embaucher un aide de ferme de jour"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Engagez une aide de la ferme dans Personnel et confiez-lui le poste de Responsable des commandes : elle fabrique, récolte et livre ce que les commandes demandent, et peut accélérer si vous l'autorisez."
 
@@ -4598,6 +4613,9 @@ msgstr "Engager un aide de cueillette"
 
 msgid "Hire a sea fisherman"
 msgstr "Engager un pêcheur de mer"
+
+msgid "Hire a seller"
+msgstr "Embaucher un vendeur"
 
 msgid "Hire a seller for %s"
 msgstr "Engagez un vendeur pour %s"
@@ -4631,6 +4649,9 @@ msgstr "Engage-moi : je pêcherai ces eaux pour toi."
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "Engage une fois, puis un salaire chaque jour à minuit. Le capitaine fait seul les traversées pleines ; marins et vigie éloignent les pirates ; un cuisinier rend les passagers plus heureux."
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "Embauchez-en un et confiez-lui un étal : il y vend pendant votre absence."
 
 msgid "Hire one now"
 msgstr "En embaucher un"
@@ -9024,6 +9045,9 @@ msgstr "Étal de takoyaki"
 msgid "Talk"
 msgstr "Parler"
 
+msgid "Talk to 3 customers"
+msgstr "Parler à 3 clients"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "Parlez-leur d'abord : ils vous disent ce qu'ils aimeraient."
 
@@ -9035,6 +9059,9 @@ msgstr "Déjà parlé"
 
 msgid "Talked with %d of %d customers."
 msgstr "Vous avez parlé à %d clients sur %d."
+
+msgid "Talked with %s"
+msgstr "Discuté avec %s"
 
 msgid "Talks to trees"
 msgstr "Parle aux arbres"
@@ -9116,6 +9143,9 @@ msgstr "Touchez Personnel dans la Boîte à outils et engagez un aide de ferme."
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "Touchez Personnel dans la Boîte à outils et ouvrez Aides de ferme."
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "Touchez Personnel dans la boîte à outils et ouvrez Vendeurs."
 
 msgid "Tap a good: any → first → never."
 msgstr "Touchez un produit : tous → d'abord → jamais."

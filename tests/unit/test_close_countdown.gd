@@ -27,3 +27,15 @@ func test_level_up_card_counts_three_seconds() -> void:
 	assert_true(x != null and not CloseCountdown.open(x), "the level-up card's ✕ waits")
 	assert_eq((x.get_node("CloseCountdown") as CloseCountdown).left > 2.0, true, "about 3 seconds")
 	card.queue_free()
+
+
+func test_day_report_counts_and_reward_card_does_not() -> void:
+	# D1295: the day's report waits 3 s for Esc (its ✕ any time); the reward card's countdown is gone
+	var tree := Engine.get_main_loop() as SceneTree
+	var card := DayOverCard.new()
+	tree.root.add_child(card)
+	await tree.process_frame
+	assert_true(card._x != null and not CloseCountdown.open(card._x), "the day report's Esc waits")
+	card.queue_free()
+	var src: String = FileAccess.get_file_as_string("res://src/ui/game/pack_pick.gd")
+	assert_false(src.contains("CloseCountdown.lock"), "no countdown on the reward card")

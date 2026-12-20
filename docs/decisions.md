@@ -12810,3 +12810,30 @@ seats were left on the ground; check all the others". The seats (eating stools, 
 待 plaque) are drawn in their own holder (Seats_<lot>) beside the shop, and nothing removed it when the shop went. Each
 view refresh (also in build mode) now drops the holders of shops no longer standing: taken back with ✕, sold, stored,
 moved to another lot. It was the only drawing of a shop's kept outside its own model.
+
+## D1292 — A talk opened from a window returns to it
+The owner (Customers in town now): "Talk here, close the talk: this window doesn't come back". Opening the talk ran the
+HUD's pop-up closers, the window's own among them. The open window's closer is now kept through it: ModalGate sets the
+window aside under the talk and shows it again after. A customer's order or wish, told in the talk, opens once that
+window is closed (its bubble sits in the world, under any window).
+
+## D1293 — Talk to 3 customers (chapter 3); talks earn experience
+The owner: "add a talk to customers task to chapter 3; talking to customers also earns XP". c3_talk (Talk to 3
+customers, 30 coins, 10 XP; kind talk: each first talk with someone, earlier talks count). A first talk 10 XP (was 5),
+a talk again 2 XP once a game day for each customer; a toast says it. Its guide opens Customers in town now.
+
+## D1294 — A Build task counts only what is placed and kept
+The owner: "a build task should count only once the player places and saves it; placed then removed, it still counted".
+Build tasks (build_*) now count what stands now (built_now: paid pieces, lots, farm buildings, any copy), not every
+placement ever made; while build mode is open a Build task is never done or claimable: what was just placed counts once
+kept with Done. Taken back with ✕, sold or stored: no longer counted.
+
+## D1295 — The Esc countdown moves from the reward card to the day's report
+The owner: "remove the Esc countdown from the reward card, add it to the daily report". The pack picker's Esc closes it
+at once again; the day-over card and the market report scroll wait 3 s for Esc (their ✕ any time), as the level-up card.
+
+## D1296 — Farm helpers a level sooner; chapter 6 hires staff
+The owner: "helpers unlock a level sooner; add hiring staff, specific roles, from chapter 6". Every farm helper's
+unlock level −1 (night tsukumo 2 and 4, day helpers 4 and 6). Chapter 6 adds Hire a farm helper by day (helpers_day) and
+Hire a seller (sellers: a new kind, any seller by day or night; its guide opens Staff's Sellers tab; locked until the
+first seller's level). Both 60 coins, 15 XP, after Reach town level 4.

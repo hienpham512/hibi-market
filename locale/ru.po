@@ -1833,6 +1833,9 @@ msgstr "Купленные семена в руке: ведите над пус�
 msgid "By day"
 msgstr "Днём"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "Днём или ночью: продавцы-цукумо открываются первыми и работают с 19:00 до 5:00."
+
 msgid "By day, 5 am to 7 pm"
 msgstr "Днём, с 5:00 до 19:00"
 
@@ -2232,6 +2235,9 @@ msgstr "Нажмите «Заполнить полку»: выставит то,
 msgid "Click Place… to open the shop."
 msgstr "Нажмите «Поставить…», чтобы открыть магазин."
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "Нажмите «Поговорить» у того, с кем ещё не говорили, или щёлкните покупателя на рынке."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
 
@@ -2324,6 +2330,9 @@ msgstr "Щёлкните земельную контору или табличк
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "Нажмите на следующее разрушенное место на острове: заплатите нужное и Восстановите."
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "Нажмите на число людей справа вверху: Покупатели в городе."
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "Нажмите на место и откройте вкладку «Улучшение»."
@@ -3020,6 +3029,9 @@ msgstr "Каждая выданная купчая делает следующу
 
 msgid "Each feeding counts."
 msgstr "Считается каждая кормёжка."
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "Каждый первый разговор даёт опыт, и они расскажут свой заказ или желание."
 
 msgid "Each good bought counts."
 msgstr "Считается каждый купленный товар."
@@ -4587,6 +4599,9 @@ msgstr "Нанять старика Тэцу"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "Нанять старика Тэцу: он поймает за вас"
 
+msgid "Hire a farm helper by day"
+msgstr "Нанять дневного помощника на ферму"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Наймите помощника фермы в разделе «Работники» и дайте ему работу «Заказчик-помощник»: он делает, собирает и доставляет то, что просят заказы, и может ускорять, если вы разрешите."
 
@@ -4598,6 +4613,9 @@ msgstr "Нанять помощника-сборщика"
 
 msgid "Hire a sea fisherman"
 msgstr "Нанять морского рыбака"
+
+msgid "Hire a seller"
+msgstr "Нанять продавца"
 
 msgid "Hire a seller for %s"
 msgstr "Наймите продавца в: %s"
@@ -4631,6 +4649,9 @@ msgstr "Найми меня: я буду рыбачить здесь для те
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "Наём один раз, затем жалованье каждую полночь. Капитан сам водит полные рейсы; матросы и дозорный отгоняют пиратов; кок радует пассажиров."
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "Наймите одного и дайте ему лавку: он будет торговать там, пока вас нет."
 
 msgid "Hire one now"
 msgstr "Нанять сейчас"
@@ -9024,6 +9045,9 @@ msgstr "Прилавок такояки"
 msgid "Talk"
 msgstr "Поговорить"
 
+msgid "Talk to 3 customers"
+msgstr "Поговорить с 3 покупателями"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "Сначала поговорите с ними: они скажут, чего хотят."
 
@@ -9035,6 +9059,9 @@ msgstr "Знакомые"
 
 msgid "Talked with %d of %d customers."
 msgstr "Вы поговорили с %d из %d покупателей."
+
+msgid "Talked with %s"
+msgstr "Вы поговорили: %s"
 
 msgid "Talks to trees"
 msgstr "Говорит с деревьями"
@@ -9116,6 +9143,9 @@ msgstr "Нажмите «Работники» в наборе инструмен
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "Нажмите «Работники» в наборе инструментов и откройте «Помощники на ферме»."
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "Нажмите «Персонал» на панели инструментов и откройте «Продавцы»."
 
 msgid "Tap a good: any → first → never."
 msgstr "Нажмите на товар: любой → сначала → никогда."

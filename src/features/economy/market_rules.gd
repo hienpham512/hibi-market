@@ -2375,7 +2375,10 @@ func _give_request(r: BackendRequest) -> BackendResult:
 ## D1184 (the owner: "a customer counts in the collection once the player has talked to them, delivered their request
 ## and filled their hearts"): a talk with a customer (the chat). Counted in `lifetime` (talked_<who>); the first ever
 ## talk with someone a little experience.
-const TALK_XP: int = 5
+## D1293 (the owner: "talking to customers earns XP too"): the first talk with someone 10 XP and counts for the "talk"
+## goals (Talk to 3 customers, chapter 3); a talk again 2 XP, once a game day for each customer.
+const TALK_XP: int = 10
+const TALK_XP_AGAIN: int = 2
 
 
 func _talk_customer(r: BackendRequest) -> BackendResult:
@@ -2390,10 +2393,20 @@ func _talk_customer(r: BackendRequest) -> BackendResult:
 		if book.has(who) and not bool((book[who] as Dictionary).get("told", true)):
 			book[who]["told"] = true
 			told = true
+	var xp: int = 0
+	var talked_today: Array = game.today.get("talked", []) as Array
 	if first:
-		game.add_xp(TALK_XP)
+		xp = TALK_XP
+		game.record(&"talk")
+	elif not talked_today.has(who):
+		xp = TALK_XP_AGAIN
+	if not talked_today.has(who):
+		talked_today.append(who)
+		game.today["talked"] = talked_today
+	if xp > 0:
+		game.add_xp(xp)
 	var out := _ok()
-	out.data = {"who": who, "first": first, "told": told}
+	out.data = {"who": who, "first": first, "told": told, "xp": xp}
 	return out
 
 

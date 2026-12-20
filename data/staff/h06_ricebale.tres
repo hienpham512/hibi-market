@@ -14,5 +14,5 @@ start_level = 1
 special = "gentle_night"
 shift = "night"
 wage = 12
-unlock_level = 5
+unlock_level = 4
 description = "A rice bale who keeps the animals company at night."

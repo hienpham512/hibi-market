@@ -14,5 +14,5 @@ start_level = 1
 special = "loves_water"
 shift = "night"
 wage = 10
-unlock_level = 3
+unlock_level = 2
 description = "A watering can who keeps the fields wet all night."

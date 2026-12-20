@@ -291,7 +291,7 @@ func _pick(slot: int) -> void:
 	if is_inside_tree():
 		_close_row.visible = true
 		_x.visible = true
-		CloseCountdown.lock(_x, 3.0)  # (D1281: after the pick, the ✕ and Esc work after 3 s)
+		# (D1295, the owner: "remove the Esc countdown from the reward card": Esc closes it at once, as its ✕)
 
 
 ## A card turned over (its width to nothing, the other side up, back to its width).
@@ -468,7 +468,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()  # (D1288: taken even while it can't close yet: never the menu behind)
-		if _x.visible and CloseCountdown.open(_x):
+		if _x.visible:
 			close()
 
 

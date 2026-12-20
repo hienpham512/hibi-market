@@ -124,3 +124,4 @@ func test_night_guards_keep_the_night_watch() -> void:
 	assert_eq(on.has("e02_guard_b"), day, "the day guard by day")
 	assert_eq(on.has("y12_komainu"), not day, "the night guard by night")
 	g.free()
+

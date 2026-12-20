@@ -11,8 +11,16 @@ func test_goals_count_what_was_done_before() -> void:
 	var tea := load("res://data/goals/c4_tea_house.tres") as GoalData
 	assert_eq(g.goal_have(home), 0, "nothing built yet")
 	g.chapter = 1  # (an earlier chapter: the goals are not counting yet)
+	g.load_data()
+	var home_type: String = ""
+	for t: Variant in g.town_types:
+		if (g.town_types[t] as TownBuildingData).kind == TownBuildingData.Kind.HOME:
+			home_type = String(t)
+			break
 	g.record(&"build_home")
 	g.record(&"build_tea_store")
+	assert_eq(g.goal_have(home), 0, "D1294: placed and taken back: not counted")
+	g.lots = {"a": home_type, "b": "tea_store"}  # (D1294: standing, kept)
 	g.residents = ["a", "b", "c"]
 	assert_eq(g.goal_have(home), 1, "the home built earlier counts")
 	assert_eq(g.goal_have(tea), 1, "so does the tea house")

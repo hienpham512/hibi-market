@@ -1833,6 +1833,9 @@ msgstr "Mua xong hạt ở trên tay: rê qua ô đất trống để gieo."
 msgid "By day"
 msgstr "Ban ngày"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "Ban ngày hay ban đêm: người bán tsukumo mở trước và làm từ 7 giờ tối đến 5 giờ sáng."
+
 msgid "By day, 5 am to 7 pm"
 msgstr "Ban ngày, 5 giờ sáng đến 7 giờ tối"
 
@@ -2232,6 +2235,9 @@ msgstr "Nhấn Lấp đầy kệ: bày ra những gì kho đang có."
 msgid "Click Place… to open the shop."
 msgstr "Nhấn Đặt… để mở cửa hàng."
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "Bấm Trò chuyện bên cạnh người bạn chưa nói chuyện, hoặc bấm vào một khách ở chợ."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
 
@@ -2324,6 +2330,9 @@ msgstr "Nhấn văn phòng đất đai, hoặc biển Đang bán trên đất qu
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "Nhấp vào nơi hoang tàn tiếp theo trên đảo: trả những gì cần và Phục hồi."
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "Bấm vào số người ở góc trên bên phải: Khách đang ở thị trấn."
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "Nhấn vào nơi đó và mở thẻ Nâng cấp."
@@ -3020,6 +3029,9 @@ msgstr "Mỗi giấy tờ cấp ra khiến cái sau đắt hơn một chút."
 
 msgid "Each feeding counts."
 msgstr "Mỗi lần cho ăn đều tính."
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "Mỗi lần trò chuyện đầu tiên cho kinh nghiệm, và họ kể đơn hàng hay mong muốn của mình."
 
 msgid "Each good bought counts."
 msgstr "Mỗi món mua đều tính."
@@ -4587,6 +4599,9 @@ msgstr "Thuê lão Tetsu"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "Thuê ông Tetsu: ông câu giúp bạn"
 
+msgid "Hire a farm helper by day"
+msgstr "Thuê một người phụ việc nông trại ban ngày"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Thuê một người giúp trang trại trong Nhân viên và giao việc Người lo đơn hàng: họ làm, thu gom và giao những gì đơn hàng cần, và có thể tăng tốc khi bạn cho phép."
 
@@ -4598,6 +4613,9 @@ msgstr "Thuê người giúp hái lượm"
 
 msgid "Hire a sea fisherman"
 msgstr "Thuê một ngư dân biển"
+
+msgid "Hire a seller"
+msgstr "Thuê một người bán hàng"
 
 msgid "Hire a seller for %s"
 msgstr "Thuê người bán cho %s"
@@ -4631,6 +4649,9 @@ msgstr "Thuê tôi đi: tôi sẽ câu cá ở vùng nước này cho bạn."
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "Thuê một lần, rồi trả lương mỗi ngày lúc nửa đêm. Thuyền trưởng tự chạy chuyến đầy khách; thủy thủ và người canh giữ cướp biển tránh xa; đầu bếp làm hành khách vui hơn."
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "Thuê một người và giao cho họ một quầy: họ bán ở đó khi bạn vắng mặt."
 
 msgid "Hire one now"
 msgstr "Thuê ngay"
@@ -9024,6 +9045,9 @@ msgstr "Sạp takoyaki"
 msgid "Talk"
 msgstr "Trò chuyện"
 
+msgid "Talk to 3 customers"
+msgstr "Trò chuyện với 3 khách"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "Hãy trò chuyện trước: họ sẽ nói điều họ muốn."
 
@@ -9035,6 +9059,9 @@ msgstr "Đã trò chuyện"
 
 msgid "Talked with %d of %d customers."
 msgstr "Đã trò chuyện với %d/%d khách."
+
+msgid "Talked with %s"
+msgstr "Đã trò chuyện với %s"
 
 msgid "Talks to trees"
 msgstr "Nói chuyện với cây"
@@ -9116,6 +9143,9 @@ msgstr "Nhấn Nhân viên trong Hộp đồ và thuê một người giúp."
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "Nhấn Nhân viên trong Hộp đồ và mở Người giúp trang trại."
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "Bấm Nhân viên trong Hộp công cụ và mở Người bán."
 
 msgid "Tap a good: any → first → never."
 msgstr "Chạm vào một món: bất kỳ → ưu tiên → không nhận."

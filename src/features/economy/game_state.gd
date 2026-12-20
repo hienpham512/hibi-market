@@ -523,6 +523,10 @@ func goal_have(g: GoalData) -> int:
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
 					return d != null and d.role == StaffData.Role.HELPER and (d.shift == "night") == night).size()
+			"sellers":  # (D1296: sellers hired, by day or night)
+				return staff.keys().filter(func(k: Variant) -> bool:
+					var d: StaffData = staff_type(String(k))
+					return d != null and d.role == StaffData.Role.SELLER).size()
 			"fishers":  # (D610: on the Fishing job, or a tool spirit whose own job is fishing)
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
@@ -564,10 +568,13 @@ func goal_have(g: GoalData) -> int:
 		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
-	if String(g.kind).begins_with("build_") or g.kind == &"resident":
+	if String(g.kind).begins_with("build_") or g.kind == &"resident" or g.kind == &"talk":  # (D1293: talks before count)
 		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
-	if String(g.kind).begins_with("build_"):  # (polish-02 #9: and what stands now, however it got there)
-		have = maxi(have, built_now(String(g.kind).trim_prefix("build_")))
+	if String(g.kind).begins_with("build_"):
+		# D1294 (the owner: "a Build task should count only once the player places it and keeps it; placed and taken
+		# back with ✕ it still counted"): a build task counts what stands now, kept (paid, not a cart's blueprint), and
+		# nothing taken back, sold or stored (polish-02 #9: however it got there)
+		have = built_now(String(g.kind).trim_prefix("build_"))
 	if g.kind == &"resident":
 		have = maxi(have, residents.size())
 	return have
@@ -591,7 +598,7 @@ func top_level_of(town_type: StringName, piece_id: StringName) -> int:
 
 
 func built_now(what: String) -> int:
-	if farm_built.has(what):
+	if farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.base_of(String(k)) == what):  # (D1294: any copy)
 		return 1
 	var n: int = 0
 	var types: Array = []

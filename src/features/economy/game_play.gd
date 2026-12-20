@@ -124,7 +124,8 @@ func _ready() -> void:
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
 			goals.append(g)
-	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
+	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool:  # (D1293: same order, by id: c3_decor, then c3_talk)
+		return a.order < b.order or (a.order == b.order and String(a.id) < String(b.id)))
 	# D867 (the owner: "I'm only at chapter 12: why did the story end and the challenges start, and the book shows every
 	# chapter?"): a save marked "story over" while its chapter still has goals or a next chapter exists (a goal added
 	# to a finished chapter, chapters added since) goes back to its chapter.
@@ -360,6 +361,8 @@ func _show_goals() -> void:
 			continue
 		open += 1
 		var have: int = mini(game.goal_have(g), g.target)
+		if _build_unsaved(g):  # (D1294: placed but not yet kept with Done: not done yet)
+			have = mini(have, g.target - 1)
 		if not game.goals_seen.has(String(g.id)):
 			# (D521, the owner: "a chapter task the player already did before it came stays in the list, for them to
 			# collect the reward": no claiming by itself any more; it shows done, with its Claim button)
@@ -654,6 +657,8 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.DECORATION)}
 		"helpers_day":
 			return {"kind": "staff", "item": "2"}
+		"sellers":  # (D1296: the Sellers tab)
+			return {"kind": "staff", "item": "1"}
 		"helpers_night":
 			return {"kind": "staff_night", "item": "2"}
 		"harvest", "till", "rush_field":
@@ -677,6 +682,8 @@ func _goal_lock(g: GoalData) -> String:
 		"helpers_night":
 			role = StaffData.Role.HELPER
 			shift = "night"
+		"sellers":
+			role = StaffData.Role.SELLER
 		"fishers":
 			role = StaffData.Role.HELPER
 	if String(g.kind).begins_with("job_"):  # (D903)
@@ -689,7 +696,7 @@ func _goal_lock(g: GoalData) -> String:
 			first = mini(first, d.unlock_level)
 	if first >= 999 or game.level >= first:
 		return ""
-	var who: String = tr("Farm helpers by night") if shift == "night" else (tr("Farm helpers by day") if shift == "day" else tr("Farm helpers"))
+	var who: String = tr("Sellers") if role == StaffData.Role.SELLER else (tr("Farm helpers by night") if shift == "night" else (tr("Farm helpers by day") if shift == "day" else tr("Farm helpers")))
 	return tr("%s unlock at town level %d (yours is %d): level up first.") % [who, first, game.level]
 
 
@@ -839,7 +846,7 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 			w.close()
 			places.switch_to(StringName(where)))
 		buttons.add_child(go)
-	if have >= g.target:
+	if have >= g.target and not _build_unsaved(g):
 		var claim: Button = UiStyle.button(tr("Claim"), 11)
 		claim.icon = Icons.best("coin")
 		claim.add_theme_constant_override(&"icon_max_width", 24)
@@ -976,14 +983,21 @@ static func goal_icon(g: GoalData) -> String:
 		return kind.trim_prefix("plant_").trim_prefix("grow_")  # (D624: the crop's own picture)
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
-		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
-		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "island_visit": "ship", "island_collect": "basket", "island_trade": "sea_glass", "gather_island": "basket", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"helpers_day": "person", "helpers_night": "moon", "sellers": "shop", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
+		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "island_visit": "ship", "island_collect": "basket", "island_trade": "sea_glass", "gather_island": "basket", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "talk": "talk", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"feed": "fac_feed_mill", "gather": "basket", "made_at_craft_table": "fac_craft_table", "build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
 
 
+## D1294: a Build task while build mode is open: what was just placed counts once kept (Done), not before.
+func _build_unsaved(g: GoalData) -> bool:
+	return String(g.kind).begins_with("build_") and ((build != null and build.active) or (builder != null and builder.active))
+
+
 func _claim(g: GoalData) -> void:
+	if _build_unsaved(g):
+		return
 	var r: BackendResult = await ask(&"claim_goal", {"goal": String(g.id)})
 	if r.accepted:
 		_finish_refused = -1
@@ -15208,8 +15222,14 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 		"orders":
 			return first.call({"kind": "orders", "item": ""})
 		"person":
+			if kind == "sellers":  # (D1296: the Sellers tab)
+				return first.call({"kind": "staff", "item": "1"})
 			if words.contains("Staff") or words.contains("helper") or words.contains("Fishing"):
 				return first.call({"kind": "staff", "item": "2"})
+			if kind == "talk":  # (D1293: Customers in town now)
+				return func() -> void:
+					_open_from = _window
+					open_customers_here()
 			if kind in ["sell", "collect", "meet"]:
 				return travel.call(&"market")
 		"moon", "day":
@@ -19197,15 +19217,34 @@ func open_chat(who: String) -> void:
 	chat.lines = _chat_lines(who, pr)
 	chat.on_profile = func() -> void: open_npc_card(who)
 	# (D1194: their order or wish, now told, opens when the talk ends)
-	chat.on_done = func() -> void:
+	# D1292 (the owner: "Talk in Customers in town now, then close the talk: that window doesn't come back"): the window
+	# the talk is opened from stays (close_popups ran its closer too), set aside under the talk by ModalGate, and shows
+	# again when the talk closes; their order or wish then opens once that window is closed.
+	var under: CatalogWindow = _window if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() \
+		and (_window.visible or _window.has_meta(&"modal_aside")) else null
+	var tell := func() -> void:
 		var mk := places.places.get(&"market") as MarketBase
+		if mk == null or not mk.present_ids.has(StringName(who)):
+			return
 		if game.offers.has(who):
 			open_offer(mk, who)
 		elif game.requests.has(who):
 			open_request(mk, who)
+	chat.on_done = func() -> void:
+		if under != null and is_instance_valid(under) and not under.is_queued_for_deletion():
+			under.closed.connect(tell, CONNECT_ONE_SHOT)
+			return
+		tell.call()
 	_chat = chat
+	var keep: Variant = under.get_meta(&"closer") if under != null and under.has_meta(&"closer") else null
+	if keep != null:
+		hud.closers.erase(keep)
 	hud.close_popups()
+	if keep != null:
+		hud.closers.append(keep)
 	add_child(chat)
+	if r.accepted and int(r.data.get("xp", 0)) > 0:  # (D1293)
+		hud.toast(tr("Talked with %s") % tr(pr.character.display_name) + "  +%d XP" % int(r.data.xp))
 	if r.accepted and bool(r.data.get("first", false)):
 		_check_book_steps(who)
 

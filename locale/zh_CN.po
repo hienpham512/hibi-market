@@ -1833,6 +1833,9 @@ msgstr "买下后种子在手上：在空地上移动即可播种。"
 msgid "By day"
 msgstr "白天"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "白天或夜晚都行：付丧神店员最先解锁，从晚上7点工作到早上5点。"
+
 msgid "By day, 5 am to 7 pm"
 msgstr "白天，早上5点到晚上7点"
 
@@ -2232,6 +2235,9 @@ msgstr "点击“补满货架”：把仓库里的货摆出来。"
 msgid "Click Place… to open the shop."
 msgstr "点击“放置…”打开商店。"
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "点击还没聊过的人旁边的“交谈”，或直接点击市场里的顾客。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
 
@@ -2324,6 +2330,9 @@ msgstr "点击土地所，或城镇周围土地上的“出售”牌。"
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "点击岛上下一处荒废的地方：付出所需，然后修复。"
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "点击右上角的人数：现在在镇上的顾客。"
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "点击该店，打开“升级”页。"
@@ -3020,6 +3029,9 @@ msgstr "每发一张地契，下一张就会贵一点。"
 
 msgid "Each feeding counts."
 msgstr "每次喂食都算。"
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "每次第一次交谈都能获得经验，他们还会告诉你订单或心愿。"
 
 msgid "Each good bought counts."
 msgstr "每买一件都算。"
@@ -4587,6 +4599,9 @@ msgstr "雇用老铁"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "雇用铁爷爷：他替你钓"
 
+msgid "Hire a farm helper by day"
+msgstr "雇用一名白天的农场帮手"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "在员工中雇一位农场帮手，交给其订单管理员的工作：会制作、收集并交付订单所需物品，你允许时还会加速。"
 
@@ -4598,6 +4613,9 @@ msgstr "雇用采集帮手"
 
 msgid "Hire a sea fisherman"
 msgstr "雇一名海上渔夫"
+
+msgid "Hire a seller"
+msgstr "雇用一名店员"
 
 msgid "Hire a seller for %s"
 msgstr "为%s雇一名店员"
@@ -4631,6 +4649,9 @@ msgstr "雇我吧：我来替你在这片水里钓鱼。"
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "雇佣一次，之后每天午夜支付日薪。船长会自己开满员航班；水手和瞭望员能防海盗；厨师让乘客更开心。"
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "雇一位并给他们一个摊位：你不在时他们也会在那里卖东西。"
 
 msgid "Hire one now"
 msgstr "现在就雇一个"
@@ -9024,6 +9045,9 @@ msgstr "章鱼烧摊"
 msgid "Talk"
 msgstr "聊天"
 
+msgid "Talk to 3 customers"
+msgstr "和3位顾客交谈"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "先和他们聊聊：他们会告诉你想要什么。"
 
@@ -9035,6 +9059,9 @@ msgstr "聊过的"
 
 msgid "Talked with %d of %d customers."
 msgstr "已和%d/%d位顾客聊过。"
+
+msgid "Talked with %s"
+msgstr "和%s聊过了"
 
 msgid "Talks to trees"
 msgstr "和树说话"
@@ -9116,6 +9143,9 @@ msgstr "点工具箱里的“员工”，雇一个农场帮手。"
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "点工具箱里的“员工”，打开“农场帮手”。"
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "点击工具栏中的“员工”，打开“店员”。"
 
 msgid "Tap a good: any → first → never."
 msgstr "点击物品：任意 → 优先 → 不接"

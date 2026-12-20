@@ -15,7 +15,7 @@ static func where(g: GoalData) -> String:
 		return "farm"
 	if kind in ["feed", "gather"] or is_farm_building(kind.trim_prefix("build_")):  # (D810)
 		return "farm" if kind != "gather" else "forest"
-	if kind in ["level", "helpers_day", "helpers_night", "fishers"] or kind.begins_with("job_"):  # (D903)
+	if kind in ["level", "helpers_day", "helpers_night", "fishers", "sellers"] or kind.begins_with("job_"):  # (D903)
 		return ""
 	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore", "island_projects", "meet_keeper"] or kind.begins_with("island_places:"):  # (D915; D926)
 		return "island"
@@ -205,6 +205,10 @@ static func steps(g: GoalData) -> Array:
 				["coin", GoalGuide._t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")],
 				# (D986, the owner: "add a section: hiring an order keeper helps")
 				["person", GoalGuide._t("Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it.")]]
+		"talk":  # (D1293)
+			return [["person", GoalGuide._t("Click the people count at the top right: Customers in town now.")],
+				["talk", GoalGuide._t("Click Talk by someone you haven't talked to yet, or click a customer in the market.")],
+				["star", GoalGuide._t("Each first talk gives experience, and they tell you their order or wish.")]]
 		"meet":
 			return [["person", GoalGuide._t("Keep the market open and stocked.")],
 				["lantern", GoalGuide._t("Customers come more often for the decorations they like.")]]
@@ -224,6 +228,10 @@ static func steps(g: GoalData) -> Array:
 				["land", GoalGuide._t("Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer).")],
 				["seed_bag", GoalGuide._t("It joins your field at once: till it and plant it.")],
 				["plus", GoalGuide._t("Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land.")]]
+		"sellers":  # (D1296)
+			return [["person", GoalGuide._t("Tap Staff in the Toolkit and open Sellers.")],
+				["moon", GoalGuide._t("By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am.")],
+				["shop", GoalGuide._t("Hire one and give them a stall: they sell there while you are away.")]]
 		"helpers_day", "helpers_night":
 			return [["person", GoalGuide._t("Tap Staff in the Toolkit and open Farm helpers.")],
 				["moon" if kind == "helpers_night" else "day", GoalGuide._t("Choose By night: the tsukumo work from 7 pm to 5 am.") if kind == "helpers_night"

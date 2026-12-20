@@ -1833,6 +1833,9 @@ msgstr "買うと種が手に：空いた畑の上を動かして植えます。
 msgid "By day"
 msgstr "昼"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "昼でも夜でも：付喪神の売り子が先に解放され、夜7時から朝5時まで働きます。"
+
 msgid "By day, 5 am to 7 pm"
 msgstr "昼、朝5時から夜7時まで"
 
@@ -2232,6 +2235,9 @@ msgstr "「棚を満たす」をクリック：倉庫にある品を並べます
 msgid "Click Place… to open the shop."
 msgstr "「置く…」をクリックしてショップを開きましょう。"
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "まだ話していない人の「話す」をクリックするか、市場のお客さんをクリックしましょう。"
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "むき出しの畑をクリックし「鍬で耕す」を選びます。"
 
@@ -2324,6 +2330,9 @@ msgstr "土地役所か、町の周りの「売り地」の札をクリック。
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "島の次の荒れた場所をクリック：必要なものを払って修復しましょう。"
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "右上の人数をクリック：今町にいるお客さん。"
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "その店をクリックして「強化」タブを開きます。"
@@ -3020,6 +3029,9 @@ msgstr "権利書を出すたびに、次は少し高くなります。"
 
 msgid "Each feeding counts."
 msgstr "えさやり1回ごとに数えます。"
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "初めて話すたびに経験値がもらえ、注文や願いも教えてくれます。"
 
 msgid "Each good bought counts."
 msgstr "買った品1つごとに数えます。"
@@ -4587,6 +4599,9 @@ msgstr "鉄じいさんを雇う"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "鉄じいを雇う：代わりに釣ってくれます"
 
+msgid "Hire a farm helper by day"
+msgstr "昼の農場の手伝いを雇う"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "仲間で農園の手伝いを雇い、注文係の仕事を任せましょう：注文の品を作り、集め、届けてくれます。許可すれば急ぎも使います。"
 
@@ -4598,6 +4613,9 @@ msgstr "採集の手伝いを雇う"
 
 msgid "Hire a sea fisherman"
 msgstr "海の漁師をやとう"
+
+msgid "Hire a seller"
+msgstr "売り子を雇う"
 
 msgid "Hire a seller for %s"
 msgstr "%sに売り子を雇う"
@@ -4631,6 +4649,9 @@ msgstr "雇ってくれ。この水で魚を釣ってやるよ。"
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "やとうのは一度、そのあと毎晩0時に日給。船長は満員の便を自分で出し、水夫と見張りは海賊を防ぎ、料理人は乗客を喜ばせます。"
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "雇って屋台を任せましょう。留守の間もそこで売ってくれます。"
 
 msgid "Hire one now"
 msgstr "今すぐ雇う"
@@ -9024,6 +9045,9 @@ msgstr "たこ焼き屋台"
 msgid "Talk"
 msgstr "話す"
 
+msgid "Talk to 3 customers"
+msgstr "お客さん3人と話す"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "まず話しかけよう：欲しいものを教えてくれます。"
 
@@ -9035,6 +9059,9 @@ msgstr "話した"
 
 msgid "Talked with %d of %d customers."
 msgstr "%d人／%d人のお客さんと話しました。"
+
+msgid "Talked with %s"
+msgstr "%sと話した"
 
 msgid "Talks to trees"
 msgstr "木と話す"
@@ -9116,6 +9143,9 @@ msgstr "道具箱の「働き手」で農場の手伝いを雇います。"
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "道具箱の「働き手」で「農場の手伝い」を開きます。"
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "ツールキットの「仲間」から「売り子」を開きます。"
 
 msgid "Tap a good: any → first → never."
 msgstr "品をタップ：どれでも → 優先 → 受けない"

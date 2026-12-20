@@ -1833,6 +1833,9 @@ msgstr "Comprando, i semi vanno in mano: passa sui campi vuoti."
 msgid "By day"
 msgstr "Di giorno"
 
+msgid "By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am."
+msgstr "Di giorno o di notte: i venditori tsukumo arrivano per primi e lavorano dalle 19 alle 5."
+
 msgid "By day, 5 am to 7 pm"
 msgstr "Di giorno, dalle 5 alle 19"
 
@@ -2232,6 +2235,9 @@ msgstr "Clicca Riempi scaffale: espone ciò che c'è nel magazzino."
 msgid "Click Place… to open the shop."
 msgstr "Clicca Posiziona… per aprire il negozio."
 
+msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
+msgstr "Clicca su Parla accanto a qualcuno con cui non hai ancora parlato, o su un cliente al mercato."
+
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Clicca un appezzamento nudo e scegli Zappa."
 
@@ -2324,6 +2330,9 @@ msgstr "Clicca sull'ufficio fondiario o su un cartello In vendita intorno alla c
 
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "Clicca il prossimo luogo in rovina dell'isola: paga quanto serve e Restaura."
+
+msgid "Click the people count at the top right: Customers in town now."
+msgstr "Clicca sul numero di persone in alto a destra: Clienti in città ora."
 
 msgid "Click the place and open its Upgrade tab."
 msgstr "Clicca il luogo e apri la scheda Migliora."
@@ -3020,6 +3029,9 @@ msgstr "Ogni atto rilasciato rende il successivo un po' più caro."
 
 msgid "Each feeding counts."
 msgstr "Ogni pasto conta."
+
+msgid "Each first talk gives experience, and they tell you their order or wish."
+msgstr "Ogni prima chiacchierata dà esperienza, e ti dicono il loro ordine o desiderio."
 
 msgid "Each good bought counts."
 msgstr "Ogni merce comprata conta."
@@ -4587,6 +4599,9 @@ msgstr "Assumi il vecchio Tetsu"
 msgid "Hire Old Tetsu: he catches it for you"
 msgstr "Assumi il vecchio Tetsu: lo pesca per te"
 
+msgid "Hire a farm helper by day"
+msgstr "Assumi un aiutante di fattoria di giorno"
+
 msgid "Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it."
 msgstr "Assumi un aiutante della fattoria in Personale e affidagli il lavoro di Addetto agli ordini: prepara, raccoglie e consegna ciò che chiedono gli ordini, e può accelerare se lo permetti."
 
@@ -4598,6 +4613,9 @@ msgstr "Assumi un aiutante di raccolta"
 
 msgid "Hire a sea fisherman"
 msgstr "Assumi un pescatore di mare"
+
+msgid "Hire a seller"
+msgstr "Assumi un venditore"
 
 msgid "Hire a seller for %s"
 msgstr "Assumi un venditore per %s"
@@ -4631,6 +4649,9 @@ msgstr "Assumimi: pescherò in queste acque per te."
 
 msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
 msgstr "Assumi una volta, poi una paga ogni giorno a mezzanotte. Il capitano fa da solo i viaggi pieni; marinai e vedetta tengono lontani i pirati; un cuoco rende felici i passeggeri."
+
+msgid "Hire one and give them a stall: they sell there while you are away."
+msgstr "Assumine uno e affidagli una bancarella: venderà lì mentre sei via."
 
 msgid "Hire one now"
 msgstr "Assumine uno ora"
@@ -9024,6 +9045,9 @@ msgstr "Bancarella di takoyaki"
 msgid "Talk"
 msgstr "Parla"
 
+msgid "Talk to 3 customers"
+msgstr "Parla con 3 clienti"
+
 msgid "Talk to them first: they tell you what they would like."
 msgstr "Parla prima con loro: ti dicono cosa vorrebbero."
 
@@ -9035,6 +9059,9 @@ msgstr "Già parlato"
 
 msgid "Talked with %d of %d customers."
 msgstr "Hai parlato con %d clienti su %d."
+
+msgid "Talked with %s"
+msgstr "Hai parlato con %s"
 
 msgid "Talks to trees"
 msgstr "Parla con gli alberi"
@@ -9116,6 +9143,9 @@ msgstr "Tocca Personale nella Cassetta e assumi un aiutante."
 
 msgid "Tap Staff in the Toolkit and open Farm helpers."
 msgstr "Tocca Personale nella Cassetta e apri Aiutanti della fattoria."
+
+msgid "Tap Staff in the Toolkit and open Sellers."
+msgstr "Tocca Personale negli strumenti e apri Venditori."
 
 msgid "Tap a good: any → first → never."
 msgstr "Tocca un prodotto: qualsiasi → prima → mai."

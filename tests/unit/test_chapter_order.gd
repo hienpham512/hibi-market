@@ -10,10 +10,10 @@ const NEEDS: Dictionary = {
 	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"], "build_tofu_shop": ["start"],
 	"stock": ["build_vegetable_store", "build_sweets_store", "build_tea_store", "build_shop"],
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
-	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
+	"residents": ["resident", "build_home"], "place_decor": ["start"], "talk": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
 	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
-	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)
+	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "sellers": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)
 	"plant_tea_leaves": ["start"], "grow_tea_leaves": ["plant_tea_leaves"],  # (D624)
 	"rush_field": ["plant", "plant_tea_leaves"], "rush_make": ["make_mochi", "make_green_tea"],  # (D625)
 	"fishers": ["start"], "waters": ["start"], "fish": ["waters"], "bridges": ["start"], "restaurants": ["start"], "market_land": ["start"],
