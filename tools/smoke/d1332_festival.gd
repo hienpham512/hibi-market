@@ -40,13 +40,20 @@ func _process(_d: float) -> bool:
 		print("VIEW ", view != null)
 		mk.camera.target_position = view._centre + Vector3(0, 0, -5)
 		mk.camera.target_zoom = 0.5
-	if frame == 600:
+	if frame == 540:
 		_shot("1_day_kites_and_flags.png")
+		mk.camera.target_zoom = 0.9
+	if frame == 600:
+		_shot("1b_day_whole_market.png")
+		mk.camera.target_zoom = 0.38
 		root.get_node(^"/root/Backend").submit(BackendRequest.new(&"shift_time", {"to_hour": 21.0, "forward": true}))
 	if frame == 800:
 		mk.camera.target_zoom = 0.38
-	if frame == 950:
+	if frame == 900:
 		_shot("2_night_goldfish_and_lantern_strings.png")
+		mk.camera.target_zoom = 0.9
+	if frame == 950:
+		_shot("2b_night_whole_market.png")
 		pl._open_menu()
 	if frame == 1000:
 		for b in root.find_children("*", "Button", true, false):

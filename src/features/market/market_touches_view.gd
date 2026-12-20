@@ -19,6 +19,7 @@ var _key: String = ""
 var _time: float = 0.0
 var _movers: Array[Dictionary] = []   # {node, kind, ...}
 var _centre: Vector3 = Vector3.ZERO
+var _runs: Array = []  # D1333: [from, to] at string height, along the market's streets, spread over the market
 var _firework_in: float = 2.0
 var _sea_at: Vector3 = Vector3.INF
 var _rng := RandomNumberGenerator.new()
@@ -33,6 +34,7 @@ func sync(open: Array[String], night: bool) -> void:
 		c.queue_free()
 	_movers.clear()
 	_centre = _middle()
+	_runs = _street_runs()  # (D1333: the market's own streets, for the strings and the spread)
 	_rng.seed = 4242
 	_sea_at = Vector3.INF
 	for id: String in open:
@@ -43,12 +45,12 @@ func sync(open: Array[String], night: bool) -> void:
 					_lantern_strings()
 				else:
 					_kites()
-					_flags(5, 11.0)
+					_flags(_runs.slice(0, 10))
 			"kites":  # (chapter 12: the flags reach across the whole market; river lanterns by night)
 				if night:
 					_river_lanterns()
 				else:
-					_flags(6, 18.0)
+					_flags(_runs)
 			"mountain":
 				if night:
 					_fireflies()
@@ -113,6 +115,7 @@ func _process(delta: float) -> void:
 # --- goldfish lanterns (kingyo chōchin) -----------------------------------------------------------------------------
 
 func _goldfish() -> void:
+	var spots: Array[Vector3] = _spread(_street_points(), 14)  # (D1333: over the whole market's streets)
 	for i: int in 14:
 		var f: Node3D = _model(GOLDFISH)
 		_warm_goldfish(f)
@@ -123,9 +126,9 @@ func _goldfish() -> void:
 			o.light_energy = 1.4
 			o.omni_range = 6.0
 			f.add_child(o)
-		var a: float = _rng.randf() * TAU
-		var r: float = sqrt(_rng.randf()) * 16.0
-		_movers.append({"node": f, "kind": "fish", "c": _centre + Vector3(cos(a) * r, _rng.randf_range(4.5, 7.5), sin(a) * r),
+		var spot: Vector3 = spots[i % spots.size()] if not spots.is_empty() \
+			else _centre + Vector3(cos(i * 2.4) * 10.0, 0, sin(i * 2.4) * 10.0)
+		_movers.append({"node": f, "kind": "fish", "c": spot + Vector3(_rng.randf_range(-1.5, 1.5), _rng.randf_range(4.5, 7.5), _rng.randf_range(-1.5, 1.5)),
 			"r": _rng.randf_range(1.5, 4.0), "speed": _rng.randf_range(0.12, 0.25) * (1.0 if i % 2 == 0 else -1.0),
 			"phase": _rng.randf() * TAU, "tail": f.find_child("Tail", true, false)})
 
@@ -164,12 +167,11 @@ func _warm_goldfish(f: Node3D) -> void:
 
 # --- festival flags (by day) ----------------------------------------------------------------------------------------
 
-func _flags(lines: int, radius: float) -> void:
+func _flags(runs: Array) -> void:
 	var colours: Array[Color] = [Color("d94f3d"), Color("f2c14e"), Color("3f7cac"), Color("f4f1e8"), Color("5a9e6f")]
-	for k: int in lines:
-		var a: float = _rng.randf() * TAU
-		var from: Vector3 = _centre + Vector3(cos(a) * radius, 4.2, sin(a) * radius)
-		var to: Vector3 = _centre + Vector3(cos(a + PI * 0.7) * radius, 4.2, sin(a + PI * 0.7) * radius)
+	for k: int in runs.size():
+		var from: Vector3 = runs[k][0]
+		var to: Vector3 = runs[k][1]
 		_cord(from, to)
 		var n: int = int(from.distance_to(to) / 0.7)
 		for i: int in n:
@@ -187,6 +189,116 @@ func _flags(lines: int, radius: float) -> void:
 			flag.position = p + Vector3(0, -0.22, 0)
 			add_child(flag)
 	_no_shadow(self)
+
+
+## D1333 (the owner: "the strings are not organised: around the market, not just the gate; the same for the lanterns
+## and kites"): the market's streets, from its grid: every straight run of path cells (along x or z) at least
+## RUN_MIN cells long, cut into pieces of at most RUN_MOST, each a [from, to] STRING_HEIGHT above the ground; the
+## longest first, none nearer than RUN_APART metres to one already kept (so they spread over the market), at most
+## RUNS_MOST.
+const RUN_MIN: int = 4
+const RUN_MOST: int = 7
+const RUN_APART: float = 7.0
+const RUNS_MOST: int = 16
+const STRING_HEIGHT: float = 4.0
+
+
+func _street_cells() -> Dictionary:
+	var out: Dictionary = {}
+	if market == null or market.world == null or market.world.grid == null:
+		return out
+	var grid: MarketGrid = market.world.grid
+	for c: Variant in grid.ground_at:
+		if grid.walkable(c):
+			out[c] = true
+	return out
+
+
+func _at_cell(c: Vector2i, up: float) -> Vector3:
+	var grid: MarketGrid = market.world.grid
+	var p: Vector2 = grid.center(c)
+	var y: float = market.terrain.height(p.x, p.y) if market.terrain != null else _centre.y
+	return Vector3(p.x, y + up, p.y)
+
+
+func _street_runs() -> Array:
+	var cells: Dictionary = _street_cells()
+	if cells.is_empty():  # (no grid: a ring of strings round the middle, as before)
+		var ring: Array = []
+		for k: int in 8:
+			var a0: float = TAU * k / 8.0
+			ring.append([_centre + Vector3(cos(a0) * 11.0, STRING_HEIGHT, sin(a0) * 11.0),
+				_centre + Vector3(cos(a0 + PI * 0.6) * 11.0, STRING_HEIGHT, sin(a0 + PI * 0.6) * 11.0)])
+		return ring
+	var runs: Array = []  # [length, a cell, b cell]
+	for axis: int in 2:
+		var step := Vector2i(1, 0) if axis == 0 else Vector2i(0, 1)
+		for c: Variant in cells:
+			var cell: Vector2i = c
+			if cells.has(cell - step):
+				continue  # (not a run's start)
+			var n: int = 1
+			while cells.has(cell + step * n):
+				n += 1
+			var start: int = 0
+			while n - start >= RUN_MIN:
+				var take: int = mini(RUN_MOST, n - start)
+				if n - start - take > 0 and n - start - take < RUN_MIN:
+					take = (n - start) / 2 if n - start >= RUN_MIN * 2 else n - start
+				runs.append([take, cell + step * start, cell + step * (start + take - 1)])
+				start += take
+	runs.sort_custom(func(a: Array, b: Array) -> bool:
+		if int(a[0]) != int(b[0]):
+			return int(a[0]) > int(b[0])
+		return String(str(a[1])) < String(str(b[1])))
+	var kept: Array = []
+	var mids: Array[Vector3] = []
+	for r: Array in runs:
+		if kept.size() >= RUNS_MOST:
+			break
+		var from: Vector3 = _at_cell(r[1], STRING_HEIGHT)
+		var to: Vector3 = _at_cell(r[2], STRING_HEIGHT)
+		var mid: Vector3 = (from + to) * 0.5
+		if mids.any(func(m: Vector3) -> bool: return m.distance_to(mid) < RUN_APART):
+			continue
+		mids.append(mid)
+		kept.append([from, to])
+	return kept
+
+
+## Every street cell's middle on the ground, in a fixed order.
+func _street_points() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	var cells: Array = _street_cells().keys()
+	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.x < b.x or (a.x == b.x and a.y < b.y))
+	for c: Vector2i in cells:
+		out.append(_at_cell(c, 0.0))
+	return out
+
+
+## `k` of the points spread as far apart as they go (each next one the farthest from those taken), from the one
+## nearest the market's middle.
+func _spread(points: Array[Vector3], k: int) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	if points.is_empty():
+		return out
+	var first: Vector3 = points[0]
+	for p: Vector3 in points:
+		if p.distance_to(_centre) < first.distance_to(_centre):
+			first = p
+	out.append(first)
+	while out.size() < k and out.size() < points.size():
+		var best: Vector3 = points[0]
+		var best_d: float = -1.0
+		for p: Vector3 in points:
+			var d: float = INF
+			for q: Vector3 in out:
+				d = minf(d, p.distance_to(q))
+			if d > best_d:
+				best_d = d
+				best = p
+		out.append(best)
+	return out
 
 
 ## A dark cord stretched from `from` to `to`.
@@ -214,11 +326,9 @@ func _lantern_strings() -> void:
 	# ball with a dark cap read as an eye)
 	var cap := StandardMaterial3D.new()
 	cap.albedo_color = Color(0.42, 0.24, 0.14)
-	for k: int in 6:
-		var a: float = _rng.randf() * TAU
-		var r: float = _rng.randf_range(7.0, 13.0)
-		var from: Vector3 = _centre + Vector3(cos(a) * r, 4.0, sin(a) * r)
-		var to: Vector3 = _centre + Vector3(cos(a + PI * 0.65) * r, 4.0, sin(a + PI * 0.65) * r)
+	for k: int in _runs.size():  # (D1333: along every street, not round one spot)
+		var from: Vector3 = _runs[k][0]
+		var to: Vector3 = _runs[k][1]
 		_cord(from, to)
 		var n: int = int(from.distance_to(to) / 1.1)
 		for i: int in n:
@@ -257,9 +367,10 @@ func _lantern_strings() -> void:
 # --- kites (by day) -------------------------------------------------------------------------------------------------
 
 func _kites() -> void:
-	for i: int in 3:
-		var a: float = TAU * i / 3.0 + 0.4
-		var anchor: Vector3 = _centre + Vector3(cos(a) * 8.0, 0.5, sin(a) * 8.0)
+	var spots: Array[Vector3] = _spread(_street_points(), 4)  # (D1333: one over each part of the market)
+	for i: int in 4:
+		var a: float = TAU * i / 4.0 + 0.4
+		var anchor: Vector3 = (spots[i] if i < spots.size() else _centre + Vector3(cos(a) * 8.0, 0.0, sin(a) * 8.0)) + Vector3(0, 0.5, 0)
 		var kite: Node3D = _model(KITE)
 		kite.scale = Vector3.ONE * 1.6  # (D1330: big and low enough to be seen from the market's camera)
 		var line := MeshInstance3D.new()

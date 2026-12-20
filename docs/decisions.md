@@ -13109,3 +13109,12 @@ cream ones with dark caps read as eyes from above: warmer paper, small brown cap
 by day, now reaching across the whole market (six lines, wider), and the river lanterns by night. Settings, Graphics:
 "Festival decorations at the market (kites, flags, lanterns, birds, fireworks)", on by default, this device only
 (MarketTouches.shown); off, nothing of the touches is drawn (they still open and are told).
+
+## D1333 — The festival decorations along the market's streets
+The owner: "the strings are not organised: they should be around the market, not just focused at the gate; the same
+for the lanterns and kites". They were chords of a circle round the market's middle. Now (MarketTouchesView) the flags
+by day and the lantern strings by night run along the market's own streets: every straight run of path cells
+(4 cells or more, cut at 7) from the market's grid, 4 m up, the longest first and none within 7 m of another, at most
+16 (level 7's flags: the first 10; chapter 12's: all). The goldfish lanterns float over 14 street spots and the four
+kites fly over 4, each spread as far apart as they go over the market's streets (no grid, as in the tests: the old
+ring). Seen in a window, day and night, close and over the whole market.
