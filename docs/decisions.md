@@ -13085,3 +13085,5 @@ level card (D1328). A touch already told in a save is not told again.
 The owner: "I change my mind: put it fixed at the right bottom". The giant's card (D1321) no longer follows the giant:
 it stands at the bottom right of the screen, just left of the Map and Toolkit buttons, its foot on the screen's bottom
 edge. Everything in it is as before (face, name, strength, time, bar, goods, tips; folding).
+Kites (D1327) seen in a window at midday: at 17–22 m and ×1.4 they flew above the top of the market's view (only
+their strings showed); now ×1.6 at 12–15 m, in sight from the usual camera.

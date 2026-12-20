@@ -171,7 +171,7 @@ func _kites() -> void:
 		var a: float = TAU * i / 3.0 + 0.4
 		var anchor: Vector3 = _centre + Vector3(cos(a) * 8.0, 0.5, sin(a) * 8.0)
 		var kite: Node3D = _model(KITE)
-		kite.scale = Vector3.ONE * 1.4
+		kite.scale = Vector3.ONE * 1.6  # (D1330: big and low enough to be seen from the market's camera)
 		var line := MeshInstance3D.new()
 		var lc := CylinderMesh.new()
 		lc.top_radius = 0.01
@@ -183,7 +183,7 @@ func _kites() -> void:
 		line.mesh = lc
 		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(line)
-		var c: Vector3 = anchor + Vector3(cos(a) * 6.0, _rng.randf_range(17.0, 22.0), sin(a) * 6.0)
+		var c: Vector3 = anchor + Vector3(cos(a) * 5.0, _rng.randf_range(12.0, 15.0), sin(a) * 5.0)
 		kite.position = c
 		_movers.append({"node": kite, "kind": "kite", "c": c, "anchor": anchor, "line": line, "phase": _rng.randf() * TAU,
 			"face": _centre + Vector3(0, c.y - 4.0, 0)})
