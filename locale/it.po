@@ -1866,8 +1866,8 @@ msgstr "Di giorno, i gabbiani seguono la nave madre; di notte, i fuochi d'artifi
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Di giorno, falchi della montagna volteggiano sul mercato; di notte, lucciole brillano tra le bancarelle."
 
-msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
-msgstr "Di giorno, aquiloni di carta volano alti e bandierine di festa sventolano sul mercato; di notte, lanterne a pesce rosso luminose fluttuano sopra le strade e file di lanterne le illuminano."
+msgid "By day, paper kites of many kinds fly high and festival flags flutter over the market; by night, goldfish lanterns float over the streets, sky lanterns rise and strings of lanterns light them."
+msgstr "Di giorno, aquiloni di carta di ogni tipo volano alti e bandierine di festa sventolano sul mercato; di notte, lanterne a pesce rosso fluttuano sopra le strade, lanterne volanti salgono e file di lanterne le illuminano."
 
 msgid "By day: %d/%d"
 msgstr "Di giorno: %d/%d"

@@ -8,7 +8,7 @@ extends RefCounted
 
 const TOUCHES: Array[Dictionary] = [
 	{"id": "goldfish", "name": "Little lantern festival", "icon": "lantern",
-		"text": "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."},
+		"text": "By day, paper kites of many kinds fly high and festival flags flutter over the market; by night, goldfish lanterns float over the streets, sky lanterns rise and strings of lanterns light them."},
 	{"id": "kites", "name": "Festival flags and river lanterns", "icon": "lantern",
 		"text": "By day, festival flags reach across the whole market; by night, lanterns drift down the river."},
 	{"id": "mountain", "name": "Hawks and fireflies", "icon": "star",
@@ -96,7 +96,7 @@ func _touch_seen(r: BackendRequest) -> BackendResult:
 ## The touches' words, for the translation files (never called: TOUCHES holds them as data).
 func _words() -> void:
 	tr("Little lantern festival")
-	tr("By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them.")
+	tr("By day, paper kites of many kinds fly high and festival flags flutter over the market; by night, goldfish lanterns float over the streets, sky lanterns rise and strings of lanterns light them.")
 	tr("Festival flags and river lanterns")
 	tr("By day, festival flags reach across the whole market; by night, lanterns drift down the river.")
 	tr("Hawks and fireflies")

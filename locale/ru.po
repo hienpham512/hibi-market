@@ -1866,8 +1866,8 @@ msgstr "Днём чайки следуют за кораблём-маткой, �
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Днём над рынком кружат горные ястребы, а ночью между прилавками мерцают светлячки."
 
-msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
-msgstr "Днём над рынком высоко летают бумажные змеи и развеваются праздничные флажки; ночью над улицами плывут светящиеся фонари-золотые рыбки, а гирлянды фонариков освещают их."
+msgid "By day, paper kites of many kinds fly high and festival flags flutter over the market; by night, goldfish lanterns float over the streets, sky lanterns rise and strings of lanterns light them."
+msgstr "Днём над рынком высоко летают бумажные змеи разных видов и развеваются праздничные флажки; ночью над улицами плывут фонари-золотые рыбки, поднимаются небесные фонарики, а гирлянды фонариков освещают улицы."
 
 msgid "By day: %d/%d"
 msgstr "Днём: %d/%d"

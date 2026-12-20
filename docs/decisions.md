@@ -13118,3 +13118,11 @@ by day and the lantern strings by night run along the market's own streets: ever
 16 (level 7's flags: the first 10; chapter 12's: all). The goldfish lanterns float over 14 street spots and the four
 kites fly over 4, each spread as far apart as they go over the market's streets (no grid, as in the tests: the old
 ring). Seen in a window, day and night, close and over the whole market.
+
+## D1334 — More kites and lanterns, of more kinds
+The owner: "too few kites and lanterns; add more kinds of kites and lanterns". Two new kites (tools/blender/
+market_touches.py, painted on both faces like kite_a): kite_b, an indigo six-sided rokkaku with a white seigaiha wave
+crest and a long tail of bows, and kite_c, a yellow diamond with a black tomoe ring, a red border and two tails. Level 7
+now flies 8 kites (was 4), the three designs in turn, spread over the streets. By night 22 goldfish lanterns (was 14) in
+three colourings (red and white, all red, golden), plus 10 paper sky lanterns that rise slowly from over the streets to
+about 19 m, fade, and rise again (a light in every third).

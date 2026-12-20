@@ -385,6 +385,124 @@ def kite_a():
     return "kite_a"
 
 
+def _kite_tail(rnd, x0, z0, cols, cord, n=7):
+    """A tail of paper bows on a cord, from (x0, z0) down."""
+    bows = [k.mat("BowPaper", c) for c in cols]
+    x, z = x0, z0
+    for i in range(n):
+        ln = 0.16 + rnd.uniform(-0.02, 0.03)
+        x1 = x + 0.03 * math.sin(i * 1.7 + x0)
+        ip.rod("CordTail", [(x, 0.01, z), (x1, 0.01, z - ln)], 0.0025, cord)
+        ip.sbox("BowPaper", (0.11 + rnd.uniform(-0.02, 0.02), 0.006, 0.05), (x1, 0.01, z - ln), rnd.choice(bows), r=0.004, rot=(0, rnd.uniform(-0.4, 0.4), 0))
+        x, z = x1, z - ln
+
+
+def kite_b():
+    """A rokkaku: a six-sided indigo kite, a white wave crest (seigaiha: rings of arcs) painted on both faces, two
+    bowed cross spars and a spine, a three-leg bridle and a long tail of bows (D1334)."""
+    k.reset()
+    rnd = random.Random(1334)
+    W, H = 1.15, 1.45
+
+    def bow(x):
+        return 0.07 * (1 - (2 * x / W) ** 2)
+    indigo = k.mat("KitePaperIndigo", (0.16, 0.24, 0.46))
+    white = k.mat("KitePaperWhite", (0.95, 0.93, 0.88))
+    hexagon = [(0, H / 2), (W / 2, H / 4), (W / 2, -H / 4), (0, -H / 2), (-W / 2, -H / 4), (-W / 2, H / 4)]
+
+    def inside(x, z):
+        n = len(hexagon)
+        hit = False
+        for i in range(n):
+            (x1, z1), (x2, z2) = hexagon[i], hexagon[(i + 1) % n]
+            if (z1 > z) != (z2 > z) and x < (x2 - x1) * (z - z1) / (z2 - z1) + x1:
+                hit = not hit
+        return hit
+    rings = []
+    for i in range(15):  # (the sheet: a grid, each point pulled inside the hexagon's edge)
+        row = []
+        for j in range(17):
+            x = -W / 2 + W * i / 14
+            z = -H / 2 + H * j / 16
+            if not inside(x, z):
+                best = min(((hx, hz) for hx, hz in [(hexagon[q][0] + (hexagon[(q + 1) % 6][0] - hexagon[q][0]) * t / 20, hexagon[q][1] + (hexagon[(q + 1) % 6][1] - hexagon[q][1]) * t / 20) for q in range(6) for t in range(21)]), key=lambda h: (h[0] - x) ** 2 + (h[1] - z) ** 2)
+                x, z = best
+            row.append((x, bow(x), z))
+        rings.append(row)
+    crumple(ss.loft("KitePaperIndigo", rings, [indigo], solid=0.003), 0.004, 0.08, 21)
+    for side, sgn in (("", -1), ("Back", 1)):  # (the crest on both faces: a kite in the sky shows its back)
+        # (seigaiha: rows of fanned scales, each lower row laid over the one above, so only their tops show)
+        R0 = 0.11
+        rows = [(0.2, (-0.11, 0.11)), (0.11, (-0.22, 0.0, 0.22)), (0.02, (-0.33, -0.11, 0.11, 0.33)),
+                (-0.07, (-0.22, 0.0, 0.22)), (-0.16, (-0.11, 0.11))]
+        for row, (cz, cx_list) in enumerate(rows):
+            for cx in cx_list:
+                for q, (rr, mat) in enumerate(((R0, white), (R0 * 0.78, indigo), (R0 * 0.58, white), (R0 * 0.38, indigo), (R0 * 0.2, white))):
+                    lift = 0.005 + row * 0.0035 + q * 0.0006
+                    conform(painted("KiteWave" + side, Vector((cx, bow(cx) + sgn * lift, cz)), (0, sgn, 0), rr, mat, rnd=rnd, wobble=0.008, verts=36),
+                            bow, -sgn * lift)
+
+    bamboo = k.mat("BambooSpar", (0.74, 0.64, 0.40))
+    ip.rod("BambooSpar", [(0, bow(0) + 0.012, -H / 2), (0, bow(0) + 0.012, H / 2)], 0.007, bamboo)
+    for z in (H / 4, -H / 4):
+        ip.rod("BambooSpar", [(-W / 2 + W * s2 / 8, bow(-W / 2 + W * s2 / 8) + 0.016, z) for s2 in range(9)], 0.007, bamboo)
+    cord = k.mat("CordLine", (0.88, 0.86, 0.80))
+    for x, z in ((-W / 2, H / 4), (W / 2, H / 4), (0, -H / 4)):
+        ip.rod("CordBridle", [(x * 0.95, bow(x) - 0.004, z), (0, -0.5, 0.0)], 0.0028, cord)
+    _kite_tail(rnd, 0.0, -H / 2, ((0.95, 0.93, 0.88), (0.30, 0.50, 0.72), (0.98, 0.78, 0.28)), cord, 10)
+    return "kite_b"
+
+
+def kite_c():
+    """A square-on-its-point kite in warm yellow washi, a black mitsudomoe (three swirling commas in a ring) painted on
+    both faces, a red border band, a cross of bamboo and two tails (D1334)."""
+    k.reset()
+    rnd = random.Random(1335)
+    S = 1.25
+
+    def bow(x):
+        return 0.06 * (1 - (2 * x / S) ** 2)
+    yellow = k.mat("KitePaperYellow", (0.96, 0.78, 0.26))
+    red = k.mat("KitePaperRed", (0.84, 0.24, 0.17))
+    ink = k.mat("KiteInk", (0.14, 0.10, 0.09))
+    rings = []
+    for i in range(15):  # (a diamond: |x| + |z| <= S/2)
+        row = []
+        for j in range(15):
+            u, v = -1 + 2 * i / 14, -1 + 2 * j / 14
+            x, z = (u - v) * S / 4, (u + v) * S / 4
+            row.append((x, bow(x), z))
+        rings.append(row)
+    crumple(ss.loft("KitePaperYellow", rings, [yellow], solid=0.003), 0.004, 0.08, 22)
+    for side, sgn in (("", -1), ("Back", 1)):
+        def at(x, z, lift):
+            return Vector((x, bow(x) + sgn * lift, z))
+        conform(painted("KiteRing" + side, at(0, 0, 0.005), (0, sgn, 0), 0.3, ink, rnd=rnd, wobble=0.015, verts=48), bow, -sgn * 0.005)
+        conform(painted("KiteRingIn" + side, at(0, 0, 0.007), (0, sgn, 0), 0.26, yellow, rnd=rnd, wobble=0.01, verts=48), bow, -sgn * 0.007)
+        for q in range(3):  # (the three commas: a round head and a tail sweeping round, in brushed dots)
+            a0 = q * math.tau / 3
+            hx, hz = 0.1 * math.cos(a0), 0.1 * math.sin(a0)
+            conform(painted("KiteTomoe" + side, at(hx, hz, 0.009), (0, sgn, 0), 0.075, ink, rnd=rnd, wobble=0.02, verts=28), bow, -sgn * 0.009)
+            for t in range(1, 7):
+                a = a0 + t * 0.32
+                rr = 0.1 + 0.012 * t
+                conform(painted("KiteTomoe" + side, at(rr * math.cos(a), rr * math.sin(a), 0.009), (0, sgn, 0), 0.07 - t * 0.009, ink, rnd=rnd, wobble=0.02, verts=20), bow, -sgn * 0.009)
+        for e in range(4):  # (a red band round the edge)
+            a1, a2 = e * math.pi / 2, (e + 1) * math.pi / 2
+            p1 = (S / 2 * 0.9 * math.cos(a1), S / 2 * 0.9 * math.sin(a1))
+            p2 = (S / 2 * 0.9 * math.cos(a2), S / 2 * 0.9 * math.sin(a2))
+            ip.rod("KiteBand" + side, [at(p1[0] + (p2[0] - p1[0]) * t / 8, p1[1] + (p2[1] - p1[1]) * t / 8, 0.006) for t in range(9)], 0.022, red)
+    bamboo = k.mat("BambooSpar", (0.74, 0.64, 0.40))
+    ip.rod("BambooSpar", [(0, bow(0) + 0.012, -S / 2), (0, bow(0) + 0.012, S / 2)], 0.007, bamboo)
+    ip.rod("BambooSpar", [(-S / 2 + S * s2 / 8, bow(-S / 2 + S * s2 / 8) + 0.016, 0) for s2 in range(9)], 0.007, bamboo)
+    cord = k.mat("CordLine", (0.88, 0.86, 0.80))
+    for x, z in ((-S / 2, 0), (S / 2, 0), (0, S / 2), (0, -S / 2)):
+        ip.rod("CordBridle", [(x * 0.95, bow(x) - 0.004, z * 0.95), (0, -0.5, 0.0)], 0.0028, cord)
+    for x in (-0.06, 0.06):
+        _kite_tail(rnd, x, -S / 2, ((0.84, 0.24, 0.17), (0.14, 0.10, 0.09), (0.97, 0.92, 0.80)), cord, 8)
+    return "kite_c"
+
+
 # --- birds ----------------------------------------------------------------------------------------------------------
 
 def bird(name, span, cols, rnd, fingers, forked):
@@ -624,7 +742,7 @@ def tourist_camera_a():
     return "tourist_camera_a"
 
 
-MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, hawk_a, gull_a, tourist_camera_a)}
+MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, kite_b, kite_c, hawk_a, gull_a, tourist_camera_a)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

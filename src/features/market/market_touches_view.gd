@@ -10,6 +10,14 @@ extends Node3D
 
 const GOLDFISH: String = "res://assets/models/world/goldfish_lantern_a.glb"
 const KITE: String = "res://assets/models/world/kite_a.glb"
+## D1334 (the owner: "too few kites and lanterns: more, and more kinds"): three kites (the red sun Edo-dako, the indigo
+## rokkaku with its wave crest, the yellow diamond with its tomoe) and rising sky lanterns.
+const KITES: Array[String] = ["res://assets/models/world/kite_a.glb", "res://assets/models/world/kite_b.glb",
+	"res://assets/models/world/kite_c.glb"]
+const SKY_LANTERN: String = "res://assets/models/world/sky_lantern_a.glb"
+const KITE_COUNT: int = 8
+const FISH_COUNT: int = 22
+const SKY_COUNT: int = 10
 const RIVER_LANTERN: String = "res://assets/models/world/river_lantern_a.glb"
 const HAWK: String = "res://assets/models/world/hawk_a.glb"
 const GULL: String = "res://assets/models/world/gull_a.glb"
@@ -42,6 +50,7 @@ func sync(open: Array[String], night: bool) -> void:
 			"goldfish":  # (D1332: kites and festival flags by day; goldfish lanterns and lantern strings by night)
 				if night:
 					_goldfish()
+					_sky_lanterns()
 					_lantern_strings()
 				else:
 					_kites()
@@ -100,6 +109,12 @@ func _process(delta: float) -> void:
 				var p: Vector2 = pts[i].lerp(pts[mini(i + 1, pts.size() - 1)], t - i) + Vector2(m.off)
 				n.position = Vector3(p.x, LookDev.WATER_LEVEL + 0.02 + sin(_time * 2.0 + float(m.phase)) * 0.03, p.y)
 				n.rotation.y = float(m.phase) + _time * 0.05
+			"rise":  # (D1334: a sky lantern rising from 3 m to 19 m, then again from below, small at both ends)
+				var h: float = fposmod(_time * float(m.speed) + float(m.phase), 16.0)
+				var c5: Vector3 = m.c
+				var sw: float = float(m.sway)
+				n.position = c5 + Vector3(sin(_time * 0.4 + sw) * 0.8, 3.0 + h, cos(_time * 0.3 + sw) * 0.8)
+				n.scale = Vector3.ONE * 1.25 * clampf(minf(h / 1.5, (16.0 - h) / 3.0), 0.05, 1.0)
 			"fly":  # (a firefly wandering, its glow pulsing)
 				var c4: Vector3 = m.c
 				n.position = c4 + Vector3(sin(_time * 0.6 + float(m.phase)) * 1.5, sin(_time * 0.9 + float(m.phase) * 2.0) * 0.6,
@@ -115,10 +130,10 @@ func _process(delta: float) -> void:
 # --- goldfish lanterns (kingyo chōchin) -----------------------------------------------------------------------------
 
 func _goldfish() -> void:
-	var spots: Array[Vector3] = _spread(_street_points(), 14)  # (D1333: over the whole market's streets)
-	for i: int in 14:
+	var spots: Array[Vector3] = _spread(_street_points(), FISH_COUNT)  # (D1333: over the whole market's streets)
+	for i: int in FISH_COUNT:
 		var f: Node3D = _model(GOLDFISH)
-		_warm_goldfish(f)
+		_warm_goldfish(f, i % 3)  # (D1334: red-and-white, all red, golden)
 		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
 		if i % 3 == 0:
 			var o := OmniLight3D.new()
@@ -138,7 +153,7 @@ var _fish_looks: Dictionary = {}  # Toon material name -> its warmer copy (share
 
 ## D1331 (the owner, from the night screenshot: the goldfish lanterns looked pale white): the white paper's glow kept
 ## low and the red paper's raised and deepened, so each reads as a warm red-orange lantern lit from inside.
-func _warm_goldfish(f: Node3D) -> void:
+func _warm_goldfish(f: Node3D, variant: int = 0) -> void:
 	for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
 		var m3: MeshInstance3D = mi
 		if m3.mesh == null:
@@ -147,19 +162,25 @@ func _warm_goldfish(f: Node3D) -> void:
 			var mat := m3.get_active_material(i) as ShaderMaterial
 			if mat == null:
 				continue
-			var key: String = mat.resource_name
+			var name_now: String = mat.resource_name
+			var key: String = "%d|%s" % [variant, name_now]
 			if not _fish_looks.has(key):
+				var red: bool = name_now.contains("Red") or name_now.contains("Blush")
+				var white: bool = name_now.contains("White") or name_now.contains("RibShadow")
 				var warm: ShaderMaterial = null
-				if key.contains("Red") or key.contains("Blush"):
+				# [albedo or null, glow colour, glow amount] for the red paper and the white paper, by variant
+				var looks: Array = [
+					[[null, Color(1.0, 0.3, 0.12), 2.4], [null, Color(1.0, 0.55, 0.25), 0.7]],  # (red and white)
+					[[null, Color(1.0, 0.28, 0.1), 2.4], [Color(0.88, 0.3, 0.16), Color(1.0, 0.36, 0.14), 1.9]],  # (all red)
+					[[Color(0.98, 0.62, 0.16), Color(1.0, 0.62, 0.18), 2.4], [Color(1.0, 0.86, 0.55), Color(1.0, 0.72, 0.36), 1.0]]]  # (golden)
+				if red or white:
+					var lk: Array = looks[clampi(variant, 0, 2)][0 if red else 1]
 					warm = mat.duplicate() as ShaderMaterial
-					warm.set_shader_parameter(&"glow_amount", 2.4)
-					warm.set_shader_parameter(&"glow_colour", Color(1.0, 0.3, 0.12))  # (soft.gdshader: the glow's own tint)
-					warm.set_shader_parameter(&"glow_tint", Color(1.0, 0.3, 0.12))  # (toon.gdshader)
-				elif key.contains("White") or key.contains("RibShadow"):
-					warm = mat.duplicate() as ShaderMaterial
-					warm.set_shader_parameter(&"glow_amount", 0.7)
-					warm.set_shader_parameter(&"glow_colour", Color(1.0, 0.55, 0.25))
-					warm.set_shader_parameter(&"glow_tint", Color(1.0, 0.55, 0.25))
+					if lk[0] != null:
+						warm.set_shader_parameter(&"albedo", lk[0])
+					warm.set_shader_parameter(&"glow_amount", float(lk[2]))
+					warm.set_shader_parameter(&"glow_colour", lk[1])  # (soft.gdshader: the glow's own tint)
+					warm.set_shader_parameter(&"glow_tint", lk[1])  # (toon.gdshader)
 				_fish_looks[key] = warm
 			if _fish_looks[key] != null:
 				m3.set_surface_override_material(i, _fish_looks[key])
@@ -316,6 +337,25 @@ func _cord(from: Vector3, to: Vector3) -> void:
 	_stretch(cord, from, to)
 
 
+# --- sky lanterns (by night) ---------------------------------------------------------------------------------------
+
+## D1334: paper sky lanterns rising slowly from over the streets, swaying, fading out high up and rising again.
+func _sky_lanterns() -> void:
+	var spots: Array[Vector3] = _spread(_street_points(), SKY_COUNT)
+	for i: int in SKY_COUNT:
+		var l: Node3D = _model(SKY_LANTERN)
+		l.scale = Vector3.ONE * _rng.randf_range(1.1, 1.4)
+		if i % 3 == 0:
+			var o := OmniLight3D.new()
+			o.light_color = Color(1.0, 0.6, 0.3)
+			o.light_energy = 1.0
+			o.omni_range = 5.0
+			l.add_child(o)
+		var base: Vector3 = spots[i] if i < spots.size() else _centre + Vector3(cos(i * 2.1) * 10.0, 0, sin(i * 2.1) * 10.0)
+		_movers.append({"node": l, "kind": "rise", "c": base + Vector3(_rng.randf_range(-2, 2), 0, _rng.randf_range(-2, 2)),
+			"speed": _rng.randf_range(0.35, 0.6), "phase": _rng.randf() * 16.0, "sway": _rng.randf() * TAU})
+
+
 # --- lantern strings (by night) -------------------------------------------------------------------------------------
 
 ## D1332 (the owner: "at night we add the lantern strings"): cords across the streets hung with small round paper
@@ -367,11 +407,11 @@ func _lantern_strings() -> void:
 # --- kites (by day) -------------------------------------------------------------------------------------------------
 
 func _kites() -> void:
-	var spots: Array[Vector3] = _spread(_street_points(), 4)  # (D1333: one over each part of the market)
-	for i: int in 4:
-		var a: float = TAU * i / 4.0 + 0.4
+	var spots: Array[Vector3] = _spread(_street_points(), KITE_COUNT)  # (D1333: spread over the market)
+	for i: int in KITE_COUNT:
+		var a: float = TAU * i / float(KITE_COUNT) + 0.4
 		var anchor: Vector3 = (spots[i] if i < spots.size() else _centre + Vector3(cos(a) * 8.0, 0.0, sin(a) * 8.0)) + Vector3(0, 0.5, 0)
-		var kite: Node3D = _model(KITE)
+		var kite: Node3D = _model(KITES[i % KITES.size()])  # (D1334: three kinds in turn)
 		kite.scale = Vector3.ONE * 1.6  # (D1330: big and low enough to be seen from the market's camera)
 		var line := MeshInstance3D.new()
 		var lc := CylinderMesh.new()

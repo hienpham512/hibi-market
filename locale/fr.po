@@ -1866,8 +1866,8 @@ msgstr "Le jour, les mouettes suivent le navire-mère ; la nuit, des feux d'arti
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Le jour, des faucons de la montagne tournoient au-dessus du marché ; la nuit, des lucioles brillent entre les étals."
 
-msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
-msgstr "Le jour, des cerfs-volants en papier volent haut et des fanions de fête flottent sur le marché ; la nuit, des lanternes poissons rouges lumineuses flottent au-dessus des rues et des guirlandes de lanternes les éclairent."
+msgid "By day, paper kites of many kinds fly high and festival flags flutter over the market; by night, goldfish lanterns float over the streets, sky lanterns rise and strings of lanterns light them."
+msgstr "Le jour, des cerfs-volants en papier de toutes sortes volent haut et des fanions de fête flottent sur le marché ; la nuit, des lanternes poissons rouges flottent au-dessus des rues, des lanternes célestes s'élèvent et des guirlandes de lanternes les éclairent."
 
 msgid "By day: %d/%d"
 msgstr "Le jour : %d/%d"
