@@ -12969,3 +12969,11 @@ tables (the elbow forward, the wrist, a broad blunt hand with six spread fingers
 for the gull, the gull's hand drooping); colours painted where the real birds have them (the kite's dark flight
 feathers and pale slanting bar, the gull's grey mantle, white trailing edge, black tip with a white mirror, white tail
 with a black band); only the feathers' tips free along the trailing edge, overlapping.
+
+## D1315 — Wings without combs
+The owner: "the wings and feathers look weird". The free feather strips along the trailing edge read as a comb, the
+kite's fingers as blobs. Now the trailing edge is the wing's own outline, scalloped softly by its flight feathers' round
+tips (64 stations along the span); each flight feather a slightly lighter or darker tone than its neighbours (±3.5%),
+no raised lines; the kite's six primaries real tapered feathers with round tips, curling up, a shaft on each; the
+flight feathers dark underneath too (the paler underside no longer shows at the edge); the tail's end scalloped,
+forked for the kite, rounded for the gull.

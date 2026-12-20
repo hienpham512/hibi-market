@@ -452,65 +452,79 @@ def bird(name, span, cols, rnd, fingers, forked):
     us = [1.0, 0.86, 0.72, 0.6, 0.5, 0.41, 0.32, 0.23, 0.15, 0.08, 0.03, 0.0, 0.05, 0.15, 0.32, 0.55, 0.8]  # (round the airfoil: top, then under)
     n_top = 11
     tip_end = cols["hand_end"]
-    stations = [i / 16 * tip_end for i in range(17)]
-    for sd in (-1, 1):
-        rings = []
-        for s in stations:
-            p0, c = le(s, sd), chord(s)
-            th = min(c * 0.07, L * 0.035) * (1 - 0.6 * s)
-            ring = []
-            for j, u in enumerate(us):
-                top = j <= n_top
-                bulge = math.sin(math.pi * min(1.0, u * 1.25 + 0.05)) * (1.0 if top else -0.45)
-                ring.append(tuple(p0 + Vector((0, u * c, th * bulge - u * c * 0.04))))
-            rings.append(ring)
+    n_feathers = cols["feathers"]           # (flight feathers along the trailing edge)
+    amp = L * cols["scallop"]
 
-        def wing_mat(i, j, sd=sd):
-            s = (stations[i] + stations[i + 1]) / 2
+    def scallop(s):  # (each feather's rounded tip: the trailing edge a row of soft curves, not a straight cut)
+        f = (s / tip_end * n_feathers) % 1.0
+        return math.sqrt(max(0.0, 1.0 - (2 * f - 1) ** 2))
+
+    def wing_point(s, u, top, sd):
+        p0, c = le(s, sd), chord(s)
+        th = min(c * 0.07, L * 0.035) * (1 - 0.6 * s)
+        bulge = math.sin(math.pi * min(1.0, u * 1.25 + 0.05)) * (1.0 if top else -0.45)
+        extra = amp * scallop(s) * max(0.0, (u - 0.7) / 0.3)
+        return p0 + Vector((0, u * c + extra, th * bulge - u * c * 0.04))
+    stations = [i / 64 * tip_end for i in range(65)]
+    for sd in (-1, 1):
+        rings = [[tuple(wing_point(st_, u, j <= n_top, sd)) for j, u in enumerate(us)] for st_ in stations]
+
+        base = [M[n] for n in cols["wing_mats"]]
+        tones = base + [k.mat(m.name.split("__")[0] + "Lit", jit(tuple(c * 1.035 for c in cols["m"][n]), rnd, 0.005)) for m, n in zip(base, cols["wing_mats"])] \
+            + [k.mat(m.name.split("__")[0] + "Shade", jit(tuple(c * 0.965 for c in cols["m"][n]), rnd, 0.005)) for m, n in zip(base, cols["wing_mats"])]
+        nb = len(base)
+
+        def wing_mat(i, j, sd=sd):  # (its region's colour; over the feathers, each feather its own tone)
+            s_ = (stations[i] + stations[i + 1]) / 2
             u = (us[j] + us[(j + 1) % len(us)]) / 2
             top = j < n_top
-            return cols["wing_paint"](s, u, top)
-        names = cols["wing_mats"]
-        ss.loft("Feather" + name + "Wing", rings, [M[n] for n in names], closed=True, caps=True, face_mat=wing_mat)
-        # the trailing edge's feather tips, standing free (secondaries over the arm, inner primaries over the hand)
-        n_f = 22
-        for f in range(n_f):
-            s = (f + 0.5) / n_f * tip_end * 0.98
-            p0, c = le(s, sd), chord(s)
-            root = p0 + Vector((0, c * 0.86, c * 0.0))
-            ln = span * (0.022 + 0.008 * rnd.random())
-            m = M[cols["edge_paint"](s)]
-            strip("Secondary" + name, root, root + Vector((sd * 0.004 * span, ln, -0.002)), half * (tip_end / n_f) * 2.4, m, curl=0.001,
-                  side=Vector((1, 0, 0)), n=4)
-        # the hand: the outer primaries, spread as fingers for a soarer, closed into a point for a gull
-        for f in range(fingers):
-            g = f / max(1, fingers - 1)
-            s = tip_end - 0.06 + 0.06 * g
-            p0, c = le(s, sd), chord(s)
-            root = p0 + Vector((0, c * (0.25 + 0.5 * (1 - g)), 0))
-            ang = cols["finger_spread"] * (g - 0.5)
-            ln = span * cols["finger_len"] * (0.8 + 0.25 * g) * rnd.uniform(0.95, 1.05)
-            d = Vector((sd * math.cos(ang), math.sin(ang) + 0.35, -0.08)).normalized()
-            strip("Primary" + name, root, root + d * ln, span * 0.04, M[cols["finger_mat"]], curl=0.01 * span, side=Vector((-d.y, d.x * sd, 0)) * sd)
-        for sp in cols.get("spots", []):  # (the gull's white mirrors near the black tip)
-            p0, c = le(sp, sd), chord(sp)
-            painted("Feather" + name + "Mirror", p0 + Vector((0, c * 0.45, c * 0.06)), (0, 0, 1), span * 0.014, M["belly"], lift=0.003, squash=0.7)
-    # --- the tail: a flat fan with feather tips along its end (forked for the soarer)
+            m = cols["wing_paint"](s_, u, top)
+            if u > 0.58:
+                tone = int(s_ / tip_end * n_feathers) % 3
+            else:
+                tone = 0
+            return m + nb * tone
+        ss.loft("Feather" + name + "Wing", rings, tones, closed=True, caps=True, face_mat=wing_mat)
+        # the hand of a soarer: its outer primaries as real feathers, tapered with round tips, spread, curling up
+        for f in range(cols.get("fingers", 0)):
+            g = f / max(1, cols["fingers"] - 1)
+            s0 = tip_end - 0.08 + 0.07 * g
+            root = wing_point(s0, 0.3 + 0.4 * (1 - g), True, sd) - Vector((0, 0, 0.004))
+            ang = cols["finger_spread"] * (g - 0.55)
+            ln = span * cols["finger_len"] * (0.85 + 0.25 * math.sin(math.pi * (0.25 + 0.6 * g))) * rnd.uniform(0.96, 1.04)
+            d = Vector((sd * math.cos(ang), math.sin(ang) + 0.25, 0.0)).normalized()
+            side = Vector((-d.y, d.x, 0)).normalized()
+            frings = []
+            for i in range(9):
+                t = i / 8
+                w = span * 0.022 * (0.9 + 0.25 * math.sin(math.pi * t * 0.8)) * (math.sqrt(max(0.0, 1 - ((t - 0.75) / 0.25) ** 2)) if t > 0.75 else 1.0)
+                c = root + d * ln * t + Vector((0, 0, span * 0.03 * t ** 2))  # (curling up at the tip)
+                frings.append([tuple(c + side * w * math.cos(math.tau * j / 8) + Vector((0, 0, w * 0.12 * math.sin(math.tau * j / 8)))) for j in range(8)])
+            ss.loft("Primary" + name, frings, [M[cols["finger_mat"]]], closed=True, caps=True)
+            ip.rod("Primary" + name + "Shaft", [root + d * ln * t + Vector((0, 0, span * 0.03 * t ** 2 + span * 0.003)) for t in (0.05, 0.4, 0.8)], span * 0.0018,
+                   k.mat("Primary" + name + "Shaft", cols["line"]))
+        for sp in cols.get("spots", []):  # (the gull's white mirror near the black tip)
+            painted("Feather" + name + "Mirror", wing_point(sp, 0.5, True, sd), (0, 0, 1), span * 0.015, M["belly"], lift=0.004, squash=0.7)
+    # --- the tail: a flat fan, its end scalloped by its feathers (forked for the kite, rounded for the gull)
     t_len = L * cols["tail_len"]
     trings = []
-    for i in range(6):
-        t = i / 5
+    n_tf = 10
+    for i in range(9):
+        t = i / 8
         w = L * (0.07 + 0.07 * t)
-        y = L * 0.36 + t_len * t
-        trings.append([(w * math.cos(math.tau * j / 12), y, 0.035 * L + w * 0.08 * math.sin(math.tau * j / 12)) for j in range(12)])
-    ss.loft("Feather" + name + "Tail", trings, [M["tail"], M.get("tail_band", M["tail"])], closed=True, caps=True,
-            face_mat=lambda i, j: 1 if i >= 4 else 0)
-    for f in range(9):
-        g = f / 8 * 2 - 1
-        w = L * 0.12
-        root = Vector((g * w * 0.95, L * 0.36 + t_len * 0.95, 0.035 * L))
-        ln = L * (0.05 + (0.07 * abs(g) if forked else 0.015 * (1 - abs(g))))
-        strip("Feather" + name + "TailTip", root, root + Vector((g * 0.02 * L, ln, 0)), w * 0.34, M.get("tail_band", M["tail"]), curl=0.002, side=Vector((1, 0, 0)))
+        ring = []
+        for j in range(24):
+            a = math.tau * j / 24
+            x = w * math.cos(a)
+            end = 0.0
+            if i == 8:
+                q = (x / w + 1) / 2
+                f = (q * n_tf) % 1.0
+                end = L * 0.025 * math.sqrt(max(0.0, 1 - (2 * f - 1) ** 2)) + (L * 0.07 * abs(x / w) if forked else -L * 0.03 * (x / w) ** 2)
+            ring.append((x, L * 0.36 + t_len * t + end, 0.035 * L + w * 0.06 * math.sin(a)))
+        trings.append(ring)
+    ss.loft("Feather" + name + "Tail", trings, [M["tail"], M.get("tail_band", M["tail"])], closed=True, caps=False,
+            face_mat=lambda i, j: 1 if i >= 6 else 0)
     # feet tucked under the tail's root
     for sd in (-1, 1):
         ip.rod(name + "Foot", [(sd * L * 0.04, L * 0.3, -L * 0.04), (sd * L * 0.035, L * 0.46, -L * 0.02)], L * 0.012, M["foot"])
@@ -520,7 +534,9 @@ def bird(name, span, cols, rnd, fingers, forked):
 def hawk_a():
     def paint(s, u, top):
         if not top:
-            return 4 if (0.62 < s < 0.85 and u < 0.7) else 3      # (a pale window under the hand; buff under the arm)
+            if u > 0.6:
+                return 1                                        # (the flight feathers dark under too, to their tips)
+            return 4 if (0.62 < s < 0.85) else 3                # (a pale window under the hand; buff under the arm)
         if u > 0.6:
             return 1                                            # (dark flight feathers behind)
         bar = 0.3 + 0.25 * s                                    # (a black kite's pale bar, slanting across the arm's coverts)
@@ -531,7 +547,8 @@ def hawk_a():
                                      "under": (0.52, 0.40, 0.29), "window": (0.86, 0.80, 0.68), "tail": (0.42, 0.31, 0.21),
                                      "tail_band": (0.30, 0.22, 0.15), "foot": (0.86, 0.74, 0.32)},
                                "wing_mats": ["wing", "flight", "covert", "under", "window"], "wing_paint": paint,
-                               "edge_paint": lambda s: "flight", "finger_mat": "flight", "fingers": 6, "finger_spread": 0.9, "finger_len": 0.16,
+                               "finger_mat": "flight", "fingers": 6, "finger_spread": 0.95, "finger_len": 0.15, "feathers": 22, "scallop": 0.014,
+                               "line": (0.16, 0.11, 0.08),
                                "wrist": 0.5, "droop": 0.05, "hand_end": 0.86, "beak_len": 0.1, "hook": True, "tail_len": 0.42,
                                "chords": [(0.0, 0.46), (0.3, 0.52), (0.5, 0.48), (0.7, 0.42), (0.86, 0.32)],
                                "le": [(0.0, -0.14), (0.28, -0.19), (0.5, -0.16), (0.86, -0.02)]}, random.Random(1315), 6, True)
@@ -551,10 +568,9 @@ def gull_a():
                                     "grey": (0.66, 0.69, 0.73), "pale": (0.86, 0.88, 0.90), "black": (0.10, 0.10, 0.11), "white": (0.98, 0.98, 0.97),
                                     "tail": (0.98, 0.98, 0.97), "tail_band": (0.10, 0.10, 0.11), "foot": (0.95, 0.80, 0.30)},
                               "wing_mats": ["grey", "pale", "black", "white"], "wing_paint": paint,
-                              "edge_paint": lambda s: "black" if s > 0.78 else "white", "finger_mat": "black", "finger_spread": 0.25,
-                              "finger_len": 0.07, "wrist": 0.42, "droop": 0.09, "hand_end": 0.97, "beak_len": 0.13, "spots": [0.9],
+                              "finger_mat": "black", "feathers": 24, "scallop": 0.012, "line": (0.55, 0.58, 0.62), "wrist": 0.42, "droop": 0.09, "hand_end": 0.97, "beak_len": 0.13, "spots": [0.9],
                               "tail_len": 0.3, "chords": [(0.0, 0.40), (0.25, 0.40), (0.42, 0.34), (0.75, 0.2), (0.97, 0.05)],
-                              "le": [(0.0, -0.12), (0.25, -0.16), (0.42, -0.14), (0.97, 0.22)]}, random.Random(1316), 3, False)
+                              "le": [(0.0, -0.12), (0.25, -0.16), (0.42, -0.14), (0.97, 0.22)]}, random.Random(1316), 0, False)
 
 
 MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, hawk_a, gull_a)}
