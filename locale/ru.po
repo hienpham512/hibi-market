@@ -8478,6 +8478,9 @@ msgstr "Прибрежные камни"
 msgid "Shovel"
 msgstr "Лопата"
 
+msgid "Show me"
+msgstr "Покажи"
+
 msgid "Show the card (H)"
 msgstr "Показать карточку (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "Торговый корабль ждёт в порту с заказам
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "Настроение медленно возвращается к спокойному."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Теперь можно открыть корабль-матку: он ждёт в порту под брезентом."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "Флагман полон пассажиров: отплывай из билетной кассы."

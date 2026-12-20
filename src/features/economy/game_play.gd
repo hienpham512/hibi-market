@@ -207,7 +207,33 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
 		await get_tree().create_timer(0.2).timeout
 		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night))  # (D1217)
+	# polish-05 §5, D1304: level 10: the mothership can be unlocked; Show me (or closing the card) goes to the port and
+	# zooms in on it, waiting under its tarp
+	if lv == IslandRules.OPEN_LEVEL and not Voyages.mothership(game):
+		card.show_me_text = tr("The mothership can now be unlocked: she waits at the port under her tarp.")
+		var shown: Array = [false]
+		var go_ship := func() -> void:
+			if not shown[0]:
+				shown[0] = true
+				_show_mothership()
+		card.show_me_pressed.connect(go_ship)
+		card.closed.connect(go_ship)
 	_show_overlay(card, card.closed)
+
+
+## D1304: to the market, the camera over the mothership at the port, close in (it is drawn once the market is shown).
+func _show_mothership() -> void:
+	if places.current != &"market":
+		places.switch_to(&"market")
+		await get_tree().create_timer(0.6).timeout
+	var m := places.places.get(&"market") as MarketBase
+	if m == null or m.camera == null:
+		return
+	_sync_island_ship()
+	if _island_ship == null or not is_instance_valid(_island_ship):
+		return
+	m.camera.target_position = Vector3(_island_ship.global_position.x, m.camera.target_position.y, _island_ship.global_position.z)
+	m.camera.target_zoom = minf(m.camera.target_zoom, 0.35)
 
 
 ## Polish-04 #36 (the owner: "when a level unlocks hiring staff, the level-up card explains what that staff does"):

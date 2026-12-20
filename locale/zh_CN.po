@@ -8478,6 +8478,9 @@ msgstr "海岸岩石"
 msgid "Shovel"
 msgstr "铁锹"
 
+msgid "Show me"
+msgstr "带我去看"
+
 msgid "Show the card (H)"
 msgstr "显示卡片 (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "商船在港口等着木箱订单"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "心情会慢慢回到平静。"
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "现在可以解锁母船了：她盖着篷布在港口等待。"
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "母船坐满了乘客：去售票处起航吧。"

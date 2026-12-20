@@ -8478,6 +8478,9 @@ msgstr "Uferfelsen"
 msgid "Shovel"
 msgstr "Schaufel"
 
+msgid "Show me"
+msgstr "Zeig es mir"
+
 msgid "Show the card (H)"
 msgstr "Karte zeigen (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "Das Handelsschiff wartet im Hafen mit Kistenaufträgen"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "Die Stimmung kehrt langsam zur Ruhe zurück."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Das Mutterschiff kann jetzt freigeschaltet werden: Es wartet unter seiner Plane im Hafen."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "Das Mutterschiff ist voller Passagiere: Lege am Ticketschalter ab."

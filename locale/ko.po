@@ -8478,6 +8478,9 @@ msgstr "해안 바위"
 msgid "Shovel"
 msgstr "삽"
 
+msgid "Show me"
+msgstr "보여 줘"
+
 msgid "Show the card (H)"
 msgstr "카드 보기 (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "상선이 항구에서 상자 주문을 기다려요"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "분위기는 천천히 평온으로 돌아가요."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "이제 모선을 해금할 수 있어요: 항구에서 방수포를 덮고 기다리고 있어요."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "모선에 승객이 가득해요: 매표소에서 출항하세요."

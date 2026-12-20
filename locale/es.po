@@ -8478,6 +8478,9 @@ msgstr "Rocas de la orilla"
 msgid "Shovel"
 msgstr "Pala"
 
+msgid "Show me"
+msgstr "Muéstramelo"
+
 msgid "Show the card (H)"
 msgstr "Mostrar la tarjeta (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "El barco mercante espera en el puerto con pedidos de cajas"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "El ánimo vuelve poco a poco a la calma."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Ya puedes desbloquear el barco nodriza: espera en el puerto bajo su lona."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "El barco nodriza está lleno de pasajeros: zarpa desde la taquilla."

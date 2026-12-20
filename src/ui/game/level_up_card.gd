@@ -12,6 +12,8 @@ var _x: Button
 signal hire_pressed
 ## D608: "Open the skill tree" pressed.
 signal skills_pressed
+## Polish-05 §5, D1304: the level-10 card's "Show me" (the mothership waiting at the port).
+signal show_me_pressed
 ## D608 (the owner: "on the first level up, tell the player to fill the skill tree"): a skill point came with it.
 var skill_point: bool = false
 
@@ -19,6 +21,8 @@ var level: int = 1
 var unlocked: Array = []  # [icon id, name]
 ## Polish-04 #36: staff this level lets you hire: [portrait path, name, what they do, role]; shown first (D583).
 var staff: Array = []
+## D1304: words and a "Show me" button over the unlocks ("" none): the level-10 card's mothership.
+var show_me_text: String = ""
 
 
 func _ready() -> void:
@@ -139,6 +143,23 @@ func _ready() -> void:
 			hire_pressed.emit()
 			_close())
 		col.add_child(go)
+		col.add_child(HSeparator.new())
+	if not show_me_text.is_empty():  # (D1304)
+		var ship_l: Label = UiStyle.label(show_me_text, 11, UiStyle.TEXT)
+		ship_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ship_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ship_l.custom_minimum_size = Vector2(320, 0)
+		col.add_child(ship_l)
+		var show_b: Button = UiStyle.button(tr("Show me"), 12)
+		UiStyle.kind(show_b, &"primary")
+		show_b.icon = Icons.line_texture("ship")
+		show_b.add_theme_constant_override(&"icon_max_width", 20)
+		show_b.custom_minimum_size = Vector2(180, 34)
+		show_b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		show_b.pressed.connect(func() -> void:
+			show_me_pressed.emit()
+			_close())
+		col.add_child(show_b)
 		col.add_child(HSeparator.new())
 	if not unlocked.is_empty():
 		var sub: Label = UiStyle.label(tr("New to try:"), 11, UiStyle.MUTED)

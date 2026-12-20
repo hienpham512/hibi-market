@@ -8478,6 +8478,9 @@ msgstr "Đá bờ biển"
 msgid "Shovel"
 msgstr "Xẻng"
 
+msgid "Show me"
+msgstr "Cho tôi xem"
+
 msgid "Show the card (H)"
 msgstr "Hiện thẻ (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "Thuyền buôn chờ ở cảng với đơn hàng thùng"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "Tâm trạng từ từ trở lại bình thường."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Giờ có thể mở khóa tàu mẹ: nó đang đợi ở cảng dưới tấm bạt."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "Tàu mẹ đã đầy hành khách: hãy nhổ neo từ quầy vé."

@@ -12877,3 +12877,13 @@ with the flame relit, strong giant nights are a fifth as likely, and every full-
 giant to feed or fend off, the giants "come in peace", and a reward once that night (3,000 coins, 30 kokorozuke, the
 market's mood +10 through its "festival" source). The forecast says "Lantern Festival tonight". No festival scene yet
 (lanterns rising, giants strolling): the art list has it; the rules and the reward are tested.
+
+## D1304 — The level-10 card shows the mothership
+polish-05 §5: the level-10 card (mothership not yet unlocked) says she can now be unlocked and has Show me; Show me or
+closing the card goes to the market and brings the camera over the mothership at the port, zoomed in. No 3D preview in
+the card itself (a picture-in-card viewport costs frames on the level-up moment; the camera move shows the real ship).
+
+## D1305 — Market events while on the island stay as they are
+polish-05 §5 "while away": thieves already resolve without the player (D1123: guards round the stall catch them, else
+they get away with the usual capped loss). Giants only come while the player is at the market, so a night spent on the
+island or at sea passes with no giant: kinder than "defences only", in line with D96 (no friction). Kept.

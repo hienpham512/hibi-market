@@ -8478,6 +8478,9 @@ msgstr "Rochers du rivage"
 msgid "Shovel"
 msgstr "Pelle"
 
+msgid "Show me"
+msgstr "Montre-moi"
+
 msgid "Show the card (H)"
 msgstr "Afficher la carte (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "Le navire marchand attend au port avec des commandes de caisses"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "L'humeur revient doucement au calme."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Le navire-mère peut maintenant être débloqué : il attend au port sous sa bâche."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "Le navire-mère est plein de passagers : lève l'ancre depuis la billetterie."

@@ -8478,6 +8478,9 @@ msgstr "Scogli della riva"
 msgid "Shovel"
 msgstr "Pala"
 
+msgid "Show me"
+msgstr "Fammi vedere"
+
 msgid "Show the card (H)"
 msgstr "Mostra la scheda (H)"
 
@@ -9542,6 +9545,9 @@ msgstr "La nave mercantile aspetta in porto con ordini di casse"
 
 msgid "The mood drifts slowly back to Calm."
 msgstr "L'umore torna piano piano alla calma."
+
+msgid "The mothership can now be unlocked: she waits at the port under her tarp."
+msgstr "Ora puoi sbloccare la nave madre: aspetta al porto sotto il suo telone."
 
 msgid "The mothership is full of passengers: set sail from the ticket office."
 msgstr "La nave madre è piena di passeggeri: salpa dalla biglietteria."
