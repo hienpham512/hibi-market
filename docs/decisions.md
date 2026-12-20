@@ -12632,3 +12632,27 @@ its yard and fills (unfurl, 2.4 s) with a fanfare. Going to the island from the 
 gliding out of the harbour (3 s) before the voyage card; it is moored again on arrival. Its ~700 static parts are
 merged (MeshMerge), the lanterns and sail kept apart. Test test_ship_motion. Window check (not yet: the owner is up):
 the motion in the market.
+
+## D1267 — The Kaizoku-neko's boat (21 Dec 2026)
+tools/blender/sea_ships.py ship_pirate_neko: a chubby planked hull tarred dark with a nailed patch, a carved cat
+figurehead (soft head, cone ears pink inside, round glossy eyes with a highlight, a "w" mouth, whiskers, a red rope
+collar with a brass bell), a crow's nest, a patched sail with a paw sewn on both faces, grappling hooks on coiled
+lines, a barrel, a fish-bone pennant. Comic, never scary (polish-05 §5).
+
+## D1268 — The voyage seen in 3D
+VoyageCard's band is a small 3D view (its own world): the mothership with ShipMotion on a sea whose noise texture
+slides past, fog thicker in a fog event; pirates: their boat closes in from the far side while the hooks are out,
+then turns away. Window check pending.
+
+## D1269–D1270 — Hoshimi-jima's onsen and the Lantern Shrine; the soft style
+tools/blender/island_p5.py: island_onsen(_ruin) and island_lantern_shrine_ruin/_tower/_lit, shown by the island for
+the onsen and the shrine's stages. The owner on the first versions: "the join does not look smooth, and not cute
+round, redraw, more details". The soft style (shown first on the shrine, approved: "ok continue for the ship as
+well"): every part soft-edged (three bevel segments) and shaded smooth; rails, ribs, wales and ropes fully round;
+stones plump in pale mortar instead of dark gaps; roofs one curved surface (rolled ribs over the joins) or rows of round
+tiles; and more friendly details (steps, a studded door, a fat twisted shimenawa with tassels, stone lanterns, ema, an
+offering box, ferns and flowers).
+
+## D1271 — The ships and the onsen in the soft style
+sea_ships.py routes its parts through soft wrappers (box, sweep, loft, cyl; round nail studs; tile_roof_soft), shared
+with island_p5.py: warmer, tighter hull seams; the stern house's roof of round tiles; the cat's face made friendly.
