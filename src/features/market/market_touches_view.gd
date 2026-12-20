@@ -15,9 +15,13 @@ const KITE: String = "res://assets/models/world/kite_a.glb"
 const KITES: Array[String] = ["res://assets/models/world/kite_a.glb", "res://assets/models/world/kite_b.glb",
 	"res://assets/models/world/kite_c.glb"]
 const SKY_LANTERN: String = "res://assets/models/world/sky_lantern_a.glb"
+## D1335: counts grow with the land the player owns: the first plot's, then more for each plot bought.
 const KITE_COUNT: int = 8
 const FISH_COUNT: int = 22
 const SKY_COUNT: int = 10
+const KITES_PER_PLOT: int = 3
+const FISH_PER_PLOT: int = 7
+const SKY_PER_PLOT: int = 4
 const RIVER_LANTERN: String = "res://assets/models/world/river_lantern_a.glb"
 const HAWK: String = "res://assets/models/world/hawk_a.glb"
 const GULL: String = "res://assets/models/world/gull_a.glb"
@@ -27,6 +31,7 @@ var _key: String = ""
 var _time: float = 0.0
 var _movers: Array[Dictionary] = []   # {node, kind, ...}
 var _centre: Vector3 = Vector3.ZERO
+var _places: Array[Vector3] = []  # D1335: ground points over all the land the player owns
 var _runs: Array = []  # D1333: [from, to] at string height, along the market's streets, spread over the market
 var _firework_in: float = 2.0
 var _sea_at: Vector3 = Vector3.INF
@@ -34,7 +39,7 @@ var _rng := RandomNumberGenerator.new()
 
 
 func sync(open: Array[String], night: bool) -> void:
-	var key: String = ",".join(open) + ("|n" if night else "|d")
+	var key: String = ",".join(open) + ("|n" if night else "|d") + "|" + _land_key()  # (D1335: anew when land is bought)
 	if key == _key:
 		return
 	_key = key
@@ -42,6 +47,7 @@ func sync(open: Array[String], night: bool) -> void:
 		c.queue_free()
 	_movers.clear()
 	_centre = _middle()
+	_places = _land_places()  # (D1335: every owned plot's streets and open ground)
 	_runs = _street_runs()  # (D1333: the market's own streets, for the strings and the spread)
 	_rng.seed = 4242
 	_sea_at = Vector3.INF
@@ -54,7 +60,7 @@ func sync(open: Array[String], night: bool) -> void:
 					_lantern_strings()
 				else:
 					_kites()
-					_flags(_runs.slice(0, 10))
+					_flags(_runs.slice(0, maxi(10, _runs.size() * 2 / 3)))
 			"kites":  # (chapter 12: the flags reach across the whole market; river lanterns by night)
 				if night:
 					_river_lanterns()
@@ -130,8 +136,9 @@ func _process(delta: float) -> void:
 # --- goldfish lanterns (kingyo chōchin) -----------------------------------------------------------------------------
 
 func _goldfish() -> void:
-	var spots: Array[Vector3] = _spread(_street_points(), FISH_COUNT)  # (D1333: over the whole market's streets)
-	for i: int in FISH_COUNT:
+	var count: int = _per_land(FISH_COUNT, FISH_PER_PLOT)
+	var spots: Array[Vector3] = _spread(_places, count)  # (D1333, D1335: over all the owned land)
+	for i: int in count:
 		var f: Node3D = _model(GOLDFISH)
 		_warm_goldfish(f, i % 3)  # (D1334: red-and-white, all red, golden)
 		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
@@ -221,6 +228,7 @@ const RUN_MIN: int = 4
 const RUN_MOST: int = 7
 const RUN_APART: float = 7.0
 const RUNS_MOST: int = 16
+const RUNS_PER_PLOT: int = 6
 const STRING_HEIGHT: float = 4.0
 
 
@@ -230,7 +238,7 @@ func _street_cells() -> Dictionary:
 		return out
 	var grid: MarketGrid = market.world.grid
 	for c: Variant in grid.ground_at:
-		if grid.walkable(c):
+		if grid.walkable(c) and grid.owned_cell(c):  # (D1335: on the player's land)
 			out[c] = true
 	return out
 
@@ -275,7 +283,7 @@ func _street_runs() -> Array:
 	var kept: Array = []
 	var mids: Array[Vector3] = []
 	for r: Array in runs:
-		if kept.size() >= RUNS_MOST:
+		if kept.size() >= RUNS_MOST + RUNS_PER_PLOT * (_plots().size() - 1):
 			break
 		var from: Vector3 = _at_cell(r[1], STRING_HEIGHT)
 		var to: Vector3 = _at_cell(r[2], STRING_HEIGHT)
@@ -284,7 +292,67 @@ func _street_runs() -> Array:
 			continue
 		mids.append(mid)
 		kept.append([from, to])
+	# (D1335: a bought plot with no street yet gets strings of its own, between points of its open ground)
+	for id: String in _plots():
+		var rect: Rect2 = MarketGrid.PLOTS[id][0]
+		if mids.any(func(m: Vector3) -> bool: return rect.has_point(Vector2(m.x, m.z))):
+			continue
+		var pts: Array[Vector3] = []
+		for p: Vector3 in _places:
+			if rect.has_point(Vector2(p.x, p.z)):
+				pts.append(p)
+		var used: Dictionary = {}
+		for i: int in pts.size():
+			if used.size() >= 6:
+				break
+			for j: int in range(i + 1, pts.size()):
+				var d: float = pts[i].distance_to(pts[j])
+				if d > 8.0 and d < 14.0 and not used.has(i) and not used.has(j):
+					used[i] = true
+					used[j] = true
+					kept.append([pts[i] + Vector3.UP * STRING_HEIGHT, pts[j] + Vector3.UP * STRING_HEIGHT])
+					break
 	return kept
+
+
+## D1335 (the owner: "the decorations should be all round the map, and when the player buys more land, there too"):
+## the plots the player owns (the first alone when there is no grid).
+func _plots() -> Array:
+	if market == null or market.world == null or market.world.grid == null:
+		return ["west_town"]
+	return market.world.grid.owned.filter(func(id: Variant) -> bool: return MarketGrid.PLOTS.has(id))
+
+
+func _land_key() -> String:
+	if market == null or market.world == null or market.world.grid == null:
+		return ""
+	return "%s/%d" % [",".join(PackedStringArray(market.world.grid.owned)), market.world.grid.ground_at.size()]
+
+
+func _per_land(base: int, per_plot: int) -> int:
+	return base + per_plot * maxi(0, _plots().size() - 1)
+
+
+## The streets on owned land, then open dry ground every LAND_STEP metres on every owned plot.
+const LAND_STEP: float = 10.0
+
+
+func _land_places() -> Array[Vector3]:
+	var out: Array[Vector3] = _street_points()
+	if market == null or market.world == null or market.world.grid == null:
+		return out
+	for id: String in _plots():
+		var rect: Rect2 = MarketGrid.PLOTS[id][0]
+		var x: float = rect.position.x + LAND_STEP * 0.5
+		while x < rect.end.x:
+			var z: float = rect.position.y + LAND_STEP * 0.5
+			while z < rect.end.y:
+				var y: float = market.terrain.height(x, z) if market.terrain != null else _centre.y
+				if y > LookDev.WATER_LEVEL + 0.3:
+					out.append(Vector3(x, y, z))
+				z += LAND_STEP
+			x += LAND_STEP
+	return out
 
 
 ## Every street cell's middle on the ground, in a fixed order.
@@ -308,17 +376,19 @@ func _spread(points: Array[Vector3], k: int) -> Array[Vector3]:
 		if p.distance_to(_centre) < first.distance_to(_centre):
 			first = p
 	out.append(first)
+	var near := PackedFloat32Array()  # (each point's distance to the nearest taken: kept up to date, so k × n)
+	near.resize(points.size())
+	for i: int in points.size():
+		near[i] = points[i].distance_to(first)
 	while out.size() < k and out.size() < points.size():
-		var best: Vector3 = points[0]
-		var best_d: float = -1.0
-		for p: Vector3 in points:
-			var d: float = INF
-			for q: Vector3 in out:
-				d = minf(d, p.distance_to(q))
-			if d > best_d:
-				best_d = d
-				best = p
+		var bi: int = 0
+		for i: int in points.size():
+			if near[i] > near[bi]:
+				bi = i
+		var best: Vector3 = points[bi]
 		out.append(best)
+		for i: int in points.size():
+			near[i] = minf(near[i], points[i].distance_to(best))
 	return out
 
 
@@ -341,8 +411,9 @@ func _cord(from: Vector3, to: Vector3) -> void:
 
 ## D1334: paper sky lanterns rising slowly from over the streets, swaying, fading out high up and rising again.
 func _sky_lanterns() -> void:
-	var spots: Array[Vector3] = _spread(_street_points(), SKY_COUNT)
-	for i: int in SKY_COUNT:
+	var count: int = _per_land(SKY_COUNT, SKY_PER_PLOT)
+	var spots: Array[Vector3] = _spread(_places, count)
+	for i: int in count:
 		var l: Node3D = _model(SKY_LANTERN)
 		l.scale = Vector3.ONE * _rng.randf_range(1.1, 1.4)
 		if i % 3 == 0:
@@ -407,9 +478,10 @@ func _lantern_strings() -> void:
 # --- kites (by day) -------------------------------------------------------------------------------------------------
 
 func _kites() -> void:
-	var spots: Array[Vector3] = _spread(_street_points(), KITE_COUNT)  # (D1333: spread over the market)
-	for i: int in KITE_COUNT:
-		var a: float = TAU * i / float(KITE_COUNT) + 0.4
+	var count: int = _per_land(KITE_COUNT, KITES_PER_PLOT)
+	var spots: Array[Vector3] = _spread(_places, count)  # (D1333, D1335: over all the owned land)
+	for i: int in count:
+		var a: float = TAU * i / float(count) + 0.4
 		var anchor: Vector3 = (spots[i] if i < spots.size() else _centre + Vector3(cos(a) * 8.0, 0.0, sin(a) * 8.0)) + Vector3(0, 0.5, 0)
 		var kite: Node3D = _model(KITES[i % KITES.size()])  # (D1334: three kinds in turn)
 		kite.scale = Vector3.ONE * 1.6  # (D1330: big and low enough to be seen from the market's camera)

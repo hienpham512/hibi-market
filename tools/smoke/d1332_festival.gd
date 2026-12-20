@@ -42,7 +42,7 @@ func _process(_d: float) -> bool:
 		mk.camera.target_zoom = 0.5
 	if frame == 540:
 		_shot("1_day_kites_and_flags.png")
-		mk.camera.target_zoom = 0.9
+		mk.camera.target_zoom = 1.0
 	if frame == 600:
 		_shot("1b_day_whole_market.png")
 		mk.camera.target_zoom = 0.38
@@ -51,7 +51,7 @@ func _process(_d: float) -> bool:
 		mk.camera.target_zoom = 0.38
 	if frame == 900:
 		_shot("2_night_goldfish_and_lantern_strings.png")
-		mk.camera.target_zoom = 0.9
+		mk.camera.target_zoom = 1.0
 	if frame == 950:
 		_shot("2b_night_whole_market.png")
 		pl._open_menu()

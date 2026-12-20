@@ -13126,3 +13126,12 @@ crest and a long tail of bows, and kite_c, a yellow diamond with a black tomoe r
 now flies 8 kites (was 4), the three designs in turn, spread over the streets. By night 22 goldfish lanterns (was 14) in
 three colourings (red and white, all red, golden), plus 10 paper sky lanterns that rise slowly from over the streets to
 about 19 m, fade, and rise again (a light in every third).
+
+## D1335 — The festival decorations cover all the land the player owns, bought land too
+The owner: "the decorations should be all round the map, and when the player buys more land, there too". The view
+(MarketTouchesView) drew only round the market's streets and was rebuilt only when the touch or day/night changed. Now
+its places are the streets on owned land plus open dry ground every 10 m on every owned plot; kites, goldfish lanterns
+and sky lanterns spread over them, their numbers growing with each plot bought (+3 kites, +7 goldfish, +4 sky lanterns
+a plot), the strings' cap too (+6 a plot), and a plot with no street yet gets strings of its own over its open ground.
+Level 7's flags take two thirds of the strings. Buying land or laying paths redraws them (the land is part of the
+view's key). The farthest-point spread is now k × n (was k² × n).

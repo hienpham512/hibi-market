@@ -127,3 +127,34 @@ func test_the_setting_turns_them_off() -> void:
 	assert_true(MarketTouches.shown(), "on again")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(MarketTouches.settings_path))
 	MarketTouches.settings_path = before
+
+
+## D1335: the decorations cover all the land the player owns: buying a plot redraws them, more of them, some on it.
+func test_bought_land_gets_decorations_too() -> void:
+	var v := MarketTouchesView.new()
+	var mk := MarketBase.new()
+	mk.world = MarketWorld.new()
+	mk.world.grid = MarketGrid.new()
+	mk.world.grid.owned = ["west_town"]
+	v.market = mk
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(v)
+	var only: Array[String] = ["goldfish"]
+	v.sync(only, false)
+	var kites: Array = v._movers.filter(func(m: Dictionary) -> bool: return m.kind == "kite")
+	var before: int = kites.size()
+	assert_true(before >= MarketTouchesView.KITE_COUNT, "kites on the first plot")
+	mk.world.grid.owned = ["west_town", "west_fields"]
+	v.sync(only, false)  # (the same touch, the same day: redrawn because the land changed)
+	kites = v._movers.filter(func(m: Dictionary) -> bool: return m.kind == "kite")
+	assert_true(kites.size() > before, "more kites once more land is owned")
+	var far: Rect2 = MarketGrid.PLOTS["west_fields"][0]
+	assert_true(kites.any(func(m: Dictionary) -> bool: return far.has_point(Vector2(m.anchor.x, m.anchor.z))),
+		"some fly over the new plot")
+	v.sync(only, true)
+	var fish: Array = v._movers.filter(func(m: Dictionary) -> bool: return m.kind == "fish")
+	assert_true(fish.any(func(m: Dictionary) -> bool: return far.has_point(Vector2(m.c.x, m.c.z))), "goldfish lanterns there by night")
+	host.free()
+	mk.world.free()
+	mk.free()
