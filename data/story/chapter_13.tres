@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 13
-title = "A light out at sea"
-intro = PackedStringArray("c08_tetsu|Last night, out past the port, I saw a light on the old island. Nobody has lived there for years.", "x01_kuroda|The Lighthouse Island... A ship could take you across. Build a ticket office at the port and charter one.")
-outro = PackedStringArray("i01_isamu|So you are the one who chartered my ship. Climb aboard: the island has waited a long time for someone.")
-people = PackedStringArray("c08_tetsu", "x01_kuroda", "i01_isamu")
-pictures = PackedStringArray("ship", "catalog_ship_ticket_office")
+title = "The mountain path"
+intro = PackedStringArray("x01_kuroda|The mountain path is open at last. Iron, stone and rope: the town will need all of them soon.", "c16_haru|I came down from the peaks this morning. Take a pickaxe up there: the rocks are full of iron.")
+outro = PackedStringArray("c16_haru|Up on the ridge I met an old sailor. He said a lantern once burned on an island out at sea, and that it went dark when its keeper left.", "c16_haru|He said the keeper was a woman who grew old on a farm by the hills. Funny: that sounds like your grandmother.")
+people = PackedStringArray("x01_kuroda", "c16_haru")
+pictures = PackedStringArray("iron_ore", "rope")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryTalkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_talk_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"letter"
+chapter = 15
+on_island = false
+lines = PackedStringArray("Grandmother's letter, in her careful hand:", "My dear, if you are reading this, the sea is yours again. My ship waits at the port under its old tarp.", "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home.")

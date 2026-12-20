@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch14_requests"
+order = 111
+text = "Deliver 3 import requests in time"
+kind = &"import_request_done"
+target = 3
+coins = 1500
+fox = 20
+xp = 150
+chapter = 14
+state = false

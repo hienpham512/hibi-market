@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TradePartnerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/sea/trade_partner_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"kohaku"
+display_name = "Port Kohaku"
+kanji = "琥珀港"
+order = 0
+description = "A warm southern port of sugar cane and fruit."
+flag_colour = Color(0.93, 0.62, 0.22, 1)
+wants = PackedStringArray("rice", "tsukemono", "tea_leaves", "green_tea", "candle")
+sells = PackedStringArray("kokuto", "banana", "silk")
+wants_later = PackedStringArray()

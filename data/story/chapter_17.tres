@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 17
-title = "Pearls"
-intro = PackedStringArray("i04_umi|The oyster rafts are still out there under the water. Help me raise them, and I will dive for pearls.")
-outro = PackedStringArray("i04_umi|A pearl! Look how it shines. There will be more, and once in a while, a black one.")
-people = PackedStringArray("i04_umi", "i09_minato")
-pictures = PackedStringArray("pearl", "awabi")
+title = "The stone tower"
+intro = PackedStringArray("i05_nagi|Tourists will want to rest: the onsen first. Then the stone tower of the Lantern Shrine, and the reef pier for the divers.", "y01_kitsune_lady|When the tower stands, the spirits will see its shape from afar. The giants will be calmer.")
+outro = PackedStringArray("i04_umi|Pearls from the reef, and the tower standing over the sea. One more step and the flame will burn again.")
+people = PackedStringArray("i05_nagi", "y01_kitsune_lady", "i04_umi")
+pictures = PackedStringArray("lantern", "pearl")

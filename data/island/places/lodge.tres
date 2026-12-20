@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lodge"
+display_name = "Island lodge (ryokan)"
+order = 7
+unlock_level = 10
+coins = 50000
+kokoro = 120
+items = {"plank": 200, "dyed_cloth": 20, "porcelain": 20, "wood": 150}
+seconds = 5400
+resident = "i03_ami"
+description = "Tourists stay overnight: island tickets worth double."
+ruin_model = "res://assets/models/world/island_kitchen_ruin.glb"
+model = "res://assets/models/world/island_kitchen.glb"
+xp = 500
+yield_item = ""
+yield_count = 0
+yield_hours = 4.0
+stages = 3

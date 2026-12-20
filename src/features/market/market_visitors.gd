@@ -182,6 +182,9 @@ func _crowd() -> float:
 	if market.game != null and TempleRules.firefly_evening(market.game) and market.lighting != null \
 			and market.lighting.current != null and market.lighting.current.lantern_glow > 0.5:
 		f *= TempleRules.FIREFLY_CROWD  # (D918: a firefly evening: more come at night)
+	if market.game != null:
+		f *= MarketMood.effect(market.game, "customers")  # (polish-05 §6, D1246: a grumpy town draws fewer)
+		f *= SeaTrade.tourist_crowd(market.game)  # (polish-05 §4, D1250: the liner's tourists while it is in port)
 	return f
 
 

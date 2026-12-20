@@ -24,8 +24,15 @@ const NEEDS: Dictionary = {
 	"build_craft_table": ["start"], "made_at_craft_table": ["start"], "build_duck_house": ["start"], "build_feed_mill": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
 	"build_goat_shed": ["start"], "build_sheep_fold": ["start"],
 	"feed": ["build_chicken_coop", "build_duck_house", "pens"], "gather": ["start"],
-	"island_ship": ["start"], "island_restore": ["island_ship"], "prayer": ["start"],  # (D835)
-	"island_visit": ["island_ship"], "gather_island": ["island_ship"], "island_trade": ["island_ship"], "island_collect": ["island_restore"],  # (D915)
+	"island_ship": ["start"], "island_restore": ["island_ship", "island_projects"], "prayer": ["start"],  # (D835)
+	"island_visit": ["island_ship", "mothership"], "gather_island": ["island_ship"], "island_trade": ["island_ship"], "island_collect": ["island_restore"],  # (D915)
+	# polish-05 (D1245): the mountain path, the open sea, Grandmother's lantern
+	"mountain_visit": ["start"], "clear_mountain": ["mountain_visit"], "got_iron_ore": ["clear_mountain"],
+	"mountain_animal": ["mountain_visit"], "make_rope": ["start"], "rumour": ["mountain_visit"],
+	"sea_water": ["start"], "sea_fishers": ["sea_water"], "port": ["sea_water"], "export_crate": ["port"],
+	"build_imported_goods": ["start"], "import_request_done": ["build_imported_goods"], "tourist_served": ["port"],
+	"letter": ["start"], "mothership": ["port"], "ticket_sold": ["mothership"], "meet_keeper": ["island_visit"],
+	"island_projects": ["meet_keeper", "island_visit"],
 }
 
 

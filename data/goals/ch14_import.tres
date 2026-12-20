@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch14_import"
+order = 110
+text = "Open the import shop"
+kind = &"build_imported_goods"
+target = 1
+coins = 1200
+fox = 15
+xp = 120
+chapter = 14
+state = false

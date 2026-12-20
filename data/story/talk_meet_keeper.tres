@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryTalkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_talk_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"meet_keeper"
+chapter = 15
+on_island = true
+lines = PackedStringArray("i01_isamu|So the ship came back at last, and you on it. I am Isamu. I kept this lighthouse with your grandmother.", "y01_kitsune_lady|Welcome. I am the shrine's fox. I kept a small flame alive, but the great lantern needs more than me.", "i01_isamu|Start with the port and the beach. Passengers must be able to land.")

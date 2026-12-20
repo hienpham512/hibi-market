@@ -94,6 +94,8 @@ func _chase(r: BackendRequest) -> BackendResult:
 		game.record(&"gather")
 		game.record(StringName("gather_" + MarketRules.gather_place(spot)))  # (D915)
 		game.record(StringName("find_" + String(find.id)))
+		if animal and MarketRules.gather_place(spot) == "mountain":  # (polish-05 Chapter 13: a wild mountain animal)
+			game.record(&"mountain_animal")
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
 	if tries >= 1 and roll > 1.0 - (ANIMAL_ESCAPE if animal else ESCAPE):

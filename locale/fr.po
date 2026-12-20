@@ -501,11 +501,11 @@ msgstr "+%d point de compétence"
 msgid ", "
 msgstr ", "
 
+msgid "...I tended the shrine's little flame as long as I could. Will you help us light the great one again?"
+msgstr ""
+
 msgid "...The river remembers the boats. Open the water, and the fish will come to your nets."
 msgstr "…La rivière se souvient des bateaux. Ouvrez l'eau, et les poissons viendront à vos filets."
-
-msgid "...a little light, on the islet. The old shrine. Will you clear it for me?"
-msgstr "…une petite lumière, sur l'îlot. Le vieux sanctuaire. Tu veux bien le dégager pour moi ?"
 
 msgid "1 decoration"
 msgstr "1 décoration"
@@ -582,6 +582,9 @@ msgstr "Un coffre était caché dessous !"
 msgid "A chicken"
 msgstr "Une poule"
 
+msgid "A cold northern port of wool, smoke houses and berries."
+msgstr ""
+
 msgid "A complete set adds atmosphere and draws its customers three times as often. Place its pieces anywhere in the market."
 msgstr "Un ensemble complet ajoute de l'ambiance et attire ses clients trois fois plus. Placez ses pièces n'importe où dans le marché."
 
@@ -593,6 +596,9 @@ msgstr "Une ferme douillette et un marché des esprits"
 
 msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
 msgstr "Un client rejoint la collection une fois que vous lui avez parlé, livré une de ses demandes et rempli ses cœurs."
+
+msgid "A customer left without being served"
+msgstr ""
 
 msgid "A customer's card"
 msgstr "La fiche d'un client"
@@ -606,11 +612,17 @@ msgstr "Un canard"
 msgid "A fan and kite stall in town means more customers carry a fan."
 msgstr "Un stand d'éventails et de cerfs-volants en ville : plus de clients ont un éventail."
 
+msgid "A far western port of glass, porcelain and old books."
+msgstr ""
+
 msgid "A farm helper"
 msgstr "Un aide de ferme"
 
 msgid "A farm helper: tends the fields, orchard or animals, runs a workshop or gathers; best at %s."
 msgstr "Aide de ferme : s'occupe des champs, du verger ou des animaux, tient un atelier ou fait la cueillette ; doué pour : %s."
+
+msgid "A festival"
+msgstr ""
 
 msgid "A fish"
 msgstr "Un poisson"
@@ -639,8 +651,20 @@ msgstr "Une pièce meublée"
 msgid "A gathering helper gathers for you, and each find counts: Staff, a farm helper on the Gathering job (from Town level 8)."
 msgstr "Un aide de cueillette récolte pour vous, et chaque trouvaille compte : Personnel, un aide de la ferme sur le travail Cueillette (dès le niveau de ville 8)."
 
+msgid "A giant fed happily"
+msgstr ""
+
+msgid "A giant left hungry"
+msgstr ""
+
+msgid "A giant smashed a building"
+msgstr ""
+
 msgid "A giant spirit"
 msgstr "Un esprit géant"
+
+msgid "A giant turned away by the defences"
+msgstr ""
 
 msgid "A gift for this chapter: %s, in your storehouse."
 msgstr "Un cadeau pour ce chapitre : %s, dans votre entrepôt."
@@ -656,6 +680,9 @@ msgstr "Une chèvre"
 
 msgid "A green island across the sea. Not open yet: later."
 msgstr "Une île verte de l'autre côté de la mer. Pas encore ouverte : plus tard."
+
+msgid "A guard caught a thief"
+msgstr ""
 
 msgid "A guard: patrols the market day and night and catches thieves near them."
 msgstr "Un garde : patrouille au marché jour et nuit et attrape les voleurs proches."
@@ -699,9 +726,6 @@ msgstr "Un titre de propriété, rédigé et scellé par la mairie"
 msgid "A land deed, sealed: into the storehouse."
 msgstr "Un titre scellé : au magasin."
 
-msgid "A landing again! The fishing families will hear of it soon. Look: driftwood on every beach."
-msgstr "Un débarcadère de nouveau ! Les familles de pêcheurs l'apprendront vite. Regarde : du bois flotté sur chaque plage."
-
 msgid "A legendary catch!"
 msgstr "Une prise légendaire !"
 
@@ -717,9 +741,6 @@ msgstr "Une lettre est arrivée d'un élève qu'elle a eu il y a cinquante ans. 
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Une lettre d'une de mes élèves, quarante ans plus tard. Imaginez !"
 
-msgid "A light out at sea"
-msgstr "Une lumière en mer"
-
 msgid "A market fair: more customers come"
 msgstr "Foire du marché : plus de clients"
 
@@ -731,6 +752,9 @@ msgstr "Une étape !"
 
 msgid "A mythic visitor"
 msgstr "Un visiteur mythique"
+
+msgid "A neighbour's wish granted"
+msgstr ""
 
 msgid "A new area of the mountain"
 msgstr "Une nouvelle zone de la montagne"
@@ -780,9 +804,6 @@ msgstr "Une lanterne de papier qui appelle les esprits de la nuit au stand."
 msgid "A path to the road was laid for it"
 msgstr "Un chemin jusqu'à la route a été posé"
 
-msgid "A pearl! Look how it shines. There will be more, and once in a while, a black one."
-msgstr "Une perle ! Regarde comme elle brille. Il y en aura d'autres, et de temps en temps, une noire."
-
 msgid "A pet lives on the farm: feed it and pet it, and now and then it brings you something."
 msgstr "Un animal de compagnie vit à la ferme : nourrissez-le, caressez-le, et parfois il vous rapporte quelque chose."
 
@@ -791,6 +812,9 @@ msgstr "Une parcelle hors de la clôture"
 
 msgid "A pond's rim"
 msgstr "Le bord d'un bassin"
+
+msgid "A queue too long"
+msgstr ""
 
 msgid "A quick young ninja who never loses sight of a thief."
 msgstr "Un jeune ninja rapide qui ne perd jamais un voleur de vue."
@@ -812,6 +836,9 @@ msgstr "Une trouvaille rare : %s !"
 
 msgid "A rare seed"
 msgstr "Une graine rare"
+
+msgid "A rest place for tourists: island tourist income ×1.5."
+msgstr ""
 
 msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
 msgstr "Un restaurant cuisine ses ingrédients : gardez-en dans l'entrepôt."
@@ -855,6 +882,9 @@ msgstr "Un bateau part du port vers l'île du Phare : un vieux village de pêche
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Une compétence apprise après en a encore besoin : reprenez-la d'abord."
 
+msgid "A stall empty for a long time"
+msgstr ""
+
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Une lanterne de pierre qui éclaire le comptoir et accueille les clients de nuit."
 
@@ -869,6 +899,12 @@ msgstr "Une confiserie à nouveau ! Je suis Momo. Je garderai ses étagères ple
 
 msgid "A teapot who pours and serves in a blink."
 msgstr "Une théière qui verse et sert en un clin d'œil."
+
+msgid "A thief caught"
+msgstr ""
+
+msgid "A thief escaped"
+msgstr ""
 
 msgid "A thief is stealing from %s! Catch them!"
 msgstr "Un voleur dévalise %s ! Attrapez-le !"
@@ -908,6 +944,9 @@ msgstr "Un tsukumogami, un esprit d'objet"
 
 msgid "A visitor"
 msgstr "Un visiteur"
+
+msgid "A warm southern port of sugar cane and fruit."
+msgstr ""
 
 msgid "A water part you own may hold a bridge, a boat or decorations."
 msgstr "Une partie d'eau à vous peut accueillir un pont, un bateau ou des décorations."
@@ -1059,6 +1098,12 @@ msgstr "Une prise épique !"
 msgid "An epic customer"
 msgstr "Un client épique"
 
+msgid "An import request delivered in time"
+msgstr ""
+
+msgid "An import request missed"
+msgstr ""
+
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "Un vieux village de pêcheurs de l'autre côté de la mer, son phare éteint : on y va en bateau une fois affrété au guichet du marché."
 
@@ -1067,6 +1112,12 @@ msgstr "Un vieux flotteur en verre"
 
 msgid "An orchard"
 msgstr "Un verger"
+
+msgid "An order delivered"
+msgstr ""
+
+msgid "An order missed"
+msgstr ""
 
 msgid "An order of goods out of their season pays half as much again."
 msgstr "Une commande de produits hors saison paie moitié plus."
@@ -1077,6 +1128,9 @@ msgstr "Une boutique de parapluies en ville : plus de clients en ont un."
 msgid "Ancient tea"
 msgstr "Thé ancien"
 
+msgid "And her ship still waits at the port under its old tarp. Grandmother's mothership."
+msgstr ""
+
 msgid "And some of my favourites: %s."
 msgstr "Et quelques-uns de mes préférés : %s."
 
@@ -1086,8 +1140,8 @@ msgstr "Et ce terrain vide à côté, où était la confiserie... quelqu'un devr
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "Et la fête continue ! Continuez à cultiver, à bâtir. Qui sait qui viendra ensuite ?"
 
-msgid "And the racks for the seaweed. The whole bay smelled of kombu in summer."
-msgstr "Et les séchoirs à algues. Toute la baie sentait le kombu en été."
+msgid "And the old port needs mending. Once it stands, ships from Kohaku, Shirayuki and Seiran will call."
+msgstr ""
 
 msgid "And turn it: press Q or E (or drag with the right mouse button)."
 msgstr "Et tournez-la : touche Q ou E (ou glissez avec le bouton droit)."
@@ -1587,6 +1641,9 @@ msgstr "Construire à la ferme"
 msgid "Build the %s"
 msgstr "Construire : %s"
 
+msgid "Build the reef pier"
+msgstr ""
+
 msgid "Build your first home at the market"
 msgstr "Construire votre première maison au marché"
 
@@ -1640,6 +1697,9 @@ msgstr "Acheter 2 parcelles de plus"
 
 msgid "Buy a part of the market's water at the land office."
 msgstr "Achetez une partie de l'eau du marché au bureau foncier."
+
+msgid "Buy a pickaxe and break your first mountain rocks"
+msgstr ""
 
 msgid "Buy a seat"
 msgstr "Acheter un siège"
@@ -1719,6 +1779,9 @@ msgstr "Achetez d'abord ce terrain."
 msgid "Buy this part"
 msgstr "Acheter cette partie"
 
+msgid "Buy your first sea water"
+msgstr ""
+
 msgid "Buy · %d銭"
 msgstr "Acheter · %d銭"
 
@@ -1778,6 +1841,9 @@ msgstr "Bougeoir"
 
 msgid "Candle workshop"
 msgstr "Atelier de bougies"
+
+msgid "Candles, gold and pearls: an offering for the light. Grandmother would be proud."
+msgstr ""
 
 msgid "Captain Funaki"
 msgstr "Capitaine Funaki"
@@ -1841,6 +1907,9 @@ msgstr "Attrapez un animal sauvage jamais attrapé"
 
 msgid "Catch it yourself first"
 msgstr "Pêchez-le d'abord vous-même"
+
+msgid "Catch or calm a wild mountain animal"
+msgstr ""
 
 msgid "Catch something you have never caught (the Fish Book)"
 msgstr "Pêchez une prise jamais faite (le livre des poissons)"
@@ -1931,9 +2000,6 @@ msgstr "Boutique de porte-bonheur"
 
 msgid "Charm stall"
 msgstr "Étal de porte-bonheur"
-
-msgid "Charter the island's ship at the ticket office"
-msgstr "Affréter le bateau de l'île au guichet"
 
 msgid "Charter the ship"
 msgstr "Affréter le bateau"
@@ -2084,6 +2150,9 @@ msgstr "D'abord dégager la zone à côté"
 
 msgid "Clear the area beside it first: every tree, rock and plant, and catch its animal."
 msgstr "D'abord dégager la zone à côté : chaque arbre, rocher et plante, et attraper son animal."
+
+msgid "Clear the island port and beach"
+msgstr ""
 
 msgid "Clear the old shoots"
 msgstr "Ôter les vieilles pousses"
@@ -2361,17 +2430,8 @@ msgstr "Récolter %d produits des ateliers et des animaux"
 msgid "Collect all"
 msgstr "Tout récolter"
 
-msgid "Collect from the island's places 3 times"
-msgstr "Récupérer 3 fois aux lieux de l'île"
-
-msgid "Collect from the island's places 6 times"
-msgstr "Récupérer 6 fois aux lieux de l'île"
-
 msgid "Collect the donations"
 msgstr "Récupérer les offrandes"
-
-msgid "Collect the landing's catch"
-msgstr "Récupérer la pêche du débarcadère"
 
 msgid "Collect your land deed"
 msgstr "Récupérer votre titre"
@@ -2414,6 +2474,9 @@ msgstr "Félicitations !"
 
 msgid "Continue"
 msgstr "Continuer"
+
+msgid "Contracts filled, imports on the shelves, tourists off the liner: this port hasn't been so busy since your grandmother's day."
+msgstr ""
 
 msgid "Controls"
 msgstr "Commandes"
@@ -2474,6 +2537,9 @@ msgstr "Fourrage"
 
 msgid "Cows give milk after their feed."
 msgstr "Les vaches donnent du lait après leur ration."
+
+msgid "Craft rope at the craft table"
+msgstr ""
 
 msgid "Craft something at the craft table"
 msgstr "Fabriquer quelque chose à l'établi"
@@ -2685,6 +2751,9 @@ msgstr "Plancher"
 msgid "Decks"
 msgstr "Plates-formes"
 
+msgid "Decorate: lanterns, flowers and lights at night."
+msgstr ""
+
 msgid "Decorating the farm"
 msgstr "Décorer la ferme"
 
@@ -2717,6 +2786,12 @@ msgstr "Livrez %d commandes de clients"
 
 msgid "Deliver %d orders"
 msgstr "Livrer %d commandes"
+
+msgid "Deliver 3 import requests in time"
+msgstr ""
+
+msgid "Deliver orders and import requests in time."
+msgstr ""
 
 msgid "Delivered an order"
 msgstr "Commande livrée"
@@ -3237,6 +3312,9 @@ msgstr "Nourrissez les animaux %d fois"
 msgid "Feed the animals: they give after each meal."
 msgstr "Nourrissez les animaux : ils donnent après chaque repas."
 
+msgid "Feed the giants what they like; keep guards near the stalls for thieves."
+msgstr ""
+
 msgid "Feed the hens: eggs come after each meal."
 msgstr "Nourrissez les poules : des œufs après chaque repas."
 
@@ -3284,9 +3362,6 @@ msgstr "Festif"
 
 msgid "Fields"
 msgstr "Champs"
-
-msgid "Fifteen prayers at your temples"
-msgstr "Quinze prières à vos temples"
 
 msgid "Fifty goods made"
 msgstr "Cinquante produits fabriqués"
@@ -3347,6 +3422,9 @@ msgstr "Remplissez ses cœurs pour l'ajouter à la collection : %d/10"
 
 msgid "Fill what you have"
 msgstr "Remplir avec le stock"
+
+msgid "Fill your first export crate"
+msgstr ""
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Remplir l'étagère de votre étal de légumes"
@@ -3420,6 +3498,9 @@ msgstr "D'abord, plantez : %s"
 msgid "First quarter"
 msgstr "Premier quartier"
 
+msgid "First the port and the beach, so the passengers can land. Then my old house, and the fields behind it."
+msgstr ""
+
 msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
 msgstr "D'abord, engagez le vieux Tetsu au bord de l'eau du marché : il pêche pour vous."
 
@@ -3488,9 +3569,6 @@ msgstr "Cinq cents récoltes"
 
 msgid "Five lost things returned"
 msgstr "Cinq objets perdus rendus"
-
-msgid "Five prayers at your temples"
-msgstr "Cinq prières à vos temples"
 
 msgid "Flagstones"
 msgstr "Dalles"
@@ -3735,11 +3813,8 @@ msgstr "Récoltez %d fois en forêt ou à la montagne"
 msgid "Gather 10 times in the forest"
 msgstr "Récolter 10 fois dans la forêt"
 
-msgid "Gather 12 times on the island"
-msgstr "Récolter 12 fois sur l'île"
-
-msgid "Gather 15 times on the island"
-msgstr "Cueillir 15 fois sur l'île"
+msgid "Gather 20 iron ore"
+msgstr ""
 
 msgid "Gather materials %d times"
 msgstr "Ramasser des matériaux %d fois"
@@ -3975,6 +4050,12 @@ msgstr "Grand-mère Nagi"
 msgid "Grandmother's farm"
 msgstr "La ferme de grand-mère"
 
+msgid "Grandmother's lantern"
+msgstr ""
+
+msgid "Grandmother's letter, in her careful hand:"
+msgstr ""
+
 msgid "Grandpa Genzo"
 msgstr "Papi Genzo"
 
@@ -4053,6 +4134,9 @@ msgstr "Pousse sur : %s"
 msgid "Grows on the %s: plant one on your farm, then pick it"
 msgstr "Pousse sur : %s. Plantez-en un à la ferme, puis récoltez"
 
+msgid "Grumpy"
+msgstr ""
+
 msgid "Guard"
 msgstr "Garde"
 
@@ -4118,6 +4202,9 @@ msgstr "Charrette"
 
 msgid "Hanging scroll"
 msgstr "Rouleau suspendu"
+
+msgid "Happy"
+msgstr ""
 
 msgid "Harbour"
 msgstr "Port de pêche"
@@ -4260,8 +4347,14 @@ msgstr "Il écrit un poème pour la lune, mais chaque vers lui semble trop petit
 msgid "He lost his lucky lure in the lake the year the river froze. He has not caught a big fish since, he says."
 msgstr "Il a perdu son leurre porte-bonheur dans le lac l'année où la rivière a gelé. Depuis, il n'a plus attrapé de gros poisson, dit-il."
 
+msgid "He said the keeper was a woman who grew old on a farm by the hills. Funny: that sounds like your grandmother."
+msgstr ""
+
 msgid "He slips away from the big house to come here. At the market nobody bows to him, and he likes that."
 msgstr "Il s'éclipse de la grande maison pour venir ici. Au marché, personne ne s'incline devant lui, et il aime ça."
+
+msgid "Hear the lighthouse rumour from a mountain traveller"
+msgstr ""
 
 msgid "Hearts come from delivered orders and wishes given."
 msgstr "Les cœurs viennent des commandes livrées et des souhaits exaucés."
@@ -4386,6 +4479,9 @@ msgstr "Engager un pêcheur (un aide sur Pêche)"
 msgid "Hire a gathering helper"
 msgstr "Engager un aide de cueillette"
 
+msgid "Hire a sea fisherman"
+msgstr ""
+
 msgid "Hire a seller for %s"
 msgstr "Engagez un vendeur pour %s"
 
@@ -4482,6 +4578,9 @@ msgstr "Rayon de miel"
 msgid "Horse mackerel"
 msgstr "Chinchard"
 
+msgid "Hoshimi-jima"
+msgstr ""
+
 msgid "Hot"
 msgstr "Chaud"
 
@@ -4529,6 +4628,9 @@ msgstr "Hōki"
 
 msgid "I am Shizu. My family served tea by this lake for generations."
 msgstr "Je suis Shizu. Ma famille sert le thé au bord de ce lac depuis des générations."
+
+msgid "I came down from the peaks this morning. Take a pickaxe up there: the rocks are full of iron."
+msgstr ""
 
 msgid "I can't till all of it alone! Hire a few of us for the day."
 msgstr "Je ne peux pas tout labourer seul ! Engagez-en quelques-uns pour la journée."
@@ -4680,8 +4782,11 @@ msgstr "Ishida s'occupe des terres de la ville : touchez une parcelle sur la car
 msgid "Island"
 msgstr "Île"
 
-msgid "Island recipes."
-msgstr "Recettes de l'île."
+msgid "Island crops: sugar cane for kokuto."
+msgstr ""
+
+msgid "Island lodge (ryokan)"
+msgstr ""
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Sanctuaire de l'îlot ouvert + ambiance au sommet + tous les types de boutiques ouverts"
@@ -4766,6 +4871,9 @@ msgstr "Il faut :"
 
 msgid "It uses"
 msgstr "Il utilise"
+
+msgid "It went dark when its keeper left. They say she grew old on a farm in the hills."
+msgstr ""
 
 msgid "It would block a path"
 msgstr "Cela bloquerait un chemin"
@@ -4904,6 +5012,9 @@ msgstr "Gardez chaque étal et boutique approvisionnés ; plus de lieux, plus de
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Continuez : cultivez à la ferme, vendez au marché."
+
+msgid "Keep stalls stocked and queues short."
+msgstr ""
 
 msgid "Keep the land deeds you find: buying land takes them."
 msgstr "Gardez les titres de propriété trouvés : acheter du terrain en demande."
@@ -5100,6 +5211,12 @@ msgstr "Langue"
 msgid "Lantern Ferryman"
 msgstr "Passeur à la lanterne"
 
+msgid "Lantern Shrine, stage 1: the stone tower"
+msgstr ""
+
+msgid "Lantern Shrine, stage 2: relight the flame"
+msgstr ""
+
 msgid "Lantern boat stall"
 msgstr "Bateau-étal à lanternes"
 
@@ -5136,14 +5253,8 @@ msgstr "Les lanternes en attirent davantage."
 msgid "Lanterns near your stalls bring more spirits at night."
 msgstr "Des lanternes près des étals attirent plus d'esprits la nuit."
 
-msgid "Lanterns on the water"
-msgstr "Lanternes sur l'eau"
-
 msgid "Lanterns on water / the old town wakes up again / tea steam in moonlight"
 msgstr "Lanternes sur l'eau / la vieille ville s'éveille / vapeur de thé sous la lune"
-
-msgid "Last night, out past the port, I saw a light on the old island. Nobody has lived there for years."
-msgstr "Hier soir, au-delà du port, j'ai vu une lumière sur la vieille île. Personne n'y vit depuis des années."
 
 msgid "Last quarter"
 msgstr "Dernier quartier"
@@ -5547,6 +5658,9 @@ msgstr "En attendant, les défis du jour : appuyez sur Défis."
 msgid "Medium"
 msgstr "Moyen"
 
+msgid "Meet the lighthouse keeper"
+msgstr ""
+
 msgid "Menu"
 msgstr "Menu"
 
@@ -5772,14 +5886,11 @@ msgstr "Doit toucher la terre ou un ponton"
 msgid "My 30 days are up. Hire me again?"
 msgstr "Mes 30 jours sont finis. Vous me réengagez ?"
 
+msgid "My dear, if you are reading this, the sea is yours again. My ship waits at the port under its old tarp."
+msgstr ""
+
 msgid "My family wants me to become a lord. I'd rather sell dango."
 msgstr "Ma famille veut que je devienne seigneur. Je préférerais vendre des dango."
-
-msgid "My grandfather kept the lighthouse. He said one day someone would light it again."
-msgstr "Mon grand-père gardait le phare. Il disait qu'un jour quelqu'un le rallumerait."
-
-msgid "My grandmother boiled salt here. If the salt house stood again, I would come home."
-msgstr "Ma grand-mère faisait bouillir le sel ici. Si la saline était debout, je reviendrais."
 
 msgid "My last poem is for the moon. And this one, for you."
 msgstr "Mon dernier poème est pour la lune. Et celui-ci, pour vous."
@@ -6561,6 +6672,12 @@ msgstr "Ouvrir la ferme"
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Ouvrez la ferme et sa Construction : placez des meubles."
 
+msgid "Open the import shop"
+msgstr ""
+
+msgid "Open the island lodge"
+msgstr ""
+
 msgid "Open the land office"
 msgstr "Ouvrir le bureau foncier"
 
@@ -6572,6 +6689,9 @@ msgstr "Ouvrez le marché une fois pour voir vos stands ici."
 
 msgid "Open the market shop"
 msgstr "Ouvrir la boutique du marché"
+
+msgid "Open the mountain on the World Map"
+msgstr ""
 
 msgid "Open the pen on the farm: its Grow tab makes it bigger, with coins and materials."
 msgstr "Ouvrez l'enclos à la ferme : son onglet Agrandir l'agrandit, avec pièces et matériaux."
@@ -6696,6 +6816,9 @@ msgstr "Hors saison ×1,5"
 msgid "Out of stock"
 msgstr "En rupture"
 
+msgid "Out past the port lies Hoshimi-jima, the star-watching island. A great lantern once burned there, guiding the spirits home."
+msgstr ""
+
 msgid "Outside the map"
 msgstr "Hors de la carte"
 
@@ -6707,9 +6830,6 @@ msgstr "Vue d'ensemble"
 
 msgid "Owned"
 msgstr "Possédé"
-
-msgid "Oyster rafts: pearls; the Diver helper job."
-msgstr "Radeaux à huîtres : perles ; le métier d'aide Plongeur."
 
 msgid "Paddies grow rice only. More paddies: Build at the farm, then Land."
 msgstr "Les rizières ne donnent que du riz. Plus de rizières : Construire à la ferme, puis Terrain."
@@ -6744,6 +6864,9 @@ msgstr "Partie de la vieille ville"
 msgid "Part of the old town: it stays."
 msgstr "Partie de la vieille ville : elle reste."
 
+msgid "Passengers waited too long at the port"
+msgstr ""
+
 msgid "Past days"
 msgstr "Jours passés"
 
@@ -6774,8 +6897,8 @@ msgstr "Pêches"
 msgid "Pearl mussel"
 msgstr "Moule perlière"
 
-msgid "Pearls"
-msgstr "Perles"
+msgid "Pearls from the reef, and the tower standing over the sea. One more step and the flame will burn again."
+msgstr ""
 
 msgid "Pendulum clock"
 msgstr "Horloge à balancier"
@@ -7059,6 +7182,15 @@ msgstr "Ponkichi marchande chaque prix pour s'amuser, puis paie le double. Il di
 msgid "Port"
 msgstr "Port"
 
+msgid "Port Kohaku"
+msgstr ""
+
+msgid "Port Seiran"
+msgstr ""
+
+msgid "Port Shirayuki"
+msgstr ""
+
 msgid "Portions"
 msgstr "Portions"
 
@@ -7236,6 +7368,9 @@ msgstr "Récupérateur d'eau"
 msgid "Rainy nights more often"
 msgstr "Plus souvent les nuits de pluie"
 
+msgid "Raise the Lantern Shrine's stone tower"
+msgstr ""
+
 msgid "Raise the market's atmosphere by %d"
 msgstr "Augmentez l'ambiance du marché de %d"
 
@@ -7263,14 +7398,14 @@ msgstr "Les clients rares viennent 15 % plus souvent"
 msgid "Rare finds"
 msgstr "Trouvailles rares"
 
+msgid "Rare island materials and new collection pages: sea glass."
+msgstr ""
+
 msgid "Rare seeds: in the farm store's rare corner, paid with kokorozuke"
 msgstr "Graines rares : au coin rare du magasin, payées en kokorozuke"
 
 msgid "Rare!"
 msgstr "Rare !"
-
-msgid "Reach town level 16"
-msgstr "Atteindre le niveau 16"
 
 msgid "Reach town level 4"
 msgstr "Atteindre le niveau de ville 4"
@@ -7286,6 +7421,9 @@ msgstr "Atteindre le niveau de ville 8"
 
 msgid "Read"
 msgstr "Lire"
+
+msgid "Read Grandmother's letter in the farmhouse"
+msgstr ""
 
 msgid "Read all"
 msgstr "Tout marquer comme lu"
@@ -7332,6 +7470,12 @@ msgstr "Rétablir (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "Réduire les animations"
 
+msgid "Reef fish and pearls; Port Seiran asks for pearls."
+msgstr ""
+
+msgid "Reef pier and diving spot"
+msgstr ""
+
 msgid "Reeled in."
 msgstr "Ligne remontée."
 
@@ -7346,6 +7490,12 @@ msgstr "Commandes détendues (deux fois plus de temps)"
 
 msgid "Release"
 msgstr "Libérer"
+
+msgid "Relight the Lantern Shrine's flame"
+msgstr ""
+
+msgid "Relight the flame"
+msgstr ""
 
 msgid "Remove the worms"
 msgstr "Ôter les vers"
@@ -7382,6 +7532,12 @@ msgstr "Réparer"
 
 msgid "Repair %s"
 msgstr "Réparer %s"
+
+msgid "Repair the keeper's house"
+msgstr ""
+
+msgid "Repair the port"
+msgstr ""
 
 msgid "Replace"
 msgstr "Remplacer"
@@ -7443,26 +7599,11 @@ msgstr "Réassort arrêté : l'entrepôt n'a plus de produits pour ce lieu. Réc
 msgid "Restore"
 msgstr "Restaurer"
 
-msgid "Restore the island kitchen and the keeper's house"
-msgstr "Restaurer la cuisine de l'île et la maison du gardien"
-
-msgid "Restore the islet shrine"
-msgstr "Restaurer le sanctuaire de l'îlot"
-
-msgid "Restore the landing (the island's first place)"
-msgstr "Restaurer le débarcadère (le premier lieu de l'île)"
-
-msgid "Restore the lighthouse: its stair, its lamp room and its great lamp"
-msgstr "Restaurer le phare : son escalier, sa salle de la lanterne et sa grande lampe"
-
-msgid "Restore the pearl beds"
-msgstr "Restaurer les parcs à perles"
+msgid "Restore the onsen"
+msgstr ""
 
 msgid "Restore the places before it first."
 msgstr "Restaurez d'abord les lieux d'avant."
-
-msgid "Restore the salt house and the drying racks"
-msgstr "Restaurer la saline et les séchoirs"
 
 msgid "Restore, in this order: %s."
 msgstr "Restaurez, dans cet ordre : %s."
@@ -7490,6 +7631,9 @@ msgstr "Rendus"
 
 msgid "Returned to %s: ♥ +1 each"
 msgstr "Rendu à %s : ♥ +1 chacun"
+
+msgid "Revive the island fields"
+msgstr ""
 
 msgid "Reward"
 msgstr "Récompense"
@@ -7632,6 +7776,9 @@ msgstr "Sucre brun de Ryūkyū"
 msgid "Sacred grove"
 msgstr "Bosquet sacré"
 
+msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
+msgstr ""
+
 msgid "Sail to the island"
 msgstr "Naviguer vers l'île"
 
@@ -7673,12 +7820,6 @@ msgstr "Ventes"
 
 msgid "Sales fetch 10% more coins"
 msgstr "Les ventes rapportent 10 % de plus"
-
-msgid "Salt and seaweed"
-msgstr "Sel et algues"
-
-msgid "Salt pans: sea salt."
-msgstr "Marais salants : sel de mer."
 
 msgid "Same as yesterday"
 msgstr "Comme hier"
@@ -7728,6 +7869,9 @@ msgstr "Dorade"
 msgid "Sea bream nigiri"
 msgstr "Nigiri de daurade"
 
+msgid "Sea cave and hilltop forest"
+msgstr ""
+
 msgid "Sea glass"
 msgstr "Verre de mer"
 
@@ -7739,9 +7883,6 @@ msgstr "Du verre de mer dans le bois flotté"
 
 msgid "Sea salt"
 msgstr "Sel de mer"
-
-msgid "Sea salt, white as snow. Take some to the market: they will love it."
-msgstr "Du sel de mer, blanc comme neige. Apportes-en au marché : ils vont adorer."
 
 msgid "Sea turtle"
 msgstr "Tortue de mer"
@@ -7781,9 +7922,6 @@ msgstr "Saison"
 
 msgid "Seats: %d"
 msgstr "Sièges : %d"
-
-msgid "Seaweed racks: nori and kombu."
-msgstr "Séchoirs à algues : nori et kombu."
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "Protège la zone dans un rayon de %d m : ses gardes y font leur ronde jour et nuit et poursuivent tout voleur. Jusqu'à %d gardes."
@@ -7835,6 +7973,9 @@ msgstr "Vendre (50 %)"
 
 msgid "Sell 1 · %d銭"
 msgstr "Vendre 1 · %d銭"
+
+msgid "Sell 10 island tickets"
+msgstr ""
 
 msgid "Sell 15 goods"
 msgstr "Vendre 15 articles"
@@ -7964,6 +8105,9 @@ msgstr "Shamisen sur son support"
 
 msgid "Shaved ice and cool sweets sell for more."
 msgstr "Glace pilée et douceurs fraîches se vendent plus cher."
+
+msgid "She had a ship of her own, you know. A big one. Ask about it at the farmhouse."
+msgstr ""
 
 msgid "She is coming to visit. I'll bring her to your market first of all."
 msgstr "Elle vient me rendre visite. Je l'amènerai à votre marché avant tout."
@@ -8163,8 +8307,8 @@ msgstr "Koï blanc neige"
 msgid "Snowshoe hare"
 msgstr "Lièvre variable"
 
-msgid "So you are the one who chartered my ship. Climb aboard: the island has waited a long time for someone."
-msgstr "C'est donc toi qui as affrété mon bateau. Monte à bord : l'île attend quelqu'un depuis longtemps."
+msgid "So the ship came back at last, and you on it. I am Isamu. I kept this lighthouse with your grandmother."
+msgstr ""
 
 msgid "So you came. Your grandmother's farm has been waiting for you."
 msgstr "Vous voilà. La ferme de votre grand-mère vous attendait."
@@ -8364,6 +8508,9 @@ msgstr "Se pose sur"
 msgid "Start"
 msgstr "Commencer"
 
+msgid "Start Project 1: clear the port and beach"
+msgstr ""
+
 msgid "Start a new list now"
 msgstr "Commencer une nouvelle liste"
 
@@ -8375,6 +8522,9 @@ msgstr "Commencez ici. Cultivez quelque chose. Une ville vit de ce que ses champ
 
 msgid "Start the recipe at the workshop, then click the workshop while it is making it."
 msgstr "Lancez la recette à l'atelier, puis cliquez l'atelier pendant la fabrication."
+
+msgid "Start with the port and the beach. Passengers must be able to land."
+msgstr ""
 
 msgid "Started making"
 msgstr "A lancé"
@@ -8507,6 +8657,9 @@ msgstr "Bloqué ? Cliquez sur ? sur la carte du chapitre : elle vous montre où 
 
 msgid "Study"
 msgstr "Bureau"
+
+msgid "Sugar cane in the fields again! Kokuto for your market, like in the old days."
+msgstr ""
 
 msgid "Summer"
 msgstr "Été"
@@ -8850,8 +9003,14 @@ msgstr "La Fête de la Grande Lanterne"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "La Grande Lanterne brille à nouveau sur le lac. Merci. C'est votre ville, désormais."
 
-msgid "The Lighthouse Island... A ship could take you across. Build a ticket office at the port and charter one."
-msgstr "L'île du Phare… Un bateau pourrait t'y mener. Construis un guichet au port et affrètes-en un."
+msgid "The Lantern Shrine"
+msgstr ""
+
+msgid "The Lantern Shrine burns again! On full-moon nights the giant spirits will come to the island festival, peaceful and happy."
+msgstr ""
+
+msgid "The Lantern Shrine went dark when she left, and the spirits lost their way. That is why the giants wander into your market at night."
+msgstr ""
 
 msgid "The animals eat feed from the storehouse: have some before you fill the pen."
 msgstr "Les animaux mangent du fourrage de l'entrepôt : ayez-en avant de remplir l'enclos."
@@ -8889,9 +9048,6 @@ msgstr "L'établi fait planches, clous et corde ; on en trouve aussi parfois en 
 msgid "The dog"
 msgstr "Le chien"
 
-msgid "The drying racks"
-msgstr "Les séchoirs"
-
 msgid "The east meadow"
 msgstr "La prairie de l'est"
 
@@ -8916,9 +9072,6 @@ msgstr "Les aides de la ferme sèment, nourrissent, fabriquent ou cueillent ceci
 msgid "The farm's whole stream"
 msgstr "Tout le ruisseau de la ferme"
 
-msgid "The ferryman"
-msgstr "Le passeur"
-
 msgid "The first stall"
 msgstr "La première échoppe"
 
@@ -8936,6 +9089,9 @@ msgstr "Les bateaux de pêche sont en mer : ils rentrent quand le cargo part, da
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "Les bateaux de pêche sont rentrés : poisson de mer frais au port"
+
+msgid "The flame burns again: the Lantern Festival on full-moon nights; strong giant nights become rare."
+msgstr ""
 
 msgid "The forest is kind today."
 msgstr "La forêt est douce aujourd'hui."
@@ -8964,11 +9120,11 @@ msgstr "Les maisons sont pleines : construisez-en une autre."
 msgid "The house grows from Town level %d."
 msgstr "La maison s'agrandit dès le niveau de ville %d."
 
-msgid "The island itself: the ferry calls here; driftwood washes up on the beach."
-msgstr "L'île elle-même : le bac y accoste ; le bois flotté s'échoue sur la plage."
+msgid "The island remembers being loved. Every place you mend, it breathes a little more."
+msgstr ""
 
-msgid "The island kitchen"
-msgstr "La cuisine de l'île"
+msgid "The island storehouse and island build mode; the old lighthouse keeper moves back in."
+msgstr ""
 
 msgid "The island's places"
 msgstr "Les lieux de l'île"
@@ -8978,15 +9134,6 @@ msgstr "La mer de l'île"
 
 msgid "The island's ship"
 msgstr "Le bateau de l'île"
-
-msgid "The islet shrine"
-msgstr "Le sanctuaire de l'îlot"
-
-msgid "The keeper's grandchild"
-msgstr "Le petit-enfant du gardien"
-
-msgid "The keeper's house"
-msgstr "La maison du gardien"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "La cuisine sent à nouveau le mochi ! Portez-le au marché : Okane-san vous attend."
@@ -9000,20 +9147,11 @@ msgstr "Le lac"
 msgid "The lakeside"
 msgstr "Le bord du lac"
 
-msgid "The lamp room, glazed again."
-msgstr "La salle de la lanterne, vitrée à nouveau."
-
 msgid "The land is yours for good: no more rent."
 msgstr "Le terrain est à vous pour de bon : plus de loyer."
 
 msgid "The land office"
 msgstr "Le bureau foncier"
-
-msgid "The landing"
-msgstr "Le débarcadère"
-
-msgid "The landing is all broken boards. Mend it, and the boats can come back."
-msgstr "Le débarcadère n'est que planches cassées. Répare-le, et les bateaux pourront revenir."
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "Les lanternes sont si belles ce soir. Bonsoir !"
@@ -9027,26 +9165,8 @@ msgstr "Les sept derniers marchés"
 msgid "The less time is left, the less a rush costs."
 msgstr "Moins il reste de temps, moins presser coûte."
 
-msgid "The lighthouse"
-msgstr "Le phare"
-
 msgid "The lighthouse shines again over the sea."
 msgstr "Le phare brille de nouveau sur la mer."
-
-msgid "The lighthouse shines again: the finale."
-msgstr "Le phare brille à nouveau : le final."
-
-msgid "The lighthouse's story begins."
-msgstr "L'histoire du phare commence."
-
-msgid "The lighthouse: its lamp room"
-msgstr "Le phare : sa salle de la lanterne"
-
-msgid "The lighthouse: its stair"
-msgstr "Le phare : son escalier"
-
-msgid "The lighthouse: the great lamp"
-msgstr "Le phare : la grande lampe"
 
 msgid "The line waits 30% longer"
 msgstr "La file attend 30 % plus longtemps"
@@ -9056,6 +9176,9 @@ msgstr "Les petits esprits des outils, les tsukumo, travaillent de nuit. Laissez
 
 msgid "The locked plots beside your field can be clicked and bought too."
 msgstr "Les parcelles verrouillées près de votre champ s'achètent aussi d'un clic."
+
+msgid "The lodge will let our visitors stay the night. Then, the great flame."
+msgstr ""
 
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Le marché est fermé : les commandes en attente sont abandonnées (ils reviendront)."
@@ -9084,6 +9207,12 @@ msgstr "Le bateau marchand"
 msgid "The merchant ship waits in port with crate orders"
 msgstr "Le navire marchand attend au port avec des commandes de caisses"
 
+msgid "The mountain path"
+msgstr ""
+
+msgid "The mountain path is open at last. Iron, stone and rope: the town will need all of them soon."
+msgstr ""
+
 msgid "The mountain's areas"
 msgstr "Les zones de la montagne"
 
@@ -9092,9 +9221,6 @@ msgstr "La prochaine zone de la montagne demande le niveau %d de la ville."
 
 msgid "The next needs Town level %d."
 msgstr "La suivante demande le niveau de ville %d."
-
-msgid "The night stall for the spirits of the sea."
-msgstr "L'étal de nuit des esprits de la mer."
 
 msgid "The old bridge"
 msgstr "Le vieux pont"
@@ -9108,14 +9234,11 @@ msgstr "La vieille route"
 msgid "The old temple"
 msgstr "Le vieux temple"
 
+msgid "The open sea"
+msgstr ""
+
 msgid "The orders of the day"
 msgstr "Les commandes du jour"
-
-msgid "The oyster rafts are still out there under the water. Help me raise them, and I will dive for pearls."
-msgstr "Les radeaux à huîtres sont encore là, sous l'eau. Aide-moi à les remonter et je plongerai pour les perles."
-
-msgid "The pearl beds"
-msgstr "Les parcs à perles"
 
 msgid "The pharmacy"
 msgstr "La pharmacie"
@@ -9138,11 +9261,11 @@ msgstr "Les récompenses non récupérées sont à vous."
 msgid "The river"
 msgstr "La rivière"
 
-msgid "The salt house"
-msgstr "La saline"
-
 msgid "The sea cove"
 msgstr "La crique"
+
+msgid "The sea is open to us now. Buy a stretch of it and I'll find you a fisherman who knows the deep water."
+msgstr ""
 
 msgid "The shelf is full: a tap puts it first, and the last not on sale comes off"
 msgstr "L'étal est plein : un appui le met en premier, et le dernier non soldé s'en va"
@@ -9162,14 +9285,14 @@ msgstr "La prairie du sud"
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "Les esprits ont entendu parler de vous. Ils viennent après le crépuscule : la ville ne doit pas dormir."
 
-msgid "The spirits of the sea will come to the shrine at night now. They pay in sea glass, you know."
-msgstr "Les esprits de la mer viendront au sanctuaire la nuit maintenant. Ils paient en verre de mer, tu sais."
-
-msgid "The stair, the lamp room, and then the great lamp. When it shines, the whole sea will see it."
-msgstr "L'escalier, la salle de la lanterne, puis la grande lampe. Quand elle brillera, toute la mer la verra."
-
 msgid "The stall is cooking"
 msgstr "L'étal est en train de cuisiner"
+
+msgid "The stone tower"
+msgstr ""
+
+msgid "The stone tower stands again: calm nights come to the market more often."
+msgstr ""
 
 msgid "The storehouse"
 msgstr "L'entrepôt"
@@ -9246,9 +9369,6 @@ msgstr "Le piège était vide cette fois."
 msgid "The tsukumo work by night (7 pm to 5 am), while the day staff are home."
 msgstr "Les tsukumo travaillent la nuit (19 h à 5 h), pendant que l'équipe de jour est chez elle."
 
-msgid "The way up the lighthouse."
-msgstr "Le chemin pour monter au phare."
-
 msgid "The whole book"
 msgstr "Le livre entier"
 
@@ -9297,8 +9417,8 @@ msgstr "Son souhait"
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Puis cliquez-le et ouvrez Préparation pour garnir ses étagères."
 
-msgid "Then let us feed whoever is brave enough to try. The kitchen first!"
-msgstr "Alors nourrissons celui qui aura le courage d'essayer. La cuisine d'abord !"
+msgid "There's a letter for you at the farmhouse, in your grandmother's hand. I kept it until the sea was yours."
+msgstr ""
 
 msgid "These orders are done. A new list comes when their time is up, or start one now."
 msgstr "Ces commandes sont faites. Une nouvelle liste vient quand leur temps est écoulé, ou commencez-en une maintenant."
@@ -9422,6 +9542,9 @@ msgstr "Trois ensembles"
 
 msgid "Thriving"
 msgstr "florissant"
+
+msgid "Ticket passengers can land; the beach opens to them."
+msgstr ""
 
 msgid "Tidy workshop"
 msgstr "Atelier bien rangé"
@@ -9600,6 +9723,15 @@ msgstr "Total : %d心付"
 msgid "Total: %d銭"
 msgstr "Total : %d銭"
 
+msgid "Tourists stay overnight: island tickets worth double."
+msgstr ""
+
+msgid "Tourists went home happy"
+msgstr ""
+
+msgid "Tourists will want to rest: the onsen first. Then the stone tower of the Lantern Shrine, and the reef pier for the divers."
+msgstr ""
+
 msgid "Town"
 msgstr "Bourg"
 
@@ -9638,12 +9770,6 @@ msgstr "Bâtisseur de bourg"
 
 msgid "Townhouse"
 msgstr "Maison de ville"
-
-msgid "Trade at the island 2 times"
-msgstr "Échanger 2 fois avec l'île"
-
-msgid "Trade at the island 4 times"
-msgstr "Échanger 4 fois avec l'île"
 
 msgid "Trade?"
 msgstr "Échanger ?"
@@ -9825,6 +9951,9 @@ msgstr "Annuler l'action"
 msgid "Undo (Ctrl+Z)"
 msgstr "Annuler (Ctrl+Z)"
 
+msgid "Unlock the mothership"
+msgstr ""
+
 msgid "Unlocks at a higher level"
 msgstr "Se débloque à un niveau supérieur"
 
@@ -9839,6 +9968,9 @@ msgstr "Jusqu'à"
 
 msgid "Until the next lantern-lit night!"
 msgstr "À la prochaine nuit des lanternes !"
+
+msgid "Up on the ridge I met an old sailor. He said a lantern once burned on an island out at sea, and that it went dark when its keeper left."
+msgstr ""
 
 msgid "Upgrade"
 msgstr "Améliorer"
@@ -9878,6 +10010,9 @@ msgstr "Améliorations"
 
 msgid "Upgrades and what to make: click the factory on the farm."
 msgstr "Améliorations et fabrication : cliquez l'atelier à la ferme."
+
+msgid "Upset"
+msgstr ""
 
 msgid "Usagi"
 msgstr "Usagi"
@@ -10050,6 +10185,12 @@ msgstr "Météo : %s"
 msgid "Weaves wool into cloth, and dyes it."
 msgstr "Tisse la laine en tissu, puis la teint."
 
+msgid "Welcome home, keeper."
+msgstr ""
+
+msgid "Welcome the first tourist liner (serve 10 tourists)"
+msgstr ""
+
 msgid "Welcome your first 2 residents"
 msgstr "Accueillez vos 2 premiers habitants"
 
@@ -10058,6 +10199,9 @@ msgstr "Bienvenue ! D'abord la caméra : glissez avec la souris (ou W A S D) pou
 
 msgid "Welcome, %s!"
 msgstr "Bienvenue, %s !"
+
+msgid "Welcome. I am the shrine's fox. I kept a small flame alive, but the great lantern needs more than me."
+msgstr ""
 
 msgid "Well done! Now the story begins."
 msgstr "Bravo ! L'histoire commence."
@@ -10136,6 +10280,9 @@ msgstr "Quand la maison du gardien est restaurée (vient par le bateau)"
 
 msgid "When the sea opens, ships will call at the port."
 msgstr "Quand la mer s'ouvrira, des navires feront escale au port."
+
+msgid "When the tower stands, the spirits will see its shape from afar. The giants will be calmer."
+msgstr ""
 
 msgid "When the trade ship is in port, buy its goods."
 msgstr "Quand le navire marchand est au port, achetez ses marchandises."
@@ -10353,6 +10500,9 @@ msgstr "Vous êtes ici"
 msgid "You bought these in the shop while building. Pay to keep them; without paying, the ones you placed go away and the rest of your changes stay."
 msgstr "Vous les avez achetés en construisant. Payez pour les garder ; sans payer, ceux que vous avez placés disparaissent et le reste de vos changements reste."
 
+msgid "You came on her ship. Then you are her grandchild. I kept the lighthouse with her, long ago."
+msgstr ""
+
 msgid "You caught a %s!"
 msgstr "Vous avez attrapé : %s !"
 
@@ -10394,6 +10544,9 @@ msgstr "Vous avez reçu"
 
 msgid "You remembered what I like! Thank you, it made my day."
 msgstr "Vous vous êtes souvenu de ce que j'aime ! Merci, vous avez illuminé ma journée."
+
+msgid "You're from the market by the water? Then listen. Up on the ridge an old sailor told me a story."
+msgstr ""
 
 msgid "You're my dearest friend in this town. Here, I want you to have this."
 msgstr "Vous êtes mon plus cher ami en ville. Tenez, je veux que vous ayez ceci."

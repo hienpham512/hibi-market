@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch15_project"
+order = 118
+text = "Start Project 1: clear the port and beach"
+kind = &"island_projects"
+target = 1
+coins = 2000
+fox = 25
+xp = 200
+chapter = 15
+state = true

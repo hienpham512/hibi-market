@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"sea_cave"
+display_name = "Sea cave and hilltop forest"
+order = 9
+unlock_level = 10
+coins = 60000
+kokoro = 150
+items = {"rope": 100, "iron_ore": 80, "wood": 120}
+seconds = 5400
+resident = "i06_hikari"
+description = "Rare island materials and new collection pages: sea glass."
+ruin_model = "res://assets/models/world/island_shrine_ruin.glb"
+model = "res://assets/models/world/hero_islet_shrine.glb"
+xp = 600
+yield_item = "sea_glass"
+yield_count = 4
+yield_hours = 4.0
+stages = 2

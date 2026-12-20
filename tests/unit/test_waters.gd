@@ -35,8 +35,8 @@ func test_waters_open_in_order() -> void:
 	assert_eq(_ask(&"open_water", {"water": "lake"}).error, &"water_closed", "the river first")
 	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 50000 - int(MarketRules.WATERS["river"][1]), "the river")
 	assert_true(_ask(&"open_water", {"water": "lake"}).accepted, "then the lake")
-	game.level = 10
-	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 12")
+	game.level = 8
+	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 9 (polish-05)")
 	_teardown()
 
 
@@ -86,6 +86,8 @@ func test_ships() -> void:
 	game.waters_open = ["river", "lake", "sea"]
 	game.lots["veg"] = "vegetable_store"
 	game.level = 10
+	assert_eq(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).error, &"not_ready", "the port repaired first (polish-05)")
+	game.sea["port"] = true
 	var list: Array = Ships.crates(game)
 	assert_true(list.size() > 0, "a list of crates")
 	game.add_item(StringName(String(list[0].item)), int(list[0].count))

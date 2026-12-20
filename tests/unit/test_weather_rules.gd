@@ -85,8 +85,8 @@ func test_sea_trade_imports() -> void:  # (polish-02 #34)
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
 	clock.time = 1_800_000_000
-	while not bool(Ships.phase("trader", clock.time).docked):
-		clock.time += 60
+	while not bool(Ships.phase("trader", clock.time).docked) or String(SeaTrade.partner_now(game).id) != "kohaku":
+		clock.time += 600  # (polish-05: silk comes with Port Kohaku's ship)
 	var stock: Array = Ships.trader_stock(game)
 	var at: int = -1
 	for i: int in stock.size():

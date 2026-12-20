@@ -286,7 +286,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game)]:
+	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game), MarketMood.new(game), SeaTrade.new(game), ImportRequests.new(game), Voyages.new(game), StoryTalks.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
@@ -1078,7 +1078,8 @@ func _roll_kokorozuke(tier: int, night: bool, salt: String) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(salt + str(game.now()) + str(game.sold_today) + str(game.coins))
 	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0) \
-		* (1.0 + skill_bonus(game, "tip_bonus"))  # (polish-04 #40)
+		* (1.0 + skill_bonus(game, "tip_bonus")) \
+		* MarketMood.effect(game, "tips") * SeaTrade.tourist_tips(game)  # (polish-04 #40; polish-05 §4, §6)
 	if rng.randf() >= chance:
 		return 0
 	var n: int = 1 + rng.randi_range(0, 1 + tier / 2)
@@ -2270,7 +2271,7 @@ static func all_plots() -> int:
 ## D870 (the owner: "chapter 13 opens only when the player reaches level 10; then keep showing the challenges and the
 ## chapters, the player switching any time"): the Town level a chapter waits for (the island's chapters: the island's
 ## level), and from which chapter's end the day's challenges are open (marked -2 in story_seen, kept).
-const CHAPTER_LEVELS: Dictionary = {13: 10, 14: 10, 15: 10, 16: 11, 17: 12, 18: 13}  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
+const CHAPTER_LEVELS: Dictionary = {13: 8, 14: 9, 15: 10, 16: 10, 17: 10, 18: 10}  # (polish-05 §2, D1245: the mountain path 8, the open sea 9, Grandmother's lantern 10, the island's chapters after)  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
 const CHALLENGES_AFTER: int = 12
 
 
@@ -4034,6 +4035,7 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 				game.tally("hearts_lost")
 			game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
 		game.tally("expired")
+		game.record(&"order_missed")  # (polish-05 §6, D1246: the market mood)
 		game.away_until[who] = game.now() + OrderRules.AWAY_SECONDS
 		if int(order.get("tier", 0)) >= RarityTier.Tier.RARE:
 			game.rare_dip_until = game.now() + OrderRules.RARE_DIP_SECONDS
@@ -4361,7 +4363,7 @@ static func gather_left(state: GameState, spot: String) -> int:
 
 const FINDS_DIR: String = "res://data/forest/finds"
 ## Polish-03 #39: the Mountain's first floor opens at this Town level (docs/mountain.md).
-const MOUNTAIN_LEVEL: int = 4
+const MOUNTAIN_LEVEL: int = 8  # (polish-05 §2, D1244: the mountain at level 8, its chapter "The mountain path"; was 4)
 ## Polish-03 #38–39: the places where things are gathered with tools: [their layout, their finds]. A spot is
 ## "gather:<place>:<piece index>".
 const GATHER_PLACES: Dictionary = {"forest": ["res://data/forest/forest_base.tres", "res://data/forest/finds"],
@@ -4549,6 +4551,8 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		if game.count(find.tool) < 1:
 			return _no(StringName("needs_food_" + String(find.tool)))
 		game.add_item(find.tool, -1)
+		if gather_place(spot) == "mountain":  # (polish-05 Chapter 13: "Catch or calm a wild mountain animal")
+			game.record(&"mountain_animal")
 	elif not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
 		return _no(StringName("needs_" + String(find.tool)))
 	var by: String = String(r.payload.get("by", ""))  # (D1179: where a gatherer last worked: seen there next time)
@@ -4904,7 +4908,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 # --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
 
 ## river, lake, sea: [level, coins], each after the one before.
-const WATERS: Dictionary = {"river": [4, 1500], "lake": [8, 4500], "sea": [12, 10000]}  # (D856, the owner: "water x5, farm and market")
+const WATERS: Dictionary = {"river": [4, 1500], "lake": [8, 4500], "sea": [9, 10000]}  # (polish-05 §2, D1244: the sea at 9, was 12)  # (D856, the owner: "water x5, farm and market")
 const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
 ## How long a fishing spot rests after a catch (seconds).
 const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}

@@ -7,9 +7,11 @@ extends Node3D
 
 ## Where each place stands (x, z, yaw): the landing on the south shore, the village round the bay, the lighthouse on
 ## its hill.
-const SPOTS: Dictionary = {"landing": Vector3(0, 58, 0), "salt_house": Vector3(-26, 30, 20), "drying_racks": Vector3(-12, 36, 0),
-	"islet_shrine": Vector3(-52, -6, 90), "pearl_beds": Vector3(34, 64, 0), "kitchen": Vector3(6, 6, 0), "keeper_house": Vector3(20, -14, -20),
-	"lighthouse_stair": Vector3(36, -36, 0), "lighthouse_room": Vector3(36, -36, 0), "lighthouse_lamp": Vector3(36, -36, 0)}
+## Polish-05 §1 (D1257): Hoshimi-jima's nine projects on the old places' spots; the Lantern Shrine is the lighthouse on
+## its hill (stage 1 the stone tower, stage 2 the flame).
+const SPOTS: Dictionary = {"port_beach": Vector3(0, 58, 0), "onsen": Vector3(-26, 30, 20), "fields": Vector3(-12, 36, 0),
+	"sea_cave": Vector3(-52, -6, 90), "reef_pier": Vector3(34, 64, 0), "lodge": Vector3(6, 6, 0), "keeper_house": Vector3(20, -14, -20),
+	"lantern_tower": Vector3(36, -36, 0), "lantern_flame": Vector3(36, -36, 0)}
 const REACH: float = 4.5
 
 var place: PlaceBase
@@ -28,10 +30,10 @@ func _model_for(id: String) -> String:
 	var d: IslandPlaceData = IslandRules.place(id)
 	if d == null:
 		return ""
-	if id.begins_with("lighthouse"):
-		if IslandRules.restored(game, "lighthouse_lamp"):
+	if id.begins_with("lantern"):
+		if IslandRules.restored(game, "lantern_flame"):
 			return "res://assets/models/world/island_lighthouse_lit.glb"
-		if IslandRules.restored(game, "lighthouse_stair"):
+		if IslandRules.restored(game, "lantern_tower"):
 			return "res://assets/models/world/island_lighthouse_repaired.glb"
 		return "res://assets/models/world/island_lighthouse_ruin.glb"
 	if IslandRules.restored(game, id):
@@ -40,7 +42,7 @@ func _model_for(id: String) -> String:
 
 
 func _key(id: String) -> String:
-	return "lighthouse" if id.begins_with("lighthouse") else id
+	return "lighthouse" if id.begins_with("lantern") else id
 
 
 func sync() -> void:
@@ -48,7 +50,7 @@ func sync() -> void:
 		return
 	for id: String in SPOTS:
 		var key: String = _key(id)
-		if key == "lighthouse" and id != "lighthouse_stair":
+		if key == "lighthouse" and id != "lantern_tower":
 			continue
 		var path: String = _model_for(id)
 		var have: Array = _nodes.get(key, [])
@@ -63,11 +65,11 @@ func sync() -> void:
 		var n: Node3D = scene.instantiate()
 		var at: Vector3 = SPOTS[id]
 		var y: float = place.terrain.height(at.x, at.y) if place.terrain != null else 0.0
-		if id == "pearl_beds" or id == "landing":
+		if id == "reef_pier" or id == "port_beach":
 			y = maxf(y, LookDev.WATER_LEVEL)  # (on the water)
 		n.position = Vector3(at.x, y, at.y)
 		n.rotation_degrees.y = at.z
-		n.set_meta(&"tooltip", tr(IslandRules.place(id).display_name) if key != "lighthouse" else tr("The lighthouse"))
+		n.set_meta(&"tooltip", tr(IslandRules.place(id).display_name) if key != "lighthouse" else tr("The Lantern Shrine"))
 		add_child(n)
 		ToonMaterials.apply(n)  # (in the tree: its lamps' glow is placed in the world)
 		_nodes[key] = [n, path]
@@ -148,10 +150,10 @@ func hit(point: Vector3) -> String:
 			continue
 		if _key(id) != "lighthouse":
 			return id
-		for lid: String in ["lighthouse_stair", "lighthouse_room", "lighthouse_lamp"]:  # (its next stage)
+		for lid: String in ["lantern_tower", "lantern_flame"]:  # (its next stage)
 			if not IslandRules.restored(game, lid):
 				return lid
-		return "lighthouse_lamp"
+		return "lantern_flame"
 	return ""
 
 

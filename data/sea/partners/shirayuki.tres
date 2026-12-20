@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TradePartnerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/sea/trade_partner_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"shirayuki"
+display_name = "Port Shirayuki"
+kanji = "白雪港"
+order = 1
+description = "A cold northern port of wool, smoke houses and berries."
+flag_colour = Color(0.72, 0.84, 0.95, 1)
+wants = PackedStringArray("jam", "honey", "dyed_cloth", "dye", "charcoal")
+sells = PackedStringArray("wool", "smoked_carp", "blueberry", "milk")
+wants_later = PackedStringArray()

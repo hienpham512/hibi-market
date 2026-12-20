@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 14
-title = "The ferryman"
-intro = PackedStringArray("i01_isamu|The landing is all broken boards. Mend it, and the boats can come back.")
-outro = PackedStringArray("i01_isamu|A landing again! The fishing families will hear of it soon. Look: driftwood on every beach.")
-people = PackedStringArray("i01_isamu")
-pictures = PackedStringArray("land", "driftwood")
+title = "The open sea"
+intro = PackedStringArray("c08_tetsu|The sea is open to us now. Buy a stretch of it and I'll find you a fisherman who knows the deep water.", "x02_funaki|And the old port needs mending. Once it stands, ships from Kohaku, Shirayuki and Seiran will call.")
+outro = PackedStringArray("x02_funaki|Contracts filled, imports on the shelves, tourists off the liner: this port hasn't been so busy since your grandmother's day.", "x02_funaki|She had a ship of her own, you know. A big one. Ask about it at the farmhouse.")
+people = PackedStringArray("c08_tetsu", "x02_funaki")
+pictures = PackedStringArray("ship", "catalog_imported_goods")

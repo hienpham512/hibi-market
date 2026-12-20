@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"reef_pier"
+display_name = "Reef pier and diving spot"
+order = 6
+unlock_level = 10
+coins = 30000
+kokoro = 80
+items = {"plank": 150, "rope": 80, "stone": 60, "bamboo": 60}
+seconds = 3600
+resident = "i04_umi"
+description = "Reef fish and pearls; Port Seiran asks for pearls."
+ruin_model = "res://assets/models/world/island_landing_ruin.glb"
+model = "res://assets/models/world/island_pearl_raft.glb"
+xp = 400
+yield_item = "pearl"
+yield_count = 2
+yield_hours = 6.0
+stages = 3

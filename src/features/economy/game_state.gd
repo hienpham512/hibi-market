@@ -134,6 +134,9 @@ var first_limit_v2: bool = false  # (D1080)
 var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
 var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
+var sea: Dictionary = {}  # polish-05: the port, trade ship contracts, import requests, liner, tickets, mothership, voyages, crew (D1250+)
+var mood: Dictionary = {}  # polish-05 §6: the market mood {value, at, log} (MarketMood)
+var milestones: Dictionary = {}  # polish-05 §14: stage rewards claimed {id: [25, 50…]}
 var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
@@ -378,6 +381,8 @@ func count(item: StringName) -> int:
 
 
 func add_item(item: StringName, n: int) -> void:
+	if n > 0 and item == &"iron_ore":  # (polish-05 Chapter 13: "Gather 20 iron ore")
+		record(&"got_iron_ore", n)
 	var key := String(item)
 	if n > 0 and helpers_first.has(key):  # (D1042: a helpers-first good counts what comes in from its marking)
 		helpers_first_made[key] = int(helpers_first_made.get(key, 0)) + n
@@ -516,6 +521,18 @@ func goal_have(g: GoalData) -> int:
 				return land_plots.size()
 			"island_ship":  # (D835: the island's ship chartered)
 				return 1 if IslandRules.ship(self) else 0
+			# polish-05 (D1245): the level 8–10 chapters' state goals
+			"sea_water":
+				return water_plots.filter(func(w: Variant) -> bool: return String(w).begins_with("sea")).size()
+			"sea_fishers":
+				return tetsu.keys().filter(func(k: Variant) -> bool:
+					return String(k).begins_with("sea") and TownServices.tetsu_hired(self, tetsu[k])).size()
+			"port":
+				return 1 if SeaTrade.port_ready(self) else 0
+			"mothership":
+				return 1 if Voyages.mothership(self) else 0
+			"island_projects":
+				return IslandRules.started(self)
 			"island_restore":  # (D835: the island's places restored, all told)
 				return (island.get("restored", []) as Array).size()
 			"market_water":  # (D801: water parts bought at the market, for a bridge to stand on)
@@ -530,6 +547,8 @@ func goal_have(g: GoalData) -> int:
 						n += int(lifetime.get("place_" + String(d.id), 0))
 				return n
 	var have: int = int(goal_progress.get(String(g.id), 0))
+	if g.chapter >= 13:  # (polish-05, polish-02 #9: a step already done counts at once: the whole game's count)
+		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
 	if String(g.kind).begins_with("build_") or g.kind == &"resident":
@@ -759,6 +778,9 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
 	"level_rewards": [],    # reward levels 13–20 claimed (D820)
 	"island": {},           # the Lighthouse Island's restoration (D823)
+	"sea": {},              # polish-05: port, trade, imports, liner, tickets, mothership, voyages, crew
+	"mood": {},             # polish-05 §6: the market mood
+	"milestones": {},       # polish-05 §14: milestone stages claimed
 	"donations": {},        # the temples' donation boxes (D830)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)

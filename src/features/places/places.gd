@@ -450,6 +450,8 @@ func _show(place: StringName) -> void:
 		play.guide("forest")  # (its first visit: what grows here)
 	if place == &"island" and game != null:  # (D915: "Sail to the island", a chapter's goal)
 		game.record(&"island_visit")
+	if place == &"mountain" and game != null:  # (polish-05 Chapter 13: "Open the mountain on the World Map")
+		game.record(&"mountain_visit")
 
 
 func _unhandled_input(event: InputEvent) -> void:

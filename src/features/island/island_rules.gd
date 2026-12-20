@@ -44,14 +44,42 @@ static func place(id: String) -> IslandPlaceData:
 	return null
 
 
+## Polish-05 §1 (D1257): the Lighthouse Island's old places became Hoshimi-jima's projects: an older save's restored
+## places map onto them (OLD_IDS), each counted whole.
+const OLD_IDS: Dictionary = {"landing": "port_beach", "keeper_house": "keeper_house", "salt_house": "fields",
+	"drying_racks": "onsen", "islet_shrine": "sea_cave", "pearl_beds": "reef_pier", "kitchen": "lodge",
+	"lighthouse_stair": "lantern_tower", "lighthouse_room": "lantern_tower", "lighthouse_lamp": "lantern_flame"}
+
+
 static func _i(state: GameState) -> Dictionary:
 	if not state.island.has("restored"):
 		state.island["restored"] = []
+	if not state.island.has("v5"):  # (D1257: once, the old places' ids onto the new projects')
+		state.island["v5"] = true
+		var mapped: Array = []
+		for id: Variant in state.island.restored:
+			var to: String = String(OLD_IDS.get(String(id), String(id)))
+			if not mapped.has(to) and place(to) != null:
+				mapped.append(to)
+		state.island["restored"] = mapped  # (all kept: next_place is the first not restored)
+		state.island.erase("working")
+		if bool(state.island.get("ship", false)):  # (the old charter: the mothership is Grandmother's ship now)
+			state.sea["mothership"] = true
+	if not state.island.has("stages"):
+		state.island["stages"] = {}
 	return state.island
 
 
+## Polish-05 (D1257): the stages of a project done (all of them when restored).
+static func stage(state: GameState, id: String) -> int:
+	var d: IslandPlaceData = place(id)
+	if restored(state, id):
+		return d.stages if d != null else 1
+	return int((_i(state).stages as Dictionary).get(id, 0))
+
+
 static func is_open(state: GameState) -> bool:
-	return state.level >= OPEN_LEVEL
+	return state.level >= OPEN_LEVEL and Voyages.mothership(state)  # (polish-05 §5: only through the mothership)
 
 
 ## D832 (the owner: "first unlock the mother ship: a ticket office at the market"): the island's ship is chartered at
@@ -70,6 +98,16 @@ static func can_go(state: GameState) -> bool:
 
 static func restored(state: GameState, id: String) -> bool:
 	return (_i(state).restored as Array).has(id)
+
+
+## Polish-05 §1: the projects started (a stage paid for, or restored).
+static func started(state: GameState) -> int:
+	var n: int = 0
+	for d: IslandPlaceData in places():
+		if restored(state, String(d.id)) or stage(state, String(d.id)) > 0 \
+				or String((_i(state).get("working", {}) as Dictionary).get("id", "")) == String(d.id):
+			n += 1
+	return n
 
 
 ## The next place to restore ("" when all are), whatever its level.
@@ -161,6 +199,8 @@ func _island_trade(r: BackendRequest) -> BackendResult:
 
 ## D832: the ship chartered at the ticket office: the island opens.
 func _island_charter(_r: BackendRequest) -> BackendResult:
+	return BackendResult.refuse("", &"replaced")  # (polish-05 §5, D1252: the mothership replaced the charter)
+	@warning_ignore("unreachable_code")
 	if not is_open(game):
 		return BackendResult.refuse("", &"locked")
 	if ship(game):
@@ -208,6 +248,7 @@ func _island_restore(r: BackendRequest) -> BackendResult:
 	for item: Variant in d.items:
 		game.add_item(StringName(String(item)), -int(d.items[item]))
 	_i(game)["working"] = {"id": id, "ready": game.now() + (8 if game.quick() else d.seconds)}
+	game.record(&"island_project")
 	game.notify()
 	return BackendResult.accept("", {"place": id, "ready": int(_i(game).working.ready)})
 
@@ -217,10 +258,21 @@ func _island_finish(r: BackendRequest) -> BackendResult:
 	if status(game, id) != "ready":
 		return BackendResult.refuse("", &"not_ready")
 	var d: IslandPlaceData = place(id)
-	(_i(game).restored as Array).append(id)
 	_i(game).erase("working")
+	var st: int = stage(game, id) + 1
+	if st < d.stages:  # (polish-05: a stage of several: the next one opens)
+		(_i(game).stages as Dictionary)[id] = st
+		game.add_xp(d.xp / d.stages)
+		game.record(&"island_stage")
+		game.notify()
+		return BackendResult.accept("", {"place": id, "stage": st, "stages": d.stages, "resident": "", "finale": false})
+	(_i(game).stages as Dictionary).erase(id)
+	(_i(game).restored as Array).append(id)
 	_yields(game)[id] = 0  # (D926: its first basket full at once, its person's welcome: the chapters' "collect" goals; then a wait each)
 	game.add_xp(d.xp)
 	game.record(&"island_restore")
 	game.notify()
-	return BackendResult.accept("", {"place": id, "resident": d.resident, "finale": next_place(game).is_empty()})
+	if id == "lantern_flame":
+		game.record(&"lantern_relit")
+	return BackendResult.accept("", {"place": id, "stage": d.stages, "stages": d.stages, "resident": d.resident,
+		"finale": id == "lantern_flame"})

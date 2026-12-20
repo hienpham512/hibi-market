@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch17_onsen"
+order = 122
+text = "Restore the onsen"
+kind = &"island_places:onsen"
+target = 1
+coins = 5000
+fox = 50
+xp = 0
+chapter = 17
+state = true

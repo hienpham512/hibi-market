@@ -10,7 +10,9 @@ extends RefCounted
 ##   fill_crate {ship_visit, index}  ·  buy_trader {visit, index}
 ## The game tells the player 5 minutes before a ship leaves and when it comes back (Notifications, D251).
 
-const SCHEDULE: Dictionary = {"cargo": [1200, 2400, 0], "trader": [900, 2700, 1500]}  # dock s, away s, offset s
+## Polish-05 §3 (D1250): the cargo ship and the trader ship are the trade ship's two halves, on one schedule: in port
+## for a game day, away a game day (SeaTrade.SHIP_DOCK/SHIP_AWAY), each visit for one partner (SeaTrade).
+const SCHEDULE: Dictionary = {"cargo": [1440, 1440, 0], "trader": [1440, 1440, 0]}  # dock s, away s, offset s
 const WARN_BEFORE: int = 300
 const CRATES: int = 6
 ## Polish-02 #34: what the trader ship brings from other lands each visit, and what it asks (a share of their price:
@@ -241,16 +243,10 @@ static func crates(state: GameState) -> Array:
 	var c: Dictionary = state.ships.get("cargo", {})
 	if int(c.get("visit", -1)) == int(ph.visit):
 		return c.crates
-	var pool: Array[ItemData] = OrderRules.goods_pool(state)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("cargo" + str(ph.visit))
-	var list: Array = []
-	for i: int in CRATES:
-		if pool.is_empty():
-			break
-		var item: ItemData = pool[rng.randi() % pool.size()]
-		list.append({"item": String(item.id), "count": clampi(roundi(120.0 / maxf(1.0, float(item.price))), 2, 10), "filled": false})
-	state.ships["cargo"] = {"visit": int(ph.visit), "crates": list, "bonus": false}
+	# (polish-05 §3, D1250: the visit's partner's export contract: 3–6 big crates of what it wants)
+	var list: Array = SeaTrade.make_contract(state, int(ph.visit))
+	var p: TradePartnerData = SeaTrade.partner_of_visit(int(ph.visit))
+	state.ships["cargo"] = {"visit": int(ph.visit), "crates": list, "bonus": false, "partner": String(p.id) if p != null else ""}
 	return list
 
 
@@ -271,11 +267,15 @@ static func trader_stock(state: GameState) -> Array:
 		stock.append({"kind": "seed", "id": String(crop.id), "price": 4 + crop.price / 40, "left": 3})
 	var tree: String = RareSeeds.TREES[rng.randi() % RareSeeds.TREES.size()]
 	stock.append({"kind": "tree", "id": tree, "price": 12, "left": 1})
-	for id: String in IMPORTS:  # (polish-02 #34: goods from other lands, for coins, for the Import shop)
-		var item: ItemData = state.items.get(StringName(id)) as ItemData
+	# (polish-05 §3, D1250: the visit's partner's goods, more and cheaper with its friendship)
+	var p: TradePartnerData = SeaTrade.partner_of_visit(int(ph.visit))
+	var sells: Array = Array(p.sells) if p != null else IMPORTS
+	var pid: String = String(p.id) if p != null else ""
+	for id: Variant in sells:
+		var item: ItemData = state.items.get(StringName(String(id))) as ItemData
 		if item != null:
-			stock.append({"kind": "import", "id": id, "price": int(round(item.price * IMPORT_COST)), "left": IMPORT_LOT + rng.randi() % 5,
-				"coins": true})
+			stock.append({"kind": "import", "id": String(id), "price": maxi(1, int(round(item.price * SeaTrade.cargo_cost(state, pid)))),
+				"left": SeaTrade.cargo_lot(state, pid) + rng.randi() % 5, "coins": true})
 	state.ships["trader"] = {"visit": int(ph.visit), "stock": stock}
 	return stock
 
@@ -288,7 +288,7 @@ static func crate_coins(state: GameState, e: Dictionary) -> int:
 
 
 func _fill_crate(r: BackendRequest) -> BackendResult:
-	if not open(game) or not bool(phase("cargo", game.now()).docked):
+	if not SeaTrade.port_ready(game) or not bool(phase("cargo", game.now()).docked):  # (polish-05: the port repaired first)
 		return BackendResult.refuse("", &"not_ready")
 	var list: Array = crates(game)
 	var i: int = int(r.payload.get("index", -1))
@@ -302,17 +302,26 @@ func _fill_crate(r: BackendRequest) -> BackendResult:
 	list[i].filled = true
 	var coins: int = crate_coins(game, list[i])
 	game.coins += coins
-	game.earn("crates", coins)
-	game.add_xp(4 + n)
+	game.earn("exports", coins)
+	game.add_xp(4 + mini(n, 40))
 	var out: Dictionary = {"coins": coins, "all": false}
 	var c: Dictionary = game.ships["cargo"]
 	if list.all(func(e: Dictionary) -> bool: return bool(e.filled)) and not bool(c.get("bonus", false)):
 		c.bonus = true
-		game.kokorozuke += ALL_CRATES_KOKOROZUKE
-		game.earn("crates", 0, ALL_CRATES_KOKOROZUKE)
+		# (polish-05 §3, D1250: the full contract's big bonus: coins, kokorozuke by friendship, a rare seed; friendship up)
+		var pay: int = 0
+		for e: Variant in list:
+			pay += crate_coins(game, e)
+		var bonus: Dictionary = SeaTrade.contract_bonus(game, String(c.get("partner", "")), pay)
+		game.coins += int(bonus.coins)
+		game.kokorozuke += int(bonus.kokoro)
+		game.earn("exports", int(bonus.coins), int(bonus.kokoro))
+		SeaTrade.contract_done(game, String(c.get("partner", "")))
 		out.all = true
+		out.bonus = bonus
 		out.rare = RareSeeds.roll(game, RarityTier.Tier.LEGENDARY, true, "cargo" + str(c.visit))
 	game.record(&"crate")
+	game.record(&"export_crate")  # (polish-05 Chapter 9: "Fill your first export contract")
 	game.notify()
 	return BackendResult.accept("", out)
 
