@@ -158,3 +158,25 @@ func test_bought_land_gets_decorations_too() -> void:
 	host.free()
 	mk.world.free()
 	mk.free()
+
+
+## D1336 (the owner: "the kites and lanterns should not be affected by the weather"): no snow or rain on them.
+func test_kites_and_lanterns_take_no_weather() -> void:
+	var v := MarketTouchesView.new()
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(v)
+	var was: bool = ToonMaterials.soft_world
+	ToonMaterials.soft_world = true  # (the game's look: headless runs use the toon one, which takes no snow anyway)
+	for path: String in MarketTouchesView.KITES + [MarketTouchesView.GOLDFISH, MarketTouchesView.SKY_LANTERN]:
+		var n: Node3D = v._model(path)
+		var takes: int = 0
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+			for s: int in m.mesh.get_surface_count():
+				var mat := m.get_active_material(s) as ShaderMaterial
+				var take: Variant = mat.get_shader_parameter(&"snow_take") if mat != null else 0.0
+				if mat != null and (take == null or float(take) > 0.0):  # (unset: the shader's 1.0)
+					takes += 1
+		assert_eq(takes, 0, "%s: no part takes snow or rain" % path.get_file())
+	ToonMaterials.soft_world = was
+	host.free()

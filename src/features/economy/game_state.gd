@@ -299,8 +299,8 @@ func now() -> int:
 ## D1278 (the owner, 21 Dec: "level 3 to 4 takes too long; boring doing the same thing again and again"): no level
 ## takes much longer than the one before: about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes for levels 2–10 (the bot),
 ## then 2½–4½ h for the reward levels; D1279 (the owner: "still too long, reduce it by half"): every level's XP halved.
-## (Levels 10–19 rise a little each.)
-const LEVEL_XP: Array[int] = [0, 210, 420, 890, 1190, 1540, 2140, 3570, 5200, 6810, 7900, 8480, 9280, 10070, 10250, 11440, 11750, 12500, 13250, 14000, 15500]
+## (Levels 10–19 rise a little each.) D1337 (the owner: "level 7 to 8 takes too long: reduce it to a third"): 3570 → 1190.
+const LEVEL_XP: Array[int] = [0, 210, 420, 890, 1190, 1540, 2140, 1190, 5200, 6810, 7900, 8480, 9280, 10070, 10250, 11440, 11750, 12500, 13250, 14000, 15500]
 
 
 static func xp_for(at_level: int) -> int:

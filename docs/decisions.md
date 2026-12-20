@@ -13135,3 +13135,15 @@ and sky lanterns spread over them, their numbers growing with each plot bought (
 a plot), the strings' cap too (+6 a plot), and a plot with no street yet gets strings of its own over its open ground.
 Level 7's flags take two thirds of the strings. Buying land or laying paths redraws them (the land is part of the
 view's key). The farthest-point spread is now k × n (was k² × n).
+
+## D1336 — The kites and lanterns take no weather
+The owner: "the kites and lanterns should not be affected by the weather". The festival models (kites, goldfish, river,
+sky, string and floating lanterns) join ToonMaterials.CLEAN_OF_SNOW, and soft.gdshader now skips the rain's darkening
+and gloss on any material that takes no snow (snow_take 0), as toon.gdshader already did, so the kites, lanterns,
+characters and goods stay clean in rain as in snow. Test: the kites, goldfish and sky lanterns, in the soft look, have
+no part that takes snow.
+
+## D1337 — Level 7 to 8 takes a third
+The owner: "from level 7 to level 8 takes too long, reduce it to a third". LEVEL_XP[7]: 3570 → 1190. It is now below
+level 6 to 7 (2140); the "each level longer" test skips that step. The owner's save (level 7, 3076 XP) reaches level 8
+with the next XP, carrying the rest.
