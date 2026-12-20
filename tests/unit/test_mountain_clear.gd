@@ -103,3 +103,19 @@ func test_chest_animal_next_area() -> void:
 	assert_true(_ask(&"permit_collect", {}).accepted and game.count(&"mountain_permit") == 1, "sealed")
 	assert_true(_ask(&"mountain_open", {"area": 1}).accepted and MountainClear.is_open(game, 1), "the next area opens")
 	_teardown()
+
+
+## D1362 (the owner: "the bee nest shows 100% but asks for a sickle; the area stays at 98%"): hits from before the clicks
+## were cut to a tenth (D1343) past what an object needs now: the next swing clears it, with or without its tool.
+func test_worn_down_object_clears_without_its_tool() -> void:
+	_setup()
+	var a: int = MountainClear.FIRST
+	var o: Dictionary = MountainClear.objects(a)[2]
+	var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
+	game.farm_items.erase(tool)
+	MountainClear._m(game).hits["%d:%d" % [a, 2]] = MountainClear.swings_of(a, 2) + 9
+	var r: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 2, "swings": 1})
+	assert_true(r.accepted and bool(r.data.cleared), "cleared at once (was refused: needs_tool)")
+	assert_true(MountainClear.is_cleared(game, a, 2), "it counts for the area")
+	assert_eq(int(game.farm_items.get(tool, 0)), 0, "no tool needed or used")
+	_teardown()

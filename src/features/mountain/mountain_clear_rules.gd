@@ -331,7 +331,10 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_ready")
 	var spec: Dictionary = KINDS[String(list[index].kind)]
 	var tool: String = String(spec.tool)
-	if int(game.farm_items.get(tool, 0)) <= 0:
+	# (D1362, the owner: "the bee nest shows 100% but asks for a sickle; the area stays at 98%": hits made before D1343
+	# cut the clicks to a tenth can reach past what it needs now; such an object is done: it clears with no tool)
+	var worn_down: bool = hits(game, area, index) >= need_of(spec)
+	if int(game.farm_items.get(tool, 0)) <= 0 and not worn_down:
 		return BackendResult.refuse("", &"needs_tool")
 	var m: Dictionary = _m(game)
 	var n: int = maxi(1, int(r.payload.get("swings", 1)))
@@ -344,7 +347,9 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 	var key: String = "%d:%d" % [area, index]
 	var was_hits: int = int((m.hits as Dictionary).get(key, 0))
 	var need: int = need_of(spec)
-	if by.is_empty():  # (D1349, the owner: "each click on the object counts as one tool use": a use a swing, the
+	if worn_down:
+		n = 0
+	elif by.is_empty():  # (D1349, the owner: "each click on the object counts as one tool use": a use a swing, the
 		# swings past its last use not made)
 		n = mini(n, need - was_hits)
 		var made: int = 0
@@ -371,7 +376,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		return BackendResult.accept("", {"hits": now_hits, "need": need, "cleared": false, "bits": bits})
 	(m.hits as Dictionary).erase(key)
 	m.cleared[key] = true
-	if not by.is_empty():  # (a helper's: one use for the whole object, as before)
+	if not by.is_empty() and not worn_down:  # (a helper's: one use for the whole object, as before)
 		MarketRules.use_tool(game, tool)
 	var got: Dictionary = {}
 	var rng := RandomNumberGenerator.new()

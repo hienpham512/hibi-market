@@ -17780,8 +17780,8 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 				return
 			var o: Dictionary = MountainClear.objects(area)[index]
 			var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
-			if int(game.farm_items.get(tool, 0)) <= 0:
-				_need_tool(tool)  # (D788)
+			if int(game.farm_items.get(tool, 0)) <= 0 and MountainClear.hits(game, area, index) < MountainClear.swings_of(area, index):
+				_need_tool(tool)  # (D788; D1362: one already worn down clears with no tool)
 				return
 			_hold = {"area": area, "index": index, "carry": 1.0, "sent_t": 0.0, "strike_t": 0.0}
 			_strike_at = -10.0

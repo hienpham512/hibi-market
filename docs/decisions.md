@@ -13322,3 +13322,11 @@ comes (or that five came lately). Fifteen goals (chapters 12–18: the letter, t
 ore, sea water, sea fishermen, the port, export crates, import requests, the tourist liner, the mothership, tickets,
 the island's first project, the lighthouse keeper) had only "Keep playing": each has its own steps now, written from
 the code as it is, in all ten languages. test_guides fails on any goal left with only "Keep playing".
+
+## D1362 — A mountain object worn down before the clicks were cut clears on the next click
+The owner: "the bee nest shows 100% but tells me to buy a sickle; rocks, clay and caves say clear this area first; the
+town hall says 98%". D1343 cut each object's clicks to a tenth, but hits made before stayed: the owner's bee nest had
+26 hits of the 4 it needs now. Its bar read 100%, and a swing worked out the hits still needed as 4 − 26: no swing
+made, refused as "needs_tool". The area stayed at 44 of 45 (98%), and the gathering spots inside it (rocks, clay,
+caves) open only once it is cleared to the end. Now such an object clears on the next click, with no tool used (the
+rules and the click both). test_mountain_clear covers it.
