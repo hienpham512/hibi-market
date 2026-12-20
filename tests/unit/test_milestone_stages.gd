@@ -36,3 +36,15 @@ func test_stages_pay_once_and_survive_a_reload() -> void:
 	assert_eq(MilestoneStages.ready(copy, d), [50, 75] as Array[int], "the others still to claim")
 	copy.free()
 	game.free()
+
+
+func test_bonus_once_the_big_reward_is_claimed() -> void:
+	# D1302: a milestone's lasting bonus is on only once its 100% is claimed
+	var g := GameState.new()
+	g.saving = false
+	assert_false(MilestoneStages.bonus(g, "market_waters"), "not yet")
+	g.milestones["market_waters"] = [25, 50, 75]
+	assert_false(MilestoneStages.bonus(g, "market_waters"), "stages are not the big reward")
+	g.milestones["market_waters"] = [25.0, 50.0, 75.0, 100.0]  # (a JSON save's floats)
+	assert_true(MilestoneStages.bonus(g, "market_waters"), "on after 100%")
+	g.free()

@@ -4099,6 +4099,8 @@ static func use_tool(state: GameState, tool: String) -> bool:
 	var data: FarmItemData = state.farm_item_types.get(StringName(tool)) as FarmItemData
 	var full: int = maxi(1, data.uses if data != null else 1)
 	state.tool_save_carry += skill_bonus(state, "tool_save")  # (polish-03 #24: Careful hands: now and then a use is spared)
+	if MilestoneStages.bonus(state, "mountain_cleared"):  # (D1302: Mountain cleared: tools last a little longer)
+		state.tool_save_carry += MilestoneStages.BONUS_TOOLS
 	if state.tool_save_carry >= 1.0:
 		state.tool_save_carry -= 1.0
 		return true
@@ -5026,7 +5028,8 @@ func _fish(r: BackendRequest) -> BackendResult:
 	if by.is_empty() or part.is_valid_int():
 		game.fished[spot] = game.now()
 	elif game.staff.has(by):
-		game.staff[by]["fish_next"] = game.now() + helper_fish_seconds(int(game.staff[by].get("level", 1)))
+		game.staff[by]["fish_next"] = game.now() + roundi(helper_fish_seconds(int(game.staff[by].get("level", 1))) \
+			* (MilestoneStages.BONUS_FISHERS if MilestoneStages.bonus(game, "farm_waters") else 1.0))  # (D1302)
 	if bool(r.payload.get("rod", false)) or helper_rod:
 		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)

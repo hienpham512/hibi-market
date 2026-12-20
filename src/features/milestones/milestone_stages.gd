@@ -68,6 +68,16 @@ static func ready(state: GameState, d: MilestoneData) -> Array[int]:
 	return out
 
 
+## Polish-05 §14, D1302: a milestone's 100% reward claimed: its small lasting bonus is on (BONUS_* below).
+static func bonus(state: GameState, id: String) -> bool:
+	return claimed(state, id).has(100)
+
+
+const BONUS_FISHERS: float = 0.9   # farm_waters: the fishermen's rest between catches ×0.9
+const BONUS_TOURISTS: float = 1.1  # market_waters: the liner's tourists ×1.1
+const BONUS_TOOLS: float = 0.1     # mountain_cleared: one tool use in ten spared
+
+
 static func any_ready(state: GameState) -> bool:
 	return all().any(func(d: MilestoneData) -> bool: return not ready(state, d).is_empty())
 

@@ -3086,6 +3086,8 @@ func open_books(tab: int = 0) -> void:
 		w.tabs.append(["guard", tr("Wanted posters"), _fill_wanted])
 	if game.level >= ThiefRules.config().giant_level:
 		w.tabs.append(["moon", tr("Giant spirits"), _fill_giants_book])
+	# polish-05 §14, D1302: the milestones (side goals), their % bars and stage rewards; a dot while a stage waits
+	w.tabs.append(["star", tr("Milestones"), _fill_milestones, func() -> bool: return MilestoneStages.any_ready(game)])
 	if tab == 0 and Books.claimable(game) > 0:  # (D802: opened where a reward waits)
 		for i: int in Books.ORDER.size():
 			if Books.claimable(game, String(Books.ORDER[i])) > 0:
@@ -3093,6 +3095,68 @@ func open_books(tab: int = 0) -> void:
 				break
 	w.tab = tab
 	open_window(w)
+
+
+## Polish-05 §14, D1302: each milestone: its name, a % bar, what its 100% gives, and its four stages (25, 50, 75: coins
+## and kokorozuke; 100: the big reward): a stage reached is claimed with its button (a gold ✓ on it), a claimed one ticked.
+func _fill_milestones(w: CatalogWindow) -> void:
+	w.note(tr("Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."))
+	for d: MilestoneData in MilestoneStages.all():
+		var pct: int = MilestoneStages.percent(game, d)
+		var p: Vector2i = MilestoneStages.progress(game, d)
+		var done: Array = MilestoneStages.claimed(game, String(d.id))
+		var panel: UiPanel = UiPanel.make(&"sheet", Vector4(14, 10, 14, 10))
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.set_meta(&"no_card", true)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override(&"separation", 6)
+		panel.add_child(col)
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override(&"separation", 10)
+		var name_l: Label = _plain(tr(d.display_name), 13, UiStyle.GOOD if pct >= 100 else UiPanel.TEXT)
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(name_l)
+		head.add_child(_plain("%d%%  ·  %d/%d" % [pct, p.x, p.y], 11, Color("ffd27a")))
+		col.add_child(head)
+		var bar := ProgressBar.new()
+		bar.max_value = 100.0
+		bar.value = float(pct)
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 10)
+		col.add_child(bar)
+		col.add_child(_plain(tr(d.bonus) + ("  ·  " + tr("Title: %s") % tr(d.title) if not d.title.is_empty() else ""), 10, Color(UiPanel.TEXT, 0.75)))
+		var stages := HBoxContainer.new()
+		stages.add_theme_constant_override(&"separation", 8)
+		col.add_child(stages)
+		for s: int in MilestoneStages.STAGES:
+			var stage: int = s
+			var big: bool = s == 100
+			var reward: String = Money.t("%d銭") % (d.big_coins if big else d.stage_coins) + "  " + "+%d" % (d.big_kokoro if big else d.stage_kokoro)
+			var b: Button = UiStyle.button("%d%%  ·  %s" % [s, reward] if not done.has(s) else "✓ %d%%" % s, 10)
+			b.icon = Icons.line_texture("kokorozuke" if not big else "star")
+			b.add_theme_constant_override(&"icon_max_width", 16)
+			b.disabled = done.has(s) or pct < s
+			if not b.disabled:
+				UiStyle.kind(b, &"primary")
+				StatusMarker.put(b, StatusMarker.Kind.CLAIM)
+			b.pressed.connect(func() -> void: _claim_milestone_stage(String(d.id), stage, w))
+			stages.add_child(b)
+		w.row(panel)
+
+
+func _claim_milestone_stage(id: String, stage: int, w: CatalogWindow) -> void:
+	var r: BackendResult = await ask(&"claim_milestone", {"id": id, "stage": stage})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	var words: String = Money.t("+%d銭") % int(r.data.coins) + "  " + "+%d" % int(r.data.kokoro)
+	if r.data.has("piece"):
+		words += "  ·  " + tr("A unique decoration, in Build: Owned")
+	if r.data.has("title") and not String(r.data.title).is_empty():
+		words += "  ·  " + tr("Title: %s") % tr(String(r.data.title))
+	hud.toast(tr("Milestone reward: %s") % words)
+	if is_instance_valid(w):
+		w.show_tab(w.tab)
 
 
 const DEFENCE_NAMES: Dictionary = {"temple": "Temple", "shrine": "Small shrine", "lantern": "Stone lantern",
@@ -3554,6 +3618,7 @@ var _office_water: String = ""  # (D640: a part of the water, MarketRules.water_
 
 
 func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
+	_milestone_note(w, "market_waters")  # (polish-05 §14, D1302: owned so far, in %)
 	var parts: Dictionary = MarketRules.water_plots(m.terrain)
 	var ids: Array = parts.keys()
 	ids.sort_custom(func(a: Variant, b: Variant) -> bool:  # (the river first, then the lake and the sea; west to east)
@@ -3633,7 +3698,15 @@ func _buy_water_part(m: MarketBase, part: String) -> void:
 	_refresh_window()
 
 
+## D1302: a milestone's % as a line at the top of a window ("Market landowner: 40%").
+func _milestone_note(w: CatalogWindow, id: String) -> void:
+	var d: MilestoneData = MilestoneStages.find(id)
+	if d != null:
+		w.note(tr("%s: %d%%") % [tr(d.display_name), MilestoneStages.percent(game, d)])
+
+
 func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
+	_milestone_note(w, "market_landowner")  # (polish-05 §14, D1302: owned so far, in %)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 16)
 	var map := LandMap.new()
@@ -21888,6 +21961,11 @@ func _town_overview(w: CatalogWindow) -> void:
 	bar2.custom_minimum_size = Vector2(0, 14)
 	w.row(bar2)
 	w.note(tr("%d more experience to level %d.") % [maxi(0, need - game.xp), game.level + 1])
+	# polish-05 §14, D1302: the milestones' % (their stages and rewards in Books: Milestones)
+	w.note(tr("Milestones"))
+	for d: MilestoneData in MilestoneStages.all():
+		var pct: int = MilestoneStages.percent(game, d)
+		_town_line(w, "star", tr(d.display_name), "%d%%" % pct + ("  ✓" if not MilestoneStages.ready(game, d).is_empty() else ""))
 
 
 func _town_line(w: CatalogWindow, icon: String, words: String, value: String) -> void:

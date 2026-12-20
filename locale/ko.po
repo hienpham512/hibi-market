@@ -171,6 +171,9 @@ msgstr "%d명 떠남"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "%d%% 정리됨"
 
@@ -458,6 +461,9 @@ msgstr "%s의 주문 시간이 끝났어요. 시무룩하게 떠났어요."
 
 msgid "%s's order runs out in a minute"
 msgstr "%s님의 주문이 1분 후에 끝나요"
+
+msgid "%s: %d%%"
+msgstr "%s: %d%%"
 
 msgid "%s: harvest %d"
 msgstr "%s: %d개 수확"
@@ -971,6 +977,9 @@ msgstr "쓰쿠모가미(도구의 정령): 한 가지 일을 스스로 해요: %
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "쓰쿠모가미 (도구의 정령)"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "특별한 장식: 건설 > 보유에 있어요"
 
 msgid "A visitor"
 msgstr "방문객"
@@ -5895,6 +5904,12 @@ msgstr "미코시뉴도"
 msgid "Mild weather: customers eat anywhere."
 msgstr "온화한 날씨: 손님들은 어디서든 먹어요."
 
+msgid "Milestone reward: %s"
+msgstr "마일스톤 보상: %s"
+
+msgid "Milestones"
+msgstr "마일스톤"
+
 msgid "Milk"
 msgstr "우유"
 
@@ -8501,6 +8516,9 @@ msgstr "젊은 스님 슌은 두부를 아주 천천히 먹어요. 한 입 한 �
 
 msgid "Sickle"
 msgstr "낫"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "게임 전체의 보조 목표로, 이야기를 막지 않아요. 25%, 50%, 75%에 보상, 100%에 큰 보상."
 
 msgid "Sika deer"
 msgstr "꽃사슴"

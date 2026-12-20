@@ -171,6 +171,9 @@ msgstr "ушли: %d"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "расчищено %d%%"
 
@@ -458,6 +461,9 @@ msgstr "Заказ (%s) истёк: покупатель ушёл грустны
 
 msgid "%s's order runs out in a minute"
 msgstr "Заказ %s истекает через минуту"
+
+msgid "%s: %d%%"
+msgstr "%s: %d%%"
 
 msgid "%s: harvest %d"
 msgstr "%s: собрать %d"
@@ -971,6 +977,9 @@ msgstr "Цукумогами (дух вещи): сам выполняет одн
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "Цукумогами, дух вещи"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "Уникальное украшение: Строительство → Имеется"
 
 msgid "A visitor"
 msgstr "Гость"
@@ -5895,6 +5904,12 @@ msgstr "Микоси-нюдо"
 msgid "Mild weather: customers eat anywhere."
 msgstr "Мягкая погода: покупатели едят где угодно."
 
+msgid "Milestone reward: %s"
+msgstr "Награда за веху: %s"
+
+msgid "Milestones"
+msgstr "Вехи"
+
 msgid "Milk"
 msgstr "Молоко"
 
@@ -8501,6 +8516,9 @@ msgstr "Сюн, молодой монах, ест тофу очень медле
 
 msgid "Sickle"
 msgstr "Серп"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "Побочные цели на всю игру: они никогда не мешают сюжету. Награды на 25%, 50% и 75%, большая — на 100%."
 
 msgid "Sika deer"
 msgstr "Пятнистый олень"

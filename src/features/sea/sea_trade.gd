@@ -299,7 +299,8 @@ static func tourists(state: GameState, visit: int) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("liner" + str(visit))
 	var base: int = rng.randi_range(TOURISTS_MIN, TOURISTS_MAX)
-	return roundi(base * MarketMood.effect(state, "tourists") * Beauty.tourist_factor(state))
+	var bonus: float = MilestoneStages.BONUS_TOURISTS if MilestoneStages.bonus(state, "market_waters") else 1.0  # (D1302)
+	return roundi(base * MarketMood.effect(state, "tourists") * Beauty.tourist_factor(state) * bonus)
 
 
 static func liner_in(state: GameState) -> bool:

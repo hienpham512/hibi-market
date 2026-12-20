@@ -171,6 +171,9 @@ msgstr "%d người bỏ đi"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "đã dọn %d%%"
 
@@ -458,6 +461,9 @@ msgstr "Đơn của %s đã hết giờ: khách buồn bã ra về."
 
 msgid "%s's order runs out in a minute"
 msgstr "Đơn của %s còn một phút nữa là hết hạn"
+
+msgid "%s: %d%%"
+msgstr "%s: %d%%"
 
 msgid "%s: harvest %d"
 msgstr "%s: thu hoạch %d"
@@ -971,6 +977,9 @@ msgstr "Tsukumogami (linh hồn đồ vật): tự làm một việc: %s."
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "Một tsukumogami, linh hồn đồ vật"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "Một món trang trí độc nhất, trong Xây dựng: Đã có"
 
 msgid "A visitor"
 msgstr "Một vị khách"
@@ -5895,6 +5904,12 @@ msgstr "Mikoshi-nyūdō"
 msgid "Mild weather: customers eat anywhere."
 msgstr "Thời tiết dịu: khách ăn ở đâu cũng được."
 
+msgid "Milestone reward: %s"
+msgstr "Phần thưởng cột mốc: %s"
+
+msgid "Milestones"
+msgstr "Cột mốc"
+
 msgid "Milk"
 msgstr "Sữa"
 
@@ -8501,6 +8516,9 @@ msgstr "Sư trẻ Shun ăn đậu phụ rất chậm. Thầy bảo mỗi miếng
 
 msgid "Sickle"
 msgstr "Liềm"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "Mục tiêu phụ cho cả trò chơi: không bao giờ chặn cốt truyện. Thưởng ở 25%, 50%, 75% và phần thưởng lớn ở 100%."
 
 msgid "Sika deer"
 msgstr "Hươu sao"

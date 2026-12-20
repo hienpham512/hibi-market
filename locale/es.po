@@ -171,6 +171,9 @@ msgstr "%d se fueron"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "%d%% despejado"
 
@@ -458,6 +461,9 @@ msgstr "El pedido de %s caducó: se fue triste."
 
 msgid "%s's order runs out in a minute"
 msgstr "El pedido de %s caduca en un minuto"
+
+msgid "%s: %d%%"
+msgstr "%s: %d %%"
 
 msgid "%s: harvest %d"
 msgstr "%s: cosechar %d"
@@ -971,6 +977,9 @@ msgstr "Un tsukumogami (espíritu de herramienta): hace solo una tarea: %s."
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "Un tsukumogami, un espíritu de herramienta"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "Una decoración única, en Construir: En propiedad"
 
 msgid "A visitor"
 msgstr "Un visitante"
@@ -5895,6 +5904,12 @@ msgstr "Mikoshi-nyūdō"
 msgid "Mild weather: customers eat anywhere."
 msgstr "Tiempo suave: los clientes comen en cualquier sitio."
 
+msgid "Milestone reward: %s"
+msgstr "Recompensa de hito: %s"
+
+msgid "Milestones"
+msgstr "Hitos"
+
 msgid "Milk"
 msgstr "Leche"
 
@@ -8501,6 +8516,9 @@ msgstr "Shun, el joven monje, come su tofu muy despacio. Dice que cada bocado es
 
 msgid "Sickle"
 msgstr "Hoz"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "Objetivos secundarios para toda la partida: nunca bloquean la historia. Recompensas al 25 %, 50 % y 75 %, y la grande al 100 %."
 
 msgid "Sika deer"
 msgstr "Ciervo sika"

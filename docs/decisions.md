@@ -12861,3 +12861,12 @@ polish-05 §13: StatusMarker, one shape each (white dot: new; orange pulsing dia
 under 5 minutes; gold round ✓: a reward to claim; ongoing: nothing, its row has its count). On each challenge row's
 picture, and the most urgent on the Challenges button (✓ > orange > white). New clears once the challenges card has
 been shown; ✓ clears once claimed. Claim all (2 or more ready): one request (daily_task_claim_all), one toast.
+
+## D1302 — Milestones: their book tab, % everywhere, and their bonuses
+polish-05 §14: Books has a Milestones tab (a dot while a stage waits): each milestone's name, a % bar with its count,
+what its 100% gives and its title, and four stage buttons (25/50/75: coins + kokorozuke; 100: the big reward and the
+unique decoration into Build's Owned), a gold ✓ marker on each ready one; claimed ones ticked. The Town overview lists
+every milestone's % (✓ when a stage waits); the land office shows Market landowner % on its land tab and Market waters %
+on its waters tab. The 100% bonuses now work: farm waters, helpers' fishing rest ×0.9; market waters, the liner's
+tourists ×1.1; mountain cleared, one tool use in ten spared. Steam: no GodotSteam wiring exists in the project yet; the
+100% records milestone_<id> for when it does.

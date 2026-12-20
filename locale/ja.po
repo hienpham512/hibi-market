@@ -171,6 +171,9 @@ msgstr "%d人帰った"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "%d%%切り開いた"
 
@@ -458,6 +461,9 @@ msgstr "%sの注文は時間切れ。しょんぼり帰っていきました。"
 
 msgid "%s's order runs out in a minute"
 msgstr "%sの注文はあと1分で期限です"
+
+msgid "%s: %d%%"
+msgstr "%s：%d%%"
 
 msgid "%s: harvest %d"
 msgstr "%s：%d個収穫"
@@ -971,6 +977,9 @@ msgstr "付喪神（道具の精）：ひとつの仕事を自分でこなしま
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "付喪神（道具の精）"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "特別な飾り：建てる＞持ち物にあります"
 
 msgid "A visitor"
 msgstr "旅のお客さん"
@@ -5895,6 +5904,12 @@ msgstr "見越し入道"
 msgid "Mild weather: customers eat anywhere."
 msgstr "おだやかな天気：お客さんはどこででも食べます。"
 
+msgid "Milestone reward: %s"
+msgstr "マイルストーン報酬：%s"
+
+msgid "Milestones"
+msgstr "マイルストーン"
+
 msgid "Milk"
 msgstr "牛乳"
 
@@ -8501,6 +8516,9 @@ msgstr "若いお坊さんの俊は、豆腐をとてもゆっくり食べます
 
 msgid "Sickle"
 msgstr "鎌"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "ゲーム全体のサブ目標。物語を止めることはありません。25%、50%、75%で報酬、100%で大きな報酬。"
 
 msgid "Sika deer"
 msgstr "ニホンジカ"

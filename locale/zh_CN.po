@@ -171,6 +171,9 @@ msgstr "%d人离开"
 msgid "%d%%"
 msgstr "%d%%"
 
+msgid "%d%%  ·  %s"
+msgstr "%d%%  ·  %s"
+
 msgid "%d%% cleared"
 msgstr "已清理%d%%"
 
@@ -458,6 +461,9 @@ msgstr "%s的订单超时了，难过地离开了。"
 
 msgid "%s's order runs out in a minute"
 msgstr "%s的订单还有1分钟到期"
+
+msgid "%s: %d%%"
+msgstr "%s：%d%%"
 
 msgid "%s: harvest %d"
 msgstr "%s：收获 %d"
@@ -971,6 +977,9 @@ msgstr "付丧神（器物之灵）：独自负责一项工作：%s。"
 
 msgid "A tsukumogami, a tool spirit"
 msgstr "付丧神（器物之灵）"
+
+msgid "A unique decoration, in Build: Owned"
+msgstr "独特的装饰：在建造的“已拥有”中"
 
 msgid "A visitor"
 msgstr "一位旅客"
@@ -5895,6 +5904,12 @@ msgstr "见越入道"
 msgid "Mild weather: customers eat anywhere."
 msgstr "天气温和：顾客在哪儿都能吃。"
 
+msgid "Milestone reward: %s"
+msgstr "里程碑奖励：%s"
+
+msgid "Milestones"
+msgstr "里程碑"
+
 msgid "Milk"
 msgstr "牛奶"
 
@@ -8501,6 +8516,9 @@ msgstr "年轻的和尚俊吃豆腐吃得很慢。他说每一口都是一次小
 
 msgid "Sickle"
 msgstr "镰刀"
+
+msgid "Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."
+msgstr "贯穿整个游戏的支线目标，不会阻挡剧情。25%、50%、75% 各有奖励，100% 时有大奖。"
 
 msgid "Sika deer"
 msgstr "梅花鹿"
