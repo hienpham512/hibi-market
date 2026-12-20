@@ -10,7 +10,7 @@ import os
 W = "res://assets/models/world/"
 # workshops: id, name, description, cost, level, models (by level), icon
 WORKSHOPS = [
-    ("feed_mill", "Feed mill", "Grinds grain and beans into feed for every animal.", 300, 4,
+    ("feed_mill", "Feed mill", "Grinds grain and beans into feed for every animal.", 300, 3,
      ["ws_feed_mill_lv1", "ws_feed_mill_lv2", "ws_feed_mill_lv3"], "cow_feed"),
     ("smokehouse", "Smokehouse", "Smokes fish and eggs slowly over cherry wood.", 800, 9,
      ["ws_smokehouse_lv1", "ws_smokehouse_lv2", "ws_smokehouse_lv3"], "smoked_ayu"),

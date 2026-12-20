@@ -12762,3 +12762,9 @@ reward card". GamePlay.close_all_modals(everything) also closes the cards D1188 
 and the pack picker, milestone and day-report cards, through their own close so the next queued card still follows)
 and answers No to any trade/reward card on screen; the title and the farmhouse inside stay. The thief's and the
 giant's notices call it with everything.
+
+## D1285 — Chapter 6 starts with "Reach town level 4"; the feed mill opens at level 3
+The owner: "chapter 6: put reach town level 4 first, and the feed mill opens at level 3". Chapter 6's goals in order:
+Reach town level 4, Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree, Harvest 20 times. The feed
+mill's unlock level 4 → 3 (data and tools/data/farm_buildings.py); its duck feed was already level 3, the other feeds
+keep their levels.

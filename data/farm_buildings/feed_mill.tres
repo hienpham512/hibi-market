@@ -9,6 +9,6 @@ display_name = "Feed mill"
 description = "Grinds grain and beans into feed for every animal."
 kind = "workshop"
 cost = 300
-unlock_level = 4
+unlock_level = 3
 models = Array[String](["res://assets/models/world/ws_feed_mill_lv1.glb", "res://assets/models/world/ws_feed_mill_lv2.glb", "res://assets/models/world/ws_feed_mill_lv3.glb"])
 icon = "fac_feed_mill"
