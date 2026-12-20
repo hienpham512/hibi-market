@@ -17679,7 +17679,12 @@ func _mountain_ring_tick() -> void:
 	var now_s: float = Time.get_ticks_msec() / 1000.0
 	if _hold.is_empty() and held.is_empty():
 		var mouse: Vector2 = get_viewport().get_mouse_position()
-		var mh: Array = _view_pick(p, mv, mouse, p.ground_point(mouse))  # (D1344)
+		# (D1359: the exact pick only when the mouse moved, or every 0.25 s: it was 2 ms a frame)
+		if mouse != _mtn_pick_mouse or now_s - _ring_pick_t > 0.25:
+			_mtn_pick_mouse = mouse
+			_ring_pick_t = now_s
+			_ring_pick = _view_pick(p, mv, mouse, p.ground_point(mouse))  # (D1344)
+		var mh: Array = _ring_pick
 		if not mh.is_empty() and String(mh[0]) == "object" and MountainClear.is_open(game, int(mh[1])) \
 				and not MountainClear.is_cleared(game, int(mh[1]), int(mh[2])):
 			var need: int = MountainClear.swings_of(int(mh[1]), int(mh[2]))
@@ -17687,6 +17692,11 @@ func _mountain_ring_tick() -> void:
 			_ring_until = maxf(_ring_until, now_s + 0.15)
 	if _hold.is_empty() and now_s > _ring_until:
 		mv.hide_progress()
+
+
+var _mtn_pick_mouse := Vector2.INF
+var _ring_pick_t: float = 0.0
+var _ring_pick: Array = []
 
 
 ## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.

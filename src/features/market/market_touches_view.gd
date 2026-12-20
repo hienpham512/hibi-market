@@ -38,6 +38,13 @@ var _sea_at: Vector3 = Vector3.INF
 var _rng := RandomNumberGenerator.new()
 
 
+const LIGHTS_MOST: int = 12   # (D1359: the festival's real lights in all; there were 79)
+const STRING_LIGHTS: int = 5
+var _lights_left: int = 0
+var _flags_drawn: bool = false
+var _cords: Array[Transform3D] = []
+
+
 func sync(open: Array[String], night: bool) -> void:
 	var key: String = ",".join(open) + ("|n" if night else "|d") + "|" + _land_key()  # (D1335: anew when land is bought)
 	if key == _key:
@@ -46,6 +53,9 @@ func sync(open: Array[String], night: bool) -> void:
 	for c: Node in get_children():
 		c.queue_free()
 	_movers.clear()
+	_lights_left = LIGHTS_MOST
+	_flags_drawn = false
+	_cords.clear()
 	_centre = _middle()
 	_places = _land_places()  # (D1335: every owned plot's streets and open ground)
 	_runs = _street_runs()  # (D1333: the market's own streets, for the strings and the spread)
@@ -77,6 +87,7 @@ func sync(open: Array[String], night: bool) -> void:
 					_sea_at = ship
 				else:
 					_birds(6, GULL, 1.0, 12.0, 9.0, ship)
+	_flush_cords()  # (D1359: every string's cord, one batch)
 
 
 func _process(delta: float) -> void:
@@ -141,18 +152,28 @@ func _goldfish() -> void:
 	for i: int in count:
 		var f: Node3D = _model(GOLDFISH)
 		_warm_goldfish(f, i % 3)  # (D1334: red-and-white, all red, golden)
+		_merge_but_tail(f)  # (D1359: its 40 parts were 40 draw calls each; now one per material, the tail apart)
 		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
 		if i % 3 == 0:
-			var o := OmniLight3D.new()
-			o.light_color = Color(1.0, 0.5, 0.3)
-			o.light_energy = 1.4
-			o.omni_range = 6.0
-			f.add_child(o)
+			_light(f, Vector3.ZERO, Color(1.0, 0.5, 0.3), 1.4, 6.0)
 		var spot: Vector3 = spots[i % spots.size()] if not spots.is_empty() \
 			else _centre + Vector3(cos(i * 2.4) * 10.0, 0, sin(i * 2.4) * 10.0)
 		_movers.append({"node": f, "kind": "fish", "c": spot + Vector3(_rng.randf_range(-1.5, 1.5), _rng.randf_range(4.5, 7.5), _rng.randf_range(-1.5, 1.5)),
 			"r": _rng.randf_range(1.5, 4.0), "speed": _rng.randf_range(0.12, 0.25) * (1.0 if i % 2 == 0 else -1.0),
 			"phase": _rng.randf() * TAU, "tail": f.find_child("Tail", true, false)})
+
+
+## D1359: a goldfish's parts joined by material (MeshMerge, shared by every copy), its swinging tail kept as it is.
+func _merge_but_tail(f: Node3D) -> void:
+	var tail: Node3D = f.find_child("Tail", true, false) as Node3D
+	var holder: Node = tail.get_parent() if tail != null else null
+	var at: Transform3D = tail.transform if tail != null else Transform3D()
+	if tail != null:
+		holder.remove_child(tail)
+	MeshMerge.merge(f)
+	if tail != null:
+		holder.add_child(tail)
+		tail.transform = at
 
 
 var _fish_looks: Dictionary = {}  # Toon material name -> its warmer copy (shared by every lantern)
@@ -196,26 +217,30 @@ func _warm_goldfish(f: Node3D, variant: int = 0) -> void:
 # --- festival flags (by day) ----------------------------------------------------------------------------------------
 
 func _flags(runs: Array) -> void:
+	if _flags_drawn:  # (D1359: the level 7 festival's and chapter 12's flags are the same: once)
+		return
+	_flags_drawn = true
 	var colours: Array[Color] = [Color("d94f3d"), Color("f2c14e"), Color("3f7cac"), Color("f4f1e8"), Color("5a9e6f")]
+	var at: Array[Transform3D] = []
+	var tint: Array[Color] = []
 	for k: int in runs.size():
 		var from: Vector3 = runs[k][0]
 		var to: Vector3 = runs[k][1]
 		_cord(from, to)
 		var n: int = int(from.distance_to(to) / 0.7)
+		var turn := Basis.from_euler(Vector3(PI, atan2(to.x - from.x, to.z - from.z) + PI * 0.5, 0))
 		for i: int in n:
 			var t: float = (i + 0.5) / n
 			var p: Vector3 = from.lerp(to, t) + Vector3(0, -sin(t * PI) * 0.8, 0)  # (it sags)
-			var flag := MeshInstance3D.new()
-			var pm := PrismMesh.new()
-			pm.size = Vector3(0.36, 0.42, 0.02)
-			var m := StandardMaterial3D.new()
-			m.albedo_color = colours[(i + k) % colours.size()]
-			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-			pm.material = m
-			flag.mesh = pm
-			flag.rotation = Vector3(PI, atan2(to.x - from.x, to.z - from.z) + PI * 0.5, 0)
-			flag.position = p + Vector3(0, -0.22, 0)
-			add_child(flag)
+			at.append(Transform3D(turn, p + Vector3(0, -0.22, 0)))
+			tint.append(colours[(i + k) % colours.size()])
+	var pm := PrismMesh.new()
+	pm.size = Vector3(0.36, 0.42, 0.02)
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true  # (each flag its colour: one batch for them all)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pm.material = m
+	_batch(pm, at, tint)
 	_no_shadow(self)
 
 
@@ -382,17 +407,62 @@ func _spread(points: Array[Vector3], k: int) -> Array[Vector3]:
 
 ## A dark cord stretched from `from` to `to`.
 func _cord(from: Vector3, to: Vector3) -> void:
-	var cord := MeshInstance3D.new()
+	var d: Vector3 = to - from
+	var len: float = d.length()
+	if len < 0.01:
+		return
+	var up: Vector3 = d / len  # (as _stretch: a unit cylinder along from → to; drawn with the others, _flush_cords)
+	var side: Vector3 = up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
+	_cords.append(Transform3D(Basis(side, up * len, side.cross(up)), (from + to) * 0.5))
+
+
+func _flush_cords() -> void:
+	if _cords.is_empty():
+		return
 	var cm := StandardMaterial3D.new()
 	cm.albedo_color = Color(0.3, 0.22, 0.15)
 	var cyl := CylinderMesh.new()
 	cyl.top_radius = 0.015
 	cyl.bottom_radius = 0.015
 	cyl.height = 1.0
+	cyl.radial_segments = 6
+	cyl.rings = 1
 	cyl.material = cm
-	cord.mesh = cyl
-	add_child(cord)
-	_stretch(cord, from, to)
+	_batch(cyl, _cords)
+	_cords.clear()
+
+
+## D1359 (the owner: "the game is so laggy now"): the strings' thousands of flags, lanterns and rims were each their own
+## mesh and material (about 4,000 nodes at night); now one MultiMesh for each look, drawn in one call.
+func _batch(mesh: Mesh, at: Array[Transform3D], tint: Array[Color] = []) -> MultiMeshInstance3D:
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = not tint.is_empty()
+	mm.mesh = mesh
+	mm.instance_count = at.size()
+	for i: int in at.size():
+		mm.set_instance_transform(i, at[i])
+		if mm.use_colors:
+			mm.set_instance_color(i, tint[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	return mi
+
+
+## D1359: a real light, while the festival's budget lasts (LIGHTS_MOST in all; the paper glows by itself without).
+func _light(parent: Node3D, at: Vector3, colour: Color, energy: float, reach: float) -> void:
+	if _lights_left <= 0:
+		return
+	_lights_left -= 1
+	var o := OmniLight3D.new()
+	o.light_color = colour
+	o.light_energy = energy
+	o.omni_range = reach
+	o.position = at
+	o.shadow_enabled = false
+	parent.add_child(o)
 
 
 # --- sky lanterns (by night) ---------------------------------------------------------------------------------------
@@ -405,11 +475,7 @@ func _sky_lanterns() -> void:
 		var l: Node3D = _model(SKY_LANTERN)
 		l.scale = Vector3.ONE * _rng.randf_range(1.1, 1.4)
 		if i % 3 == 0:
-			var o := OmniLight3D.new()
-			o.light_color = Color(1.0, 0.6, 0.3)
-			o.light_energy = 1.0
-			o.omni_range = 5.0
-			l.add_child(o)
+			_light(l, Vector3.ZERO, Color(1.0, 0.6, 0.3), 1.0, 5.0)
 		var base: Vector3 = spots[i] if i < spots.size() else _centre + Vector3(cos(i * 2.1) * 10.0, 0, sin(i * 2.1) * 10.0)
 		_movers.append({"node": l, "kind": "rise", "c": base + Vector3(_rng.randf_range(-2, 2), 0, _rng.randf_range(-2, 2)),
 			"speed": _rng.randf_range(0.35, 0.6), "phase": _rng.randf() * 16.0, "sway": _rng.randf() * TAU})
@@ -425,6 +491,10 @@ func _lantern_strings() -> void:
 	# ball with a dark cap read as an eye)
 	var cap := StandardMaterial3D.new()
 	cap.albedo_color = Color(0.42, 0.24, 0.14)
+	var bodies_red: Array[Transform3D] = []
+	var bodies_cream: Array[Transform3D] = []
+	var rims: Array[Transform3D] = []
+	var lit: int = 0
 	for k: int in _runs.size():  # (D1333: along every street, not round one spot)
 		var from: Vector3 = _runs[k][0]
 		var to: Vector3 = _runs[k][1]
@@ -433,33 +503,30 @@ func _lantern_strings() -> void:
 		for i: int in n:
 			var t: float = (i + 0.5) / n
 			var p: Vector3 = from.lerp(to, t) + Vector3(0, -sin(t * PI) * 0.7 - 0.38, 0)
-			var body := MeshInstance3D.new()
-			var sm := SphereMesh.new()
-			sm.radius = 0.2
-			sm.height = 0.34
-			sm.radial_segments = 16
-			sm.rings = 8
-			sm.material = red if (i + k) % 2 == 0 else cream
-			body.mesh = sm
-			body.position = p
-			add_child(body)
+			(bodies_red if (i + k) % 2 == 0 else bodies_cream).append(Transform3D(Basis(), p))
 			for dy: float in [0.19, -0.19]:  # (its dark top and bottom rims)
-				var rim := MeshInstance3D.new()
-				var cm2 := CylinderMesh.new()
-				cm2.top_radius = 0.05
-				cm2.bottom_radius = 0.05
-				cm2.height = 0.04
-				cm2.material = cap
-				rim.mesh = cm2
-				rim.position = p + Vector3(0, dy, 0)
-				add_child(rim)
-			if i % 4 == 1:
-				var o := OmniLight3D.new()
-				o.light_color = Color(1.0, 0.55, 0.3)
-				o.light_energy = 0.9
-				o.omni_range = 4.5
-				o.position = p
-				add_child(o)
+				rims.append(Transform3D(Basis(), p + Vector3(0, dy, 0)))
+		if n > 0 and k % 3 == 0 and lit < STRING_LIGHTS:  # (D1359: a light every third string, a few in all)
+			lit += 1
+			_light(self, from.lerp(to, 0.5) + Vector3(0, -0.9, 0), Color(1.0, 0.55, 0.3), 1.1, 6.0)
+	var sm := SphereMesh.new()
+	sm.radius = 0.2
+	sm.height = 0.34
+	sm.radial_segments = 12
+	sm.rings = 6
+	var sm2: SphereMesh = sm.duplicate()
+	sm.material = red
+	sm2.material = cream
+	_batch(sm, bodies_red)
+	_batch(sm2, bodies_cream)
+	var cm2 := CylinderMesh.new()
+	cm2.top_radius = 0.05
+	cm2.bottom_radius = 0.05
+	cm2.height = 0.04
+	cm2.radial_segments = 8
+	cm2.rings = 1
+	cm2.material = cap
+	_batch(cm2, rims)
 	_no_shadow(self)
 
 
@@ -503,12 +570,7 @@ func _river_lanterns() -> void:
 		var l: Node3D = _model(RIVER_LANTERN)
 		l.scale = Vector3.ONE * 1.6
 		if i % 4 == 0:
-			var o := OmniLight3D.new()
-			o.light_color = Color(1.0, 0.7, 0.4)
-			o.light_energy = 1.2
-			o.omni_range = 5.0
-			o.position.y = 0.3
-			l.add_child(o)
+			_light(l, Vector3(0, 0.3, 0), Color(1.0, 0.7, 0.4), 1.2, 5.0)
 		_movers.append({"node": l, "kind": "drift", "pts": pts, "speed": _rng.randf_range(0.04, 0.07),
 			"phase": _rng.randf() * float(pts.size() - 1), "off": Vector2(_rng.randf_range(-1.5, 1.5), _rng.randf_range(-1.5, 1.5))})
 

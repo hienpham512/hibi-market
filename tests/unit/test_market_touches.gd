@@ -86,14 +86,15 @@ func test_level_seven_kites_by_day_lanterns_by_night() -> void:
 	var kinds: Array = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
 	assert_true(kinds.has("kite"), "by day: kites")
 	assert_false(kinds.has("fish"), "no lanterns by day")
-	var prisms: Array = v.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is PrismMesh)
-	assert_true(prisms.size() > 10, "by day: festival flags too (D1332)")
+	assert_true(_count(v, "PrismMesh") > 10, "by day: festival flags too (D1332)")
+	assert_true(v.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is PrismMesh).is_empty(),
+		"D1359: drawn in one batch, not a node each")
 	v.sync(only, true)
 	kinds = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
 	assert_true(kinds.has("fish"), "by night: goldfish lanterns floating")
 	await Engine.get_main_loop().process_frame
-	var balls: Array = v.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is SphereMesh)
-	assert_true(balls.size() > 10, "by night: strings of lanterns (D1332)")
+	assert_true(_count(v, "SphereMesh") > 10, "by night: strings of lanterns (D1332)")
+	assert_true(v.find_children("*", "OmniLight3D", true, false).size() <= MarketTouchesView.LIGHTS_MOST, "D1359: a few real lights")
 	assert_false(kinds.has("kite"), "no kites by night")
 	host.free()
 
@@ -211,3 +212,16 @@ func test_strings_follow_the_tiles() -> void:
 	host.free()
 	mk.world.free()
 	mk.free()
+
+
+## D1359: how many of the view's flags or lanterns (MultiMesh instances of that mesh kind, and any single ones).
+func _count(v: Node, mesh_class: String) -> int:
+	var n: int = 0
+	for mi: Node in v.find_children("*", "MultiMeshInstance3D", true, false):
+		var mm: MultiMesh = (mi as MultiMeshInstance3D).multimesh
+		if mm != null and mm.mesh != null and mm.mesh.is_class(mesh_class):
+			n += mm.instance_count
+	for m: Node in v.find_children("*", "MeshInstance3D", true, false):
+		if (m as MeshInstance3D).mesh != null and (m as MeshInstance3D).mesh.is_class(mesh_class):
+			n += 1
+	return n

@@ -13286,3 +13286,15 @@ about 4, to a cave picked for a 14 s run), passing under each tree near its way 
 trees, a zig-zag of its own), jinking 1.6 m aside at each missed try; the moment it is in, it is gone (`chase_lost`
 takes its arrival at once; RUN_SECONDS is now only the longest a run may last, 30 s). In the window: the nearest cave
 5.2 m off, gone 1.2 s after the first try, two jinks. Near a cave it gets away almost at once: the chase is a dash.
+
+## D1359 — The festival's decorations made light (the lag)
+The owner: "the game stuck several seconds [at Lighting the lanterns] and the game is so laggy now". Measured on the
+owner's save: the loading's steps are as before (the lanterns' step 0.4 s; the market's 9 s was there before today,
+28 s on the code before D1332 with a cold cache), but the level 7 festival (D1332–D1335) put about 4,000 meshes and
+79 real lights (of the market's 122) into the market at night. Now: the strings' flags, paper lanterns, rims and
+cords are each one MultiMesh (were a mesh and a material each); the goldfish lanterns' 40 parts joined by material
+(MeshMerge, the tail kept apart), as the other models were already; at most 12 real lights for all the festival (5 on
+the strings), the paper glowing by itself; the flags drawn once (the level 7 festival's and chapter 12's were drawn
+twice, one on the other). The festival's meshes 3,999 → 1,104, its lights 79 → 12. The mountain's exact hover
+(D1344) now picks when the mouse moves or every 0.25 s (it was 2 ms a frame). At the time, macOS's photo analysis and
+Spotlight were also using about 2.7 cores.
