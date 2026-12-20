@@ -13399,4 +13399,4 @@ The owner: "with the junk dealer built, Tetsu, with junk in his bag, goes there 
 bag". A level-3 Tetsu with a full bag now walks his fish round as before, then, when a junk dealer stands in the
 market, to its front, where all his junk is sold at each kind's rate (tetsu_sell_junk); what is short of a whole
 night coin goes to the storehouse, so his bag is left with fish only. A bag of only junk sends him to the dealer too.
-test_exchange covers the rule; his walk is not yet seen in the game (the owner's market has no dealer yet).
+test_exchange covers the rule; his walk to the dealer has not been watched in the game yet.
