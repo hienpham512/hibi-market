@@ -15,8 +15,12 @@ var voyage: Dictionary = {}
 var can_skip: bool = false
 var _t: float = 0.0
 var _secs: float = 45.0
-var _ship: TextureRect
-var _sea: ColorRect
+## D1268: the crossing seen in 3D (its own small world): the mothership rocking on a moving sea, and
+## the cat pirates' boat closing in when pirates come (turning away when beaten).
+var _view: SubViewport
+var _ship3d: Node3D
+var _pirates3d: Node3D
+var _water: StandardMaterial3D
 var _status: Label
 var _hooks: Array[Button] = []
 var _hook_box: HBoxContainer
@@ -47,18 +51,7 @@ func _ready() -> void:
 	card.add_child(col)
 	var to_island: bool = bool(voyage.get("to_island", true))
 	col.add_child(UiStyle.title(tr("Sailing to Hoshimi-jima") if to_island else tr("Sailing back to the mainland"), 17))
-	_sea = ColorRect.new()
-	_sea.color = Color(0.16, 0.32, 0.46)
-	_sea.custom_minimum_size = Vector2(520, 90)
-	_sea.clip_contents = true
-	col.add_child(_sea)
-	_ship = TextureRect.new()
-	_ship.texture = Icons.best("ship")
-	_ship.custom_minimum_size = Vector2(48, 48)
-	_ship.size = Vector2(48, 48)
-	_ship.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_ship.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_sea.add_child(_ship)
+	col.add_child(_sea_view())
 	_status = UiStyle.label("", 12, Color(UiPanel.TEXT, 0.85))
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
@@ -115,6 +108,79 @@ func _show_event() -> void:
 			_status.text = tr("A calm sea. The island's hills rise ahead.")
 
 
+func _delta_z() -> float:
+	return 6.0 * get_process_delta_time()
+
+
+func _sea_view() -> Control:
+	var box := SubViewportContainer.new()
+	box.custom_minimum_size = Vector2(560, 230)
+	box.stretch = true
+	_view = SubViewport.new()
+	_view.own_world_3d = true
+	_view.msaa_3d = Viewport.MSAA_2X
+	box.add_child(_view)
+	var env := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.72, 0.82, 0.92)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.85, 0.88, 0.95)
+	e.ambient_light_energy = 0.6
+	e.fog_enabled = true
+	e.fog_light_color = Color(0.78, 0.85, 0.92)
+	e.fog_density = 0.004 if String(voyage.get("event", "")) != "fog" else 0.03
+	env.environment = e
+	_view.add_child(env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-50, -30, 0)
+	sun.light_color = Color(1.0, 0.94, 0.84)
+	sun.shadow_enabled = true
+	_view.add_child(sun)
+	var sea := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(400, 400)
+	sea.mesh = plane
+	_water = StandardMaterial3D.new()
+	_water.albedo_color = Color(0.20, 0.42, 0.56)
+	var noise := NoiseTexture2D.new()
+	noise.seamless = true
+	noise.noise = FastNoiseLite.new()
+	(noise.noise as FastNoiseLite).frequency = 0.05
+	noise.color_ramp = Gradient.new()
+	noise.color_ramp.set_color(0, Color(0.70, 0.82, 0.88))
+	noise.color_ramp.set_color(1, Color(1.0, 1.0, 1.0))
+	_water.albedo_texture = noise
+	_water.uv1_scale = Vector3(30, 30, 1)
+	_water.roughness = 0.25
+	_water.metallic_specular = 0.8
+	sea.material_override = _water
+	_view.add_child(sea)
+	var ship_scene := load("res://assets/models/world/ship_mothership.glb") as PackedScene
+	if ship_scene != null:
+		_ship3d = ship_scene.instantiate()
+		_ship3d.position = Vector3(0, -0.2, 0)
+		_view.add_child(_ship3d)
+		ToonMaterials.apply(_ship3d)
+		var motion := ShipMotion.new()
+		_ship3d.add_child(motion)
+		MeshMerge.merge(_ship3d)
+	if String(voyage.get("event", "")) == "pirates":
+		var ps := load("res://assets/models/world/ship_pirate_neko.glb") as PackedScene
+		if ps != null:
+			_pirates3d = ps.instantiate()
+			_pirates3d.position = Vector3(-2.0, -0.1, -34.0)  # (from the far side, seen over the mothership's deck)
+			_pirates3d.rotation.y = -PI * 0.5  # (its bow towards the mothership)
+			_view.add_child(_pirates3d)
+			ToonMaterials.apply(_pirates3d)
+	var cam := Camera3D.new()
+	cam.position = Vector3(-4.0, 9.0, 26.0)
+	cam.fov = 42.0
+	_view.add_child(cam)
+	cam.look_at(Vector3(1.0, 4.0, 0.0))
+	return box
+
+
 func _pirates_done(toll: bool) -> void:
 	if _pirate_t < 0.0:
 		return
@@ -135,9 +201,13 @@ func _pirates_done(toll: bool) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _sea != null and _ship != null:
-		_ship.size = Vector2(48, 48)
-		_ship.position = Vector2(lerpf(4.0, _sea.size.x - 52.0, clampf(_t / _secs, 0.0, 1.0)), 21.0 + 4.0 * sin(_t * 2.0))
+	if _water != null:  # (the sea slides past: the ship is under way)
+		_water.uv1_offset = Vector3(_t * 0.05, 0.0, 0.0)
+	if _pirates3d != null:
+		var target: float = -8.0 if _pirate_t >= 0.0 else -45.0  # (closing in; then off, sulking)
+		_pirates3d.position.z = move_toward(_pirates3d.position.z, target, _delta_z())
+		_pirates3d.position.y = -0.1 + 0.08 * sin(_t * 1.6)
+		_pirates3d.rotation.z = 0.04 * sin(_t * 1.2)
 	if _pirate_t >= 0.0:
 		_pirate_t -= delta
 		if _pirate_t < 0.0:
