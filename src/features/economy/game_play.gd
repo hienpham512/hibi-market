@@ -6747,6 +6747,37 @@ var _empty_since: Dictionary = {}
 var _mood_said: Dictionary = {}
 
 
+## D1311: the market's touches (MarketTouches): drawn by day or by night; each new one told once, at the market.
+var _touch_asking: bool = false
+
+
+func _touches_tick() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or game == null:
+		return
+	var open: Array[String] = MarketTouches.open_ids(game)
+	var view := market.get_node_or_null(^"MarketTouches") as MarketTouchesView
+	if view == null and not open.is_empty():
+		view = MarketTouchesView.new()
+		view.name = "MarketTouches"
+		view.market = market
+		market.add_child(view)
+	if view != null:
+		view.sync(open, market.is_night())
+	if _touch_asking or places.current != &"market":
+		return
+	for id: String in open:
+		if MarketTouches.is_open(game, id) and not MarketTouches.seen(game, id):
+			_touch_asking = true
+			var r: BackendResult = await ask(&"touch_seen", {"id": id})
+			_touch_asking = false
+			if r.accepted:
+				var t: Dictionary = MarketTouches.of(id)
+				_sound(&"chime")
+				notify("touch", tr("New for the market: %s") % tr(String(t.name)) + "\n" + tr(String(t.text)), null, "", String(t.icon))
+			return
+
+
 func _mood_watch() -> void:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.visitors == null or market.layout == null or game.market_open_at <= 0:
@@ -7269,6 +7300,7 @@ func _process(delta: float) -> void:
 		_services_tick()
 		_ships_tick()
 		_mood_watch()
+		_touches_tick()  # (D1311)
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -10773,6 +10805,7 @@ func _sync_island_ship() -> void:
 	ship.add_child(motion)
 	MeshMerge.merge(ship)  # (its ~700 static parts into one mesh a material; the swinging lanterns and the sail stay apart)
 	_island_ship = ship
+	ship.add_to_group(&"mothership_ship")  # (D1311: the gulls circle it)
 	_island_ship_office = office_uid
 	if repaired_now:  # (the repair's moment: the sail drops from its yard and fills)
 		motion.unfurl()

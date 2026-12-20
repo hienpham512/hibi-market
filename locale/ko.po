@@ -1857,11 +1857,23 @@ msgstr "낮이든 밤이든: 츠쿠모가미 판매원이 먼저 열리고 저�
 msgid "By day, 5 am to 7 pm"
 msgstr "낮, 오전 5시부터 오후 7시까지"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "낮에는 갈매기가 모선을 따라다니고, 밤에는 바다 위에 불꽃이 핍니다."
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "낮에는 산의 매가 시장 위를 맴돌고, 밤에는 반딧불이가 가판대 사이에서 빛납니다."
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "낮에는 종이 연이 시장 하늘 높이 날고, 밤에는 등불이 강을 따라 흘러갑니다."
+
 msgid "By night"
 msgstr "밤"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "밤, 오후 7시부터 오전 5시까지"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "밤에는 빛나는 금붕어 등롱이 거리 위를 헤엄치고, 낮에는 축제 깃발이 시장에 펄럭입니다."
 
 msgid "By place"
 msgstr "가게별"
@@ -4134,6 +4146,9 @@ msgstr "황금쌀"
 msgid "Goldfish bowl"
 msgstr "금붕어 어항"
 
+msgid "Goldfish lanterns"
+msgstr "금붕어 등롱"
+
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
 
@@ -4335,6 +4350,9 @@ msgstr "손님방"
 msgid "Guild seal"
 msgstr "조합의 인장"
 
+msgid "Gulls and fireworks"
+msgstr "갈매기와 불꽃놀이"
+
 msgid "Gyoza"
 msgstr "교자"
 
@@ -4499,6 +4517,9 @@ msgstr "요청한 물건을 창고에 준비해요."
 
 msgid "Have you come to visit the trees?"
 msgstr "나무들을 보러 왔어?"
+
+msgid "Hawks and fireflies"
+msgstr "매와 반딧불이"
 
 msgid "Hayate"
 msgstr "하야테"
@@ -5282,6 +5303,9 @@ msgstr "부엌"
 
 msgid "Kite"
 msgstr "연"
+
+msgid "Kites and river lanterns"
+msgstr "연과 강 등불"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "여우 석상 + 유부 재고 + 높은 분위기"
@@ -6239,6 +6263,9 @@ msgstr "받지 않음"
 
 msgid "New Customer Book pages: %d"
 msgstr "손님 도감 새 페이지: %d"
+
+msgid "New for the market: %s"
+msgstr "시장에 새로운 풍경: %s"
 
 msgid "New game"
 msgstr "새 게임"

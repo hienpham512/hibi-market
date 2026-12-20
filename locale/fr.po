@@ -1857,11 +1857,23 @@ msgstr "De jour ou de nuit : les vendeurs tsukumo arrivent en premier et travail
 msgid "By day, 5 am to 7 pm"
 msgstr "De jour, de 5 h à 19 h"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "Le jour, les mouettes suivent le navire-mère ; la nuit, des feux d'artifice éclosent au-dessus de la mer."
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "Le jour, des faucons de la montagne tournoient au-dessus du marché ; la nuit, des lucioles brillent entre les étals."
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "Le jour, des cerfs-volants en papier volent haut au-dessus du marché ; la nuit, des lanternes descendent la rivière."
+
 msgid "By night"
 msgstr "La nuit"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "De nuit, de 19 h à 5 h"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "La nuit, des lanternes poissons rouges lumineuses nagent au-dessus des rues ; le jour, des fanions de fête flottent sur le marché."
 
 msgid "By place"
 msgstr "Par lieu"
@@ -4134,6 +4146,9 @@ msgstr "Riz doré"
 msgid "Goldfish bowl"
 msgstr "Bocal à poissons rouges"
 
+msgid "Goldfish lanterns"
+msgstr "Lanternes poissons rouges"
+
 msgid "Goldfish scooping"
 msgstr "Pêche aux poissons rouges"
 
@@ -4335,6 +4350,9 @@ msgstr "Chambre d'amis"
 msgid "Guild seal"
 msgstr "Sceau de la guilde"
 
+msgid "Gulls and fireworks"
+msgstr "Mouettes et feux d'artifice"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -4499,6 +4517,9 @@ msgstr "Ayez les produits demandés dans votre entrepôt."
 
 msgid "Have you come to visit the trees?"
 msgstr "Tu viens rendre visite aux arbres ?"
+
+msgid "Hawks and fireflies"
+msgstr "Faucons et lucioles"
 
 msgid "Hayate"
 msgstr "Hayate"
@@ -5282,6 +5303,9 @@ msgstr "Cuisine"
 
 msgid "Kite"
 msgstr "Cerf-volant"
+
+msgid "Kites and river lanterns"
+msgstr "Cerfs-volants et lanternes sur la rivière"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Statues de kitsune + tofu frit en stock + belle ambiance"
@@ -6239,6 +6263,9 @@ msgstr "Jamais"
 
 msgid "New Customer Book pages: %d"
 msgstr "Nouvelles pages du carnet : %d"
+
+msgid "New for the market: %s"
+msgstr "Nouveau au marché : %s"
 
 msgid "New game"
 msgstr "Nouvelle partie"

@@ -1857,11 +1857,23 @@ msgstr "昼でも夜でも：付喪神の売り子が先に解放され、夜7�
 msgid "By day, 5 am to 7 pm"
 msgstr "昼、朝5時から夜7時まで"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "昼はカモメが母船のまわりを飛び、夜は海の上に花火が咲きます。"
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "昼は山の鷹が市場の上を舞い、夜は蛍が屋台のあいだで光ります。"
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "昼は紙の凧が市場の空高く舞い、夜は灯籠が川を流れていきます。"
+
 msgid "By night"
 msgstr "夜"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "夜、夜7時から朝5時まで"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "夜は光る金魚ちょうちんが通りの上を泳ぎ、昼はお祭りの旗が市場にはためきます。"
 
 msgid "By place"
 msgstr "お店ごと"
@@ -4134,6 +4146,9 @@ msgstr "黄金米"
 msgid "Goldfish bowl"
 msgstr "金魚鉢"
 
+msgid "Goldfish lanterns"
+msgstr "金魚ちょうちん"
+
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
 
@@ -4335,6 +4350,9 @@ msgstr "客間"
 msgid "Guild seal"
 msgstr "組合の印"
 
+msgid "Gulls and fireworks"
+msgstr "カモメと花火"
+
 msgid "Gyoza"
 msgstr "餃子"
 
@@ -4499,6 +4517,9 @@ msgstr "頼まれた品物を蔵にそろえましょう。"
 
 msgid "Have you come to visit the trees?"
 msgstr "木々に会いに来たの？"
+
+msgid "Hawks and fireflies"
+msgstr "鷹と蛍"
 
 msgid "Hayate"
 msgstr "疾風"
@@ -5282,6 +5303,9 @@ msgstr "台所"
 
 msgid "Kite"
 msgstr "凧"
+
+msgid "Kites and river lanterns"
+msgstr "凧と灯籠流し"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
@@ -6239,6 +6263,9 @@ msgstr "受けない"
 
 msgid "New Customer Book pages: %d"
 msgstr "お客さん帳の新しいページ：%d"
+
+msgid "New for the market: %s"
+msgstr "市場に新しい彩り: %s"
 
 msgid "New game"
 msgstr "はじめから"

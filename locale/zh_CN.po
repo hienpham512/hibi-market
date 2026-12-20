@@ -1857,11 +1857,23 @@ msgstr "白天或夜晚都行：付丧神店员最先解锁，从晚上7点工�
 msgid "By day, 5 am to 7 pm"
 msgstr "白天，早上5点到晚上7点"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "白天，海鸥追随着母船；夜晚，烟花在海面上绽放。"
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "白天，山里的鹰在市场上空盘旋；夜晚，萤火虫在摊位间闪烁。"
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "白天，纸风筝在市场上空高飞；夜晚，河灯顺流漂去。"
+
 msgid "By night"
 msgstr "夜里"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "夜里，晚上7点到早上5点"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "夜晚，发光的金鱼灯笼在街道上空游动；白天，节日彩旗在市场上飘扬。"
 
 msgid "By place"
 msgstr "按店铺"
@@ -4134,6 +4146,9 @@ msgstr "黄金米"
 msgid "Goldfish bowl"
 msgstr "金鱼缸"
 
+msgid "Goldfish lanterns"
+msgstr "金鱼灯笼"
+
 msgid "Goldfish scooping"
 msgstr "捞金鱼"
 
@@ -4335,6 +4350,9 @@ msgstr "客房"
 msgid "Guild seal"
 msgstr "行会印章"
 
+msgid "Gulls and fireworks"
+msgstr "海鸥与烟花"
+
 msgid "Gyoza"
 msgstr "饺子"
 
@@ -4499,6 +4517,9 @@ msgstr "在仓库里备好所需的货物。"
 
 msgid "Have you come to visit the trees?"
 msgstr "你是来看望树木的吗？"
+
+msgid "Hawks and fireflies"
+msgstr "鹰与萤火虫"
 
 msgid "Hayate"
 msgstr "疾风"
@@ -5282,6 +5303,9 @@ msgstr "厨房"
 
 msgid "Kite"
 msgstr "风筝"
+
+msgid "Kites and river lanterns"
+msgstr "风筝与河灯"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐狸像 + 有油豆腐库存 + 高氛围"
@@ -6239,6 +6263,9 @@ msgstr "不接"
 
 msgid "New Customer Book pages: %d"
 msgstr "客人图鉴新页：%d"
+
+msgid "New for the market: %s"
+msgstr "市场新景致：%s"
 
 msgid "New game"
 msgstr "新游戏"

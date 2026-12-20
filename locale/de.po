@@ -1857,11 +1857,23 @@ msgstr "Bei Tag oder bei Nacht: Die Tsukumo-Verkäufer kommen zuerst und arbeite
 msgid "By day, 5 am to 7 pm"
 msgstr "Tagsüber, 5 bis 19 Uhr"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "Tagsüber folgen Möwen dem Mutterschiff; nachts erblüht Feuerwerk über dem Meer."
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "Tagsüber kreisen Falken vom Berg über dem Markt; nachts leuchten Glühwürmchen zwischen den Ständen."
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "Tagsüber fliegen Papierdrachen hoch über dem Markt; nachts treiben Laternen den Fluss hinab."
+
 msgid "By night"
 msgstr "Nachts"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "Nachts, 19 bis 5 Uhr"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "Nachts schwimmen leuchtende Goldfischlaternen über die Straßen; tagsüber flattern Festfahnen über dem Markt."
 
 msgid "By place"
 msgstr "Nach Ort"
@@ -4134,6 +4146,9 @@ msgstr "Goldener Reis"
 msgid "Goldfish bowl"
 msgstr "Goldfischglas"
 
+msgid "Goldfish lanterns"
+msgstr "Goldfischlaternen"
+
 msgid "Goldfish scooping"
 msgstr "Goldfischfangen"
 
@@ -4335,6 +4350,9 @@ msgstr "Gästezimmer"
 msgid "Guild seal"
 msgstr "Gildensiegel"
 
+msgid "Gulls and fireworks"
+msgstr "Möwen und Feuerwerk"
+
 msgid "Gyoza"
 msgstr "Gyoza"
 
@@ -4499,6 +4517,9 @@ msgstr "Halte die gewünschten Waren in deinem Lager bereit."
 
 msgid "Have you come to visit the trees?"
 msgstr "Besuchst du die Bäume?"
+
+msgid "Hawks and fireflies"
+msgstr "Falken und Glühwürmchen"
 
 msgid "Hayate"
 msgstr "Hayate"
@@ -5282,6 +5303,9 @@ msgstr "Küche"
 
 msgid "Kite"
 msgstr "Drachen"
+
+msgid "Kites and river lanterns"
+msgstr "Drachen und Flusslaternen"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Kitsune-Statuen + frittierter Tofu vorrätig + gute Stimmung"
@@ -6239,6 +6263,9 @@ msgstr "Nie"
 
 msgid "New Customer Book pages: %d"
 msgstr "Neue Seiten im Kundenbuch: %d"
+
+msgid "New for the market: %s"
+msgstr "Neu auf dem Markt: %s"
 
 msgid "New game"
 msgstr "Neues Spiel"

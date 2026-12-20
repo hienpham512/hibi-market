@@ -1857,11 +1857,23 @@ msgstr "Днём или ночью: продавцы-цукумо открыва
 msgid "By day, 5 am to 7 pm"
 msgstr "Днём, с 5:00 до 19:00"
 
+msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
+msgstr "Днём чайки следуют за кораблём-маткой, а ночью над морем расцветают фейерверки."
+
+msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
+msgstr "Днём над рынком кружат горные ястребы, а ночью между прилавками мерцают светлячки."
+
+msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
+msgstr "Днём над рынком высоко летают бумажные змеи, а ночью по реке плывут фонари."
+
 msgid "By night"
 msgstr "Ночью"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "Ночью, с 19:00 до 5:00"
+
+msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
+msgstr "Ночью над улицами плавают светящиеся фонарики-рыбки, а днём над рынком развеваются праздничные флажки."
 
 msgid "By place"
 msgstr "По местам"
@@ -4134,6 +4146,9 @@ msgstr "Золотой рис"
 msgid "Goldfish bowl"
 msgstr "Аквариум с золотыми рыбками"
 
+msgid "Goldfish lanterns"
+msgstr "Фонарики-золотые рыбки"
+
 msgid "Goldfish scooping"
 msgstr "Ловля золотых рыбок"
 
@@ -4335,6 +4350,9 @@ msgstr "Гостевая"
 msgid "Guild seal"
 msgstr "Печать гильдии"
 
+msgid "Gulls and fireworks"
+msgstr "Чайки и фейерверки"
+
 msgid "Gyoza"
 msgstr "Гёдза"
 
@@ -4499,6 +4517,9 @@ msgstr "Держите на складе нужные товары."
 
 msgid "Have you come to visit the trees?"
 msgstr "Ты пришёл навестить деревья?"
+
+msgid "Hawks and fireflies"
+msgstr "Ястребы и светлячки"
 
 msgid "Hayate"
 msgstr "Хаятэ"
@@ -5282,6 +5303,9 @@ msgstr "Кухня"
 
 msgid "Kite"
 msgstr "Воздушный змей"
+
+msgid "Kites and river lanterns"
+msgstr "Воздушные змеи и речные фонари"
 
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Статуи кицунэ + жареный тофу в запасе + хорошая атмосфера"
@@ -6239,6 +6263,9 @@ msgstr "Никогда"
 
 msgid "New Customer Book pages: %d"
 msgstr "Новые страницы книги гостей: %d"
+
+msgid "New for the market: %s"
+msgstr "Новое на рынке: %s"
 
 msgid "New game"
 msgstr "Новая игра"

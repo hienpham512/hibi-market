@@ -12925,3 +12925,16 @@ spirits (by the night, from Daidarabotchi, Mikoshi-nyūdō, Yuki-nyūdō, Ōgama
 the town's edge, stopping to look up: no meter, no smashing, nobody runs. The lanterns are built in code (no new art);
 a modelled sky lantern can replace the mesh later. Debug: F8 → "Lantern Festival now" (10 minutes). Tested headless
 only; not yet seen in a window.
+
+## D1311 — The market's touches: a day look and a night look for each step
+The owner: "finishing level 7, a little upgrade for the market about the lantern festival: goldfish lanterns flying,
+lighting up the market, and something else by day; then something for chapter 12, the mountain chapter, the
+mothership". Four touches (MarketTouches, drawn by MarketTouchesView, built in code):
+- Level 7, Goldfish lanterns: by night 14 glowing kingyo-chōchin swim slow circles over the streets (tails swinging,
+  a few real lights); by day festival flag lines sag across the market.
+- Chapter 12 done, Kites and river lanterns: by day three paper kites bob high on their strings; by night 18 tōrō
+  nagashi drift down the river.
+- Chapter 13 (the mountain path) done, Hawks and fireflies: hawks circling high by day; 60 fireflies by night.
+- The mothership, Gulls and fireworks: gulls circling the ship by day; a firework over the sea every few seconds by night.
+Each is told once at the market ("New for the market: …", `touch_seen`, rule 6). F8 → "Market touches on/off" shows all
+four (look only). Tested headless only; the CJK font subset still needs a rerun (deferred while the game is open).

@@ -72,6 +72,9 @@ func _ready() -> void:
 	giant_tools.add_child(_button("Skip to tonight's window", _skip_to_window))
 	giant_tools.add_child(_button("+ its liked goods", _giant_goods))
 	giant_tools.add_child(_button("Its time is up now", func() -> void: _say(await giant_time_up())))
+	giant_tools.add_child(_button("Market touches on/off", func() -> void:  # (D1311: all four, look only)
+		MarketTouches.debug_all = not MarketTouches.debug_all
+		_say("Market touches: all shown (look only)." if MarketTouches.debug_all else "Market touches: as the game has them.")))
 	giant_tools.add_child(_button("Lantern Festival now", func() -> void:  # (D1310: its scene, 10 minutes)
 		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_festival", {}))
 		_say("The Lantern Festival is on (10 min): go to the market." if r.accepted else "Not while a giant is here."))

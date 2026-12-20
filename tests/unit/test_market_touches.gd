@@ -1,0 +1,75 @@
+extends "res://tests/test_case.gd"
+## D1311: the market's touches open with the game's steps, are told once, and are drawn by day and by night.
+
+var clock: FixedUtcClock
+var game: GameState
+var backend: LocalBackend
+
+
+func _setup() -> void:
+	clock = FixedUtcClock.new()
+	clock.time = 1_800_000_000
+	UtcClock.set_shared(clock)
+	game = GameState.new()
+	game.saving = false
+	game.load_data()
+	game.today = DayRecord.fresh(0)
+	backend = LocalBackend.new()
+	MarketRules.new(game).register(backend)
+
+
+func _teardown() -> void:
+	game.free()
+	UtcClock.set_shared(null)
+
+
+func _seen(id: String) -> BackendResult:
+	return backend.submit(BackendRequest.new(&"touch_seen", {"id": id}))
+
+
+func test_touches_open_with_the_steps() -> void:
+	_setup()
+	game.level = 6
+	game.chapter = 5
+	assert_true(MarketTouches.open_ids(game).is_empty(), "none at the start")
+	assert_eq(_seen("goldfish").error, &"locked", "not before level 7")
+	game.level = 7
+	assert_eq(MarketTouches.open_ids(game), ["goldfish"] as Array[String], "level 7: the goldfish lanterns")
+	game.chapter = 13
+	assert_true(MarketTouches.is_open(game, "kites"), "chapter 12 done: kites and river lanterns")
+	assert_false(MarketTouches.is_open(game, "mountain"), "the mountain chapter not yet done")
+	game.chapter = 14
+	assert_true(MarketTouches.is_open(game, "mountain"), "the mountain chapter done: hawks and fireflies")
+	assert_false(MarketTouches.is_open(game, "harbour"), "no mothership yet")
+	game.sea["mothership"] = true
+	assert_true(MarketTouches.is_open(game, "harbour"), "the mothership: gulls and fireworks")
+	_teardown()
+
+
+func test_a_touch_is_told_once() -> void:
+	_setup()
+	game.level = 7
+	assert_true(_seen("goldfish").accepted, "told")
+	assert_true(MarketTouches.seen(game, "goldfish"), "recorded")
+	assert_eq(_seen("goldfish").error, &"already_claimed", "once")
+	_teardown()
+
+
+func test_the_view_draws_day_and_night() -> void:
+	var v := MarketTouchesView.new()
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(v)
+	var all: Array[String] = ["goldfish", "kites", "mountain", "harbour"]
+	v.sync(all, false)
+	var day_n: int = v.get_child_count()
+	assert_true(day_n > 0, "by day: flags, kites, hawks, gulls")
+	v._process(0.5)
+	v.sync(all, true)
+	await Engine.get_main_loop().process_frame
+	assert_true(v.get_child_count() > 0, "by night: goldfish, fireflies (no river here)")
+	v._sea_at = Vector3.ZERO
+	v._firework_in = 0.0
+	v._process(0.1)
+	assert_true(v.get_children().any(func(c: Node) -> bool: return c is GPUParticles3D), "a firework over the sea")
+	host.free()
