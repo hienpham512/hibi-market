@@ -49,6 +49,7 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - Lantern Festival: rules, reward and forecast only; no festival scene (lanterns rising, giants strolling).
 - Island: the scene shows the old models at the old spots for the new projects (art list); no island build
   mode/storehouse. Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
+- New partner goods (spices, coconut, cocoa, coffee, books) and island crops still need their art before they go in.
 
 ### Pacing vs the targets (balance bot, efficient player; a person lands a little later)
 | Milestone | Target | farm | market | decorator |
