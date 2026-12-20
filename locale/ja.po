@@ -798,9 +798,6 @@ msgstr "山の新しい区域が開きました。きれいにしましょう！
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "新しい区域には山の許可証が必要です。市場の町役場で作ってもらえます。"
 
-msgid "A new import request: %s"
-msgstr "輸入品の新しい頼み：%s"
-
 msgid "A new level"
 msgstr "新しいレベル"
 
@@ -971,9 +968,6 @@ msgstr "仲間の町"
 
 msgid "A trap is there already."
 msgstr "そこにはもう仕掛けがあります。"
-
-msgid "A traveller"
-msgstr "旅の人"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "木は立っている限り何度も実をつけます：早めに植えましょう。"
@@ -1160,9 +1154,6 @@ msgstr "輸入品の頼みを期限内に届けた"
 
 msgid "An import request missed"
 msgstr "輸入品の頼みに間に合わなかった"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "輸入品の頼みの期限が切れた：価格の30%を返し、ハートがひとつ減った。"
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "海の向こうの古い漁村、灯台は消えたまま：市場の切符売り場で船を借りれば行けます。"
@@ -2775,9 +2766,6 @@ msgstr "お客と屋台"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "ランクごとに心付けが5%増えます。"
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "お客さんが自分から輸入品を頼みに来ます（48分に最大5件）。断れません。期限内なら代金、心付け、ハート。逃すと30%を返し、ハートがひとつ減ります。"
-
 msgid "Customers come more often for the decorations they like."
 msgstr "お客さんは好きな飾りがあると、よく来ます。"
 
@@ -2949,17 +2937,11 @@ msgstr "お客の注文を%d件届ける"
 msgid "Deliver %d orders"
 msgstr "注文を%d件届ける"
 
-msgid "Deliver 3 import requests in time"
-msgstr "輸入品の頼みを3つ期限内に届ける"
-
 msgid "Deliver orders and import requests in time."
 msgstr "注文と輸入品の頼みを期限内に届けよう。"
 
 msgid "Delivered an order"
 msgstr "注文を届けた"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "届けた：+%d銭、+%d心付"
 
 msgid "Delivery"
 msgstr "配達係"
@@ -3791,9 +3773,6 @@ msgstr "釣り中：袋に%d/%d匹。"
 
 msgid "Fishmonger"
 msgstr "魚屋"
-
-msgid "Five came lately: the next in about %s."
-msgstr "最近5件来ました。次は約%sです。"
 
 msgid "Five hundred goods made"
 msgstr "品物を五百個"
@@ -4992,9 +4971,6 @@ msgstr "芋ようかん"
 msgid "Import"
 msgstr "輸入"
 
-msgid "Import requests"
-msgstr "輸入品の頼み"
-
 msgid "Import shop"
 msgstr "舶来品店"
 
@@ -6117,9 +6093,6 @@ msgstr "味噌"
 msgid "Missing %s ×%d"
 msgstr "%s が%d足りない"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "品物が足りない?港の「輸入」タブで交易船から買おう。"
-
 msgid "Missing ingredients in the storehouse."
 msgstr "蔵に材料が足りません。"
 
@@ -6558,9 +6531,6 @@ msgstr "受けた注文はありません。注文の吹き出しがあるお客
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "今は依頼がありません。翠先生はまたすぐに何か必要になるでしょう。"
 
-msgid "No requests right now."
-msgstr "いまは頼みがありません。"
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "棚に空きがないか、並べる品物がありません。"
 
@@ -6701,9 +6671,6 @@ msgstr "銭か心付けが足りません"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "蔵の材料が足りません"
-
-msgid "Not enough in the storehouse yet."
-msgstr "倉にまだ足りません。"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付けがまだ足りません。"
@@ -7683,9 +7650,6 @@ msgstr "予約した：%s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "「30日雇う」を押そう。その水辺で釣ってくれます。"
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "下の「輸入品の頼み」を押し、時間切れになる前に品物を届けよう。"
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "下の「話を聞く」を押そう。山から来た旅人が海で見たことを話します。"
 
@@ -8084,12 +8048,6 @@ msgstr "お願い"
 
 msgid "Requests and orders"
 msgstr "頼まれごとと注文"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "頼みは遊んでいる間に数分ごとに自然と来ます(48分に最大5件)。"
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "港が直り、市場に輸入品店が建てば頼みが来ます。"
 
 msgid "Reset to the default keys"
 msgstr "最初のキーに戻す"
@@ -9894,12 +9852,6 @@ msgstr "山の区域"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "次の山の区域は町レベル%dから。"
 
-msgid "The next comes in about %s of play."
-msgstr "次は遊んで約%s後に来ます。"
-
-msgid "The next comes soon."
-msgstr "次はまもなく来ます。"
-
 msgid "The next needs Town level %d."
 msgstr "次は町のレベル%dが必要です。"
 
@@ -11310,9 +11262,6 @@ msgstr "まだ持っていません：%s（%s）"
 msgid "You haven't found anything yet."
 msgstr "まだ何も拾っていません。"
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "港を直し、市場に舶来品店を建てる必要があります。"
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "合う道具が必要です。畑仕事や商いの中で時々見つかります。"
 
@@ -11849,9 +11798,6 @@ msgstr "売値"
 
 msgid "sells your %s"
 msgstr "あなたの%sを売ります"
-
-msgid "ship in %s"
-msgstr "船まで%s"
 
 msgid "sold out at %s"
 msgstr "%sに売り切れ"

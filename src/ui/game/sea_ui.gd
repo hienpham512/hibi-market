@@ -1,6 +1,6 @@
 class_name SeaUi
 extends RefCounted
-## Polish-05 (D1258): the windows of the sea and the island trip, a view only (SeaTrade, ImportRequests, Voyages,
+## Polish-05 (D1258): the windows of the sea and the island trip, a view only (SeaTrade, Voyages,
 ## MarketMood decide): the Port's Trade tab (the port's repair, this ship's partner and friendship, pre-orders), the
 ## Import shop's requests, the ticket office (the mothership, tickets and passengers, voyages, upgrades, the crew and
 ## its debt), the mood's "Why?", the trip between the mainland and the island (Leave the island? → the voyage card),
@@ -40,12 +40,6 @@ func tick(delta: float) -> void:
 			func() -> void: play.open_storehouse(), "", String(item))
 	if not (d.get("liner", {}) as Dictionary).is_empty():
 		play.notify("ship", tr("The tourist liner is in port: %d tourists in town!") % int(d.liner.tourists), null, "", "ship")
-	var imp: Dictionary = d.get("imports", {})
-	if not (imp.get("made", {}) as Dictionary).is_empty():
-		var req: Dictionary = imp.made
-		play.notify("order", tr("A new import request: %s") % _goods_words(req.goods), func() -> void: open_requests(), "", "ship")
-	for id: Variant in imp.get("missed", []):
-		play.notify("order_expiring", tr("An import request ran out: 30% of its value paid back, a heart lost."), func() -> void: open_requests())
 	var voy: Dictionary = d.get("voyages", {})
 	if int(voy.get("sold", 0)) > 0 and Voyages.waiting(game) >= Voyages.capacity(game) and not Voyages.crew_sails(game):
 		if not bool(game.sea.get("full_told", false)):
@@ -123,84 +117,6 @@ func fill_trade(w: CatalogWindow) -> void:
 						if r.accepted:
 							play._sound(&"chime")
 							play.hud.toast(tr("Pre-ordered: %s") % (Icons.name_of(good) + " ×%d" % n))))
-
-
-# --- the Import shop's requests -------------------------------------------------------------------------------------
-
-func open_requests() -> void:
-	var w := CatalogWindow.new()
-	w.title = tr("Import requests")
-	w.info_for = play.open_info
-	w.tabs = [["orders", tr("Import requests"), fill_requests]]
-	play.open_window(w)
-
-
-func fill_requests(w: CatalogWindow) -> void:
-	var game: GameState = _game()
-	if not ImportRequests.active(game):
-		w.note(tr("Requests come once the port is repaired and an Import shop stands in the market."))
-		return
-	w.note(tr("Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."))
-	var list: Array = ImportRequests.open_requests(game)
-	if list.is_empty():
-		w.note(tr("No requests right now.") + " " + _next_request_words(game))
-	for e: Variant in list:
-		# (D1368, the owner: "should have the items' icons: the player can't tell which goods are needed"): one row a
-		# request: who and its price, each good as its picture with have/needed (and its ship's time), the time left
-		# and Deliver
-		var req: Dictionary = e
-		var ok: bool = true
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override(&"separation", 14)
-		var who := String(req.who)
-		var head := VBoxContainer.new()
-		head.custom_minimum_size = Vector2(170, 0)
-		head.add_child(UiStyle.label(play._who_name(who) if not who.is_empty() else tr("A traveller"), 11, UiPanel.TEXT))
-		head.add_child(Icons.amount("coin", Money.t("%d銭") % int(req.value), 20.0, Color("ffd27a")))
-		head.add_child(UiStyle.label(tr("%s left") % play._time(maxi(0, int(req.due) - game.now())), 9, Color(UiPanel.TEXT, 0.7)))
-		row.add_child(head)
-		for k: Variant in req.goods:
-			var have: int = game.count(StringName(String(k)))
-			var need: int = int(req.goods[k])
-			ok = ok and have >= need
-			var good := VBoxContainer.new()
-			good.add_child(play._info_amount(String(k), "%d/%d" % [have, need]))
-			if (req.ships as Dictionary).has(k) and int(req.ships[k]) > game.now() and have < need:
-				var gap := Control.new()  # (the picture's name hangs below its box: the ship's line under it, not over)
-				gap.custom_minimum_size = Vector2(0, 14)
-				good.add_child(gap)
-				var ship_l: Label = UiStyle.label(tr("ship in %s") % play._time(int(req.ships[k]) - game.now()), 9, Color("8fd6ff"))
-				ship_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				good.add_child(ship_l)
-			row.add_child(good)
-		var spacer := Control.new()
-		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(spacer)
-		var rid: int = int(req.id)
-		var b: Button = UiStyle.button(tr("Deliver"), 12)
-		UiStyle.kind(b, &"buy")
-		b.disabled = not ok
-		b.tooltip_text = "" if ok else tr("Not enough in the storehouse yet.")
-		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		b.pressed.connect(func() -> void:
-			var r: BackendResult = await play.ask(&"deliver_import_request", {"id": rid})
-			if r.accepted:
-				play._sound(&"coin")
-				play.hud.toast(Money.t(tr("Delivered: +%d銭, +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
-				play._refresh_window())
-		row.add_child(b)
-		w.row(row)
-
-
-## The owner (20 Dec: "where to get the import request?"): when the next one may come, in play time.
-func _next_request_words(game: GameState) -> String:
-	if ImportRequests.made_lately(game) >= ImportRequests.WINDOW_MOST:
-		var first: int = int((game.sea.get("made_at", []) as Array).min()) if not (game.sea.get("made_at", []) as Array).is_empty() else game.now()
-		return tr("Five came lately: the next in about %s.") % play._time(maxi(60, first + ImportRequests.WINDOW - game.now()))
-	var at: int = int(game.sea.get("next_at", 0))
-	if at > game.now():
-		return tr("The next comes in about %s of play.") % play._time(at - game.now())
-	return tr("The next comes soon.")
 
 
 # --- the ticket office: the mothership, tickets, voyages, crew -------------------------------------------------------

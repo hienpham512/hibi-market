@@ -798,9 +798,6 @@ msgstr "Открыт новый участок горы: расчистите е
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "Для нового участка нужно горное разрешение из ратуши на рынке."
 
-msgid "A new import request: %s"
-msgstr "Новый заказ на импорт: %s"
-
 msgid "A new level"
 msgstr "Новый уровень"
 
@@ -971,9 +968,6 @@ msgstr "Город друзей"
 
 msgid "A trap is there already."
 msgstr "Там уже стоит ловушка."
-
-msgid "A traveller"
-msgstr "Путник"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "Дерево плодоносит снова и снова, пока стоит: сажайте раньше."
@@ -1160,9 +1154,6 @@ msgstr "Заказ на импорт доставлен вовремя"
 
 msgid "An import request missed"
 msgstr "Заказ на импорт провален"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "Заказ на импорт истёк: возвращено 30% его стоимости, потеряно сердце."
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "Старая рыбацкая деревня за морем, её маяк тёмен: туда ходит корабль, если зафрахтовать его в билетной кассе на рынке."
@@ -2775,9 +2766,6 @@ msgstr "Покупатели и лавки"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "Покупатели на 5% чаще оставляют чаевые за ранг."
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "Покупатели сами заказывают импорт: не больше 5 за 48 минут. Отказаться нельзя. Вовремя — цена, чаевые и сердце. Опоздал — вернёшь 30% и потеряешь сердце."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Покупатели чаще приходят ради любимых украшений."
 
@@ -2949,17 +2937,11 @@ msgstr "Доставьте %d заказов покупателей"
 msgid "Deliver %d orders"
 msgstr "Выполнить заказов: %d"
 
-msgid "Deliver 3 import requests in time"
-msgstr "Вовремя выполнить 3 заказа на импорт"
-
 msgid "Deliver orders and import requests in time."
 msgstr "Доставляй заказы и импорт вовремя."
 
 msgid "Delivered an order"
 msgstr "Доставлен заказ"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "Доставлено: +%d銭, +%d心付"
 
 msgid "Delivery"
 msgstr "Доставка"
@@ -3791,9 +3773,6 @@ msgstr "Рыбачит: в мешке %d из %d."
 
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
-
-msgid "Five came lately: the next in about %s."
-msgstr "Недавно пришло пять: следующий примерно через %s."
 
 msgid "Five hundred goods made"
 msgstr "Пятьсот товаров сделано"
@@ -4992,9 +4971,6 @@ msgstr "Имо ёкан"
 msgid "Import"
 msgstr "Привоз"
 
-msgid "Import requests"
-msgstr "Заказы на импорт"
-
 msgid "Import shop"
 msgstr "Лавка привозного"
 
@@ -6117,9 +6093,6 @@ msgstr "Мисо"
 msgid "Missing %s ×%d"
 msgstr "Не хватает: %s ×%d"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "Не хватает товаров? Купите их у торгового корабля во вкладке «Привоз» в порту."
-
 msgid "Missing ingredients in the storehouse."
 msgstr "На складе не хватает продуктов."
 
@@ -6558,9 +6531,6 @@ msgstr "Заказов нет: нажмите на покупателя с об�
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "Сейчас заказов нет: скоро Мидори-сэнсэй снова что-то понадобится."
 
-msgid "No requests right now."
-msgstr "Сейчас заказов нет."
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "На полках нет места или нечего выставить."
 
@@ -6701,9 +6671,6 @@ msgstr "Не хватает монет или кокородзукэ"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "На складе не хватает, чтобы это сделать"
-
-msgid "Not enough in the storehouse yet."
-msgstr "На складе пока не хватает."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Пока не хватает кокородзукэ."
@@ -7683,9 +7650,6 @@ msgstr "Предзаказано: %s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "Нажмите «Нанять на 30 дней»: он будет ловить в этой воде для вас."
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "Нажмите «Заказы на импорт» ниже: доставьте товары до конца срока."
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "Нажмите «Послушать» ниже: путник с гор расскажет, что видел в море."
 
@@ -8084,12 +8048,6 @@ msgstr "Заказы"
 
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "Заказы приходят сами каждые несколько минут игры (не больше 5 за 48 минут)."
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "Заказы пойдут, когда порт починен и на рынке стоит лавка импорта."
 
 msgid "Reset to the default keys"
 msgstr "Сбросить клавиши"
@@ -9894,12 +9852,6 @@ msgstr "Участки горы"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "Следующему участку горы нужен уровень города %d."
 
-msgid "The next comes in about %s of play."
-msgstr "Следующий придёт примерно через %s игры."
-
-msgid "The next comes soon."
-msgstr "Следующий скоро придёт."
-
 msgid "The next needs Town level %d."
 msgstr "Для следующего нужен уровень города %d."
 
@@ -11310,9 +11262,6 @@ msgstr "У вас пока нет ничего: %s — %s"
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "Нужны отремонтированный порт и лавка привозного на рынке."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
 
@@ -11849,9 +11798,6 @@ msgstr "продаётся за"
 
 msgid "sells your %s"
 msgstr "продаёт ваши %s"
-
-msgid "ship in %s"
-msgstr "корабль через %s"
 
 msgid "sold out at %s"
 msgstr "распродано в %s"

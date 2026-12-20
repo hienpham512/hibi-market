@@ -55,13 +55,6 @@ func _process(_d: float) -> bool:
 			pl.play._refresh_window()
 		500:
 			_shot("02_port_trade")
-			var IR = load("res://src/features/sea/import_requests.gd")
-			IR.make_one(g, true)
-			IR.make_one(g, true)
-			pl.play.close_window()
-			pl.play.open_port(6)
-		560:
-			_shot("03_import_requests")
 			pl.play.close_window()
 			pl.play.open_ticket_office()
 		620:

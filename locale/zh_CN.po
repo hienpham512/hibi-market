@@ -798,9 +798,6 @@ msgstr "山的新区域开放了：去清理吧！"
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "新区域需要山林许可证，可在市场的镇公所办理。"
 
-msgid "A new import request: %s"
-msgstr "新的进口委托：%s"
-
 msgid "A new level"
 msgstr "新的等级"
 
@@ -971,9 +968,6 @@ msgstr "朋友之镇"
 
 msgid "A trap is there already."
 msgstr "那里已经有鱼笼了。"
-
-msgid "A traveller"
-msgstr "一位旅人"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "树只要还在就会一次次结果：早点种吧。"
@@ -1160,9 +1154,6 @@ msgstr "按时送达了进口委托"
 
 msgid "An import request missed"
 msgstr "错过了进口委托"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "一个进口委托过期了：退还其价值的30%，失去一颗心。"
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "海那边的古老渔村，灯塔熄灭：在市场售票处租下船后即可前往。"
@@ -2775,9 +2766,6 @@ msgstr "顾客与摊位"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "每级顾客给小费的机会多5%。"
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "顾客会自己来委托进口货：48分钟内最多5件，不能拒绝。按时：货款、小费和一颗心。错过：退还30%，失去一颗心。"
-
 msgid "Customers come more often for the decorations they like."
 msgstr "顾客会因喜欢的装饰更常光临。"
 
@@ -2949,17 +2937,11 @@ msgstr "交付%d份顾客订单"
 msgid "Deliver %d orders"
 msgstr "交付 %d 个订单"
 
-msgid "Deliver 3 import requests in time"
-msgstr "按时完成3个进口委托"
-
 msgid "Deliver orders and import requests in time."
 msgstr "按时送达订单和进口委托。"
 
 msgid "Delivered an order"
 msgstr "送达订单"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "已送达：+%d銭，+%d心付"
 
 msgid "Delivery"
 msgstr "送货员"
@@ -3791,9 +3773,6 @@ msgstr "钓鱼中：袋里 %d/%d 条。"
 
 msgid "Fishmonger"
 msgstr "鱼铺"
-
-msgid "Five came lately: the next in about %s."
-msgstr "最近已来了5个:下一个约在%s后。"
 
 msgid "Five hundred goods made"
 msgstr "制作五百件物品"
@@ -4992,9 +4971,6 @@ msgstr "红薯羊羹"
 msgid "Import"
 msgstr "进口"
 
-msgid "Import requests"
-msgstr "进口委托"
-
 msgid "Import shop"
 msgstr "舶来品店"
 
@@ -6117,9 +6093,6 @@ msgstr "味噌"
 msgid "Missing %s ×%d"
 msgstr "缺少%s ×%d"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "缺货?在港口的「进口」标签向贸易船购买。"
-
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
 
@@ -6558,9 +6531,6 @@ msgstr "还没有接单：点击头上有订单气泡的客人。"
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "现在没有委托：翠老师很快又会需要东西。"
 
-msgid "No requests right now."
-msgstr "目前没有委托。"
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "货架没位置了，或者没有可上架的东西。"
 
@@ -6701,9 +6671,6 @@ msgstr "铜钱或心付不足"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "仓库里的材料不够"
-
-msgid "Not enough in the storehouse yet."
-msgstr "仓库里还不够。"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付还不够。"
@@ -7683,9 +7650,6 @@ msgstr "已预订：%s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "按「雇用30天」:他会为你在那片水域捕鱼。"
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "按下方的「进口委托」:在时间用完前交付货物。"
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "按下方的「倾听」:一位山中来的旅人讲述他在海上看到的事。"
 
@@ -8084,12 +8048,6 @@ msgstr "请求"
 
 msgid "Requests and orders"
 msgstr "请求与订单"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "委托会在游戏中每隔几分钟自动出现(48分钟内最多5个)。"
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "港口修好、市场里有了进口商店后，委托就会来。"
 
 msgid "Reset to the default keys"
 msgstr "恢复默认按键"
@@ -9894,12 +9852,6 @@ msgstr "山的区域"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "下一块山区需要城镇等级%d。"
 
-msgid "The next comes in about %s of play."
-msgstr "下一个大约在游戏%s后到来。"
-
-msgid "The next comes soon."
-msgstr "下一个很快就来。"
-
 msgid "The next needs Town level %d."
 msgstr "下一个需要城镇等级%d。"
 
@@ -11310,9 +11262,6 @@ msgstr "你还没有：%s，%s"
 msgid "You haven't found anything yet."
 msgstr "你还没有捡到任何东西。"
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "需要修好港口,并在市场建一家舶来品店。"
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "需要合适的工具：种地和卖货时偶尔会得到。"
 
@@ -11849,9 +11798,6 @@ msgstr "售价"
 
 msgid "sells your %s"
 msgstr "出售你的%s"
-
-msgid "ship in %s"
-msgstr "船%s后到"
 
 msgid "sold out at %s"
 msgstr "%s售罄"

@@ -798,9 +798,6 @@ msgstr "산의 새 구역이 열렸습니다: 정리하세요!"
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "새 구역에는 산 허가증이 필요합니다. 시장의 마을 회관에서 만들어 줍니다."
 
-msgid "A new import request: %s"
-msgstr "새 수입품 요청: %s"
-
 msgid "A new level"
 msgstr "새 레벨"
 
@@ -971,9 +968,6 @@ msgstr "친구들의 마을"
 
 msgid "A trap is there already."
 msgstr "거기에는 이미 통발이 있어요."
-
-msgid "A traveller"
-msgstr "나그네"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "나무는 서 있는 한 계속 열매를 맺어요: 일찍 심으세요."
@@ -1160,9 +1154,6 @@ msgstr "수입품 요청을 제때 전달했어요"
 
 msgid "An import request missed"
 msgstr "수입품 요청을 놓쳤어요"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "수입품 요청 기한이 지났어요: 가치의 30%를 돌려주고 하트 하나를 잃었어요."
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "바다 건너의 오래된 어촌, 등대는 꺼져 있습니다: 시장의 매표소에서 배를 빌리면 갈 수 있습니다."
@@ -2775,9 +2766,6 @@ msgstr "손님과 노점"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "랭크마다 손님이 5% 더 자주 팁을 줘요."
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "손님이 스스로 수입품을 요청해요. 48분에 최대 5건, 거절할 수 없어요. 제때면 값과 팁과 하트. 놓치면 30%를 돌려주고 하트를 잃어요."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "손님들은 좋아하는 장식이 있으면 더 자주 와요."
 
@@ -2949,17 +2937,11 @@ msgstr "손님 주문 %d건 배달"
 msgid "Deliver %d orders"
 msgstr "주문 %d건 배달하기"
 
-msgid "Deliver 3 import requests in time"
-msgstr "수입품 요청 3개를 제때 전달하기"
-
 msgid "Deliver orders and import requests in time."
 msgstr "주문과 수입품 요청을 제때 전달하세요."
 
 msgid "Delivered an order"
 msgstr "주문 배달"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "전달: +%d銭, +%d心付"
 
 msgid "Delivery"
 msgstr "배달 담당"
@@ -3791,9 +3773,6 @@ msgstr "낚시 중: 자루에 %d/%d마리."
 
 msgid "Fishmonger"
 msgstr "생선 가게"
-
-msgid "Five came lately: the next in about %s."
-msgstr "최근 5건이 왔어요. 다음은 약 %s 뒤예요."
 
 msgid "Five hundred goods made"
 msgstr "물건 오백 개 제작"
@@ -4992,9 +4971,6 @@ msgstr "고구마 양갱"
 msgid "Import"
 msgstr "수입"
 
-msgid "Import requests"
-msgstr "수입품 요청"
-
 msgid "Import shop"
 msgstr "수입품 가게"
 
@@ -6117,9 +6093,6 @@ msgstr "된장"
 msgid "Missing %s ×%d"
 msgstr "%s ×%d 부족"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "물건이 부족하면 항구의 '수입' 탭에서 무역선에게 사세요."
-
 msgid "Missing ingredients in the storehouse."
 msgstr "창고에 재료가 부족해요."
 
@@ -6558,9 +6531,6 @@ msgstr "받은 주문이 없어요. 주문 말풍선이 있는 손님을 클릭�
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "지금은 의뢰가 없어요. 미도리 선생님이 곧 또 뭔가 필요할 거예요."
 
-msgid "No requests right now."
-msgstr "지금은 요청이 없어요."
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "선반에 자리가 없거나 진열할 물건이 없어요."
 
@@ -6701,9 +6671,6 @@ msgstr "동전이나 마음씨가 부족해요"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "창고에 재료가 부족합니다"
-
-msgid "Not enough in the storehouse yet."
-msgstr "창고에 아직 부족해요."
 
 msgid "Not enough kokorozuke yet."
 msgstr "고코로즈케가 아직 부족해요."
@@ -7683,9 +7650,6 @@ msgstr "예약함: %s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "'30일 고용'을 누르세요. 그 물가에서 낚시해 줘요."
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "아래의 '수입품 요청'을 누르고 시간이 끝나기 전에 물건을 전달하세요."
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "아래의 '듣기'를 누르세요. 산에서 온 나그네가 바다에서 본 것을 이야기해요."
 
@@ -8084,12 +8048,6 @@ msgstr "부탁"
 
 msgid "Requests and orders"
 msgstr "부탁과 주문"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "요청은 플레이 중 몇 분마다 저절로 와요(48분에 최대 5건)."
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "항구를 고치고 시장에 수입품 가게가 서면 요청이 와요."
 
 msgid "Reset to the default keys"
 msgstr "기본 키로 되돌리기"
@@ -9894,12 +9852,6 @@ msgstr "산의 구역"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "다음 산 구역은 마을 레벨 %d이 필요해요."
 
-msgid "The next comes in about %s of play."
-msgstr "다음은 플레이 약 %s 뒤에 와요."
-
-msgid "The next comes soon."
-msgstr "다음 요청이 곧 와요."
-
 msgid "The next needs Town level %d."
 msgstr "다음은 마을 레벨 %d이 필요합니다."
 
@@ -11310,9 +11262,6 @@ msgstr "아직 하나도 없어요: %s, %s"
 msgid "You haven't found anything yet."
 msgstr "아직 아무것도 줍지 않았어요."
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "항구를 수리하고 시장에 수입품 가게가 있어야 해요."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "알맞은 도구가 필요해요. 농사짓고 장사하다 보면 가끔 나와요."
 
@@ -11849,9 +11798,6 @@ msgstr "판매가"
 
 msgid "sells your %s"
 msgstr "당신의 %s을(를) 팔아요"
-
-msgid "ship in %s"
-msgstr "배 %s 후"
 
 msgid "sold out at %s"
 msgstr "%s에 매진"

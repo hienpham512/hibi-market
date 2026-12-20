@@ -29,8 +29,6 @@ const SOURCES: Dictionary = {
 	"order": [1, 0],
 	"wish": [1, 1],
 	"order_missed": [-4, 2],
-	"import_request_done": [3, 3],
-	"import_request_missed": [-6, 4],
 	"thief_caught": [3, 5],
 	"thief_caught_by_guard": [2, 6],
 	"thief_escaped": [-4, 7],

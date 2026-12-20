@@ -72,42 +72,6 @@ func test_port_and_contract() -> void:
 	_teardown()
 
 
-func test_import_requests() -> void:
-	_setup()
-	game.level = 9
-	game.waters_open.append("sea")
-	game.sea["port"] = true
-	assert_true(ImportRequests.make_one(game, true).is_empty(), "no Import shop, no requests")
-	game.lots["test_lot"] = "imported_goods"
-	assert_eq(game.built_now("imported_goods"), 1, "an Import shop stands")
-	_stock({"porcelain": 20, "glassware": 20, "kokuto": 20, "wool": 20, "silk": 20})
-	var made: int = 0
-	for i: int in 20:
-		if not ImportRequests.make_one(game, true).is_empty():
-			made += 1
-	if game.built_now("imported_goods") > 0:
-		assert_eq(made, ImportRequests.WINDOW_MOST, "at most 5 in 48 minutes, 5 open")
-		var req: Dictionary = ImportRequests.open_requests(game)[0]
-		for item: Variant in req.goods:
-			assert_true(SeaTrade.import_goods().has(String(item)), "only imported goods")
-		var coins: int = game.coins
-		assert_true(ask(&"deliver_import_request", {"id": int(req.id)}).accepted, "delivered in time")
-		assert_eq(game.coins, coins + int(req.value), "paid its value")
-		# a missed one: 30% back, once
-		var miss: Dictionary = ImportRequests.open_requests(game)[0]
-		game.coins = 10000
-		clock.time = int(miss.due) + 1
-		var who := String(miss.who)
-		game.hearts[who] = 3
-		ImportRequests.tick(game)
-		assert_true(game.coins <= 10000 - ImportRequests.payback(miss), "30% paid back")
-		if not who.is_empty():
-			assert_eq(int(game.hearts.get(who, 0)), 2, "a heart lost")
-		assert_true(int(game.lifetime.get("import_request_missed", 0)) >= 1, "counted")
-		assert_false(ImportRequests.open_requests(game).has(miss), "settled once")
-	_teardown()
-
-
 func test_mood() -> void:
 	_setup()
 	assert_eq(MarketMood.tier(game), MarketMood.Tier.CALM, "Calm to start")

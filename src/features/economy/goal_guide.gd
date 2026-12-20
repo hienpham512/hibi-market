@@ -23,7 +23,7 @@ static func where(g: GoalData) -> String:
 		return "mountain"
 	if kind in ["letter"]:
 		return "farm"
-	if kind in ["make_rope", "rumour", "mothership", "ticket_sold", "port", "export_crate", "import_request_done", "sea_water", "sea_fishers", "tourist_served"]:
+	if kind in ["make_rope", "rumour", "mothership", "ticket_sold", "port", "export_crate", "sea_water", "sea_fishers", "tourist_served"]:
 		return ""  # (polish-05: their own buttons, or anywhere)
 	return "market"
 
@@ -326,11 +326,6 @@ static func steps(g: GoalData) -> Array:
 		"export_crate":
 			return [["ship", GoalGuide._t("When the cargo ship is in port, press Open the port below.")],
 				["orders", GoalGuide._t("Load its crates with the goods it asks for: a full crate counts.")]]
-		"import_request_done":
-			return [["build", GoalGuide._t("You need the port repaired and an Import shop in the market.")],
-				["clock", GoalGuide._t("Requests come by themselves every few minutes of play (at most 5 in 48 minutes).")],
-				["orders", GoalGuide._t("Press Import requests below: deliver the goods before its time runs out.")],
-				["ship", GoalGuide._t("Missing goods? Buy them from the trade ship at the port's Import tab.")]]
 		"tourist_served":
 			return [["ship", GoalGuide._t("The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes.")],
 				["person", GoalGuide._t("Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them.")]]

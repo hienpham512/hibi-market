@@ -26,7 +26,7 @@ The luxury ship: every 2 game days, half a game day in port, 20–40 tourists ×
 While in port: more customers (+35% per 30 tourists), tips ×1.5; from level 10 half of them queue for island tickets.
 
 ## The market mood (気分)
-−100…100 from the listed sources only (orders, import requests, thieves, giants, customers turned away, queues, port
+−100…100 from the listed sources only (orders, thieves, giants, customers turned away, queues, port
 waits, empty stalls, happy tourists, festivals), drifting back to Calm 0.5 a minute. Upset / Grumpy / Calm / Happy /
 Thriving scale customers (0.7–1), tips (0.8–1.2), rare customers (0–1.5) and tourists (0–1.25). The HUD shows it under
 the level; a click opens "Why?".

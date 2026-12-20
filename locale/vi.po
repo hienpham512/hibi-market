@@ -798,9 +798,6 @@ msgstr "Một khu mới trên núi đã mở: hãy dọn nó!"
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "Khu mới cần giấy phép núi, làm ở tòa thị chính trong chợ."
 
-msgid "A new import request: %s"
-msgstr "Yêu cầu hàng nhập mới: %s"
-
 msgid "A new level"
 msgstr "Cấp độ mới"
 
@@ -971,9 +968,6 @@ msgstr "Thị trấn bạn bè"
 
 msgid "A trap is there already."
 msgstr "Ở đó đã có bẫy rồi."
-
-msgid "A traveller"
-msgstr "Một lữ khách"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "Cây ra quả mãi chừng nào còn đứng: hãy trồng sớm."
@@ -1160,9 +1154,6 @@ msgstr "Đã giao yêu cầu hàng nhập đúng hạn"
 
 msgid "An import request missed"
 msgstr "Đã lỡ một yêu cầu hàng nhập"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "Một yêu cầu hàng nhập đã hết hạn: hoàn lại 30% giá trị, mất một trái tim."
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "Một làng chài cũ bên kia biển, hải đăng đã tắt: đến bằng tàu sau khi thuê ở quầy vé của chợ."
@@ -2775,9 +2766,6 @@ msgstr "Khách và sạp"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "Mỗi bậc khách cho tiền boa thường hơn 5%."
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "Khách tự đặt hàng nhập: tối đa 5 yêu cầu trong 48 phút. Không thể từ chối. Đúng hạn: tiền hàng, tiền boa và một trái tim. Lỡ: hoàn 30% và mất một trái tim."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Khách đến thường hơn nhờ những đồ trang trí họ thích."
 
@@ -2949,17 +2937,11 @@ msgstr "Giao %d đơn của khách"
 msgid "Deliver %d orders"
 msgstr "Giao %d đơn hàng"
 
-msgid "Deliver 3 import requests in time"
-msgstr "Giao 3 yêu cầu hàng nhập đúng hạn"
-
 msgid "Deliver orders and import requests in time."
 msgstr "Giao đơn hàng và yêu cầu hàng nhập đúng hạn."
 
 msgid "Delivered an order"
 msgstr "Đã giao đơn"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "Đã giao: +%d銭, +%d心付"
 
 msgid "Delivery"
 msgstr "Giao hàng"
@@ -3791,9 +3773,6 @@ msgstr "Đang câu: %d/%d con trong túi."
 
 msgid "Fishmonger"
 msgstr "Hàng cá"
-
-msgid "Five came lately: the next in about %s."
-msgstr "Gần đây đã có năm yêu cầu: yêu cầu tiếp theo sau khoảng %s."
 
 msgid "Five hundred goods made"
 msgstr "Làm được năm trăm món"
@@ -4992,9 +4971,6 @@ msgstr "Yōkan khoai lang"
 msgid "Import"
 msgstr "Nhập"
 
-msgid "Import requests"
-msgstr "Yêu cầu hàng nhập"
-
 msgid "Import shop"
 msgstr "Tiệm hàng ngoại"
 
@@ -6117,9 +6093,6 @@ msgstr "Miso"
 msgid "Missing %s ×%d"
 msgstr "Thiếu %s ×%d"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "Thiếu hàng? Mua từ tàu buôn ở thẻ Nhập của cảng."
-
 msgid "Missing ingredients in the storehouse."
 msgstr "Kho thiếu nguyên liệu."
 
@@ -6558,9 +6531,6 @@ msgstr "Chưa nhận đơn nào: bấm vào khách có bong bóng đơn hàng."
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "Hiện chưa có yêu cầu: cô Midori sẽ sớm cần thứ gì đó."
 
-msgid "No requests right now."
-msgstr "Hiện chưa có yêu cầu."
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "Kệ đã đầy, hoặc không có gì để bày."
 
@@ -6701,9 +6671,6 @@ msgstr "Không đủ xu hoặc kokorozuke"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "Trong kho không đủ để làm"
-
-msgid "Not enough in the storehouse yet."
-msgstr "Trong kho chưa đủ."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Chưa đủ kokorozuke."
@@ -7683,9 +7650,6 @@ msgstr "Đã đặt trước: %s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "Bấm \"Thuê 30 ngày\": ông sẽ câu ở vùng nước đó cho bạn."
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "Bấm \"Yêu cầu hàng nhập\" bên dưới: giao hàng trước khi hết giờ."
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "Bấm \"Lắng nghe\" bên dưới: một lữ khách từ núi kể điều ông thấy trên biển."
 
@@ -8084,12 +8048,6 @@ msgstr "Yêu cầu"
 
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "Yêu cầu tự đến sau mỗi vài phút chơi (tối đa 5 trong 48 phút)."
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "Yêu cầu sẽ đến khi cảng được sửa và có cửa hàng nhập khẩu trong chợ."
 
 msgid "Reset to the default keys"
 msgstr "Đặt lại phím mặc định"
@@ -9894,12 +9852,6 @@ msgstr "Các khu của núi"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "Khu núi tiếp theo cần cấp thị trấn %d."
 
-msgid "The next comes in about %s of play."
-msgstr "Yêu cầu tiếp theo đến sau khoảng %s chơi."
-
-msgid "The next comes soon."
-msgstr "Yêu cầu tiếp theo sắp đến."
-
 msgid "The next needs Town level %d."
 msgstr "Khu tiếp theo cần cấp thị trấn %d."
 
@@ -11310,9 +11262,6 @@ msgstr "Bạn chưa có món nào: %s, %s"
 msgid "You haven't found anything yet."
 msgstr "Bạn chưa nhặt được gì."
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "Bạn cần cảng đã sửa và một Tiệm hàng ngoại trong chợ."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."
 
@@ -11849,9 +11798,6 @@ msgstr "bán được"
 
 msgid "sells your %s"
 msgstr "bán %s của bạn"
-
-msgid "ship in %s"
-msgstr "tàu sau %s"
 
 msgid "sold out at %s"
 msgstr "bán hết lúc %s"

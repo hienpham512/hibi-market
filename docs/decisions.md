@@ -13400,3 +13400,9 @@ bag". A level-3 Tetsu with a full bag now walks his fish round as before, then, 
 market, to its front, where all his junk is sold at each kind's rate (tetsu_sell_junk); what is short of a whole
 night coin goes to the storehouse, so his bag is left with fish only. A bag of only junk sends him to the dealer too.
 test_exchange covers the rule; his walk to the dealer has not been watched in the game yet.
+
+## D1373 — Import requests removed
+The owner (21 Dec): "remove the import request feature". Gone: the rules (import_requests.gd, deliver_import_request),
+the Port's "Import requests" tab and its notifications, chapter 14's "Deliver 3 import requests in time" goal and its
+guide steps, the mood's entries, the balance bot's and smoke probe's use. An old save's open requests are dropped on the
+next sea tick (no payback, no lost heart). Import, Export, Requests (the boats'), the ships and Trade stay.

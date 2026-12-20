@@ -48,7 +48,7 @@ var _did: bool = false
 ## A human's time per action (seconds: find it, click, read the card); automatic ones (customers, ticks) cost none.
 const ACTION_SECONDS: Dictionary = {"harvest": 2.5, "plant": 2.0, "till": 1.5, "buy_seeds": 4.0, "craft": 5.0, "collect": 2.0,
 	"fill_order": 6.0, "claim_goal": 4.0, "chapter_done": 0.0, "next_chapter": 0.0, "build_farm": 8.0, "buy_land": 10.0,
-	"open_water": 15.0, "fill_crate": 6.0, "buy_trader": 6.0, "deliver_import_request": 6.0, "repair_port": 15.0,
+	"open_water": 15.0, "fill_crate": 6.0, "buy_trader": 6.0, "repair_port": 15.0,
 	"unlock_mothership": 8.0, "set_sail": 10.0, "island_restore": 15.0, "island_finish": 8.0, "island_collect": 4.0,
 	"hire_crew": 10.0, "priority_make": 6.0, "priority_grow": 6.0, "story_talk": 8.0, "claim_daily_all": 5.0}
 ## How much of a minute the player spends acting (the rest: looking, reading, walking the camera round, menus).
@@ -672,9 +672,6 @@ func _sea() -> void:
 			if String(e.kind) == "import" and int(e.left) > 0 and game.coins > 3000 \
 					and game.count(StringName(String(e.id))) < maxi(6, int(want_imp.get(String(e.id), 0))):
 				_ask(&"buy_trader", {"index": i, "count": mini(4, int(e.left)), "confirmed": true})
-	for e: Variant in ImportRequests.open_requests(game).duplicate():
-		if _ask(&"deliver_import_request", {"id": int((e as Dictionary).id)}).accepted:
-			_loop("import_request", 0)
 	# the mothership at 10
 	if game.level >= Voyages.OPEN_LEVEL and not Voyages.mothership(game):
 		_gather_trip(Voyages.MOTHERSHIP_COST.items)

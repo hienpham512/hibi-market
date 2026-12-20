@@ -798,9 +798,6 @@ msgstr "Se abrió una nueva zona de la montaña: ¡despéjala!"
 msgid "A new area takes a Mountain permit, drawn up at the town hall in the market."
 msgstr "Una nueva zona necesita un permiso de montaña, que se hace en el ayuntamiento del mercado."
 
-msgid "A new import request: %s"
-msgstr "Nuevo pedido de importación: %s"
-
 msgid "A new level"
 msgstr "Un nuevo nivel"
 
@@ -971,9 +968,6 @@ msgstr "Un pueblo de amigos"
 
 msgid "A trap is there already."
 msgstr "Ya hay una nasa ahí."
-
-msgid "A traveller"
-msgstr "Un viajero"
 
 msgid "A tree bears again and again for as long as it stands: plant early."
 msgstr "Un árbol da fruto una y otra vez mientras esté: planta pronto."
@@ -1160,9 +1154,6 @@ msgstr "Un pedido de importación entregado a tiempo"
 
 msgid "An import request missed"
 msgstr "Un pedido de importación perdido"
-
-msgid "An import request ran out: 30% of its value paid back, a heart lost."
-msgstr "Un pedido de importación caducó: devuelto el 30% de su valor, un corazón perdido."
 
 msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
 msgstr "Un viejo pueblo pesquero al otro lado del mar, su faro apagado: se llega en barco una vez fletado en la taquilla del mercado."
@@ -2775,9 +2766,6 @@ msgstr "Clientes y puestos"
 msgid "Customers are 5% likelier to leave a tip, a rank."
 msgstr "Los clientes dan propina un 5 % más a menudo por rango."
 
-msgid "Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."
-msgstr "Los clientes piden productos importados por sí mismos: como mucho 5 en 48 minutos. No se pueden rechazar. A tiempo: su precio, propinas y un corazón. Perdido: devuelves el 30% y pierdes un corazón."
-
 msgid "Customers come more often for the decorations they like."
 msgstr "Los clientes vienen más a menudo por las decoraciones que les gustan."
 
@@ -2949,17 +2937,11 @@ msgstr "Entrega %d pedidos de clientes"
 msgid "Deliver %d orders"
 msgstr "Entregar %d pedidos"
 
-msgid "Deliver 3 import requests in time"
-msgstr "Entrega 3 pedidos de importación a tiempo"
-
 msgid "Deliver orders and import requests in time."
 msgstr "Entrega los pedidos y los pedidos de importación a tiempo."
 
 msgid "Delivered an order"
 msgstr "Pedido entregado"
-
-msgid "Delivered: +%d銭, +%d心付"
-msgstr "Entregado: +%d銭, +%d心付"
 
 msgid "Delivery"
 msgstr "Reparto"
@@ -3791,9 +3773,6 @@ msgstr "Pescando: %d de %d en su bolsa."
 
 msgid "Fishmonger"
 msgstr "Pescadería"
-
-msgid "Five came lately: the next in about %s."
-msgstr "Han llegado cinco hace poco: el próximo en unos %s."
 
 msgid "Five hundred goods made"
 msgstr "Quinientos productos hechos"
@@ -4992,9 +4971,6 @@ msgstr "Imo yōkan"
 msgid "Import"
 msgstr "Importar"
 
-msgid "Import requests"
-msgstr "Pedidos de importación"
-
 msgid "Import shop"
 msgstr "Tienda de importación"
 
@@ -6117,9 +6093,6 @@ msgstr "Miso"
 msgid "Missing %s ×%d"
 msgstr "Falta %s ×%d"
 
-msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
-msgstr "¿Te faltan productos? Cómpralos al barco mercante en la pestaña Importar del puerto."
-
 msgid "Missing ingredients in the storehouse."
 msgstr "Faltan ingredientes en el almacén."
 
@@ -6558,9 +6531,6 @@ msgstr "Ningún pedido aceptado: haz clic en un cliente con burbuja de pedido."
 msgid "No request right now: Midori-sensei will need something again soon."
 msgstr "Ningún encargo ahora: Midori-sensei pronto necesitará algo."
 
-msgid "No requests right now."
-msgstr "Ningún pedido por ahora."
-
 msgid "No room on the shelves, or nothing to stock."
 msgstr "No hay sitio en los estantes o nada que reponer."
 
@@ -6701,9 +6671,6 @@ msgstr "No tienes suficientes monedas o kokorozuke"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "No hay suficiente en el almacén para hacerlo"
-
-msgid "Not enough in the storehouse yet."
-msgstr "Aún no hay suficiente en el almacén."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Aún no hay suficientes kokorozuke."
@@ -7683,9 +7650,6 @@ msgstr "Reservado: %s"
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "Pulsa «Contratar por 30 días»: pescará en esa agua para ti."
 
-msgid "Press Import requests below: deliver the goods before its time runs out."
-msgstr "Pulsa «Pedidos de importación» abajo: entrega antes de que se acabe el tiempo."
-
 msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
 msgstr "Pulsa «Escuchar» abajo: un viajero de la montaña cuenta lo que vio en el mar."
 
@@ -8084,12 +8048,6 @@ msgstr "Pedidos"
 
 msgid "Requests and orders"
 msgstr "Peticiones y pedidos"
-
-msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
-msgstr "Los pedidos llegan solos cada pocos minutos de juego (como mucho 5 en 48 minutos)."
-
-msgid "Requests come once the port is repaired and an Import shop stands in the market."
-msgstr "Los pedidos llegan cuando el puerto esté arreglado y haya una tienda de importación en el mercado."
 
 msgid "Reset to the default keys"
 msgstr "Restablecer las teclas"
@@ -9894,12 +9852,6 @@ msgstr "Las zonas de la montaña"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "La siguiente zona de la montaña necesita el nivel %d del pueblo."
 
-msgid "The next comes in about %s of play."
-msgstr "El próximo llega en unos %s de juego."
-
-msgid "The next comes soon."
-msgstr "El próximo llega pronto."
-
 msgid "The next needs Town level %d."
 msgstr "La siguiente necesita el nivel de pueblo %d."
 
@@ -11310,9 +11262,6 @@ msgstr "Aún no tienes ninguno: %s, %s"
 msgid "You haven't found anything yet."
 msgstr "Aún no has encontrado nada."
 
-msgid "You need the port repaired and an Import shop in the market."
-msgstr "Necesitas el puerto reparado y una tienda de importación en el mercado."
-
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Necesitas la herramienta adecuada: aparece de vez en cuando al cultivar y vender."
 
@@ -11849,9 +11798,6 @@ msgstr "se vende por"
 
 msgid "sells your %s"
 msgstr "vende tus %s"
-
-msgid "ship in %s"
-msgstr "barco en %s"
 
 msgid "sold out at %s"
 msgstr "agotado a las %s"

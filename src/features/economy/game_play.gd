@@ -888,7 +888,6 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 		buttons.add_child(talk_b)
 	var sea_go: Dictionary = {"port": [tr("Open the port"), func() -> void: open_port(5)],
 		"export_crate": [tr("Open the port"), func() -> void: open_port(4)],
-		"import_request_done": [tr("Import requests"), func() -> void: sea_ui.open_requests()],
 		"mothership": [tr("Ship ticket office"), open_ticket_office], "ticket_sold": [tr("Ship ticket office"), open_ticket_office]}
 	if have < g.target and sea_go.has(gk):
 		var sb: Button = UiStyle.button(String(sea_go[gk][0]), 11)
@@ -22243,9 +22242,7 @@ func open_port(at_tab: int = 0, highlight: String = "") -> void:
 		["orders", tr("Requests"), _fill_boats_requests],
 		["ship", tr(String(SHIP_NAMES["trader"])), func(win: CatalogWindow) -> void: _ship_tab(win, "trader")],
 		["ship", tr(String(SHIP_NAMES["cargo"])), func(win: CatalogWindow) -> void: _ship_tab(win, "cargo")],
-		["ship", tr("Trade"), sea_ui.fill_trade],  # (polish-05 §3, D1258: the port's repair, partners, pre-orders)
-		["orders", tr("Import requests"), sea_ui.fill_requests,
-			func() -> bool: return ImportRequests.open_requests(game).any(func(e: Variant) -> bool: return Materials.has_all(game, (e as Dictionary).goods))]]
+		["ship", tr("Trade"), sea_ui.fill_trade]]  # (polish-05 §3, D1258: the port's repair, partners, pre-orders; D1373: no import requests)
 	w.tab = at_tab
 	if at_tab == 0 and SeaTrade.sea_open(game) and not SeaTrade.port_ready(game):
 		w.tab = 5  # (the port to mend first)

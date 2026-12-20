@@ -339,7 +339,8 @@ func _sea_tick(_r: BackendRequest) -> BackendResult:
 			game.record(&"liner_visit")
 			Voyages.tourists_arrive(game, n)
 			out.liner = {"visit": visit, "tourists": n}
-	out["imports"] = ImportRequests.tick(game)
+	for k: String in ["requests", "made_at", "next_at", "req_n"]:  # (D1373: import requests removed: an old save's dropped)
+		game.sea.erase(k)
 	out["voyages"] = Voyages.tick(game)
 	if not (out.delivered as Dictionary).is_empty() or not (out.liner as Dictionary).is_empty():
 		game.notify()

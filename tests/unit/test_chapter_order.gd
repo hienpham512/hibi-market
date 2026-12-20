@@ -30,7 +30,7 @@ const NEEDS: Dictionary = {
 	"mountain_visit": ["start"], "clear_mountain": ["mountain_visit"], "got_iron_ore": ["clear_mountain"],
 	"mountain_animal": ["mountain_visit"], "make_rope": ["start"], "rumour": ["mountain_visit"],
 	"sea_water": ["start"], "sea_fishers": ["sea_water"], "port": ["sea_water"], "export_crate": ["port"],
-	"build_imported_goods": ["start"], "import_request_done": ["build_imported_goods"], "tourist_served": ["port"],
+	"build_imported_goods": ["start"], "tourist_served": ["port"],
 	"letter": ["start"], "mothership": ["port"], "ticket_sold": ["mothership"], "meet_keeper": ["island_visit"],
 	"island_projects": ["meet_keeper", "island_visit"],
 }
