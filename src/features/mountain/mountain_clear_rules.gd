@@ -34,22 +34,23 @@ const AREA_LEVELS: Array[int] = [0, 8, 9, 9, 10, 10, 11, 11, 12]  # (polish-05 Â
 const SWINGS_A_SECOND: float = 5.0
 const HELPER_SWINGS: int = 25              # (a Gathering helper's turn)
 ## What covers the mountain: model, tool, swings, finds [[good, from, to, chance]], scale, weight.
+# (21 Dec, the owner: "the time to chop and pick everything is too long, half it": every swings count halved)
 const KINDS: Dictionary = {
-	"big_tree": {"models": ["res://assets/models/world/tree_pine_a.glb"], "tool": "tool_saw", "swings": 300, "scale": 1.0,
+	"big_tree": {"models": ["res://assets/models/world/tree_pine_a.glb"], "tool": "tool_saw", "swings": 150, "scale": 1.0,
 		"weight": 14.0, "finds": [["wood", 6, 10, 1.0], ["plank", 1, 2, 0.3], ["koke", 1, 2, 0.3]]},
 	"tree": {"models": ["res://assets/models/world/tree_maple_a.glb", "res://assets/models/world/tree_ginkgo_a.glb",
-		"res://assets/models/world/tree_small_round_a.glb"], "tool": "tool_saw", "swings": 120, "scale": 0.85, "weight": 20.0,
+		"res://assets/models/world/tree_small_round_a.glb"], "tool": "tool_saw", "swings": 60, "scale": 0.85, "weight": 20.0,
 		"finds": [["wood", 3, 5, 1.0], ["koke", 1, 1, 0.2]]},
-	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 160, "scale": 1.7,
+	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 80, "scale": 1.7,
 		"weight": 18.0, "finds": [["stone", 4, 7, 1.0], ["iron_ore", 1, 2, 0.35], ["clay", 1, 2, 0.25]]},
 	"bush": {"models": ["res://assets/models/world/azalea_bush_a.glb", "res://assets/models/world/bush_kuwa_a.glb",
-		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.4, "weight": 24.0,
+		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 20, "scale": 1.4, "weight": 24.0,
 		"finds": [["yomogi", 1, 3, 0.7], ["koke", 1, 2, 0.4], ["bamboo", 1, 2, 0.3]]},
-	"bees": {"models": ["res://assets/models/world/wild_bee_nest_a.glb"], "tool": "tool_sickle", "swings": 80, "scale": 1.0,
+	"bees": {"models": ["res://assets/models/world/wild_bee_nest_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.0,
 		"weight": 5.0, "finds": [["honey", 2, 4, 1.0], ["beeswax", 1, 2, 0.6], ["honeycomb", 1, 1, 0.25]]},
-	"cave": {"models": ["res://assets/models/world/cave_a.glb"], "tool": "tool_pickaxe", "swings": 400, "scale": 0.7,
+	"cave": {"models": ["res://assets/models/world/cave_a.glb"], "tool": "tool_pickaxe", "swings": 200, "scale": 0.7,
 		"weight": 3.0, "finds": [["iron_ore", 4, 8, 1.0], ["stone", 6, 10, 1.0], ["clay", 2, 4, 0.6], ["koban", 1, 1, 0.08]]},
-	"pond": {"models": ["res://assets/models/world/koi_pond_a.glb"], "tool": "tool_shovel", "swings": 150, "scale": 0.6,
+	"pond": {"models": ["res://assets/models/world/koi_pond_a.glb"], "tool": "tool_shovel", "swings": 75, "scale": 0.6,
 		"weight": 4.0, "finds": [["clay", 4, 7, 1.0], ["koke", 2, 3, 0.6], ["iwana", 1, 2, 0.4]]},
 }
 ## Each area's rare animal (the net): a find of the mountain's (data/mountain/finds) or a good.

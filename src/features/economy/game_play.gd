@@ -9518,7 +9518,7 @@ func _top_of(node: Node3D) -> float:
 ## each blow. Waits until it is done.
 ## D1193 (the owner: "increase the time of the player's farming animation too"): the player's own clearing: this many
 ## knocks (was 3, under a second; now about 2 s); a helper's keeps 3 a stroke, again and again while he works.
-const PLAYER_KNOCKS: int = 7
+const PLAYER_KNOCKS: int = 4  # (21 Dec, the owner: "half the time": was 7)
 
 
 func _tool_work(node: Node3D, icon: String, knocks: int = 3) -> void:
@@ -9538,14 +9538,18 @@ func _tool_work(node: Node3D, icon: String, knocks: int = 3) -> void:
 	sp.position = high
 	if not UiMotion.is_reduced():
 		for k: int in knocks:
+			if not is_instance_valid(node) or not is_instance_valid(sp):
+				break  # (21 Dec crash: it was cleared or caught mid-swing)
 			var t := sp.create_tween()
 			t.tween_property(sp, ^"position", hit, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			t.tween_property(sp, ^"position", high, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			await get_tree().create_timer(0.12).timeout
 			_sound(&"knock")
 			_shake(node)
-			await t.finished
-	sp.queue_free()
+			if is_instance_valid(t) and t.is_running():
+				await t.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
 
 
 ## The find shrinks away (and stays hidden until it grows back: _show_orchard).
@@ -11095,9 +11099,11 @@ func _wild_trap(p: PlaceBase, key: String) -> void:
 
 
 ## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
-func _shake(node: Node3D) -> void:
-	if node == null or not is_instance_valid(node) or UiMotion.is_reduced():
+func _shake(target: Variant) -> void:
+	# (21 Dec crash: a cleared or caught thing freed mid-swing reached here typed Node3D: the call itself failed)
+	if target == null or not is_instance_valid(target) or not (target is Node3D) or UiMotion.is_reduced():
 		return
+	var node := target as Node3D
 	var rest_rot: Vector3 = node.rotation
 	var rest_scale: Vector3 = node.scale
 	var t := node.create_tween()

@@ -49,7 +49,7 @@ func test_areas_and_objects() -> void:
 	assert_eq(MountainClear.objects(2).size(), MountainClear.objects(2).size(), "the same every time")
 	assert_true(MountainClear.is_open(game, MountainClear.FIRST), "the middle area opens with the mountain")
 	assert_true(not MountainClear.is_open(game, 0), "the others are closed")
-	assert_true(MountainClear.KINDS.big_tree.swings >= 300, "a big tree takes hundreds of swings")
+	assert_true(MountainClear.KINDS.big_tree.swings >= 150, "a big tree takes many swings")
 	_teardown()
 
 

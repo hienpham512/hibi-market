@@ -12900,3 +12900,10 @@ the gate with a full bar and fresh bells. Now the visit waits: the giant stays w
 only set aside), its meter, what it ate and the bells' rests are kept, its goods bar hides; its time stops while away
 (giant_pause / giant_resume move `until` and the bells' rests on by the time away). A game closed mid-visit still
 tidies it away with no loss (D1195).
+
+## D1308 — No crash when a thing goes mid-swing; chopping and picking take half the time
+The owner (21 Dec): the game crashed while catching an animal on the mountain, and "the time to chop and pick everything
+is too long, half it". The crash: an object cleared (or a find caught) was freed while its tool was still knocking, and
+the next knock passed the freed node to `_shake(node: Node3D)`, which fails at the call. `_shake` now takes any value
+and checks it first; `_tool_work` stops knocking once the thing is gone. Every mountain object's swings are halved (big
+tree 150, tree 60, rock 80, bush 20, bees 40, cave 200, pond 75) and a forest find takes 4 knocks (was 7).
