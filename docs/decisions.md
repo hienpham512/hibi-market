@@ -12547,3 +12547,51 @@ the Lantern Festival), 9 sea cave and hilltop forest (sea glass). Costs 8k–80k
 whole game's materials. The places reuse the old models and spots (onsen on the salt house, lodge on the kitchen,
 the shrine on the lighthouse): new art on the art list. Older saves: restored places mapped onto the projects
 (nothing lost; the next is the first not restored).
+
+## D1258 — The sea's and island trip's windows (polish-05 §3–§7)
+SeaUi (src/ui/game/sea_ui.gd), a view only: the Port gets a **Trade** tab (the port's repair with its cost, this
+visit's partner, the three partners' friendship, pre-orders by BuyPopup) and an **Import requests** tab (its notice dot
+when one can be delivered; also SeaUi.open_requests); the ship ticket office's tabs are **Mothership** (its cost and
+Unlock; then Go to the island / Return, passengers, Set sail), **Ticket office** (five upgrades) and **Crew** (hire,
+wages, the debt and Pay). VoyageCard plays the crossing (skippable after the first) with its event: dolphins, fog, a
+crate to click, pirates' hooks to cut in 8 s or a toll. Places.switch_to: with the mothership, going to the island sails
+there, and leaving it asks "Leave the island?" (AskCard) then sails back. The HUD's level card shows the mood (its
+kanji and name, coloured) under the XP bar; a click opens "Why?" (the last changes, the effects, tips, the beauty
+scores). A tick every 4 s runs sea_tick and turns its news into notifications (liner in port, a new import request,
+one missed, pre-orders in, the ship full, wages unpaid). Confirmations: repair_port, unlock_mothership,
+office_upgrade, hire_crew, pay_debt go through the trade card (polish-01 #6). Not done: the level-10 card's 3D
+mothership preview and its "Show me" camera move to the port; the mothership's own tarp/repaired models.
+
+## D1259 — Chapter steps by listening; the sea's goals open their windows
+The goal's details show **Listen** (the rumour, the keeper; on the island) or **Read the letter** (StoryTalks): the
+lines play as a story scene, then story_talk records the step. The port, export crate, import requests, mothership
+and tickets goals get a button to their window; GoalGuide.where knows the mountain's and island's new kinds (Go to the
+mountain / island). The Import shop opens at level 9 (was 10: Chapter 14 asks for it at 9; data and generators).
+
+## D1260 — The balance bot is a pacing simulator on the real rules
+A full playthrough of the scenes can't run headless (D1243) and the market's buildings need the real terrain grid,
+so the bot (tools/playtest/balance_bot.gd, debug only, run with tools/playtest/run_bot.sh) plays a new game through
+the rules: fields planted, harvested and re-sown (real plant/harvest/buy_seeds), workshops crafting and collecting
+(real craft/collect), board orders (OrderRules.make_board_order + fill_order), chapter goals counted as GamePlay does
+and claimed (claim_goal, chapter_done, next_chapter), farm buildings bought (build_farm), land, waters and the
+polish-05 systems through their requests. Modeled, not played: the market's shops are lots set directly (paid at
+their price), customers come at a rate by the shops built and the mood (each a real `sell`), the player acts every
+SIM_STEP seconds with a style (farm, market, decorator: what they buy first). It measures XP, coins and time to each
+level and unlock; it can't judge feel, UI or FPS (window checks).
+
+## D1261 — The XP curve set by the balance bot for the pacing targets (polish-05 §12.3)
+The bot (D1260) on the old curve (100 × level^1.5, levels 1–3 ×1.5) reached level 2 in 8 min, 5 in 1.5 h, 8 in 3.5 h
+and 10 in under 3 h: about ten times faster than the targets. GameState.LEVEL_XP is now a table: each level's XP is the
+bot's measured XP a minute at that level (average of its three styles) × the minutes the targets give that level,
+aimed so this efficient bot lands at the low end of each target (a person, who reads, looks round and decorates, a
+little later). Levels 10–19 rise a little each (the reward levels' long tail). After: level 2 at 0.3 h, 3 at 0.8–1.0 h,
+5 at 2.7–3.4 h, 8 at 10.6–14.8 h, 9 at 15.8–21.6 h, 10 at 22.5–31.1 h (three styles). **For the owner:** this reverses
+the feel of D427 ("still so slow: put it back"); the newer polish-05 targets were followed. One table to change back.
+
+## D1262 — The mothership's koban and the island's costs, from the bot's runs
+- The mothership asks 10 koban (was 20, "tunable" in the request): koban come only from mountain caves (8%) and chests
+  (25%); at 20 the ship waited ~14 h after level 10 for gold alone.
+- Hoshimi-jima's nine projects cost 60% of their coins and materials and a third of their kokorozuke: at the first costs
+  the bots raised the stone tower at 100 h (the target relights the flame at 60–80 h). Now ports to reef pier land at
+  32–69 h. The bots never source the lodge's dyed cloth and porcelain (a bot limit: a loom and dye house chain, Seiran's
+  porcelain every third ship), so the relight is a projection (~75–90 h), not a measurement.

@@ -22,7 +22,7 @@ extends RefCounted
 
 const OPEN_LEVEL: int = 10
 const MOTHERSHIP_COST: Dictionary = {"coins": 88888, "kokoro": 666,
-	"items": {"wood": 300, "stone": 200, "bamboo": 100, "rope": 80, "iron_ore": 50, "koban": 20}}
+	"items": {"wood": 300, "stone": 200, "bamboo": 100, "rope": 80, "iron_ore": 50, "koban": 10}}  # (D1262: 10 koban, was 20)
 ## Tickets: the price by tier (upgrade "price"), seconds a sale takes at each window (upgrade "speed" faster).
 const TICKET_PRICE: Array[int] = [60, 90, 130]
 const SALE_SECONDS: Array[int] = [40, 28, 18]

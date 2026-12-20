@@ -44,7 +44,7 @@ B = [
     ("noodle", "Noodle shop", "SHOP", lv("town_noodle_shop", 3), 300, 4, "noodle", 0, 4, "s05_ryo", "", 0),
     ("fishmonger", "Fishmonger", "SHOP", lv("store_fishmonger", 3), 220, 3, "fish", 0, 3, "s06_masa", "", 0),  # (sells the waters' catch: D92)
     # polish-02 #34: the goods the trader ship brings from other lands (the wholesaler's warehouse, by the port)
-    ("imported_goods", "Import shop", "SHOP", ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 10, "imported", 0, 4, "", "", 0),
+    ("imported_goods", "Import shop", "SHOP", ["res://assets/models/world/store_warehouse_tonya.glb"] * 3, 480, 9, "imported", 0, 4, "", "", 0),
     ("sushi", "Sushi stall", "SHOP", lv("stall_sushi", 3), 320, 5, "fish", 0, 4, "", "", 0),
     ("fans_kites", "Fans and kites", "SHOP", lv("stall_fans_kites", 3), 300, 5, "fans", 0, 4, "", "", 0),
     ("lantern_shop", "Lantern shop", "SHOP", lv("store_lantern", 3), 340, 6, "lanterns", 0, 6, "s10_sanzo", "", 0),

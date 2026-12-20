@@ -292,9 +292,19 @@ func now() -> int:
 ## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens).
 ## D401 made it 200 × level^1.5; D427 (the owner 12 Dec: "still so slow: put it back to the original, but levels 1, 2
 ## and 3 ×1.5"): 100 × level^1.5, and ×1.5 from level 1, 2 and 3 to the next. Rounded to tens. See economy.md.
+## Polish-05 §12.3 (D1261, the overnight balance): a table, from the balance bot's measured XP a minute at each level
+## (tools/playtest/run_bot.sh, three styles) × the minutes the pacing targets give that level, so an efficient player
+## reaches level 2 in ~20 min, 3 in ~55 min, 5 in ~3 h, 8 in ~12 h, 9 in ~18 h and 10 in ~25 h (a normal player a
+## little later, inside the targets). Was 100 × level^1.5 (×1.5 for 1–3): level 10 in under 3 h of play.
+## (Levels 10–19, the reward levels, keep rising a little each: the long tail.)
+const LEVEL_XP: Array[int] = [0, 420, 970, 2790, 3710, 6680, 9780, 21920, 35680, 45650, 47000, 49000, 51000, 53000,
+	55000, 58000, 61000, 64000, 67000, 70000, 73000]
+
+
 static func xp_for(at_level: int) -> int:
-	var early: float = 1.5 if at_level <= 3 else 1.0
-	return int(round(100.0 * early * pow(at_level, 1.5) / 10.0)) * 10
+	if at_level >= 1 and at_level < LEVEL_XP.size():
+		return LEVEL_XP[at_level]
+	return LEVEL_XP.back()
 
 
 ## D423: the plate over a working helper's head: their name (the player's, or the type's), the Common plate's look.

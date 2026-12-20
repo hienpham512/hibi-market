@@ -52,9 +52,10 @@ func test_plots_start_bare_and_fifteen_are_open() -> void:
 
 func test_levelling_is_slower() -> void:
 	_setup()
-	assert_eq(GameState.xp_for(1), 150, "level 2 takes 150 XP (D427: the first curve, levels 1-3 ×1.5)")
-	assert_eq(GameState.xp_for(3), 780, "level 3 to 4: 1.5 × 100 × 3^1.5")
-	assert_eq(GameState.xp_for(10), 3160, "level 10 to 11: 100 × 10^1.5")
+	# (polish-05 §12.3, D1261: the table the balance bot set for the pacing targets)
+	assert_eq(GameState.xp_for(1), 420, "level 2 takes 420 XP (~20 min for an efficient player)")
+	assert_eq(GameState.xp_for(3), 2790, "level 3 to 4")
+	assert_eq(GameState.xp_for(9), 45650, "level 9 to 10 (~25 h in all)")
 	for lv: int in range(1, 20):
 		assert_true(GameState.xp_for(lv + 1) > GameState.xp_for(lv), "each level takes longer than the last (%d)" % lv)
 	# fifteen plots of daikon, tilled, planted and harvested: far from level 2
