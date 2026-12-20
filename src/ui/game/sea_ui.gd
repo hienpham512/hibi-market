@@ -143,7 +143,7 @@ func fill_requests(w: CatalogWindow) -> void:
 	w.note(tr("Customers ask for imported goods by themselves: at most 5 in 48 minutes. They can't be refused. In time: their price, tips and a heart. Missed: 30% paid back and a heart lost."))
 	var list: Array = ImportRequests.open_requests(game)
 	if list.is_empty():
-		w.note(tr("No requests right now."))
+		w.note(tr("No requests right now.") + " " + _next_request_words(game))
 	for e: Variant in list:
 		var req: Dictionary = e
 		var ok: bool = true
@@ -165,6 +165,17 @@ func fill_requests(w: CatalogWindow) -> void:
 					play._sound(&"coin")
 					play.hud.toast(Money.t(tr("Delivered: +%d銭, +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
 					play._refresh_window(), Color("8fd694") if ok else Color("ffd27a"))
+
+
+## The owner (20 Dec: "where to get the import request?"): when the next one may come, in play time.
+func _next_request_words(game: GameState) -> String:
+	if ImportRequests.made_lately(game) >= ImportRequests.WINDOW_MOST:
+		var first: int = int((game.sea.get("made_at", []) as Array).min()) if not (game.sea.get("made_at", []) as Array).is_empty() else game.now()
+		return tr("Five came lately: the next in about %s.") % play._time(maxi(60, first + ImportRequests.WINDOW - game.now()))
+	var at: int = int(game.sea.get("next_at", 0))
+	if at > game.now():
+		return tr("The next comes in about %s of play.") % play._time(at - game.now())
+	return tr("The next comes soon.")
 
 
 # --- the ticket office: the mothership, tickets, voyages, crew -------------------------------------------------------

@@ -293,6 +293,56 @@ static func steps(g: GoalData) -> Array:
 				["net", GoalGuide._t("Click a wild animal again and again: each click uses one trap and fills the bar over it.")],
 				["star", GoalGuide._t("At 100% it is caught. Stop for a while and the bar slowly goes back down.")],
 				["animal_serow", GoalGuide._t("Or calm a serow with the food it likes.")]]
+		# (the owner, 20 Dec: "no specific instruction": the sea's, the mountain's and the island's chapters, each step)
+		"letter":
+			return [["scroll", GoalGuide._t("Press Read the letter below.")]]
+		"rumour":
+			return [["talk", GoalGuide._t("Press Listen below: a traveller from the mountain tells what he saw at sea.")]]
+		"meet_keeper":
+			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership (the ship ticket office at the port).")],
+				["talk", GoalGuide._t("Then press Listen below to meet the lighthouse keeper.")]]
+		"mountain_visit":
+			return [["mountain_permit", GoalGuide._t("Press M (or the Map button, bottom right) and click the mountain to travel there.")],
+				["land", GoalGuide._t("More of it opens with mountain permits: click a gold area on its map.")]]
+		"clear_mountain":
+			return [["pickaxe", GoalGuide._t("At the mountain, buy a pickaxe at Iwao's shop.")],
+				["pickaxe", GoalGuide._t("Click a rock and keep the mouse button down: each swing uses the pickaxe once.")],
+				["star", GoalGuide._t("When it breaks, its stone and ore go to your storehouse.")]]
+		"got_iron_ore":
+			return [["pickaxe", GoalGuide._t("At the mountain, break rocks with a pickaxe (Iwao's shop sells them).")],
+				["iron_ore", GoalGuide._t("Rocks often hold iron ore; caves hold the most.")]]
+		"sea_water":
+			return [to_market,
+				["land", GoalGuide._t("Click a For sale board on the sea, or open the land office and its Waters tab.")],
+				["coin", GoalGuide._t("Pay its price: the sea's fish and the port come with it.")]]
+		"sea_fishers":
+			return [to_market,
+				["person", GoalGuide._t("Old Tetsu stands on the shore of each sea water you own: click him.")],
+				["coin", GoalGuide._t("Press Hire for 30 days: he fishes that water for you.")]]
+		"port":
+			return [["ship", GoalGuide._t("Press Open the port below, then its Trade tab.")],
+				["plank", GoalGuide._t("The repair takes coins, planks, stone and rope: the Trade tab shows how many.")],
+				["ship", GoalGuide._t("Once repaired, the trade ships and the tourist liner dock here.")]]
+		"export_crate":
+			return [["ship", GoalGuide._t("When the cargo ship is in port, press Open the port below.")],
+				["orders", GoalGuide._t("Load its crates with the goods it asks for: a full crate counts.")]]
+		"import_request_done":
+			return [["build", GoalGuide._t("You need the port repaired and an Import shop in the market.")],
+				["clock", GoalGuide._t("Requests come by themselves every few minutes of play (at most 5 in 48 minutes).")],
+				["orders", GoalGuide._t("Press Import requests below: deliver the goods before its time runs out.")],
+				["ship", GoalGuide._t("Missing goods? Buy them from the trade ship at the port's Import tab.")]]
+		"tourist_served":
+			return [["ship", GoalGuide._t("The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes.")],
+				["person", GoalGuide._t("Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them.")]]
+		"mothership":
+			return [["ship", GoalGuide._t("Press Ship ticket office below (it stands at the port).")],
+				["coin", GoalGuide._t("Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10).")]]
+		"ticket_sold":
+			return [["ship", GoalGuide._t("With the mothership unlocked, tickets sell by themselves at the ship ticket office.")],
+				["person", GoalGuide._t("Set sail when the ship is full, so there is room for more passengers.")]]
+		"island_projects":
+			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership.")],
+				["build", GoalGuide._t("Click Clear the island port and beach there and pay its first stage.")]]
 		"level":
 			return [["star", GoalGuide._t("Everything you do gives experience: growing, making, selling, orders.")],
 				["orders", GoalGuide._t("Merchant boat orders give the most.")],

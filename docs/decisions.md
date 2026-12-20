@@ -13313,3 +13313,12 @@ rings near its middle (up to 20 m) only the part's own bounds are looked through
 parts in about 0.4 s, and lake_3_1 and sea_6_2 now get their fisherman. A failed search waits for the market's
 pieces to change (not the fishermen: adding them retried it). The loading screen now goes 5–7 s after "Lighting the
 lanterns" (was 25 s); what is left is the market grid (1 s) and the first frames.
+
+## D1361 — Every chapter goal says how it is done; the import requests say when the next comes
+The owner: "where to get the import request?" and "no specific instruction" (chapter 14). The requests weren't
+broken: on the owner's save the next was due in about 4 minutes of play (the game's clock runs while playing;
+one every 4–12 minutes, at most 5 in 48), but the window said only "No requests right now". It now says when the next
+comes (or that five came lately). Fifteen goals (chapters 12–18: the letter, the rumour, the mountain, rocks and iron
+ore, sea water, sea fishermen, the port, export crates, import requests, the tourist liner, the mothership, tickets,
+the island's first project, the lighthouse keeper) had only "Keep playing": each has its own steps now, written from
+the code as it is, in all ten languages. test_guides fails on any goal left with only "Keep playing".

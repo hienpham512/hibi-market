@@ -1308,6 +1308,12 @@ msgstr "Ở chợ, nhấn Xây (G) và mở Sạp, Cửa hàng hoặc Quán ăn.
 msgid "At the market, tap Build (G)."
 msgstr "Ở chợ, nhấn Xây (G)."
 
+msgid "At the mountain, break rocks with a pickaxe (Iwao's shop sells them)."
+msgstr "Trên núi, đập đá bằng cuốc chim (tiệm của Iwao có bán)."
+
+msgid "At the mountain, buy a pickaxe at Iwao's shop."
+msgstr "Trên núi, mua cuốc chim ở tiệm của Iwao."
+
 msgid "Atmosphere"
 msgstr "Không khí"
 
@@ -2265,6 +2271,9 @@ msgstr "Nhấn Xây dựng (G) để bắt đầu."
 msgid "Click Buy."
 msgstr "Nhấn Mua."
 
+msgid "Click Clear the island port and beach there and pay its first stage."
+msgstr "Ở đó, bấm \"Dọn cảng và bãi biển của đảo\" và trả giai đoạn đầu."
+
 msgid "Click Done to finish building first."
 msgstr "Nhấn Xong trước để kết thúc xây dựng."
 
@@ -2276,6 +2285,9 @@ msgstr "Nhấn Đặt… để mở cửa hàng."
 
 msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
 msgstr "Bấm Trò chuyện bên cạnh người bạn chưa nói chuyện, hoặc bấm vào một khách ở chợ."
+
+msgid "Click a For sale board on the sea, or open the land office and its Waters tab."
+msgstr "Bấm vào bảng \"Đang bán\" trên biển, hoặc mở văn phòng đất đai và thẻ Vùng nước."
 
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Nhấn vào ô đất trống và chọn Xới bằng cuốc."
@@ -2309,6 +2321,9 @@ msgstr "Nhấn vào ruộng chín và chọn Thu hoạch: liềm vào tay; lư�
 
 msgid "Click a restored place: when its basket is full, Collect."
 msgstr "Nhấn vào nơi đã sửa: khi giỏ đầy, Nhận."
+
+msgid "Click a rock and keep the mouse button down: each swing uses the pickaxe once."
+msgstr "Bấm vào tảng đá và giữ chuột: mỗi nhát dùng cuốc chim một lần."
 
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Nhấn vào sạp và mở Bày hàng: chọn hàng lên kệ, hoặc Lấp đầy kệ."
@@ -3747,6 +3762,9 @@ msgstr "Đang câu: %d/%d con trong túi."
 msgid "Fishmonger"
 msgstr "Hàng cá"
 
+msgid "Five came lately: the next in about %s."
+msgstr "Gần đây đã có năm yêu cầu: yêu cầu tiếp theo sau khoảng %s."
+
 msgid "Five hundred goods made"
 msgstr "Làm được năm trăm món"
 
@@ -5133,6 +5151,9 @@ msgstr "Sẽ chắn mất đường"
 msgid "It's yours: open Owned."
 msgstr "Nó là của bạn: mở Đã có."
 
+msgid "Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them."
+msgstr "20 đến 40 du khách được tính ngay khi tàu đến: giữ quầy đầy hàng để bán cho họ."
+
 msgid "Its bell rings only when the giant is near a shrine or the temple."
 msgstr "Chỉ gõ chuông được khi yêu quái ở gần miếu hoặc chùa."
 
@@ -5682,6 +5703,9 @@ msgstr "Chất đủ mọi thùng: thưởng %d心付 và một hạt giống hi
 msgid "Load everything"
 msgstr "Chất tất cả"
 
+msgid "Load its crates with the goods it asks for: a full crate counts."
+msgstr "Chất hàng được yêu cầu vào thùng: một thùng đầy sẽ được tính."
+
 msgid "Loaded"
 msgstr "Đã chất"
 
@@ -6045,6 +6069,9 @@ msgstr "Miso"
 msgid "Missing %s ×%d"
 msgstr "Thiếu %s ×%d"
 
+msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
+msgstr "Thiếu hàng? Mua từ tàu buôn ở thẻ Nhập của cảng."
+
 msgid "Missing ingredients in the storehouse."
 msgstr "Kho thiếu nguyên liệu."
 
@@ -6083,6 +6110,9 @@ msgstr "Thêm tổ ong"
 
 msgid "More land: a meadow for the farm"
 msgstr "Thêm đất: một đồng cỏ cho trang trại"
+
+msgid "More of it opens with mountain permits: click a gold area on its map."
+msgstr "Giấy phép núi mở thêm khu vực: bấm vào vùng màu vàng trên bản đồ."
 
 msgid "More tools"
 msgstr "Thêm công cụ"
@@ -6825,6 +6855,9 @@ msgstr "Lão Tetsu câu ở đây %d ngày."
 msgid "Old Tetsu is level %d now."
 msgstr "Ông Tetsu giờ đạt cấp %d."
 
+msgid "Old Tetsu stands on the shore of each sea water you own: click him."
+msgstr "Lão Tetsu đứng trên bờ mỗi vùng biển bạn sở hữu: bấm vào ông."
+
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Ông Tetsu đổi một câu chuyện lấy một chén trà. Hôm nay là chuyện con cá chép to bằng chiếc thuyền."
 
@@ -6908,6 +6941,9 @@ msgstr "Trên mặt nước"
 
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Bật: khi một món trong danh sách bán hết và kho cũng hết, người bán thay bằng món khác của quầy để tiếp tục bán. Tắt: người bán giữ nguyên danh sách của bạn."
+
+msgid "Once repaired, the trade ships and the tourist liner dock here."
+msgstr "Sau khi sửa, tàu buôn và tàu du lịch sẽ cập bến ở đây."
 
 msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
 msgstr "Khi cả ruộng là của bạn, Đất bán có Đặt ô đất: thêm ô ở bất cứ đâu trên đất trại."
@@ -7238,6 +7274,9 @@ msgstr "Trả tiền và giữ"
 
 msgid "Pay for what you bought?"
 msgstr "Trả tiền cho những gì đã mua?"
+
+msgid "Pay its price: the sea's fish and the port come with it."
+msgstr "Trả giá: cá biển và cảng đi kèm."
 
 msgid "Pay the debt: %d銭"
 msgstr "Trả nợ: %d銭"
@@ -7578,6 +7617,15 @@ msgstr "Đặt trước: trả ngay (75% giá), hàng đến khi tàu của cả
 msgid "Pre-ordered: %s"
 msgstr "Đã đặt trước: %s"
 
+msgid "Press Hire for 30 days: he fishes that water for you."
+msgstr "Bấm \"Thuê 30 ngày\": ông sẽ câu ở vùng nước đó cho bạn."
+
+msgid "Press Import requests below: deliver the goods before its time runs out."
+msgstr "Bấm \"Yêu cầu hàng nhập\" bên dưới: giao hàng trước khi hết giờ."
+
+msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
+msgstr "Bấm \"Lắng nghe\" bên dưới: một lữ khách từ núi kể điều ông thấy trên biển."
+
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Nhấn M (hoặc nút Bản đồ) và đi thuyền ra Đảo Hải Đăng."
 
@@ -7587,17 +7635,29 @@ msgstr "Nhấn M (hoặc nút Bản đồ) và đi đến rừng."
 msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
 msgstr "Nhấn M (hoặc nút Bản đồ) và đi lên núi. Mang theo bẫy: cửa hàng của Iwao."
 
+msgid "Press M (or the Map button, bottom right) and click the mountain to travel there."
+msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và bấm vào núi để đến đó."
+
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến trang trại."
 
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Nhấn M (hoặc nút Bản đồ, góc dưới phải) và đến chợ."
 
+msgid "Press Open the port below, then its Trade tab."
+msgstr "Bấm \"Mở cảng\" bên dưới, rồi thẻ Giao thương."
+
+msgid "Press Read the letter below."
+msgstr "Bấm \"Đọc thư\" bên dưới."
+
 msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
 msgstr "Nhấn Thúc ở món đang làm: trả ít tiền (hoặc kokorozuke) là xong ngay."
 
 msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
 msgstr "Nhấn Thúc: trả ít tiền (hoặc kokorozuke) là xong ngay."
+
+msgid "Press Ship ticket office below (it stands at the port)."
+msgstr "Bấm \"Quầy vé tàu\" bên dưới (nằm ở cảng)."
 
 msgid "Press a key…"
 msgstr "Nhấn một phím…"
@@ -7962,6 +8022,9 @@ msgstr "Yêu cầu"
 msgid "Requests and orders"
 msgstr "Lời nhờ và đơn hàng"
 
+msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
+msgstr "Yêu cầu tự đến sau mỗi vài phút chơi (tối đa 5 trong 48 phút)."
+
 msgid "Requests come once the port is repaired and an Import shop stands in the market."
 msgstr "Yêu cầu sẽ đến khi cảng được sửa và có cửa hàng nhập khẩu trong chợ."
 
@@ -8124,6 +8187,9 @@ msgstr "Tảng đá"
 msgid "Rocks"
 msgstr "Đá"
 
+msgid "Rocks often hold iron ore; caves hold the most."
+msgstr "Đá thường có quặng sắt; hang động có nhiều nhất."
+
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "Đá, quặng, thảo mộc núi, hạt dẻ và những chú sơn dương nhút nhát: chân núi, tầng đầu tiên của ngọn núi."
 
@@ -8192,6 +8258,12 @@ msgstr "Đi tàu về"
 
 msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
 msgstr "“Hãy lái nó đến Hoshimi-jima. Isamu sẽ đợi. Thắp ngọn đèn giúp bà, để các linh hồn tìm được đường về nhà.”"
+
+msgid "Sail to Hoshimi-jima on the mothership (the ship ticket office at the port)."
+msgstr "Đi tàu mẹ đến Hoshimi-jima (quầy vé tàu ở cảng)."
+
+msgid "Sail to Hoshimi-jima on the mothership."
+msgstr "Đi tàu mẹ đến Hoshimi-jima."
 
 msgid "Sail to the island"
 msgstr "Đi thuyền ra đảo"
@@ -8513,6 +8585,9 @@ msgstr "Đã thả: phước lành của chùa tăng thêm."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Đặt ở chỗ câu cá; một lúc sau sẽ có 3 con cá của vùng nước đó."
+
+msgid "Set sail when the ship is full, so there is room for more passengers."
+msgstr "Ra khơi khi tàu đầy để có chỗ cho thêm hành khách."
 
 msgid "Set sail with the passengers"
 msgstr "Nhổ neo cùng hành khách"
@@ -9735,6 +9810,12 @@ msgstr "Các khu của núi"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "Khu núi tiếp theo cần cấp thị trấn %d."
 
+msgid "The next comes in about %s of play."
+msgstr "Yêu cầu tiếp theo đến sau khoảng %s chơi."
+
+msgid "The next comes soon."
+msgstr "Yêu cầu tiếp theo sắp đến."
+
 msgid "The next needs Town level %d."
 msgstr "Khu tiếp theo cần cấp thị trấn %d."
 
@@ -9785,6 +9866,9 @@ msgstr "Hàng chờ đã đầy"
 
 msgid "The recipe opens at"
 msgstr "Công thức mở ở"
+
+msgid "The repair takes coins, planks, stone and rope: the Trade tab shows how many."
+msgstr "Sửa cần xu, ván, đá và dây thừng: thẻ Giao thương ghi số lượng."
 
 msgid "The restoration has begun: come back when it is done."
 msgstr "Việc phục hồi đã bắt đầu: quay lại khi xong."
@@ -9879,6 +9963,9 @@ msgstr "Cấp cao nhất"
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Cấp cao nhất: từ nay kinh nghiệm thành quà kokorozuke"
 
+msgid "The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes."
+msgstr "Tàu du lịch cập cảng đã sửa mỗi 48 phút chơi, trong 12 phút."
+
 msgid "The tourist liner is in port: %d tourists in town!"
 msgstr "Tàu du lịch đã cập cảng: %d du khách trong thị trấn!"
 
@@ -9965,6 +10052,9 @@ msgstr "Mong muốn"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Rồi nhấn vào nó và mở Bày hàng để lấp kệ."
+
+msgid "Then press Listen below to meet the lighthouse keeper."
+msgstr "Rồi bấm \"Lắng nghe\" bên dưới để gặp người gác hải đăng."
 
 msgid "There's a letter for you at the farmhouse, in your grandmother's hand. I kept it until the sea was yours."
 msgstr "Có một lá thư cho cháu ở nhà, nét chữ của bà. Ta đã giữ nó cho đến khi biển là của cháu."
@@ -10524,6 +10614,9 @@ msgstr "Hoàn tác (Ctrl+Z)"
 msgid "Unlock the mothership"
 msgstr "Mở khóa tàu mẹ"
 
+msgid "Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10)."
+msgstr "Mở khóa tàu mẹ bằng xu, kokorozuke và hàng hóa được ghi (thị trấn cấp 10)."
+
 msgid "Unlocks at a higher level"
 msgstr "Mở khóa ở cấp cao hơn"
 
@@ -10821,6 +10914,9 @@ msgstr "Cuộn để phóng to · kéo để di chuyển · nhấn để chọn 
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
 msgstr "Khi được phép, người giữ đơn sẽ làm nhanh những gì đơn hàng đang chờ (cây trồng, mẻ hàng, vật nuôi, cây ăn quả) và mua hạt giống cần thiết: bằng tiền của bạn, hoặc tiền đêm khi hết tiền. Không có cả hai thì chờ."
 
+msgid "When it breaks, its stone and ore go to your storehouse."
+msgstr "Khi vỡ, đá và quặng sẽ vào kho của bạn."
+
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Khi xong, nhấn lại vào bàn thủ công để nhận."
 
@@ -10829,6 +10925,9 @@ msgstr "Khi xong, nhấn vào xưởng để nhận."
 
 msgid "When the bridge is open (travellers)"
 msgstr "Khi cây cầu mở (lữ khách)"
+
+msgid "When the cargo ship is in port, press Open the port below."
+msgstr "Khi tàu hàng ở cảng, bấm \"Mở cảng\" bên dưới."
 
 msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
 msgstr "Khi phao chìm xuống và hiện \"!\", nhấn ngay (hoặc phím Space) để giật cần."
@@ -10980,6 +11079,9 @@ msgstr "Cầu ở ngôi chùa cũ (ở chợ), %d lần mỗi ngày"
 msgid "Wishes"
 msgstr "Điều ước"
 
+msgid "With the mothership unlocked, tickets sell by themselves at the ship ticket office."
+msgstr "Khi đã mở khóa tàu mẹ, vé tự bán ở quầy vé tàu."
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Không có bóng râm hay quạt, họ ăn nhanh và về sớm."
 
@@ -11117,6 +11219,9 @@ msgstr "Bạn chưa có món nào: %s, %s"
 
 msgid "You haven't found anything yet."
 msgstr "Bạn chưa nhặt được gì."
+
+msgid "You need the port repaired and an Import shop in the market."
+msgstr "Bạn cần cảng đã sửa và một Tiệm hàng ngoại trong chợ."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Bạn cần đúng dụng cụ: thỉnh thoảng sẽ có khi bạn làm ruộng và buôn bán."

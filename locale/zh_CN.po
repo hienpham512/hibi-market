@@ -1308,6 +1308,12 @@ msgstr "在集市点“建造”（G），打开“摊位”“商店”或“�
 msgid "At the market, tap Build (G)."
 msgstr "在集市点“建造”（G）。"
 
+msgid "At the mountain, break rocks with a pickaxe (Iwao's shop sells them)."
+msgstr "在山上用十字镐敲碎岩石(岩的店里有卖)。"
+
+msgid "At the mountain, buy a pickaxe at Iwao's shop."
+msgstr "在山上,到岩的店里买一把十字镐。"
+
 msgid "Atmosphere"
 msgstr "氛围"
 
@@ -2265,6 +2271,9 @@ msgstr "点击“建造”(G) 开始建造。"
 msgid "Click Buy."
 msgstr "点击“购买”。"
 
+msgid "Click Clear the island port and beach there and pay its first stage."
+msgstr "在那里点击「清理岛上的港口和海滩」,支付第一阶段的费用。"
+
 msgid "Click Done to finish building first."
 msgstr "先点击“完成”结束建造。"
 
@@ -2276,6 +2285,9 @@ msgstr "点击“放置…”打开商店。"
 
 msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
 msgstr "点击还没聊过的人旁边的“交谈”，或直接点击市场里的顾客。"
+
+msgid "Click a For sale board on the sea, or open the land office and its Waters tab."
+msgstr "点击海上的「出售中」告示牌,或打开土地告示处的「水域」标签。"
 
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "点一块裸土，选“用锄头翻地”。"
@@ -2309,6 +2321,9 @@ msgstr "点成熟的田，选“收获”：手里拿起镰刀；再划过其他
 
 msgid "Click a restored place: when its basket is full, Collect."
 msgstr "点击已修复的地方：篮子满了就“领取”。"
+
+msgid "Click a rock and keep the mouse button down: each swing uses the pickaxe once."
+msgstr "点击岩石并按住鼠标:每挥一下用掉一次十字镐。"
 
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "点一个摊位，打开“布置”：选货架上的货，或点“补满货架”。"
@@ -3747,6 +3762,9 @@ msgstr "钓鱼中：袋里 %d/%d 条。"
 msgid "Fishmonger"
 msgstr "鱼铺"
 
+msgid "Five came lately: the next in about %s."
+msgstr "最近已来了5个:下一个约在%s后。"
+
 msgid "Five hundred goods made"
 msgstr "制作五百件物品"
 
@@ -5133,6 +5151,9 @@ msgstr "会挡住道路"
 msgid "It's yours: open Owned."
 msgstr "它是你的了：打开“已拥有”。"
 
+msgid "Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them."
+msgstr "船一到,20到40名游客就会计入:摊位备好货卖给他们。"
+
 msgid "Its bell rings only when the giant is near a shrine or the temple."
 msgstr "只有巨大妖怪靠近神社或寺庙时才能敲钟。"
 
@@ -5682,6 +5703,9 @@ msgstr "装好所有货箱：奖励%d心付和一颗稀有种子。"
 msgid "Load everything"
 msgstr "全部放入"
 
+msgid "Load its crates with the goods it asks for: a full crate counts."
+msgstr "把它要的货物装进箱子:装满一箱就算。"
+
 msgid "Loaded"
 msgstr "已装船"
 
@@ -6045,6 +6069,9 @@ msgstr "味噌"
 msgid "Missing %s ×%d"
 msgstr "缺少%s ×%d"
 
+msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
+msgstr "缺货?在港口的「进口」标签向贸易船购买。"
+
 msgid "Missing ingredients in the storehouse."
 msgstr "仓库里的材料不够。"
 
@@ -6083,6 +6110,9 @@ msgstr "增加蜂箱"
 
 msgid "More land: a meadow for the farm"
 msgstr "更多土地：给农场的一片草地"
+
+msgid "More of it opens with mountain permits: click a gold area on its map."
+msgstr "用山地许可证开放更多区域:点击地图上的金色区域。"
 
 msgid "More tools"
 msgstr "更多工具"
@@ -6825,6 +6855,9 @@ msgstr "老铁会在这里钓 %d 天。"
 msgid "Old Tetsu is level %d now."
 msgstr "铁爷爷现在是%d级了。"
 
+msgid "Old Tetsu stands on the shore of each sea water you own: click him."
+msgstr "老铁站在你拥有的每片海域的岸边:点击他。"
+
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "铁老爹用一个故事换一杯茶。今天讲的是和船一样大的鲤鱼。"
 
@@ -6908,6 +6941,9 @@ msgstr "在水上"
 
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "开：清单上的商品卖完且仓库也没有时，店员会换上本摊的其他商品，继续售卖。关：店员严格按你设的清单。"
+
+msgid "Once repaired, the trade ships and the tourist liner dock here."
+msgstr "修好后,贸易船和游轮会在这里停靠。"
 
 msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
 msgstr "整片田地都归你后，“出售的土地”里会有“放置地块”：可在农场任意地方放更多地块。"
@@ -7238,6 +7274,9 @@ msgstr "付款并保留"
 
 msgid "Pay for what you bought?"
 msgstr "为买的东西付款？"
+
+msgid "Pay its price: the sea's fish and the port come with it."
+msgstr "支付价格:海里的鱼和港口随之而来。"
 
 msgid "Pay the debt: %d銭"
 msgstr "还清欠款：%d銭"
@@ -7578,6 +7617,15 @@ msgstr "预订：现在付款（价格的75%），货物随该港口的船靠岸
 msgid "Pre-ordered: %s"
 msgstr "已预订：%s"
 
+msgid "Press Hire for 30 days: he fishes that water for you."
+msgstr "按「雇用30天」:他会为你在那片水域捕鱼。"
+
+msgid "Press Import requests below: deliver the goods before its time runs out."
+msgstr "按下方的「进口委托」:在时间用完前交付货物。"
+
+msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
+msgstr "按下方的「倾听」:一位山中来的旅人讲述他在海上看到的事。"
+
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "按M（或地图按钮）航向灯塔岛。"
 
@@ -7587,17 +7635,29 @@ msgstr "按M（或地图按钮）前往森林。"
 msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
 msgstr "按M（或地图按钮）前往山上。带上陷阱：岩男的店。"
 
+msgid "Press M (or the Map button, bottom right) and click the mountain to travel there."
+msgstr "按M(或右下角的地图按钮),点击山前往那里。"
+
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "按M（或右下的“地图”按钮），前往农场。"
 
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "按M（或右下的“地图”按钮），前往集市。"
 
+msgid "Press Open the port below, then its Trade tab."
+msgstr "按下方的「打开港口」,再打开「贸易」标签。"
+
+msgid "Press Read the letter below."
+msgstr "按下方的「读信」。"
+
 msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
 msgstr "在正在制作的东西上按“加速”：付一点钱（或心付），立刻完成。"
 
 msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
 msgstr "按“加速”：付一点钱（或心付），立刻成熟。"
+
+msgid "Press Ship ticket office below (it stands at the port)."
+msgstr "按下方的「船票售票处」(它在港口)。"
 
 msgid "Press a key…"
 msgstr "按一个键…"
@@ -7962,6 +8022,9 @@ msgstr "请求"
 msgid "Requests and orders"
 msgstr "请求与订单"
 
+msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
+msgstr "委托会在游戏中每隔几分钟自动出现(48分钟内最多5个)。"
+
 msgid "Requests come once the port is repaired and an Import shop stands in the market."
 msgstr "港口修好、市场里有了进口商店后，委托就会来。"
 
@@ -8124,6 +8187,9 @@ msgstr "岩石"
 msgid "Rocks"
 msgstr "岩石"
 
+msgid "Rocks often hold iron ore; caves hold the most."
+msgstr "岩石里常有铁矿石,洞穴里最多。"
+
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "岩石、矿石、山草、栗子和害羞的羚羊：山脚，山的第一层。"
 
@@ -8192,6 +8258,12 @@ msgstr "乘船返回"
 
 msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
 msgstr "“驾着它去星见岛吧。勇会在那里等你。替我点亮那盏灯，让精灵们找到回家的路。”"
+
+msgid "Sail to Hoshimi-jima on the mothership (the ship ticket office at the port)."
+msgstr "乘母船前往星见岛(在港口的船票售票处)。"
+
+msgid "Sail to Hoshimi-jima on the mothership."
+msgstr "乘母船前往星见岛。"
 
 msgid "Sail to the island"
 msgstr "航向岛屿"
@@ -8513,6 +8585,9 @@ msgstr "已放生：寺庙的祝福增加了。"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "放在钓鱼点；过一会儿会捕到3条那片水里的鱼。"
+
+msgid "Set sail when the ship is full, so there is room for more passengers."
+msgstr "船满了就启航,好给更多乘客腾出位置。"
 
 msgid "Set sail with the passengers"
 msgstr "载着乘客起航"
@@ -9735,6 +9810,12 @@ msgstr "山的区域"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "下一块山区需要城镇等级%d。"
 
+msgid "The next comes in about %s of play."
+msgstr "下一个大约在游戏%s后到来。"
+
+msgid "The next comes soon."
+msgstr "下一个很快就来。"
+
 msgid "The next needs Town level %d."
 msgstr "下一个需要城镇等级%d。"
 
@@ -9785,6 +9866,9 @@ msgstr "队列已满"
 
 msgid "The recipe opens at"
 msgstr "配方解锁于"
+
+msgid "The repair takes coins, planks, stone and rope: the Trade tab shows how many."
+msgstr "修理需要钱、木板、石头和绳子:数量见「贸易」标签。"
 
 msgid "The restoration has begun: come back when it is done."
 msgstr "修复开始了：完工后再来。"
@@ -9879,6 +9963,9 @@ msgstr "最高等级"
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "最高等级：此后经验会变成心付礼物"
 
+msgid "The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes."
+msgstr "游轮每隔游戏48分钟停靠修好的港口,停留12分钟。"
+
 msgid "The tourist liner is in port: %d tourists in town!"
 msgstr "观光邮轮靠港了：镇上来了%d名游客！"
 
@@ -9965,6 +10052,9 @@ msgstr "愿望"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "然后点它，打开“布置”给货架上货。"
+
+msgid "Then press Listen below to meet the lighthouse keeper."
+msgstr "然后按下方的「倾听」去见灯塔守护人。"
 
 msgid "There's a letter for you at the farmhouse, in your grandmother's hand. I kept it until the sea was yours."
 msgstr "农舍里有封给你的信，是你奶奶写的。我一直留着，等大海归你。"
@@ -10524,6 +10614,9 @@ msgstr "撤销 (Ctrl+Z)"
 msgid "Unlock the mothership"
 msgstr "解锁母船"
 
+msgid "Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10)."
+msgstr "用显示的钱、心付和货物解锁母船(城镇等级10)。"
+
 msgid "Unlocks at a higher level"
 msgstr "更高等级解锁"
 
@@ -10821,6 +10914,9 @@ msgstr "滚轮缩放 · 拖动移动 · 点击选择区块"
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
 msgstr "允许后，订单管理员会加速订单等待的东西（作物、批次、动物、树木）并购买需要的种子：用你的金币，金币不够时用心付。两者都没有时就等待。"
 
+msgid "When it breaks, its stone and ore go to your storehouse."
+msgstr "岩石碎开后,石头和矿石会进入你的仓库。"
+
 msgid "When it is done, click the craft table again to collect it."
 msgstr "做好后，再点击手工台领取。"
 
@@ -10829,6 +10925,9 @@ msgstr "做好后点作坊领取。"
 
 msgid "When the bridge is open (travellers)"
 msgstr "桥开通时（旅人）"
+
+msgid "When the cargo ship is in port, press Open the port below."
+msgstr "货船在港时,按下方的「打开港口」。"
 
 msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
 msgstr "当浮漂沉下并出现“!”时，立刻点击（或按空格）提竿。"
@@ -10980,6 +11079,9 @@ msgstr "可在集市的古寺许愿获得（每天%d次）"
 msgid "Wishes"
 msgstr "愿望"
 
+msgid "With the mothership unlocked, tickets sell by themselves at the ship ticket office."
+msgstr "解锁母船后,船票会在船票售票处自动售出。"
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "没有阴凉或扇子，他们就吃得快、走得早。"
 
@@ -11117,6 +11219,9 @@ msgstr "你还没有：%s，%s"
 
 msgid "You haven't found anything yet."
 msgstr "你还没有捡到任何东西。"
+
+msgid "You need the port repaired and an Import shop in the market."
+msgstr "需要修好港口,并在市场建一家舶来品店。"
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "需要合适的工具：种地和卖货时偶尔会得到。"

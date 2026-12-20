@@ -1308,6 +1308,12 @@ msgstr "На рынке нажмите «Строить» (G) и откройт�
 msgid "At the market, tap Build (G)."
 msgstr "На рынке нажмите «Строить» (G)."
 
+msgid "At the mountain, break rocks with a pickaxe (Iwao's shop sells them)."
+msgstr "В горах разбивайте камни киркой (кирки продаются в лавке Ивао)."
+
+msgid "At the mountain, buy a pickaxe at Iwao's shop."
+msgstr "В горах купите кирку в лавке Ивао."
+
 msgid "Atmosphere"
 msgstr "Атмосфера"
 
@@ -2265,6 +2271,9 @@ msgstr "Нажмите «Строить» (G), чтобы начать."
 msgid "Click Buy."
 msgstr "Нажмите «Купить»."
 
+msgid "Click Clear the island port and beach there and pay its first stage."
+msgstr "Там нажмите «Расчистить порт и пляж острова» и оплатите первый этап."
+
 msgid "Click Done to finish building first."
 msgstr "Сначала нажмите «Готово», чтобы закончить стройку."
 
@@ -2276,6 +2285,9 @@ msgstr "Нажмите «Поставить…», чтобы открыть ма
 
 msgid "Click Talk by someone you haven't talked to yet, or click a customer in the market."
 msgstr "Нажмите «Поговорить» у того, с кем ещё не говорили, или щёлкните покупателя на рынке."
+
+msgid "Click a For sale board on the sea, or open the land office and its Waters tab."
+msgstr "Нажмите на табличку «Продаётся» на море или откройте земельную контору и вкладку «Воды»."
 
 msgid "Click a bare plot and choose Till with the hoe."
 msgstr "Щёлкните голую грядку и выберите «Вскопать мотыгой»."
@@ -2309,6 +2321,9 @@ msgstr "Щёлкните созревшее поле и выберите «Со�
 
 msgid "Click a restored place: when its basket is full, Collect."
 msgstr "Нажмите на восстановленное место: когда корзина полна — Забрать."
+
+msgid "Click a rock and keep the mouse button down: each swing uses the pickaxe once."
+msgstr "Нажмите на камень и держите кнопку: каждый удар тратит кирку один раз."
 
 msgid "Click a stall and open Setup: choose goods for its shelves, or Fill shelf."
 msgstr "Щёлкните прилавок и откройте «Подготовка»: выберите товары или «Заполнить полку»."
@@ -3747,6 +3762,9 @@ msgstr "Рыбачит: в мешке %d из %d."
 msgid "Fishmonger"
 msgstr "Рыбная лавка"
 
+msgid "Five came lately: the next in about %s."
+msgstr "Недавно пришло пять: следующий примерно через %s."
+
 msgid "Five hundred goods made"
 msgstr "Пятьсот товаров сделано"
 
@@ -5133,6 +5151,9 @@ msgstr "Это перекроет дорожку"
 msgid "It's yours: open Owned."
 msgstr "Теперь оно ваше: откройте «Есть»."
 
+msgid "Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them."
+msgstr "Его 20–40 туристов засчитываются сразу по прибытии: держите прилавки полными, чтобы продавать им."
+
 msgid "Its bell rings only when the giant is near a shrine or the temple."
 msgstr "Колокол звонит, только когда великан рядом со святилищем или храмом."
 
@@ -5682,6 +5703,9 @@ msgstr "Погрузите все ящики: награда %d心付 и ред�
 msgid "Load everything"
 msgstr "Загрузить всё"
 
+msgid "Load its crates with the goods it asks for: a full crate counts."
+msgstr "Загрузите его ящики нужными товарами: засчитывается полный ящик."
+
 msgid "Loaded"
 msgstr "Погружено"
 
@@ -6045,6 +6069,9 @@ msgstr "Мисо"
 msgid "Missing %s ×%d"
 msgstr "Не хватает: %s ×%d"
 
+msgid "Missing goods? Buy them from the trade ship at the port's Import tab."
+msgstr "Не хватает товаров? Купите их у торгового корабля во вкладке «Привоз» в порту."
+
 msgid "Missing ingredients in the storehouse."
 msgstr "На складе не хватает продуктов."
 
@@ -6083,6 +6110,9 @@ msgstr "Больше ульев"
 
 msgid "More land: a meadow for the farm"
 msgstr "Больше земли: луг для фермы"
+
+msgid "More of it opens with mountain permits: click a gold area on its map."
+msgstr "Горные разрешения открывают больше: нажмите на золотую область на карте."
 
 msgid "More tools"
 msgstr "Ещё инструменты"
@@ -6825,6 +6855,9 @@ msgstr "Старый Тэцу рыбачит здесь %d дн."
 msgid "Old Tetsu is level %d now."
 msgstr "Старый Тэцу теперь уровня %d."
 
+msgid "Old Tetsu stands on the shore of each sea water you own: click him."
+msgstr "Старый Тэцу стоит на берегу каждой вашей морской воды: нажмите на него."
+
 msgid "Old Tetsu trades a story for a cup of tea. Today it is the one about the carp as big as a boat."
 msgstr "Старый Тэцу меняет историю на чашку чая. Сегодня — про карпа размером с лодку."
 
@@ -6908,6 +6941,9 @@ msgstr "На воде"
 
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Вкл.: если товар из списка распродан и на складе его нет, продавец ставит вместо него другой товар лавки, чтобы торговля шла. Выкл.: продавец строго держится вашего списка."
+
+msgid "Once repaired, the trade ships and the tourist liner dock here."
+msgstr "После ремонта сюда заходят торговые корабли и туристический лайнер."
 
 msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
 msgstr "Когда всё поле ваше, в «Земле на продажу» появится «Поставить грядки»: где угодно на ферме."
@@ -7238,6 +7274,9 @@ msgstr "Оплатить и сохранить"
 
 msgid "Pay for what you bought?"
 msgstr "Оплатить покупки?"
+
+msgid "Pay its price: the sea's fish and the port come with it."
+msgstr "Заплатите цену: вместе с ней — морская рыба и порт."
 
 msgid "Pay the debt: %d銭"
 msgstr "Погасить долг: %d銭"
@@ -7578,6 +7617,15 @@ msgstr "Предзаказ: плати сейчас (75% цены), товары
 msgid "Pre-ordered: %s"
 msgstr "Предзаказано: %s"
 
+msgid "Press Hire for 30 days: he fishes that water for you."
+msgstr "Нажмите «Нанять на 30 дней»: он будет ловить в этой воде для вас."
+
+msgid "Press Import requests below: deliver the goods before its time runs out."
+msgstr "Нажмите «Заказы на импорт» ниже: доставьте товары до конца срока."
+
+msgid "Press Listen below: a traveller from the mountain tells what he saw at sea."
+msgstr "Нажмите «Послушать» ниже: путник с гор расскажет, что видел в море."
+
 msgid "Press M (or the Map button) and sail to the Lighthouse Island."
 msgstr "Нажмите M (или кнопку карты) и плывите на Остров маяка."
 
@@ -7587,17 +7635,29 @@ msgstr "Нажмите M (или кнопку карты) и отправляй�
 msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
 msgstr "Нажмите M (или кнопку «Карта») и отправляйтесь в горы. Возьмите ловушки: лавка Ивао."
 
+msgid "Press M (or the Map button, bottom right) and click the mountain to travel there."
+msgstr "Нажмите M (или кнопку карты справа внизу) и выберите горы, чтобы отправиться туда."
+
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на ферму."
 
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на рынок."
 
+msgid "Press Open the port below, then its Trade tab."
+msgstr "Нажмите «Открыть порт» ниже, затем вкладку «Торговля»."
+
+msgid "Press Read the letter below."
+msgstr "Нажмите «Прочитать письмо» ниже."
+
 msgid "Press Rush on what is being made: pay a few coins (or kokorozuke) and it is done at once."
 msgstr "Нажмите «Ускорить» у того, что делается: немного монет (или кокородзукэ) — и готово."
 
 msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
 msgstr "Нажмите «Ускорить»: немного монет (или кокородзукэ) — и сразу готово."
+
+msgid "Press Ship ticket office below (it stands at the port)."
+msgstr "Нажмите «Билетная касса корабля» ниже (она в порту)."
 
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
@@ -7962,6 +8022,9 @@ msgstr "Заказы"
 msgid "Requests and orders"
 msgstr "Просьбы и заказы"
 
+msgid "Requests come by themselves every few minutes of play (at most 5 in 48 minutes)."
+msgstr "Заказы приходят сами каждые несколько минут игры (не больше 5 за 48 минут)."
+
 msgid "Requests come once the port is repaired and an Import shop stands in the market."
 msgstr "Заказы пойдут, когда порт починен и на рынке стоит лавка импорта."
 
@@ -8124,6 +8187,9 @@ msgstr "Скала"
 msgid "Rocks"
 msgstr "Камни"
 
+msgid "Rocks often hold iron ore; caves hold the most."
+msgstr "В камнях часто есть железная руда; больше всего — в пещерах."
+
 msgid "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain."
 msgstr "Камни, руда, горные травы, каштаны и пугливые серау: предгорья, первый ярус горы."
 
@@ -8192,6 +8258,12 @@ msgstr "Плыть обратно"
 
 msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
 msgstr "«Отведи его к Хосими-дзиме. Исаму будет ждать. Зажги фонарь за меня, чтобы духи нашли дорогу домой»."
+
+msgid "Sail to Hoshimi-jima on the mothership (the ship ticket office at the port)."
+msgstr "Отплывите на Хосими-дзиму на флагмане (билетная касса корабля в порту)."
+
+msgid "Sail to Hoshimi-jima on the mothership."
+msgstr "Отплывите на Хосими-дзиму на флагмане."
 
 msgid "Sail to the island"
 msgstr "Плыть на остров"
@@ -8513,6 +8585,9 @@ msgstr "Отпущены: благословение храма растёт."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Поставьте у места рыбалки; вскоре в ней будет 3 улова этой воды."
+
+msgid "Set sail when the ship is full, so there is room for more passengers."
+msgstr "Отплывайте, когда корабль полон, чтобы освободить места для новых пассажиров."
 
 msgid "Set sail with the passengers"
 msgstr "Отплыть с пассажирами"
@@ -9735,6 +9810,12 @@ msgstr "Участки горы"
 msgid "The next area of the mountain needs Town level %d."
 msgstr "Следующему участку горы нужен уровень города %d."
 
+msgid "The next comes in about %s of play."
+msgstr "Следующий придёт примерно через %s игры."
+
+msgid "The next comes soon."
+msgstr "Следующий скоро придёт."
+
 msgid "The next needs Town level %d."
 msgstr "Для следующего нужен уровень города %d."
 
@@ -9785,6 +9866,9 @@ msgstr "Очередь заполнена"
 
 msgid "The recipe opens at"
 msgstr "Рецепт откроется на"
+
+msgid "The repair takes coins, planks, stone and rope: the Trade tab shows how many."
+msgstr "Для ремонта нужны монеты, доски, камни и верёвки: сколько — видно во вкладке «Торговля»."
 
 msgid "The restoration has begun: come back when it is done."
 msgstr "Восстановление началось: возвращайтесь, когда закончится."
@@ -9879,6 +9963,9 @@ msgstr "Высший уровень"
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Высший уровень: теперь опыт превращается в подарки кокородзукэ"
 
+msgid "The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes."
+msgstr "Туристический лайнер заходит в отремонтированный порт каждые 48 минут игры на 12 минут."
+
 msgid "The tourist liner is in port: %d tourists in town!"
 msgstr "Туристический лайнер в порту: в городе %d туристов!"
 
@@ -9965,6 +10052,9 @@ msgstr "Просьба"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Затем щёлкните и откройте «Подготовка», чтобы заполнить полки."
+
+msgid "Then press Listen below to meet the lighthouse keeper."
+msgstr "Затем нажмите «Послушать» ниже, чтобы встретить смотрителя маяка."
 
 msgid "There's a letter for you at the farmhouse, in your grandmother's hand. I kept it until the sea was yours."
 msgstr "Дома тебя ждёт письмо, написанное рукой бабушки. Я хранил его, пока море не стало твоим."
@@ -10524,6 +10614,9 @@ msgstr "Отменить (Ctrl+Z)"
 msgid "Unlock the mothership"
 msgstr "Открыть флагман"
 
+msgid "Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10)."
+msgstr "Откройте флагман за указанные монеты, кокородзукэ и товары (10-й уровень города)."
+
 msgid "Unlocks at a higher level"
 msgstr "Откроется на более высоком уровне"
 
@@ -10821,6 +10914,9 @@ msgstr "Колесо — масштаб · перетаскивание — сд
 msgid "When allowed, the order keeper rushes what an order waits on (a crop, a batch, an animal, a tree) and buys the seeds it needs: with your coins, or kokorozuke when the coins run out. With neither, they wait."
 msgstr "Если разрешено, хранитель заказов ускоряет то, чего ждёт заказ (урожай, партию, животное, дерево), и покупает нужные семена: на ваши монеты, а если их не хватает — на кокородзукэ. Если нет ни того, ни другого, ждёт."
 
+msgid "When it breaks, its stone and ore go to your storehouse."
+msgstr "Когда камень расколется, камень и руда попадут на ваш склад."
+
 msgid "When it is done, click the craft table again to collect it."
 msgstr "Когда будет готово, снова нажмите на верстак, чтобы забрать."
 
@@ -10829,6 +10925,9 @@ msgstr "Когда будет готово, щёлкните мастерску�
 
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
+
+msgid "When the cargo ship is in port, press Open the port below."
+msgstr "Когда грузовое судно в порту, нажмите «Открыть порт» ниже."
 
 msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
 msgstr "Когда поплавок уйдёт под воду и появится «!», сразу нажмите (или Пробел), чтобы подсечь."
@@ -10980,6 +11079,9 @@ msgstr "Можно пожелать в старом храме (на рынке)
 msgid "Wishes"
 msgstr "Желания"
 
+msgid "With the mothership unlocked, tickets sell by themselves at the ship ticket office."
+msgstr "Когда флагман открыт, билеты продаются сами в билетной кассе корабля."
+
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Без тени и веера едят быстрее и уходят раньше."
 
@@ -11117,6 +11219,9 @@ msgstr "У вас пока нет ничего: %s — %s"
 
 msgid "You haven't found anything yet."
 msgstr "Вы пока ничего не нашли."
+
+msgid "You need the port repaired and an Import shop in the market."
+msgstr "Нужны отремонтированный порт и лавка привозного на рынке."
 
 msgid "You need the right tool: it turns up now and then while you farm and sell."
 msgstr "Нужен подходящий инструмент: он иногда попадается, пока вы работаете на ферме и торгуете."
