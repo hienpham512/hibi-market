@@ -74,6 +74,7 @@ func test_fed_full_once() -> void:
 	assert_eq(_ask(&"giant_end", {"items": {fav: 1}, "how": "full"}).error, &"not_ready", "full only when its meter is")
 	var r: BackendResult = _ask(&"giant_end", {"items": {fav: n}, "how": "full"})
 	assert_true(r.accepted, "fed full")
+	assert_eq(int(r.data.get("xp", 0)), GiantRules.event_xp(game, 0.10), "D1355: fed in time: experience")
 	assert_eq(game.count(StringName(fav)), 3, "what it ate taken from the storehouse, once")
 	assert_true((r.data.got as Array).size() > 0, "its reward")
 	assert_true(game.giant.is_empty(), "gone")
@@ -88,6 +89,7 @@ func test_rampage_is_capped_and_never_rare() -> void:
 	assert_eq(_ask(&"giant_end", {"items": {}, "how": "timeout"}).error, &"not_ready", "not before its time is up")
 	clock.time = int(game.giant.until)
 	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "timeout"})
+	assert_false(r.data.has("xp"), "D1355: still hungry: no experience")
 	assert_true(r.accepted, "its time ran out: it knocked the stalls about")
 	assert_eq(String(r.data.pack), "normal", "unfed: the normal (yellow) pack")
 	var lost: int = 0

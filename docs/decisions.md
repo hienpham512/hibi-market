@@ -13260,3 +13260,9 @@ can rush the animals and their feed, and the crops for the feed". Nothing was ke
 already rushed a plot growing what he needs first, then a factory's batch, then made room. New: a good of a pen whose
 animals are hungry with no feed in the storehouse makes the feed short too, so he makes it (or grows its crops), and
 rushes them when he may.
+
+## D1355 — Beating a giant or a thief gives experience
+The owner: "defeating the thief and the giant gives XP too". As the challenges (D1352), a share of what the player's
+level needs (in fives, at least 20): a giant fed full in time 10% (515 XP at level 8), almost full when its time ran
+out 5%, sent home by the defences 6%; still hungry, nothing. A thief caught, by the player or the guards, 4% (205 XP at
+level 8). Told as "+N XP" once the rules accept it.

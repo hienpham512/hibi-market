@@ -598,6 +598,8 @@ func _end(how: String) -> void:
 		_leave()
 		return
 	var g_name: String = tr(data.display_name) if data != null else ""
+	if int(r.data.get("xp", 0)) > 0:  # (D1355)
+		Later.after(self, 3.0).connect(func() -> void: play.hud.toast(tr("+%d XP") % int(r.data.xp)))
 	match how:
 		"full":
 			phase = Phase.HAPPY

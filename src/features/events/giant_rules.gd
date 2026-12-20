@@ -246,6 +246,16 @@ func _giant_come(_r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", game.giant.duplicate(true))
 
 
+## D1355: the experience of a giant's night, by how it went (a share of what the player's level needs): fed in time,
+## almost full, sent home by the defences.
+const XP_SHARE: Dictionary = {"grand": 0.10, "fine": 0.05, "defended": 0.06}
+
+
+## A share of the level's need as experience, in fives, at least 20.
+static func event_xp(state: GameState, share: float) -> int:
+	return maxi(20, int(round(state.xp_for(state.level) * share / 5.0)) * 5)
+
+
 func _giant_end(r: BackendRequest) -> BackendResult:
 	if game.giant.is_empty():
 		return BackendResult.refuse("", &"bad_request")
@@ -313,6 +323,13 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 		game.lifetime[given_key] = int(game.lifetime.get(given_key, 0)) + int(items[k])
 	if int(game.giant.get("bell_at", -1)) >= 0:
 		game.record(StringName("giant_pushed_" + String(g.id)))
+	# D1355 (the owner: "defeating the thief and the giant gives XP too"): a share of what the player's level needs
+	var xp_share: float = float(XP_SHARE.get(String(out.get("pack", "")) if how != "defended" else "defended", 0.0))
+	if how == "timeout" and String(out.get("pack", "")) == "normal":
+		xp_share = 0.0  # (still hungry: no win)
+	if xp_share > 0.0:
+		out["xp"] = event_xp(game, xp_share)
+		game.add_xp(int(out.xp))
 	if how == "left":
 		_reopen_night()  # (D1195)
 	game.giant = {}

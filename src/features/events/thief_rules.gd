@@ -204,6 +204,10 @@ func _thief_click(_r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"clicks": int(game.thief.clicks), "need": int(game.thief.need)})
 
 
+## D1355 (the owner: "defeating the thief gives XP too"): a thief caught, a share of what the player's level needs.
+const CAUGHT_XP_SHARE: float = 0.04
+
+
 func _thief_caught(r: BackendRequest) -> BackendResult:
 	if game.thief.is_empty() or int(game.thief.until) <= 0:
 		return BackendResult.refuse("", &"bad_request")
@@ -233,6 +237,8 @@ func _thief_caught(r: BackendRequest) -> BackendResult:
 	if not by.is_empty():
 		game.record(&"thief_caught_by_guard")
 	var out: Dictionary = {"kind": String(kind.id), "bag": bag.duplicate(true), "by": by}
+	out["xp"] = GiantRules.event_xp(game, CAUGHT_XP_SHARE)  # (D1355: caught, by the player or the guards: experience)
+	game.add_xp(int(out.xp))
 	game.thief = {}
 	game.notify()
 	return BackendResult.accept("", out)

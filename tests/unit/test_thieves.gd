@@ -120,6 +120,7 @@ func test_steal_caught_once() -> void:
 	assert_eq(int(game.thief.clicks), kind.clicks, "the meter full")
 	var r: BackendResult = _ask(&"thief_caught")
 	assert_true(r.accepted, "caught")
+	assert_true(int(r.data.get("xp", 0)) >= 20, "D1355: caught: experience")
 	assert_true(game.thief.is_empty(), "gone")
 	assert_eq(_ask(&"thief_caught").error, &"bad_request", "caught once")
 	assert_eq(game.count(&"daikon"), before, "nothing given before the bag is opened (D1124)")
