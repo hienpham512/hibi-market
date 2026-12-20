@@ -67,3 +67,19 @@ func test_junk_for_night_coins_at_the_dealer() -> void:
 	assert_eq(game.kokorozuke - k0, 3, "1 + 2 night coins")
 	assert_eq(game.count(&"pearl"), 5, "the pearl untouched")
 	_teardown()
+
+
+## D1372: Old Tetsu sells the junk in his bag at the dealer; what is short of a night coin goes to the storehouse.
+func test_tetsu_sells_his_junk() -> void:
+	_setup()
+	game.tetsu["river_0"] = {"level": 3, "basket": {"ayu": 4, "zori": 31, "old_anchor": 3}}
+	assert_eq(_ask(&"tetsu_sell_junk", {"part": "river_0"}).error, &"not_built", "the dealer first")
+	_place("junk_dealer")
+	var k0: int = game.kokorozuke
+	var r: BackendResult = _ask(&"tetsu_sell_junk", {"part": "river_0"})
+	assert_true(r.accepted, "sold")
+	assert_eq(game.kokorozuke - k0, 2, "30 sandals: 1, 3 anchors: 1")
+	assert_eq(game.count(&"zori"), 1, "the odd sandal to the storehouse")
+	assert_eq((game.tetsu["river_0"].basket as Dictionary), {"ayu": 4}, "only his fish left in the bag")
+	assert_eq(_ask(&"tetsu_sell_junk", {"part": "river_0"}).error, &"nothing_ready", "no junk left")
+	_teardown()

@@ -13393,3 +13393,10 @@ for all junk felt wrong ("the rare one can be expensive"). Now each kind sells a
 (ExchangeRules.JUNK_RATE): common 30 for 1 night coin (kelp, clogs, sandals, driftwood), uncommon 10 (broken
 umbrella, lost hairpin, glass float), rare 3 (broken lantern, old anchor). The window lists each kind held as a row
 (picture, stored, rate) with its own Sell button, as the Export tab. sell_junk takes {item, lots}.
+
+## D1372 — Old Tetsu takes his bag's junk to the junk dealer
+The owner: "with the junk dealer built, Tetsu, with junk in his bag, goes there after delivering his fish to empty his
+bag". A level-3 Tetsu with a full bag now walks his fish round as before, then, when a junk dealer stands in the
+market, to its front, where all his junk is sold at each kind's rate (tetsu_sell_junk); what is short of a whole
+night coin goes to the storehouse, so his bag is left with fish only. A bag of only junk sends him to the dealer too.
+test_exchange covers the rule; his walk is not yet seen in the game (the owner's market has no dealer yet).

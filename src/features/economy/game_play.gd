@@ -21424,7 +21424,24 @@ func _tetsu_delivers(market: MarketBase, part: String) -> bool:
 	var t: Dictionary = game.tetsu.get(part, {})
 	if int(t.get("level", 1)) < 3:
 		return false
+	if not ExchangeRules.bag_junk(game, part).is_empty() and _junk_dealer_spot(market) != Vector3.INF:
+		return true  # (D1372: his junk to the dealer)
 	return not _tetsu_places(market, (t.get("basket", {}) as Dictionary).keys()).is_empty()
+
+
+## D1372: where Old Tetsu hands his junk in: in front of the junk dealer (Vector3.INF: none built).
+func _junk_dealer_spot(market: MarketBase) -> Vector3:
+	if market.layout == null or not ExchangeRules.dealer_built(game):
+		return Vector3.INF
+	for i: int in market.layout.pieces.size():
+		var pc: PlacePiece = market.layout.pieces[i]
+		if pc.has_meta(&"service") and String(pc.get_meta(&"service")) == ExchangeRules.DEALER:
+			var front := Vector3(sin(deg_to_rad(pc.yaw_degrees)), 0.0, cos(deg_to_rad(pc.yaw_degrees)))
+			var at: Vector3 = pc.position + front * 2.2
+			if market.terrain != null:
+				at.y = market.terrain.height(at.x, at.z)
+			return at
+	return Vector3.INF
 
 
 ## D701: his round with a full bag. D717 (the owner: "some level-3 Tetsu don't go and deliver; a full bag walks to all
@@ -21481,6 +21498,16 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 				if places.current == &"market":
 					market.float_pop(door + Vector3(0, 1.8, 0), String(f), "+")
 			# (what the shelf had no room for stays in the storehouse: the player's)
+	# D1372: then his junk to the junk dealer, if one stands in the market
+	var dealer: Vector3 = _junk_dealer_spot(market)
+	if dealer != Vector3.INF and not ExchangeRules.bag_junk(game, part).is_empty() and c != null and is_instance_valid(c):
+		await _tetsu_walk(market, c, dealer)
+		if c != null and is_instance_valid(c):
+			var j: BackendResult = await Backend.submit(BackendRequest.new(&"tetsu_sell_junk", {"part": part}))
+			if j.accepted and places.current == &"market":
+				var kinds: Array = j.data.kinds
+				market.float_pop(dealer + Vector3(0, 1.8, 0), String(kinds[0]) if not kinds.is_empty() else "",
+					Money.t("+%d心付") % int(j.data.kokoro) if int(j.data.kokoro) > 0 else "+")
 	if c != null and is_instance_valid(c):
 		await _tetsu_walk(market, c, (e.dock if boat_rig else e.seat) as Vector3)
 	if boat_rig and c != null and is_instance_valid(c) and rig != null and is_instance_valid(rig):  # (D935: back out in his boat)

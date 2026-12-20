@@ -24,6 +24,7 @@ func _init(state: GameState) -> void:
 func register(backend: LocalBackend) -> void:
 	backend.register(&"trade_koban", Callable(self, "_trade_koban"))
 	backend.register(&"sell_junk", Callable(self, "_sell_junk"))
+	backend.register(&"tetsu_sell_junk", Callable(self, "_tetsu_sell_junk"))
 
 
 ## D1371 (the owner: "not 30 for 1 for all of them: the rare ones can be dearer"): pieces of a junk kind for one night
@@ -83,3 +84,45 @@ func _sell_junk(r: BackendRequest) -> BackendResult:
 	game.earn("junk", 0, lots)
 	game.notify()
 	return BackendResult.accept("", {"kokoro": lots, "item": id, "count": lots * rate})
+
+
+## D1372 (the owner: "with a junk dealer built, Tetsu takes the junk in his bag there after delivering his fish, to
+## empty his bag"): all the junk in Old Tetsu's bag at `part` sold at the dealer, each kind at its rate; what is short
+## of a whole night coin goes into the storehouse, so his bag is empty of junk either way.
+static func bag_junk(state: GameState, part: String) -> Array[String]:
+	var out: Array[String] = []
+	var bag: Dictionary = (state.tetsu.get(part, {}) as Dictionary).get("basket", {})
+	for k: Variant in bag:
+		if JUNK.has(String(k)) and int(bag[k]) > 0:
+			out.append(String(k))
+	return out
+
+
+func _tetsu_sell_junk(r: BackendRequest) -> BackendResult:
+	var part := String(r.payload.get("part", ""))
+	if not game.tetsu.has(part):
+		return BackendResult.refuse("", &"bad_request")
+	if not dealer_built(game):
+		return BackendResult.refuse("", &"not_built")
+	var kinds: Array[String] = bag_junk(game, part)
+	if kinds.is_empty():
+		return BackendResult.refuse("", &"nothing_ready")
+	var t: Dictionary = game.tetsu[part]
+	var bag: Dictionary = t.get("basket", {})
+	var kokoro: int = 0
+	var kept: Dictionary = {}
+	for id: String in kinds:
+		var n: int = int(bag[id])
+		var rate: int = junk_rate(game, id)
+		kokoro += n / rate
+		if n % rate > 0:
+			kept[id] = n % rate
+			game.add_item(StringName(id), n % rate)
+		bag.erase(id)
+	t["basket"] = bag
+	game.tetsu[part] = t
+	if kokoro > 0:
+		game.kokorozuke += kokoro
+		game.earn("junk", 0, kokoro)
+	game.notify()
+	return BackendResult.accept("", {"kokoro": kokoro, "kept": kept, "kinds": kinds})
