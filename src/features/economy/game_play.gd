@@ -14607,9 +14607,7 @@ func _fishing(p: PlaceBase, index: int) -> void:
 		return
 	if trap > 0:
 		hud.toast(tr("The trap is filling: %s left.") % OrderRings.time_text(trap))
-	if int(game.farm_items.get("fish_trap", 0)) > 0 and trap < 0 and held != "fish_trap":
-		hold("fish_trap")  # (a trap in hand: click or move over the spots to set them)
-		hud.toast(tr("A fish trap in hand: click a fishing spot to set it."))
+	# (D1364: no trap put in hand here any more: the fishing card offers "Set a trap here" beside Start fishing)
 	var left: int = MarketRules.fish_left(game, key, water)
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
@@ -14639,10 +14637,25 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		if int(game.lifetime.get("catch_" + String(it.id), 0)) > 0:
 			ask_card.found += 1
 	ask_card.rod_uses = MarketRules.tool_uses(game, "tool_rod")
+	# D1364: a farm fishing spot with no trap on it, and traps in hand: the card can set one instead
+	if not rod and spot.begins_with("fishing:") and MarketRules.trap_left(game, spot) < 0:
+		ask_card.traps = int(game.farm_items.get("fish_trap", 0))
+		var trap_type: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
+		ask_card.trap_minutes = int(trap_type.amount) if trap_type != null else 0
+	var trap_pick: Array = [false]
+	ask_card.trap_chosen.connect(func() -> void: trap_pick[0] = true)
 	add_child(ask_card)
 	var start: bool = await ask_card.decided
 	if not start:
 		_casting = false
+		if bool(trap_pick[0]):
+			var r: BackendResult = await ask(&"set_trap", {"spot": spot, "water": water})
+			if r.accepted:
+				_sound(&"knock")
+				p.float_pop(into + Vector3(0, 1.2, 0), "fish_trap")
+				hud.toast(tr("Trap set: it fills with fish by itself. Click the spot to empty it when it's full."))
+			else:
+				hud.toast(_reason(r.error))
 		return
 	# D699 ("only quit when Quit is clicked; otherwise keep fishing, even after a catch"): cast after cast, the view kept
 	var cast: FishingCast = null

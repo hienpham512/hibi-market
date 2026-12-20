@@ -290,9 +290,9 @@ static func steps(g: GoalData) -> Array:
 				["storehouse", GoalGuide._t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
 		"mountain_animal":  # (D1338, the owner's screenshot: it said only "keep playing")
 			return [["mountain_permit", GoalGuide._t("Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop.")],
-				["net", GoalGuide._t("Click a wild animal again and again: each click uses one trap and fills the bar over it.")],
-				["star", GoalGuide._t("At 100% it is caught. Stop for a while and the bar slowly goes back down.")],
-				["animal_serow", GoalGuide._t("Or calm a serow with the food it likes.")]]
+				["net", GoalGuide._t("Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave.")],
+				["star", GoalGuide._t("Follow it and click again before it reaches the cave: once inside, it is gone for now.")],
+				["land", GoalGuide._t("Each area has its own animals: they come out once that area is opened.")]]
 		# (the owner, 20 Dec: "no specific instruction": the sea's, the mountain's and the island's chapters, each step)
 		"letter":
 			return [["scroll", GoalGuide._t("Press Read the letter below.")]]

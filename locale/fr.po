@@ -1287,9 +1287,6 @@ msgstr "Herbes d'ashitaba"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Demander au vieux Tetsu de le pêcher : sa liste À pêcher"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "À 100 %, il est attrapé. Arrêtez-vous un moment et la barre redescend lentement."
-
 msgid "At least 2 letters"
 msgstr "Au moins 2 lettres"
 
@@ -2340,8 +2337,8 @@ msgstr "Cliquez une parcelle labourée et choisissez ces graines : elles viennen
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Cliquez sur un arbre, un rocher ou une plante et récoltez-le avec son outil."
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "Cliquez encore et encore sur un animal sauvage : chaque clic utilise un piège et remplit la barre au-dessus de lui."
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "Cliquez sur un animal sauvage : chaque clic utilise un piège et peut l'attraper. Raté, il file vers sa grotte."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Cliquez sur un animal pour le nourrir ; quand il est prêt, cliquez à nouveau pour récolter.\nAvec de la nourriture ou le panier en main, passez sur les animaux pour tous les faire."
@@ -3090,6 +3087,9 @@ msgstr "Teinturerie"
 msgid "Dyed cloth"
 msgstr "Tissu teint"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "Chaque zone a ses animaux : ils sortent une fois la zone ouverte."
+
 msgid "Each care counts."
 msgstr "Chaque soin compte."
 
@@ -3821,6 +3821,9 @@ msgstr "Éventail"
 
 msgid "Folding screen"
 msgstr "Paravent"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "Suivez-le et cliquez encore avant qu'il n'atteigne la grotte : une fois dedans, il est parti pour un moment."
 
 msgid "Food"
 msgstr "Nourriture"
@@ -5075,6 +5078,9 @@ msgstr "Il cuisine chaque plat à l'avance sur l'étal, jusqu'à %d, avec les in
 
 msgid "It eats one crop from your storehouse."
 msgstr "Il mange une récolte de votre entrepôt."
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "Elle se remplit de poissons toute seule en %d minutes : cliquez alors sur l'endroit pour la vider."
 
 msgid "It flew off over the trees."
 msgstr "Il s'est envolé par-dessus les arbres."
@@ -7125,9 +7131,6 @@ msgstr "Plus tard"
 msgid "Opens: %s"
 msgstr "Ouvre : %s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "Ou calmez un saro avec la nourriture qu'il aime."
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Ou engagez le vieux Tetsu à l'eau du marché : sans prise choisie, il pêche lentement (un poisson toutes les 1,5 minute environ) et attrape rarement un poisson rare."
 
@@ -8582,6 +8585,9 @@ msgstr "Thé d'orge au sésame"
 
 msgid "Set a trap here"
 msgstr "Poser un piège ici"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "Poser une nasse ici (%d en main)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "Libérez les créatures capturées au temple (hōjōe) : chacune donne des kokorozuke et un peu de bénédiction, toutes les 4 un matériau ; les lucioles offrent une soirée des lucioles, et plus de visiteurs viennent la nuit."
@@ -10460,6 +10466,9 @@ msgstr "Piège posé · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "Piège posé : revenez dans %s."
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "Nasse posée : elle se remplit toute seule. Cliquez sur l'endroit pour la vider quand elle est pleine."
 
 msgid "Travel"
 msgstr "Voyager"

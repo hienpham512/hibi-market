@@ -12,7 +12,7 @@ ship still waits at the port. On the island: **Isamu** (i01), who kept the light
 
 ## Getting there (Voyages, D1252–D1254)
 Mothership: level 10, the port repaired; 88,888 coins, 666 kokorozuke, 300 wood, 200 stone, 100 bamboo, 80 rope,
-50 iron ore, 10 koban. "Go to the island" sails (a voyage card, skippable after the first); leaving asks "Leave the
+50 iron ore (no koban since D1365). "Go to the island" sails (a voyage card, skippable after the first); leaving asks "Leave the
 island?". Ticket office: tickets sold by itself, passengers wait for the ship, voyages with events (pirates never harm
 anyone; at most 10% taken), a crew with daily wages and capped debt.
 

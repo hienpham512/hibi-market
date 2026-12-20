@@ -1287,9 +1287,6 @@ msgstr "Erbe ashitaba"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Chiedi al vecchio Tetsu di pescarlo: la sua lista Cosa pescare"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "Al 100% è catturato. Se ti fermi un po', la barra scende lentamente."
-
 msgid "At least 2 letters"
 msgstr "Almeno 2 lettere"
 
@@ -2340,8 +2337,8 @@ msgstr "Clicca un appezzamento zappato e scegli quei semi: vanno in mano."
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Clicca un albero, una roccia o una pianta e raccoglila con il suo attrezzo."
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "Clicca più volte su un animale selvatico: ogni clic usa una trappola e riempie la barra sopra di lui."
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "Clicca un animale selvatico: ogni clic usa una trappola e può catturarlo. Se manchi, corre verso la sua grotta."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Clicca su un animale per nutrirlo; quando è pronto, clicca di nuovo per raccogliere.\nCon il mangime o il cesto in mano, passa sugli animali per farli tutti."
@@ -3090,6 +3087,9 @@ msgstr "Tintoria"
 msgid "Dyed cloth"
 msgstr "Tessuto tinto"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "Ogni area ha i suoi animali: escono quando quell'area è aperta."
+
 msgid "Each care counts."
 msgstr "Ogni cura conta."
 
@@ -3821,6 +3821,9 @@ msgstr "Ventaglio"
 
 msgid "Folding screen"
 msgstr "Paravento"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "Seguilo e clicca di nuovo prima che raggiunga la grotta: una volta dentro, per ora è sparito."
 
 msgid "Food"
 msgstr "Cibo"
@@ -5075,6 +5078,9 @@ msgstr "Cucina ogni piatto in anticipo sullo scaffale, fino a %d, con gli ingred
 
 msgid "It eats one crop from your storehouse."
 msgstr "Mangia un raccolto del tuo magazzino."
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "Si riempie di pesci da sola in %d minuti: clicca allora il punto per svuotarla."
 
 msgid "It flew off over the trees."
 msgstr "È volato via sopra gli alberi."
@@ -7125,9 +7131,6 @@ msgstr "Più avanti"
 msgid "Opens: %s"
 msgstr "Apre: %s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "Oppure calma un serow con il cibo che gli piace."
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Oppure assumi il vecchio Tetsu all'acqua del mercato: senza nulla scelto, pesca piano (un pesce ogni 1,5 minuti circa) e prende di rado un pesce raro."
 
@@ -8582,6 +8585,9 @@ msgstr "Tè d'orzo al sesamo"
 
 msgid "Set a trap here"
 msgstr "Metti una trappola qui"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "Metti una nassa qui (%d in mano)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "Libera al tempio le creature catturate (hōjōe): ognuna dà kokorozuke e un po' di benedizione, ogni 4 un materiale; le lucciole portano una sera delle lucciole, e di notte arrivano più visitatori."
@@ -10460,6 +10466,9 @@ msgstr "Trappola piazzata · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "Trappola piazzata: torna tra %s."
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "Nassa messa: si riempie da sola. Clicca il punto per svuotarla quando è piena."
 
 msgid "Travel"
 msgstr "Viaggia"

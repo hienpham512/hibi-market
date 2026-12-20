@@ -1287,9 +1287,6 @@ msgstr "Rau ashitaba"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Nhờ ông Tetsu câu giúp: danh sách Câu gì của ông"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "Đạt 100% là bắt được. Dừng lại một lúc, thanh sẽ từ từ tụt xuống."
-
 msgid "At least 2 letters"
 msgstr "Ít nhất 2 chữ"
 
@@ -2340,8 +2337,8 @@ msgstr "Nhấn vào ô đã xới và chọn loại hạt đó: hạt vào tay."
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Nhấp vào cây, đá hoặc cây cỏ và thu nhặt bằng dụng cụ của nó."
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "Nhấp vào thú hoang liên tục: mỗi lần nhấp dùng một bẫy và làm đầy thanh trên đầu nó."
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "Bấm vào con thú hoang: mỗi lần bấm dùng một bẫy và có thể bắt được. Trượt thì nó chạy về hang."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Bấm vào con vật để cho ăn; khi sẵn sàng, bấm lần nữa để thu.\nCầm thức ăn hoặc giỏ trong tay, lướt qua các con vật để làm hết."
@@ -3090,6 +3087,9 @@ msgstr "Xưởng nhuộm"
 msgid "Dyed cloth"
 msgstr "Vải nhuộm"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "Mỗi khu có thú riêng: chúng xuất hiện khi khu đó được mở."
+
 msgid "Each care counts."
 msgstr "Mỗi lần chăm đều tính."
 
@@ -3821,6 +3821,9 @@ msgstr "Quạt xếp"
 
 msgid "Folding screen"
 msgstr "Bình phong"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "Đuổi theo và bấm lại trước khi nó tới hang: vào hang rồi thì nó biến mất một thời gian."
 
 msgid "Food"
 msgstr "Đồ ăn"
@@ -5075,6 +5078,9 @@ msgstr "Mỗi món được nấu sẵn lên kệ, tối đa %d, từ nguyên li
 
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "Bẫy tự đầy cá sau %d phút: khi đó bấm vào chỗ này để lấy cá."
 
 msgid "It flew off over the trees."
 msgstr "Nó bay qua ngọn cây mất rồi."
@@ -7125,9 +7131,6 @@ msgstr "Mở sau"
 msgid "Opens: %s"
 msgstr "Mở: %s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "Hoặc làm dịu một con sơn dương bằng món nó thích."
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Hoặc thuê ông Tetsu ở nước của chợ: khi chưa chọn cá, ông câu chậm (khoảng 1,5 phút một con) và hiếm khi được cá hiếm."
 
@@ -8582,6 +8585,9 @@ msgstr "Trà lúa mạch mè"
 
 msgid "Set a trap here"
 msgstr "Đặt bẫy ở đây"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "Đặt bẫy cá ở đây (đang có %d)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "Thả sinh vật đã bắt ở chùa (phóng sinh): mỗi con cho kokorozuke và thêm chút phước lành, mỗi 4 con một vật liệu; đom đóm mở đêm đom đóm, đêm có nhiều khách hơn."
@@ -10460,6 +10466,9 @@ msgstr "Đã đặt bẫy · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "Đã đặt bẫy: quay lại sau %s."
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "Đã đặt bẫy: bẫy tự đầy cá. Khi đầy, bấm vào chỗ đó để lấy cá."
 
 msgid "Travel"
 msgstr "Đi"

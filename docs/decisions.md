@@ -13337,3 +13337,16 @@ The owner: "the factory can have a pause button so helpers will not touch it any
 player's alone: the rules refuse any helper's craft, collect and rush there (`paused`), and the helpers' rounds pass
 it by (the order keeper, the factory keeper, the keeper's rush). The player's own Make, Collect and Rush work as
 before. Saved in prefs.factories_paused. test_factory_pause covers it.
+
+## D1364 — The fishing card can set a fish trap
+The owner: "how to use the fish trap? clicking the water asks for fishing only". A trap was put in hand on the click,
+but the same click went on to the fishing card, which covered it. Now, on a farm fishing spot with no trap and traps
+in hand, the card shows "Set a trap here (N in hand)" beside Start fishing (its tooltip: it fills in 20 minutes;
+click the spot then to empty it). The trap-in-hand from the farm store stays. The mountain-animal goal's steps, still
+telling of the old catch bar (gone since D1346), say how catching works now: a trap a click, a chance, the run to the
+cave. test_fish_start_trap.
+
+## D1365 — The mothership costs no koban
+The owner: "remove the last item from the list, it is really hard to get". The gold koban coins (10) are off the
+mothership's unlock cost; the rest stays (88,888 coins, 666 kokorozuke, wood 300, stone 200, bamboo 100, rope 80,
+iron ore 50). docs/island.md updated.

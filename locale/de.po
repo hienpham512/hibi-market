@@ -1287,9 +1287,6 @@ msgstr "Ashitaba-Kräuter"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Den alten Tetsu bitten, es zu fangen: seine Fangliste"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "Bei 100 % ist es gefangen. Hörst du eine Weile auf, sinkt die Leiste langsam wieder."
-
 msgid "At least 2 letters"
 msgstr "Mindestens 2 Buchstaben"
 
@@ -2340,8 +2337,8 @@ msgstr "Klicke ein umgegrabenes Beet an und wähle dieses Saatgut: es kommt in d
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Klicke auf einen Baum, einen Felsen oder eine Pflanze und sammle mit dem passenden Werkzeug."
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "Klicke ein wildes Tier immer wieder an: Jeder Klick verbraucht eine Falle und füllt die Leiste über ihm."
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "Klicke auf ein wildes Tier: Jeder Klick verbraucht eine Falle und kann es fangen. Verfehlt, rennt es zu seiner Höhle."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Klicke ein Tier an, um es zu füttern; wenn es bereit ist, klicke erneut zum Einsammeln.\nMit Futter oder dem Korb in der Hand fährst du über die Tiere, um alle zu erledigen."
@@ -3090,6 +3087,9 @@ msgstr "Färberei"
 msgid "Dyed cloth"
 msgstr "Gefärbter Stoff"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "Jeder Bereich hat seine eigenen Tiere: Sie zeigen sich, sobald der Bereich geöffnet ist."
+
 msgid "Each care counts."
 msgstr "Jede Pflege zählt."
 
@@ -3821,6 +3821,9 @@ msgstr "Faltfächer"
 
 msgid "Folding screen"
 msgstr "Paravent"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "Folge ihm und klicke erneut, bevor es die Höhle erreicht: Drinnen ist es vorerst weg."
 
 msgid "Food"
 msgstr "Essen"
@@ -5075,6 +5078,9 @@ msgstr "Jedes Gericht wird vorab bis zu %d aus den geladenen Zutaten ins Regal g
 
 msgid "It eats one crop from your storehouse."
 msgstr "Es frisst eine Ernte aus deinem Lager."
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "Sie füllt sich in %d Minuten von selbst mit Fischen: Klicke dann auf die Stelle, um sie zu leeren."
 
 msgid "It flew off over the trees."
 msgstr "Es flog über die Bäume davon."
@@ -7125,9 +7131,6 @@ msgstr "Später"
 msgid "Opens: %s"
 msgstr "Öffnet: %s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "Oder beruhige einen Serau mit dem Futter, das er mag."
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Oder heuere den alten Tetsu am Marktwasser an: ohne gewählten Fang angelt er langsam (etwa ein Fisch alle 1,5 Minuten) und fängt selten einen seltenen."
 
@@ -8582,6 +8585,9 @@ msgstr "Sesam-Gerstentee"
 
 msgid "Set a trap here"
 msgstr "Hier eine Falle aufstellen"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "Hier eine Reuse auslegen (%d dabei)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "Lass gefangene Tiere am Tempel frei (Hōjōe): Jedes gibt Kokorozuke und etwas Segen, je 4 ein Baumaterial; Glühwürmchen bringen einen Glühwürmchenabend, und nachts kommen mehr Besucher."
@@ -10460,6 +10466,9 @@ msgstr "Falle steht · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "Falle gestellt: komm in %s wieder."
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "Reuse ausgelegt: Sie füllt sich von selbst. Klicke auf die Stelle, um sie zu leeren, wenn sie voll ist."
 
 msgid "Travel"
 msgstr "Reisen"

@@ -1287,9 +1287,6 @@ msgstr "明日葉"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "鉄じいに釣ってもらう：釣るものリスト"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "100%で捕まえられます。しばらく手を止めると、バーはゆっくり下がります。"
-
 msgid "At least 2 letters"
 msgstr "2文字以上"
 
@@ -2340,8 +2337,8 @@ msgstr "耕した畑をクリックしてその種を選ぶと手に持ちます
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "木や岩、草をクリックして、その道具で採集しましょう。"
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "野生の動物を何度もクリック：1回ごとに罠を1つ使い、頭上のバーがたまります。"
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "野生の動物をクリックしよう。1回ごとに罠を1つ使い、捕まえられることも。逃すと洞穴へ走ります。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "動物をクリックしてえさをあげ、準備ができたらもう一度クリックして集めます。\nえさやかごを手に持ったまま動物の上を動かすと、まとめてできます。"
@@ -3090,6 +3087,9 @@ msgstr "染め物小屋"
 msgid "Dyed cloth"
 msgstr "染めた布"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "区域ごとに動物がいます。その区域を開くと出てきます。"
+
 msgid "Each care counts."
 msgstr "世話1回ごとに数えます。"
 
@@ -3821,6 +3821,9 @@ msgstr "扇子"
 
 msgid "Folding screen"
 msgstr "屏風"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "追いかけて、洞穴に着く前にもう一度クリック。中に入ると、しばらく出てきません。"
 
 msgid "Food"
 msgstr "食べ物"
@@ -5075,6 +5078,9 @@ msgstr "積んだ材料で、料理を一品ずつ%d個まで先に作って並�
 
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "%d分で魚が勝手に入ります。そのときこの場所をクリックして取り出そう。"
 
 msgid "It flew off over the trees."
 msgstr "木々の上へ飛んでいってしまった。"
@@ -7125,9 +7131,6 @@ msgstr "後で開放"
 msgid "Opens: %s"
 msgstr "開く部屋：%s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "または、カモシカに好物を与えて落ち着かせましょう。"
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "市場の水辺で鉄じいを雇うことも：獲るものを選ばないと、ゆっくり釣り（約1.5分に1匹）、珍しい魚はめったに釣れません。"
 
@@ -8582,6 +8585,9 @@ msgstr "ごま麦茶"
 
 msgid "Set a trap here"
 msgstr "ここに罠を仕掛ける"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "ここに仕掛けを置く(手持ち%d個)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "捕まえた生き物をお寺で放しましょう（放生会）。1匹ごとに心付と少しのご加護、4匹ごとに建材1つ。蛍を放すと蛍の宵になり、夜のお客が増えます。"
@@ -10460,6 +10466,9 @@ msgstr "罠を仕掛け中 · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "罠を仕掛けました：%s後にまた来て。"
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "仕掛けを置きました。魚は勝手に入ります。いっぱいになったら場所をクリックして取り出そう。"
 
 msgid "Travel"
 msgstr "行く"

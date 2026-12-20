@@ -1287,9 +1287,6 @@ msgstr "신선초"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "테츠 할아버지에게 잡아 달라고 하기: 잡을 것 목록"
 
-msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
-msgstr "100%가 되면 잡힙니다. 잠시 멈추면 막대가 천천히 줄어듭니다."
-
 msgid "At least 2 letters"
 msgstr "2글자 이상"
 
@@ -2340,8 +2337,8 @@ msgstr "갈아 둔 밭을 클릭하고 그 씨앗을 고르면 손에 들어요.
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "나무, 바위, 식물을 클릭해 맞는 도구로 채집하세요."
 
-msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
-msgstr "야생 동물을 계속 클릭하세요: 클릭할 때마다 덫 하나를 쓰고 머리 위 막대가 찹니다."
+msgid "Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave."
+msgstr "야생 동물을 클릭하세요. 클릭마다 덫을 하나 쓰고, 잡을 수도 있어요. 놓치면 굴로 달아나요."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "동물을 클릭해 먹이를 주고, 준비되면 다시 클릭해 거두세요.\n먹이나 바구니를 든 채 동물 위로 움직이면 한꺼번에 할 수 있어요."
@@ -3090,6 +3087,9 @@ msgstr "염색 공방"
 msgid "Dyed cloth"
 msgstr "염색 천"
 
+msgid "Each area has its own animals: they come out once that area is opened."
+msgstr "구역마다 동물이 있어요. 그 구역을 열면 나타나요."
+
 msgid "Each care counts."
 msgstr "돌볼 때마다 세요."
 
@@ -3821,6 +3821,9 @@ msgstr "접부채"
 
 msgid "Folding screen"
 msgstr "병풍"
+
+msgid "Follow it and click again before it reaches the cave: once inside, it is gone for now."
+msgstr "따라가서 굴에 닿기 전에 다시 클릭하세요. 들어가면 당분간 사라져요."
 
 msgid "Food"
 msgstr "음식"
@@ -5075,6 +5078,9 @@ msgstr "넣어 둔 재료로 요리마다 %d개까지 미리 만들어 진열해
 
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
+
+msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
+msgstr "%d분이면 물고기가 저절로 차요. 그때 이 자리를 클릭해 비우세요."
 
 msgid "It flew off over the trees."
 msgstr "나무 위로 날아가 버렸어요."
@@ -7125,9 +7131,6 @@ msgstr "나중에 열림"
 msgid "Opens: %s"
 msgstr "열리는 방: %s"
 
-msgid "Or calm a serow with the food it likes."
-msgstr "또는 산양에게 좋아하는 먹이를 주어 진정시키세요."
-
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "시장 물가에서 테츠 할아버지를 고용해도 됩니다: 잡을 것을 고르지 않으면 천천히(약 1.5분에 1마리) 낚고, 희귀한 물고기는 드뭅니다."
 
@@ -8582,6 +8585,9 @@ msgstr "참깨 보리차"
 
 msgid "Set a trap here"
 msgstr "여기에 덫 놓기"
+
+msgid "Set a trap here (%d in hand)"
+msgstr "여기에 통발 놓기(가진 것 %d개)"
 
 msgid "Set caught creatures free at the temple (hōjōe): each gives kokorozuke and a little more blessing, every 4 a building material; fireflies light up a firefly evening, and more visitors come at night."
 msgstr "잡은 생물을 절에서 놓아주세요(방생): 한 마리마다 마음 팁과 약간의 축복, 4마리마다 건축 재료 1개; 반딧불이는 반딧불이 저녁을 열어 밤 손님이 늘어요."
@@ -10460,6 +10466,9 @@ msgstr "덫 설치됨 · %s"
 
 msgid "Trap set: come back in %s."
 msgstr "덫을 놓았어요: %s 후에 다시 와요."
+
+msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
+msgstr "통발을 놓았어요. 물고기가 저절로 들어와요. 가득 차면 자리를 클릭해 비우세요."
 
 msgid "Travel"
 msgstr "이동"
