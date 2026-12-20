@@ -62,3 +62,41 @@ func test_keeper_rushes_only_when_allowed_and_within_the_limit() -> void:
 	assert_true((ask.call() as BackendResult).accepted, "with coins: rushed with coins, no daily limit")
 	assert_eq(game.kokorozuke, 100 - kz, "kokorozuke kept while coins last")
 	_teardown()
+
+
+## D1323: the keeper looks for what to rush down the whole chain: an order's good cooking at the back of a factory,
+## and the ingredient growing for it, even though both are "on their way".
+func test_keeper_rushes_down_the_chain() -> void:
+	_setup()
+	var cake: RecipeData = null  # (a workshop recipe made from a crop)
+	for rc: RecipeData in game.recipes.values():
+		if rc.workshop == &"" or rc.inputs.size() != 1:
+			continue
+		var input: ItemData = game.items.get(StringName(String(rc.inputs.keys()[0]))) as ItemData
+		if input != null and input.kind == ItemData.Kind.CROP:
+			cake = rc
+			break
+	assert_true(cake != null, "a recipe made from a crop")
+	var crop: String = String(cake.inputs.keys()[0])
+	var good: String = String(cake.output)
+	game.taken.append({"id": "o1", "items": {good: 4 * cake.output_count}, "ends": game.now() + 3600})
+	var ws: String = String(cake.workshop)
+	game.crafting[ws] = {"recipe": "other", "start": game.now(), "seconds": 300}
+	game.queues[ws] = [{"recipe": String(cake.id), "start": game.now(), "seconds": 600}]  # (the needed batch, at the back)
+	game.fields["field:0"] = {"crop": crop, "planted_at": game.now()}  # (its ingredient, growing)
+	var play := GamePlay.new()
+	play.game = game
+	var found: Array = play.keeper_rush_tries()
+	assert_false(found.is_empty(), "something to rush")
+	var kinds: Dictionary = {}
+	for t: Array in found[1]:
+		kinds[String(t[0]) + ":" + String(t[2])] = String(t[1])
+	assert_true(kinds.has("job:" + good), "the needed batch, though it is behind another")
+	assert_eq(kinds.get("job:" + good, ""), ws + "#1", "that very batch, not the one in front")
+	assert_true(kinds.has("field:" + crop), "the ingredient growing for the batches still to make")
+	game.taken[0]["items"] = {good: cake.output_count}  # (only the batch already cooking is wanted)
+	var found2: Array = play.keeper_rush_tries()
+	var only: Array = (found2[1] as Array).filter(func(t: Array) -> bool: return String(t[0]) == "field")
+	assert_true(only.is_empty(), "no ingredient hurried for a batch that already has its own")
+	play.free()
+	_teardown()

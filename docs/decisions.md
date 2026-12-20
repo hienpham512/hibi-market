@@ -13031,3 +13031,13 @@ The owner's screenshot: "Yuki is stuck here". A stun (a brazier dazzling Yuki-ny
 while a stun ran, stopped its walk, and nothing sent it on: it stood among the stalls till its time ran out. Each
 second now, a giant that should be walking (not at its stop, not counting down at a building, not stunned, not
 hopping) but stands still sets off again after 2 s; after 6 s still, it lets that target go and picks another.
+
+## D1323 — The order keeper rushes down the whole chain
+The owner: "the order keeper can rush anything: ingredients, recipes' goods, animals, factories, trees, crops". He
+did rush crops, animals, trees and a factory's front batch, but: an ingredient already growing or cooking counted as
+"on its way" and was never rushed (the wheat growing for bread just waited); he looked only two steps down the
+recipes; and in a factory he rushed only the front batch, not the one the order needed further back. Now
+(GamePlay.keeper_rush_tries): what the orders lack, and down KEEPER_RUSH_DEPTH (4) steps what it is made from, each
+short by what is stored and ready to collect (growing or cooking counts as short: it is what a rush is for); a batch
+already cooking needs no ingredients hurried for it; every batch of every factory is looked at, the needed one rushed
+itself; ripe trees count as ready. Still one rush at a time, paid with coins (else kokorozuke), when he is allowed to.

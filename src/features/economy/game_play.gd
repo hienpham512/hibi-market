@@ -13200,45 +13200,41 @@ func open_helper_info(who: String) -> void:
 	open_window(w)
 
 
-## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
-## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
-func _keeper_rush(who: String, need_in: Dictionary) -> bool:
-	# (D721, the owner: "the order keeper allowed to rush has to use it"; D731: "he keeps rushing the same things: what he
-	# makes is the orders', so he makes just enough for the orders in time, no more"): what the orders still lack right
-	# now (all they want, less what is stored and what is ready to collect: a rushed hen's egg, a done batch, a ripe
-	# field), and what that is made from when it too is short; each thing rushed takes its yield off what is lacking,
-	# so nothing is rushed twice for the same need
+## D1323: what the keeper could rush now, best first: [short (item -> how many), tries ([kind, key, item, yield])];
+## [] when nothing is lacking.
+func keeper_rush_tries() -> Array:
 	var short: Dictionary = _keeper_short_now()
-	var on_way: Dictionary = MarketRules.coming(game)
-	for _depth: int in 2:
+	# D1323 (the owner: "the order keeper can rush anything: ingredients, recipes' goods, animals, factories, trees,
+	# crops"): what an order lacks, and down the whole chain what that is made from (KEEPER_RUSH_DEPTH steps), each
+	# ingredient short by what is stored and ready to collect: one still growing or cooking is short too (it is what
+	# a rush is for; D731's "on its way" kept them from ever being rushed)
+	var ready: Dictionary = _keeper_ready()
+	var on_way: Dictionary = MarketRules.coming(game)  # (a batch already cooking has had its ingredients)
+	for _depth: int in KEEPER_RUSH_DEPTH:
 		for id: Variant in short.keys():
 			for rc0: RecipeData in game.recipes.values():
-				if String(rc0.output) != String(id):
+				if String(rc0.output) != String(id) or rc0.workshop == &"":
 					continue
-				var batches: int = int(ceil(float(int(short[id])) / float(maxi(1, rc0.output_count))))
+				var to_make: int = int(short[id]) - maxi(0, int(on_way.get(String(id), 0)) - int(ready.get(String(id), 0)))
+				var batches: int = int(ceil(float(maxi(0, to_make)) / float(maxi(1, rc0.output_count))))
 				for input: Variant in rc0.inputs:
-					var lack: int = int(rc0.inputs[input]) * batches - game.count(StringName(String(input))) - int(on_way.get(String(input), 0))
+					var lack: int = int(rc0.inputs[input]) * batches - game.count(StringName(String(input))) - int(ready.get(String(input), 0))
 					if lack > 0:
 						short[String(input)] = maxi(int(short.get(String(input), 0)), lack)
 				break
 	if short.is_empty():
-		return false
+		return []
 	var tries: Array = []  # [kind, key, item, yield]
 	for key: Variant in game.fields:
 		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
 		if crop != null and short.has(String(crop.id)) and MarketRules.rush_left(game, "field", String(key)) > 0:
 			tries.append(["field", String(key), String(crop.id), crop.harvest])
-	for ws: Variant in game.crafting:
-		var rc: RecipeData = game.recipes.get(StringName(String((game.crafting[ws] as Dictionary).get("recipe", "")))) as RecipeData
-		var wanted: String = String(rc.output) if rc != null and short.has(String(rc.output)) else ""
-		if wanted.is_empty():
-			for q: Variant in (game.queues.get(ws, []) as Array):
-				var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
-				if rq != null and short.has(String(rq.output)):
-					wanted = String(rq.output)
-					break
-		if not wanted.is_empty() and MarketRules.rush_left(game, "craft", String(ws)) > 0:
-			tries.append(["craft", String(ws), wanted, rc.output_count if rc != null and String(rc.output) == wanted else 0])
+	for ws: String in _keeper_workshops():  # (D1323: the very batch that is needed, wherever it is in the factory)
+		var jobs: Array = MarketRules._jobs(game, ws)
+		for j: int in jobs.size():
+			var rc: RecipeData = game.recipes.get(StringName(String((jobs[j] as Dictionary).get("recipe", "")))) as RecipeData
+			if rc != null and short.has(String(rc.output)) and MarketRules.rush_left(game, "job", "%s#%d" % [ws, j]) > 0:
+				tries.append(["job", "%s#%d" % [ws, j], String(rc.output), rc.output_count])
 	for pen: String in MarketRules.ANIMALS.keys():
 		for i: int in MarketRules.pen(game, pen).size():
 			var product: String = MarketRules.animal_product(game, pen, i)
@@ -13248,6 +13244,22 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
 		if tt != null and short.has(String(tt.fruit)) and MarketRules.rush_left(game, "tree", String(plot)) > 0:
 			tries.append(["tree", String(plot), String(tt.fruit), 2])
+	return [short, tries]
+
+
+## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
+## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
+func _keeper_rush(who: String, need_in: Dictionary) -> bool:
+	# (D721, the owner: "the order keeper allowed to rush has to use it"; D731: "he keeps rushing the same things: what he
+	# makes is the orders', so he makes just enough for the orders in time, no more"): what the orders still lack right
+	# now (all they want, less what is stored and what is ready to collect: a rushed hen's egg, a done batch, a ripe
+	# field), and what that is made from when it too is short; each thing rushed takes its yield off what is lacking,
+	# so nothing is rushed twice for the same need
+	var found: Array = keeper_rush_tries()
+	if found.is_empty():
+		return false
+	var short: Dictionary = found[0]
+	var tries: Array = found[1]
 	for t: Array in tries:
 		var item: String = String(t[2])
 		if int(short.get(item, 0)) <= 0:
@@ -13293,27 +13305,52 @@ func _keeper_short_now() -> Dictionary:
 	for e: Variant in MarketRules.keeper_queue(game):
 		for id: Variant in ((e as Dictionary).items as Dictionary):
 			want[String(id)] = int(want.get(String(id), 0)) + int(e.items[id])
-	var ready: Dictionary = {}
-	for pen: String in MarketRules.ANIMALS.keys():
-		for i: int in MarketRules.pen(game, pen).size():
-			if MarketRules.animal_state(game, pen, i) == "ready":
-				var p: String = MarketRules.animal_product(game, pen, i)
-				ready[p] = int(ready.get(p, 0)) + 1
-	for ws: Variant in game.crafting:
-		var job: Dictionary = game.crafting[ws]
-		var rc: RecipeData = game.recipes.get(StringName(String(job.get("recipe", "")))) as RecipeData
-		if rc != null and game.now() >= int(job.get("start", 0)) + int(job.get("seconds", 0)):
-			ready[String(rc.output)] = int(ready.get(String(rc.output), 0)) + rc.output_count
-	for key: Variant in game.fields:
-		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
-		if crop != null and MarketRules.growth(game, String(key)) >= 1.0:
-			ready[String(crop.id)] = int(ready.get(String(crop.id), 0)) + crop.harvest
+	var ready: Dictionary = _keeper_ready()
 	var out: Dictionary = {}
 	for id: Variant in want:
 		var lack: int = int(want[id]) - game.count(StringName(String(id))) - int(ready.get(String(id), 0))
 		if lack > 0:
 			out[String(id)] = lack
 	return out
+
+
+## D1323: how many steps down the recipes the keeper looks for what to rush (an order's good, its ingredients, theirs…).
+const KEEPER_RUSH_DEPTH: int = 4
+
+
+## The workshops with any batch in them (working or waiting).
+func _keeper_workshops() -> Array[String]:
+	var out: Array[String] = []
+	for ws: Variant in game.crafting:
+		out.append(String(ws))
+	for ws: Variant in game.queues:
+		if not out.has(String(ws)):
+			out.append(String(ws))
+	return out
+
+
+## What is ready to collect now: animals' goods, finished batches (any in a factory), ripe fields, trees with fruit.
+func _keeper_ready() -> Dictionary:
+	var ready: Dictionary = {}
+	for pen: String in MarketRules.ANIMALS.keys():
+		for i: int in MarketRules.pen(game, pen).size():
+			if MarketRules.animal_state(game, pen, i) == "ready":
+				var p: String = MarketRules.animal_product(game, pen, i)
+				ready[p] = int(ready.get(p, 0)) + 1
+	for ws: String in _keeper_workshops():
+		for job: Variant in MarketRules._jobs(game, ws):
+			var rc: RecipeData = game.recipes.get(StringName(String((job as Dictionary).get("recipe", "")))) as RecipeData
+			if rc != null and game.now() >= int(job.get("start", 0)) + int(job.get("seconds", 0)):
+				ready[String(rc.output)] = int(ready.get(String(rc.output), 0)) + rc.output_count
+	for key: Variant in game.fields:
+		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
+		if crop != null and MarketRules.growth(game, String(key)) >= 1.0:
+			ready[String(crop.id)] = int(ready.get(String(crop.id), 0)) + crop.harvest
+	for plot: Variant in game.orchard:  # (a tree with ripe fruit: two to pick)
+		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
+		if tt != null and MarketRules.fruit_progress(game, String(plot)) >= 1.0:
+			ready[String(tt.fruit)] = int(ready.get(String(tt.fruit), 0)) + 2
+	return ready
 
 
 ## D722 (the owner: "no free plot or factory slot: the order keeper rushes the plots and slots to free them for the
