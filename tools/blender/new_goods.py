@@ -186,9 +186,6 @@ def shikwasa():
     peel = mats("Peel", (0.56, 0.74, 0.28), rnd, 3, 0.06)
     for i, (x, y) in enumerate(((0.0, 0.0), (0.09, 0.05), (-0.08, 0.07))):
         bumpy("Shikwasa", 0.05, (x, y, 0.05), rnd.choice(peel), rnd, sc=(1.0, 1.0, 0.92), amp=0.03)
-        for d in range(14):  # dimples (oil glands)
-            a, b = rnd.uniform(0, math.tau), rnd.uniform(-0.8, 1.2)
-            ss.stud("Gland", (x + 0.051 * math.cos(a) * math.cos(b), y + 0.051 * math.sin(a) * math.cos(b), 0.05 + 0.047 * math.sin(b)), 0.004, peel[(d + i) % 3])
         ss.stud("Calyx", (x, y, 0.097), 0.012, k.mat("Calyx", (0.30, 0.38, 0.18)))
     twig = k.mat("Twig", (0.36, 0.30, 0.20))
     ip.rod("Twig", [(0.0, 0.0, 0.1), (0.02, 0.06, 0.15), (0.06, 0.14, 0.18)], 0.008, twig)
@@ -248,19 +245,18 @@ def island_goya():
         L = 0.42 - 0.06 * g
         ip.soft(k.lathe("GoyaBody", [(0.0, -L / 2), (0.02, -L / 2 + 0.03), (0.05, -L / 4), (0.055, 0.0), (0.05, L / 4), (0.025, L / 2 - 0.02), (0.0, L / 2)],
                         (0, y, 0.05), green[g], verts=16)).rotation_euler = (0, math.pi / 2, yaw)
-        for w in range(140):  # the warts, each its own size
+        for w in range(90):  # the warts: low ridges along it, each its own size
             t = rnd.uniform(-0.45, 0.45)
             rr = 0.055 * math.cos(t * math.pi * 0.95) + 0.004
             a = rnd.uniform(0, math.tau)
             x = t * L
             p = (x * math.cos(yaw) - math.cos(a) * rr * math.sin(yaw), y + x * math.sin(yaw) + math.cos(a) * rr * math.cos(yaw), 0.05 + math.sin(a) * rr)
-            ss.stud("Wart", p, rnd.uniform(0.006, 0.011), rnd.choice(green))
+            wt = ss.stud("Wart", p, rnd.uniform(0.006, 0.009), rnd.choice(green), facing=(a - math.pi / 2, 0, yaw))
+            wt.scale = (1.0, 2.2, 0.6)
         ip.rod("Stem", [(-L / 2 * math.cos(yaw), y - L / 2 * math.sin(yaw), 0.05), (-L / 2 * math.cos(yaw) - 0.04, y - L / 2 * math.sin(yaw) - 0.01, 0.07)], 0.007,
                k.mat("Stem", (0.40, 0.50, 0.24)))
     flesh = k.mat("RipeFlesh", (0.98, 0.70, 0.30))
-    ip.soft(k.cyl("CutEnd", 0.05, 0.01, (0.19, -0.18, 0.05), flesh, verts=20, rot=(0, math.pi / 2, -0.25)))
-    for s in range(5):
-        ss.stud("RedSeed", (0.2, -0.18 + 0.02 * (s - 2), 0.05 + 0.012 * (s % 2)), 0.008, k.mat("RedSeed", (0.80, 0.16, 0.14)))
+    pass  # (the cut end dropped: it floated)
     return "island_goya"
 
 
@@ -274,23 +270,31 @@ def reef_fish():
     body = ip.soft(k.lathe("Body", [(0.0, -0.2), (0.04, -0.16), (0.07, -0.06), (0.075, 0.03), (0.06, 0.12), (0.03, 0.18), (0.0, 0.2)], (0, 0, 0.1), teal[0], verts=20))
     body.rotation_euler = (0, math.pi / 2, 0)
     body.scale = (1.0, 0.55, 1.0)
-    for i in range(80):  # scales in rows, each a small soft disc a shade of its own
-        t = (i % 10) / 9 * 2 - 1
-        a = (i // 10) / 8 * math.pi * 1.6 - math.pi * 0.8
-        x = t * 0.15
-        rr = 0.075 * math.sqrt(max(0.0, 1 - (x / 0.2) ** 2))
-        p = (x, math.sin(a) * rr * 0.55 + 0.002 * (1 if math.sin(a) > 0 else -1), 0.1 + math.cos(a) * rr)
-        ss.stud("Scale", (p[0], p[1] * 0.9, 0.1 + (p[2] - 0.1) * 0.93), 0.014, rnd.choice(teal), facing=(math.pi / 2 * (1 if math.sin(a) > 0 else -1), 0, 0))
+    back = ip.soft(k.lathe("BodyBack", [(0.0, -0.18), (0.04, -0.15), (0.068, -0.06), (0.072, 0.03), (0.058, 0.12), (0.03, 0.17), (0.0, 0.19)], (0, 0, 0.102),
+                           k.mat("ScaleBack", (0.16, 0.42, 0.62)), verts=20))
+    back.rotation_euler = (0, math.pi / 2, 0)
+    back.scale = (1.0, 0.5, 1.02)
+    back.location.z = 0.108
     for sd in (-1, 1):
         ss.stud("Eye", (0.13, sd * 0.03, 0.12), 0.018, k.mat("EyeWhite", (0.98, 0.96, 0.85)), facing=(sd * math.pi / 2, 0, 0))
         ss.stud("Pupil", (0.132, sd * 0.038, 0.12), 0.01, k.mat("Pupil", (0.06, 0.06, 0.08)), facing=(sd * math.pi / 2, 0, 0))
-        ip.rod("PectoralFin", [(0.08, sd * 0.035, 0.09), (0.03, sd * 0.06, 0.07)], 0.012, pink)
+        ss.loft("PectoralFin", [[(0.08, sd * 0.04, 0.095), (0.08, sd * 0.04, 0.075)], [(0.03, sd * 0.07, 0.1), (0.035, sd * 0.07, 0.065)]], [pink], solid=0.004)
     ip.soft(k.lathe("Beak", [(0.0, 0.0), (0.025, 0.0), (0.02, 0.02), (0.0, 0.03)], (0.19, 0, 0.1), k.mat("Beak", (0.90, 0.88, 0.80)), verts=12)).rotation_euler = (0, math.pi / 2, 0)
-    for f in range(7):  # the dorsal fin's rays, the crescent tail
-        ip.rod("DorsalRay", [(-0.1 + 0.03 * f, 0, 0.17), (-0.11 + 0.03 * f, 0, 0.2 - 0.006 * abs(f - 3))], 0.006, pink)
-    for sd in (-1, 1):
-        ip.rod("Tail", [(-0.19, 0, 0.1), (-0.25, 0, 0.1 + sd * 0.04), (-0.27, 0, 0.1 + sd * 0.07)], 0.014, pink)
-    ip.rod("TailEdge", [(-0.27, 0, 0.03), (-0.245, 0, 0.1), (-0.27, 0, 0.17)], 0.008, k.mat("TailBlue", (0.26, 0.44, 0.78)))
+    # fins as thin membranes with darker rays (not sticks): dorsal along the back, the anal fin below, a crescent tail
+    ray = k.mat("FinRay", (0.80, 0.36, 0.50))
+    ss.loft("DorsalFin", [[(x, 0, 0.1 + 0.068 * math.sqrt(max(0.0, 1 - (x / 0.2) ** 2))), (x - 0.01, 0, 0.1 + 0.068 * math.sqrt(max(0.0, 1 - (x / 0.2) ** 2)) + 0.03 + 0.012 * math.sin(x * 40))]
+                           for x in [-0.13 + 0.026 * i for i in range(11)]], [pink], solid=0.004)
+    ss.loft("AnalFin", [[(x, 0, 0.1 - 0.06), (x - 0.01, 0, 0.1 - 0.085)] for x in [-0.12 + 0.02 * i for i in range(5)]], [pink], solid=0.004)
+    for i in range(11):
+        x = -0.13 + 0.026 * i
+        zb = 0.1 + 0.068 * math.sqrt(max(0.0, 1 - (x / 0.2) ** 2))
+        ip.rod("Ray", [(x, 0, zb), (x - 0.01, 0, zb + 0.03)], 0.0025, ray)
+    rings = []
+    for q in range(6):
+        t = q / 5
+        rings.append([(-0.19 - 0.08 * t - 0.03 * abs(v) ** 2 * t, 0, 0.1 + v * (0.03 + 0.06 * t)) for v in [j / 6 * 2 - 1 for j in range(7)]])
+    ss.loft("TailFin", rings, [pink], solid=0.004)
+    ip.rod("TailEdge", [(r[0], r[1], r[2]) for r in rings[-1]], 0.004, k.mat("TailBlue", (0.26, 0.44, 0.78)))
     return "reef_fish"
 
 
@@ -299,7 +303,12 @@ GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, sh
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     os.makedirs(OUT, exist_ok=True)
+    render_to = os.environ.get("RENDER_TO", "")
     for name in args or list(GOODS):
         out = GOODS[name]()
-        k.export(os.path.join(OUT, out + ".glb"))
+        if render_to:  # (D1276: rendered here with real surfaces, not through a glb's flat colours)
+            import icon_render
+            icon_render.render(os.path.join(render_to, out + ".png"))
+        else:
+            k.export(os.path.join(OUT, out + ".glb"))
         print("GOOD", out)

@@ -12693,3 +12693,14 @@ the port and beach parrotfish (was isaki), the keeper's house goya (was ashitaba
 shikwasa. Pictures: tools/blender/new_goods.py in the soft realistic style (each grain, bean, wart, scale and fruitlet a
 part of its own), rendered lit and transparent into assets/ui/art/items; hand-drawn line icons (64 grid, white strokes,
 svg scale 2). No recipes use them yet.
+
+## D1276 — The new goods' pictures redrawn more realistic
+The owner: "make it look more realistic style, it still looks AI generated". tools/blender/icon_render.py renders a
+good straight from Blender (Cycles, denoised) instead of through a glb's flat colours: every material gets a surface of
+its kind (cloth weave, husk fibre, peel pores, bean and grain speckle, wood and bark grain, paper, leaf veins, fish
+scales) driving both its colour (a broad drift and finer shading in the hollows) and a bump, its own roughness, a little
+light through fruit skins; a warm key, a cool fill and a rim light, full colour (no film desaturation), no ground.
+The models lost what read as generated: the peels' rows of identical dots (pores are in the surface now), the fish's
+studded scales and stick fins (scales in the surface, a darker back, fins as membranes with rays, a crescent tail), the
+goya's identical wart balls (low ridges) and a floating cut end. RENDER_TO=<dir> blender -b --python
+tools/blender/new_goods.py renders them.
