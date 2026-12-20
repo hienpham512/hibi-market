@@ -20998,15 +20998,33 @@ func _show_tetsu(market: MarketBase) -> void:
 			_drop_tetsu(part)
 			e = {}
 		if e.is_empty():
+			# (D1360: a water with no free shore was searched again every second, about two seconds each: the market's
+			# freezes and the long "Lighting the lanterns". A failed search is tried again only once the market's
+			# pieces or the fishermen change.)
+			var key: String = _seat_key(market)
+			if String(_tetsu_no_seat.get(part, "")) == key:
+				continue
 			var seat: Array = _shore_seat(market, parts[part].centre, taken, part)
 			if not seat.is_empty():
 				taken.append(Vector2((seat[0] as Vector3).x, (seat[0] as Vector3).z))
 			if seat.is_empty():
+				_tetsu_no_seat[part] = key
 				continue
+			_tetsu_no_seat.erase(part)
 			e = _add_tetsu(market, part, state, seat[0], seat[1], String(parts[part].get("water", "")) == "sea")
 			_tetsu[part] = e
 		_tetsu_look(market, part, e)
 	market.busy_ids[&"c08_tetsu"] = true  # (at the water: never also a customer)
+
+
+## D1360: the waters whose shore had no seat for Tetsu -> the market's state then (_seat_key): not searched again till it changes.
+var _tetsu_no_seat: Dictionary = {}
+
+
+func _seat_key(market: MarketBase) -> String:
+	var grid: MarketGrid = market.world.grid if market.world != null else null
+	return "%d|%d|%d|%d" % [grid.object_at.size() if grid != null else 0, grid.ground_at.size() if grid != null else 0,
+		grid.half_cells.size() if grid != null else 0, _tetsu.size()]
 
 
 func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3, at_sea: bool = false) -> Dictionary:

@@ -13298,3 +13298,11 @@ the strings), the paper glowing by itself; the flags drawn once (the level 7 fes
 twice, one on the other). The festival's meshes 3,999 → 1,104, its lights 79 → 12. The mountain's exact hover
 (D1344) now picks when the mouse moves or every 0.25 s (it was 2 ms a frame). At the time, macOS's photo analysis and
 Spotlight were also using about 2.7 cores.
+
+## D1360 — Old Tetsu's seat search no longer freezes the market
+The owner: "stuck on the loading screen… so laggy". Measured on the owner's save: Old Tetsu's seat search
+(_shore_seat, six passes out to 200 m) found no free shore for some owned waters (sea_5_3, sea_6_3), and it ran
+again every second, about 8 s of work per tick: the market at 1–25 fps and the long stop on "Lighting the lanterns".
+A failed search is now remembered per water and tried again only when the market's pieces or the fishermen change
+(_seat_key). The market's check is 3 ms now; the market runs at 60 fps. The waters without a seat show no Tetsu,
+as before.
