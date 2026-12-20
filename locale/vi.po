@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  đủ: +%d心付"
+
 msgid "%+d against the day before"
 msgstr "%+d so với hôm trước"
 
@@ -6683,6 +6686,9 @@ msgstr "Không đủ xu hoặc kokorozuke"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "Trong kho không đủ để làm"
+
+msgid "Not enough in the storehouse yet."
+msgstr "Trong kho chưa đủ."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Chưa đủ kokorozuke."

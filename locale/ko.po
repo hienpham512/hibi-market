@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  채우면: +%d心付"
+
 msgid "%+d against the day before"
 msgstr "전날 대비 %+d"
 
@@ -6683,6 +6686,9 @@ msgstr "동전이나 마음씨가 부족해요"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "창고에 재료가 부족합니다"
+
+msgid "Not enough in the storehouse yet."
+msgstr "창고에 아직 부족해요."
 
 msgid "Not enough kokorozuke yet."
 msgstr "고코로즈케가 아직 부족해요."

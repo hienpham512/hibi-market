@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  達成で:+%d心付"
+
 msgid "%+d against the day before"
 msgstr "前日比 %+d"
 
@@ -6683,6 +6686,9 @@ msgstr "銭か心付けが足りません"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "蔵の材料が足りません"
+
+msgid "Not enough in the storehouse yet."
+msgstr "倉にまだ足りません。"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付けがまだ足りません。"

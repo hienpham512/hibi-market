@@ -22169,9 +22169,11 @@ func _fill_boats_export(win: CatalogWindow) -> void:
 			var r: BackendResult = await ask(&"boat_export", {"item": item, "count": n})
 			if r.accepted:
 				_sound(&"coin")
-				hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [int(r.data.count), Icons.name_of(item), int(r.data.coins)])
+				hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [int(r.data.count), Icons.name_of(item), int(r.data.coins)]
+					+ (Money.t("  +%d心付") % int(r.data.kokoro) if int(r.data.get("kokoro", 0)) > 0 else ""))
 			_refresh_window())
-		_priority_row(win, item, Icons.name_of(item), Money.t(tr("wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each")) % [need, sold, have, price],
+		_priority_row(win, item, Icons.name_of(item), Money.t(tr("wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each")) % [need, sold, have, price]
+			+ Money.t(tr("  ·  filled: +%d心付")) % Ships.export_kokoro(game, item, need),
 			UiStyle.GOOD if sold >= need else Color(UiPanel.TEXT, 0.75), b)
 
 

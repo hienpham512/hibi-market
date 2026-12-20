@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  完成:+%d心付"
+
 msgid "%+d against the day before"
 msgstr "比前一天 %+d"
 
@@ -6683,6 +6686,9 @@ msgstr "铜钱或心付不足"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "仓库里的材料不够"
+
+msgid "Not enough in the storehouse yet."
+msgstr "仓库里还不够。"
 
 msgid "Not enough kokorozuke yet."
 msgstr "心付还不够。"

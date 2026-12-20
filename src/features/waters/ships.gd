@@ -174,6 +174,10 @@ static func export_price(state: GameState, item: String) -> int:
 
 
 ## boat_export {item, count}: goods the boats want, sold to them while they are in.
+## D1369: coins of an export line's value per night coin it pays when filled.
+const EXPORT_KOKORO_PER: float = 300.0
+
+
 func _boat_export(r: BackendRequest) -> BackendResult:
 	var item := String(r.payload.get("item", ""))
 	var n: int = int(r.payload.get("count", 1))
@@ -195,11 +199,23 @@ func _boat_export(r: BackendRequest) -> BackendResult:
 	game.add_xp(n)
 	var key: String = str(boat_visit(game))
 	var sold: Dictionary = game.boat_exported.get(key, {})
-	sold[item] = int(sold.get(item, 0)) + n
+	var before: int = int(sold.get(item, 0))
+	sold[item] = before + n
 	game.boat_exported = {key: sold}  # (only this time's)
 	game.record(&"crate", n)  # (the day's "export" challenge counts it)
+	# D1369 (the owner: "export can get night coins too"): a line filled to what the boats want pays night coins too
+	var kokoro: int = 0
+	if before < want and before + n >= want:
+		kokoro = export_kokoro(game, item, want)
+		game.kokorozuke += kokoro
+		game.earn("crates", 0, kokoro)
 	game.notify()
-	return BackendResult.accept("", {"item": item, "count": n, "coins": paid})
+	return BackendResult.accept("", {"item": item, "count": n, "coins": paid, "kokoro": kokoro})
+
+
+## D1369: the night coins a filled export line pays: about a tenth of its value (a night coin is worth 30 coins), 1 or more.
+static func export_kokoro(state: GameState, item: String, want: int) -> int:
+	return maxi(1, roundi(float(export_price(state, item) * want) / EXPORT_KOKORO_PER))
 
 
 ## buy_boat_fish {item, count}: from the fishing boats while they are in.

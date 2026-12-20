@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  заполнено: +%d心付"
+
 msgid "%+d against the day before"
 msgstr "%+d по сравнению с прошлым днём"
 
@@ -6683,6 +6686,9 @@ msgstr "Не хватает монет или кокородзукэ"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "На складе не хватает, чтобы это сделать"
+
+msgid "Not enough in the storehouse yet."
+msgstr "На складе пока не хватает."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Пока не хватает кокородзукэ."

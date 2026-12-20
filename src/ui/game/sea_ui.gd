@@ -145,26 +145,51 @@ func fill_requests(w: CatalogWindow) -> void:
 	if list.is_empty():
 		w.note(tr("No requests right now.") + " " + _next_request_words(game))
 	for e: Variant in list:
+		# (D1368, the owner: "should have the items' icons: the player can't tell which goods are needed"): one row a
+		# request: who and its price, each good as its picture with have/needed (and its ship's time), the time left
+		# and Deliver
 		var req: Dictionary = e
 		var ok: bool = true
-		var lines: Array[String] = []
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 14)
+		var who := String(req.who)
+		var head := VBoxContainer.new()
+		head.custom_minimum_size = Vector2(170, 0)
+		head.add_child(UiStyle.label(play._who_name(who) if not who.is_empty() else tr("A traveller"), 11, UiPanel.TEXT))
+		head.add_child(Icons.amount("coin", Money.t("%d銭") % int(req.value), 20.0, Color("ffd27a")))
+		head.add_child(UiStyle.label(tr("%s left") % play._time(maxi(0, int(req.due) - game.now())), 9, Color(UiPanel.TEXT, 0.7)))
+		row.add_child(head)
 		for k: Variant in req.goods:
 			var have: int = game.count(StringName(String(k)))
-			ok = ok and have >= int(req.goods[k])
-			var ship_note: String = ""
-			if (req.ships as Dictionary).has(k) and int(req.ships[k]) > game.now():
-				ship_note = " (" + tr("ship in %s") % play._time(int(req.ships[k]) - game.now()) + ")"
-			lines.append("%s %d/%d%s" % [Icons.name_of(String(k)), have, int(req.goods[k]), ship_note])
-		var who := String(req.who)
-		var first: String = String((req.goods as Dictionary).keys()[0])
+			var need: int = int(req.goods[k])
+			ok = ok and have >= need
+			var good := VBoxContainer.new()
+			good.add_child(play._info_amount(String(k), "%d/%d" % [have, need]))
+			if (req.ships as Dictionary).has(k) and int(req.ships[k]) > game.now() and have < need:
+				var gap := Control.new()  # (the picture's name hangs below its box: the ship's line under it, not over)
+				gap.custom_minimum_size = Vector2(0, 14)
+				good.add_child(gap)
+				var ship_l: Label = UiStyle.label(tr("ship in %s") % play._time(int(req.ships[k]) - game.now()), 9, Color("8fd6ff"))
+				ship_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				good.add_child(ship_l)
+			row.add_child(good)
+		var spacer := Control.new()
+		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(spacer)
 		var rid: int = int(req.id)
-		w.card(first, (play._who_name(who) if not who.is_empty() else tr("A traveller")) + "  ·  " + Money.t("%d銭") % int(req.value),
-			"  ·  ".join(lines) + "  ·  " + tr("%s left") % play._time(maxi(0, int(req.due) - game.now())), ok, func() -> void:
-				var r: BackendResult = await play.ask(&"deliver_import_request", {"id": rid})
-				if r.accepted:
-					play._sound(&"coin")
-					play.hud.toast(Money.t(tr("Delivered: +%d銭, +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
-					play._refresh_window(), Color("8fd694") if ok else Color("ffd27a"))
+		var b: Button = UiStyle.button(tr("Deliver"), 12)
+		UiStyle.kind(b, &"buy")
+		b.disabled = not ok
+		b.tooltip_text = "" if ok else tr("Not enough in the storehouse yet.")
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await play.ask(&"deliver_import_request", {"id": rid})
+			if r.accepted:
+				play._sound(&"coin")
+				play.hud.toast(Money.t(tr("Delivered: +%d銭, +%d心付")) % [int(r.data.coins), int(r.data.kokoro)])
+				play._refresh_window())
+		row.add_child(b)
+		w.row(row)
 
 
 ## The owner (20 Dec: "where to get the import request?"): when the next one may come, in play time.

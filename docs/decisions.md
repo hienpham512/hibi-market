@@ -13366,3 +13366,13 @@ test_exchange covers both.
 The owner: "why is Unlock the mothership not clickable when I have enough materials?". The save had 107 of the 666
 night coins it takes; the button was greyed with no word why. Now a line under it says what is still short (coins,
 night coins or materials), with the amounts.
+
+## D1368 — Import requests show their goods as pictures
+The owner's screenshot: each request's goods were one cut-off line of text. Now each request is a row: who, its
+price and time left; each good as its picture with have/needed (and "ship in …" under it while a trade ship brings
+it); Deliver, lit when everything is in the storehouse.
+
+## D1369 — A filled export line pays night coins too
+The owner: "export can get night coins too". When an export line reaches what the boats want, it pays night coins on
+top of the coins: about a tenth of the line's value (Ships.EXPORT_KOKORO_PER, 300 coins a night coin), at least 1.
+Each line in the Export tab shows what it pays when filled. test_boats_asks covers it.

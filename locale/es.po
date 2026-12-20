@@ -9,6 +9,9 @@ msgstr ""
 msgid "  "
 msgstr "  "
 
+msgid "  ·  filled: +%d心付"
+msgstr "  ·  completo: +%d心付"
+
 msgid "%+d against the day before"
 msgstr "%+d respecto al día anterior"
 
@@ -6683,6 +6686,9 @@ msgstr "No tienes suficientes monedas o kokorozuke"
 
 msgid "Not enough in the storehouse to make it"
 msgstr "No hay suficiente en el almacén para hacerlo"
+
+msgid "Not enough in the storehouse yet."
+msgstr "Aún no hay suficiente en el almacén."
 
 msgid "Not enough kokorozuke yet."
 msgstr "Aún no hay suficientes kokorozuke."
