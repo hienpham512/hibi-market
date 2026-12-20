@@ -99,9 +99,6 @@ msgstr "あと経験値%dでレベル%dになります。"
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
 
-msgid "%d more pieces for a night coin."
-msgstr "あと%d個で心付1枚。"
-
 msgid "%d of %d bought"
 msgstr "%d／%d 購入済み"
 
@@ -134,9 +131,6 @@ msgstr "%d袋・%d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
-
-msgid "%d pieces → %d心付"
-msgstr "%d個 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "この系統に%dポイント"
@@ -6342,6 +6336,9 @@ msgstr "夏祭り"
 msgid "Nature"
 msgstr "自然"
 
+msgid "Need %d"
+msgstr "%d個必要"
+
 msgid "Need %d more %s"
 msgstr "あと%d個の%sが必要"
 
@@ -6947,9 +6944,6 @@ msgstr "古い和本"
 
 msgid "Old cedar"
 msgstr "杉の古木"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "古下駄、草履、流木、昆布、破れ傘…どんな屑でも混ぜて%d個で心付1枚。ありふれたものから引き取ります。"
 
 msgid "Old gate"
 msgstr "古い門"
@@ -8538,6 +8532,9 @@ msgstr "夜に妖怪へ品を%d売る"
 msgid "Sell %d goods today"
 msgstr "今日、品を%d売る"
 
+msgid "Sell %d → +%d心付"
+msgstr "%d個売る → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "売る（50%）"
 
@@ -8561,9 +8558,6 @@ msgstr "夜に妖怪へ40個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
-
-msgid "Sell all (%d)"
-msgstr "すべて売る(%d)"
 
 msgid "Sell for half"
 msgstr "半額で売る"
@@ -9797,6 +9791,9 @@ msgstr "島の場所"
 
 msgid "The island's sea"
 msgstr "島の海"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "屑屋は釣りで上がってきたがらくたを心付で買い取ります。珍しいものほど少ない数で。"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
@@ -11864,6 +11861,9 @@ msgstr "特売 ×%d"
 
 msgid "stored %d"
 msgstr "蔵に%d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "倉に%d  ·  %d個で1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "蔵に %d  ·  材料であと%d個"

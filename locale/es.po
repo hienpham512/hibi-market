@@ -99,9 +99,6 @@ msgstr "Faltan %d de experiencia para el nivel %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Faltan %d de experiencia para el nivel %d: cosecha, haz productos, atiende clientes y cumple pedidos."
 
-msgid "%d more pieces for a night coin."
-msgstr "%d piezas más para un kokorozuke."
-
 msgid "%d of %d bought"
 msgstr "%d de %d comprados"
 
@@ -134,9 +131,6 @@ msgstr "%d paquetes · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d piezas copiadas: V para pegar"
-
-msgid "%d pieces → %d心付"
-msgstr "%d piezas → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d puntos en esta rama"
@@ -6342,6 +6336,9 @@ msgstr "Natsu matsuri: el festival de verano"
 msgid "Nature"
 msgstr "Naturaleza"
 
+msgid "Need %d"
+msgstr "Faltan %d"
+
 msgid "Need %d more %s"
 msgstr "Faltan %d %s"
 
@@ -6947,9 +6944,6 @@ msgstr "Libros antiguos"
 
 msgid "Old cedar"
 msgstr "Cedro viejo"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "Zuecos viejos, sandalias, madera de deriva, algas, paraguas rotos… %d trastos cualesquiera, mezclados, por un kokorozuke. Los más comunes primero."
 
 msgid "Old gate"
 msgstr "Puerta vieja"
@@ -8538,6 +8532,9 @@ msgstr "Vende %d productos a los espíritus de noche"
 msgid "Sell %d goods today"
 msgstr "Vende %d productos hoy"
 
+msgid "Sell %d → +%d心付"
+msgstr "Vender %d → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "Vender (50 %)"
 
@@ -8561,9 +8558,6 @@ msgstr "Vender 40 productos a espíritus de noche"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vende 5 productos a clientes"
-
-msgid "Sell all (%d)"
-msgstr "Vender todo (%d)"
 
 msgid "Sell for half"
 msgstr "Vender a mitad de precio"
@@ -9797,6 +9791,9 @@ msgstr "Los lugares de la isla"
 
 msgid "The island's sea"
 msgstr "El mar de la isla"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "El chatarrero paga kokorozuke por los trastos que salen al pescar: cuanto más raros, menos hacen falta."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "¡La cocina vuelve a oler a mochi! Llévalo al mercado: Okane-san te espera."
@@ -11864,6 +11861,9 @@ msgstr "especial ×%d"
 
 msgid "stored %d"
 msgstr "en almacén %d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "almacén %d  ·  %d por 1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "en almacén %d  ·  sus ingredientes hacen %d más"

@@ -99,9 +99,6 @@ msgstr "还差 %d 经验升到 %d 级。"
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客、完成订单都能获得。"
 
-msgid "%d more pieces for a night coin."
-msgstr "再要%d件就能换1枚心付。"
-
 msgid "%d of %d bought"
 msgstr "已买%d/%d"
 
@@ -134,9 +131,6 @@ msgstr "%d 包 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
-
-msgid "%d pieces → %d心付"
-msgstr "%d件 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "此分支投入%d点"
@@ -6342,6 +6336,9 @@ msgstr "夏日祭：夏季祭典"
 msgid "Nature"
 msgstr "自然"
 
+msgid "Need %d"
+msgstr "需要%d个"
+
 msgid "Need %d more %s"
 msgstr "还需要 %d 个%s"
 
@@ -6947,9 +6944,6 @@ msgstr "旧书"
 
 msgid "Old cedar"
 msgstr "老杉树"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "旧木屐、草鞋、浮木、海带、破伞……任意%d件旧货混在一起换1枚心付。先收最常见的。"
 
 msgid "Old gate"
 msgstr "旧门"
@@ -8538,6 +8532,9 @@ msgstr "夜里向妖怪卖出%d件商品"
 msgid "Sell %d goods today"
 msgstr "今天卖出%d件商品"
 
+msgid "Sell %d → +%d心付"
+msgstr "卖出%d个 → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "出售（50%）"
 
@@ -8561,9 +8558,6 @@ msgstr "夜里卖给妖怪40件货"
 
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
-
-msgid "Sell all (%d)"
-msgstr "全部卖出(%d)"
 
 msgid "Sell for half"
 msgstr "半价卖出"
@@ -9797,6 +9791,9 @@ msgstr "岛上的地方"
 
 msgid "The island's sea"
 msgstr "岛屿之海"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "旧货商用心付收购钓鱼钓上来的零碎:越稀有,需要的越少。"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
@@ -11864,6 +11861,9 @@ msgstr "特价 ×%d"
 
 msgid "stored %d"
 msgstr "库存 %d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "库存%d  ·  %d个换1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "库存 %d  ·  食材还能做%d份"

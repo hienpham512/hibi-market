@@ -99,9 +99,6 @@ msgstr "Ancora %d esperienza per il livello %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Mancano %d di esperienza al livello %d: raccogli, prepara prodotti, servi i clienti ed evadi gli ordini."
 
-msgid "%d more pieces for a night coin."
-msgstr "Ancora %d pezzi per un kokorozuke."
-
 msgid "%d of %d bought"
 msgstr "%d su %d comprati"
 
@@ -134,9 +131,6 @@ msgstr "%d pacchetti · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d pezzi copiati: V per incollare"
-
-msgid "%d pieces → %d心付"
-msgstr "%d pezzi → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d punti in questo ramo"
@@ -6342,6 +6336,9 @@ msgstr "Natsu matsuri: la festa d'estate"
 msgid "Nature"
 msgstr "Natura"
 
+msgid "Need %d"
+msgstr "Ne servono %d"
+
 msgid "Need %d more %s"
 msgstr "Servono altri %d %s"
 
@@ -6947,9 +6944,6 @@ msgstr "Libri antichi"
 
 msgid "Old cedar"
 msgstr "Vecchio cedro"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "Vecchi zoccoli, sandali, legni portati dal mare, alghe, ombrelli rotti… %d cianfrusaglie qualsiasi, miste, per un kokorozuke. Prima le più comuni."
 
 msgid "Old gate"
 msgstr "Vecchia porta"
@@ -8538,6 +8532,9 @@ msgstr "Vendi %d merci agli spiriti di notte"
 msgid "Sell %d goods today"
 msgstr "Vendi %d merci oggi"
 
+msgid "Sell %d → +%d心付"
+msgstr "Vendi %d → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "Vendi (50%)"
 
@@ -8561,9 +8558,6 @@ msgstr "Vendere 40 prodotti agli spiriti di notte"
 
 msgid "Sell 5 goods to customers"
 msgstr "Vendi 5 merci ai clienti"
-
-msgid "Sell all (%d)"
-msgstr "Vendi tutto (%d)"
 
 msgid "Sell for half"
 msgstr "Vendi a metà prezzo"
@@ -9797,6 +9791,9 @@ msgstr "I luoghi dell'isola"
 
 msgid "The island's sea"
 msgstr "Il mare dell'isola"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "Il rigattiere paga in kokorozuke le cianfrusaglie che escono pescando: più sono rare, meno ne servono."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "La cucina profuma di nuovo di mochi! Portali al mercato: Okane-san ti aspetta."
@@ -11864,6 +11861,9 @@ msgstr "speciale ×%d"
 
 msgid "stored %d"
 msgstr "in magazzino %d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "in magazzino %d  ·  %d per 1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "in magazzino %d  ·  gli ingredienti ne fanno altri %d"

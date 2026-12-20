@@ -21115,41 +21115,29 @@ func open_junk_dealer() -> void:
 
 
 func _fill_junk_dealer(w: CatalogWindow) -> void:
-	var each: int = ExchangeRules.JUNK_EACH
-	w.note(tr("Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first.") % each)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 12)
-	row.set_meta(&"no_card", true)
+	# (D1371: each kind of junk at its own rate, by rarity: a row each, as the Export tab)
+	w.note(tr("The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."))
+	var any: bool = false
 	for id: String in ExchangeRules.JUNK:
-		var n: int = game.count(StringName(id))
-		if n > 0:
-			row.add_child(_info_amount(id, "×%d" % n))
-	if row.get_child_count() == 0:
-		w.note(tr("No junk in the storehouse. Fishing brings some up now and then."))
-		return
-	w.row(row)
-	var have: int = ExchangeRules.junk_count(game)
-	var lots: int = ExchangeRules.junk_lots(game)
-	var buttons := HBoxContainer.new()
-	buttons.add_theme_constant_override(&"separation", 12)
-	buttons.set_meta(&"no_card", true)
-	buttons.add_child(Icons.amount("kokorozuke", Money.t(tr("%d pieces → %d心付")) % [have, lots], 24.0, Color("ffd27a")))
-	for take: int in [1, lots]:
-		if take <= 0 or (take == lots and lots == 1 and buttons.get_child_count() > 1):
+		var have: int = game.count(StringName(id))
+		if have <= 0:
 			continue
-		var b: Button = UiStyle.button(tr("Sell %d") % (take * each) if take == 1 else tr("Sell all (%d)") % (take * each), 12)
+		any = true
+		var rate: int = ExchangeRules.junk_rate(game, id)
+		var lots: int = ExchangeRules.junk_lots(game, id)
+		var b: Button = UiStyle.button(Money.t(tr("Sell %d → +%d心付")) % [lots * rate, lots] if lots > 0 else tr("Need %d") % rate, 11)
 		UiStyle.kind(b, &"buy")
+		b.disabled = lots <= 0
 		b.pressed.connect(func() -> void:
-			var r: BackendResult = await ask(&"sell_junk", {"lots": take})
+			var r: BackendResult = await ask(&"sell_junk", {"item": id, "lots": lots})
 			if r.accepted:
 				_sound(&"coin")
 				hud.toast(Money.t(tr("Sold: +%d心付")) % int(r.data.kokoro))
 				_refresh_window())
-		buttons.add_child(b)
-	if lots <= 0:
-		w.note(tr("%d more pieces for a night coin.") % (each - have % each))
-	else:
-		w.row(buttons)
+		_priority_row(w, id, Icons.name_of(id), Money.t(tr("stored %d  ·  %d for 1心付")) % [have, rate],
+			UiStyle.GOOD if lots > 0 else Color(UiPanel.TEXT, 0.75), b)
+	if not any:
+		w.note(tr("No junk in the storehouse. Fishing brings some up now and then."))
 
 
 ## The pharmacy (D258, the owner: "a story point, and the player can deliver goods to it"): Midori-sensei's herbal

@@ -99,9 +99,6 @@ msgstr "Còn %d kinh nghiệm nữa để lên cấp %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, phục vụ khách và hoàn thành đơn."
 
-msgid "%d more pieces for a night coin."
-msgstr "Thêm %d món nữa để đổi một kokorozuke."
-
 msgid "%d of %d bought"
 msgstr "Đã mua %d/%d"
 
@@ -134,9 +131,6 @@ msgstr "%d gói · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
-
-msgid "%d pieces → %d心付"
-msgstr "%d món → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d điểm ở nhánh này"
@@ -6342,6 +6336,9 @@ msgstr "Natsu matsuri: lễ hội mùa hè"
 msgid "Nature"
 msgstr "Thiên nhiên"
 
+msgid "Need %d"
+msgstr "Cần %d"
+
 msgid "Need %d more %s"
 msgstr "Cần thêm %d %s"
 
@@ -6947,9 +6944,6 @@ msgstr "Sách cổ"
 
 msgid "Old cedar"
 msgstr "Cây tuyết tùng già"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "Guốc cũ, dép rơm, gỗ trôi, rong biển, ô rách… bất kỳ %d món đồ cũ, trộn lẫn, đổi một kokorozuke. Món phổ biến nhất được lấy trước."
 
 msgid "Old gate"
 msgstr "Cổng cũ"
@@ -8538,6 +8532,9 @@ msgstr "Bán %d món cho yêu quái ban đêm"
 msgid "Sell %d goods today"
 msgstr "Hôm nay bán %d món"
 
+msgid "Sell %d → +%d心付"
+msgstr "Bán %d → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "Bán (50%)"
 
@@ -8561,9 +8558,6 @@ msgstr "Bán 40 món cho yêu quái về đêm"
 
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
-
-msgid "Sell all (%d)"
-msgstr "Bán hết (%d)"
 
 msgid "Sell for half"
 msgstr "Bán nửa giá"
@@ -9797,6 +9791,9 @@ msgstr "Các nơi trên đảo"
 
 msgid "The island's sea"
 msgstr "Biển quanh đảo"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "Người mua đồ cũ trả kokorozuke cho đồ lặt vặt câu được: càng hiếm thì càng cần ít."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
@@ -11864,6 +11861,9 @@ msgstr "đặc biệt ×%d"
 
 msgid "stored %d"
 msgstr "trong kho %d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "trong kho %d  ·  %d đổi 1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "trong kho %d  ·  nguyên liệu làm thêm %d"

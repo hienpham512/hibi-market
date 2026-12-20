@@ -13386,3 +13386,10 @@ out"); with no rod, the card still opens when there are traps. The trap goes whe
 full; a click on it empties it (12 fish, each rolled as a helper's catch: mostly the common ones). The old fishing
 spots take traps too; all count to the 12. The fisher helper empties full traps first on his round (his card said he
 did; he never had). test_farm_v2 covers the rules.
+
+## D1371 — Each kind of junk at its own rate at the junk dealer
+The owner's screenshot: the dealer's window ran its "pieces for a night coin" line over the pictures, and one rate
+for all junk felt wrong ("the rare one can be expensive"). Now each kind sells at its rarity's rate
+(ExchangeRules.JUNK_RATE): common 30 for 1 night coin (kelp, clogs, sandals, driftwood), uncommon 10 (broken
+umbrella, lost hairpin, glass float), rare 3 (broken lantern, old anchor). The window lists each kind held as a row
+(picture, stored, rate) with its own Sell button, as the Export tab. sell_junk takes {item, lots}.

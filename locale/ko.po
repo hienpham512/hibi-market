@@ -99,9 +99,6 @@ msgstr "경험치 %d을 더 모으면 레벨 %d이 돼요."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기, 손님 응대, 주문으로 모여요."
 
-msgid "%d more pieces for a night coin."
-msgstr "%d개 더 있으면 고코로즈케 1닢."
-
 msgid "%d of %d bought"
 msgstr "%d/%d 구입"
 
@@ -134,9 +131,6 @@ msgstr "%d봉지 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
-
-msgid "%d pieces → %d心付"
-msgstr "%d개 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "이 계열에 %d포인트"
@@ -6342,6 +6336,9 @@ msgstr "나츠마쓰리: 여름 축제"
 msgid "Nature"
 msgstr "자연"
 
+msgid "Need %d"
+msgstr "%d개 필요"
+
 msgid "Need %d more %s"
 msgstr "%d개 더 필요해요: %s"
 
@@ -6947,9 +6944,6 @@ msgstr "옛 책"
 
 msgid "Old cedar"
 msgstr "오래된 삼나무"
-
-msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
-msgstr "낡은 게타, 짚신, 유목, 다시마, 부서진 우산… 아무 고물이나 섞어서 %d개에 고코로즈케 1닢. 흔한 것부터 가져가요."
 
 msgid "Old gate"
 msgstr "옛 문"
@@ -8538,6 +8532,9 @@ msgstr "밤에 요괴에게 상품 %d개 팔기"
 msgid "Sell %d goods today"
 msgstr "오늘 상품 %d개 팔기"
 
+msgid "Sell %d → +%d心付"
+msgstr "%d개 팔기 → +%d心付"
+
 msgid "Sell (50%)"
 msgstr "판매 (50%)"
 
@@ -8561,9 +8558,6 @@ msgstr "밤에 요괴에게 물건 40개 팔기"
 
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
-
-msgid "Sell all (%d)"
-msgstr "모두 팔기(%d)"
 
 msgid "Sell for half"
 msgstr "반값에 팔기"
@@ -9797,6 +9791,9 @@ msgstr "섬의 장소"
 
 msgid "The island's sea"
 msgstr "섬의 바다"
+
+msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
+msgstr "고물상은 낚시로 건진 잡동사니를 고코로즈케로 사요. 귀할수록 적은 개수로."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
@@ -11864,6 +11861,9 @@ msgstr "특가 ×%d"
 
 msgid "stored %d"
 msgstr "창고 %d"
+
+msgid "stored %d  ·  %d for 1心付"
+msgstr "보관 %d  ·  %d개에 1心付"
 
 msgid "stored %d  ·  its ingredients make %d more"
 msgstr "창고 %d  ·  재료로 %d개 더"
