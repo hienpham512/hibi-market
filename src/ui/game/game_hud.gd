@@ -923,7 +923,9 @@ func _process(delta: float) -> void:
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
-		_toast_pill.visible = _toast_t > 0.0 and not hidden_ui
+		# D1331 (the owner, from the screenshots: the giant's held notice covered every window's title): a held notice
+		# (the giant's, the thief's) steps aside while a pop-up or window is open, and comes back when it closes
+		_toast_pill.visible = _toast_t > 0.0 and not hidden_ui and not (_toast_t > 1.0e8 and ModalGate.any_open())
 
 
 ## The clock's words (period · time).

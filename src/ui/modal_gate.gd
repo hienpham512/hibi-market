@@ -33,6 +33,11 @@ static func join(node: Node) -> void:
 		node.connect(&"visibility_changed", _toggled.bind(ref))
 
 
+## D1331: whether any pop-up or window is showing now.
+static func any_open() -> bool:
+	return _top() != null
+
+
 ## The pop-up showing now: the newest one still here that is visible, or stepped aside by the stack.
 static func _top() -> Node:
 	for i: int in range(_stack.size() - 1, -1, -1):

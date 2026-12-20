@@ -81,3 +81,14 @@ func test_buttons_never_change_size_on_hover() -> void:  # (polish-04 #6)
 	b.mouse_exited.emit()
 	assert_eq(b.self_modulate, Color.WHITE, "left: its own colours")
 	b.free()
+
+
+func test_any_open_tells_a_pop_up_is_showing() -> void:  # (D1331: the held notice steps aside under it)
+	assert_false(ModalGate.any_open(), "nothing open")
+	var card := NeedCard.new()
+	card.title_text = "x"
+	card.later_words = "Lovely"
+	Engine.get_main_loop().root.add_child(card)
+	assert_true(ModalGate.any_open(), "a card open")
+	card.free()
+	assert_false(ModalGate.any_open(), "closed again")

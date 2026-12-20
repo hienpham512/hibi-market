@@ -113,6 +113,7 @@ func _process(delta: float) -> void:
 func _goldfish() -> void:
 	for i: int in 14:
 		var f: Node3D = _model(GOLDFISH)
+		_warm_goldfish(f)
 		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
 		if i % 3 == 0:
 			var o := OmniLight3D.new()
@@ -125,6 +126,38 @@ func _goldfish() -> void:
 		_movers.append({"node": f, "kind": "fish", "c": _centre + Vector3(cos(a) * r, _rng.randf_range(4.5, 7.5), sin(a) * r),
 			"r": _rng.randf_range(1.5, 4.0), "speed": _rng.randf_range(0.12, 0.25) * (1.0 if i % 2 == 0 else -1.0),
 			"phase": _rng.randf() * TAU, "tail": f.find_child("Tail", true, false)})
+
+
+var _fish_looks: Dictionary = {}  # Toon material name -> its warmer copy (shared by every lantern)
+
+
+## D1331 (the owner, from the night screenshot: the goldfish lanterns looked pale white): the white paper's glow kept
+## low and the red paper's raised and deepened, so each reads as a warm red-orange lantern lit from inside.
+func _warm_goldfish(f: Node3D) -> void:
+	for mi: Node in f.find_children("*", "MeshInstance3D", true, false):
+		var m3: MeshInstance3D = mi
+		if m3.mesh == null:
+			continue
+		for i: int in m3.mesh.get_surface_count():
+			var mat := m3.get_active_material(i) as ShaderMaterial
+			if mat == null:
+				continue
+			var key: String = mat.resource_name
+			if not _fish_looks.has(key):
+				var warm: ShaderMaterial = null
+				if key.contains("Red") or key.contains("Blush"):
+					warm = mat.duplicate() as ShaderMaterial
+					warm.set_shader_parameter(&"glow_amount", 2.4)
+					warm.set_shader_parameter(&"glow_colour", Color(1.0, 0.3, 0.12))  # (soft.gdshader: the glow's own tint)
+					warm.set_shader_parameter(&"glow_tint", Color(1.0, 0.3, 0.12))  # (toon.gdshader)
+				elif key.contains("White") or key.contains("RibShadow"):
+					warm = mat.duplicate() as ShaderMaterial
+					warm.set_shader_parameter(&"glow_amount", 0.7)
+					warm.set_shader_parameter(&"glow_colour", Color(1.0, 0.55, 0.25))
+					warm.set_shader_parameter(&"glow_tint", Color(1.0, 0.55, 0.25))
+				_fish_looks[key] = warm
+			if _fish_looks[key] != null:
+				m3.set_surface_override_material(i, _fish_looks[key])
 
 
 # --- festival flags (by day) ----------------------------------------------------------------------------------------

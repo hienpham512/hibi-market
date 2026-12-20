@@ -68,6 +68,14 @@ func _process(_d: float) -> bool:
 				_look(c + Vector3(2, 0, -3), 0.42)
 	if frame == 480:
 		_shot("1_pharmacy_by_school.png")
+	if OS.get_environment("ONLY") == "night" and frame > 300 and frame < 2100:
+		if frame == 301:
+			var v0 = load("res://src/features/market/market_touches_view.gd").new()
+			v0.name = "MarketTouches"
+			v0.market = mk
+			mk.add_child(v0)
+			root.get_node(^"/root/Backend").submit(BackendRequest.new(&"shift_time", {"to_hour": 21.0, "forward": true}))
+		return false
 	if OS.get_environment("ONLY") == "rest" and frame > 480 and frame < 1530:
 		if frame == 481:
 			print("SKIP to 5")
@@ -120,8 +128,13 @@ func _process(_d: float) -> bool:
 	# 5. the level-7 card's news
 	if frame == 1540:
 		pl.play._show_level_card(7, pl.play.unlocks_at(7))
-	if frame == 1620:
+	if frame == 1600:
 		_shot("5_level7_card_lantern_news.png")
+		for sc2 in root.find_children("*", "ScrollContainer", true, false):
+			if sc2.is_visible_in_tree():
+				sc2.scroll_vertical = 100000
+	if frame == 1625:
+		_shot("5b_level7_card_scrolled.png")
 		_clear()
 	# 6. a market touch's card
 	if frame == 1660:
@@ -149,6 +162,7 @@ func _process(_d: float) -> bool:
 		root.get_node(^"/root/Backend").submit(BackendRequest.new(&"shift_time", {"to_hour": 21.0, "forward": true}))
 	if frame == 2150:
 		var view2 = mk.get_node_or_null(^"MarketTouches")
+		_look(view2._centre + Vector3(0, 0, -4), 0.35)
 		var only2: Array[String] = ["goldfish"]
 		view2._key = ""
 		view2.sync(only2, true)

@@ -13087,3 +13087,15 @@ it stands at the bottom right of the screen, just left of the Map and Toolkit bu
 edge. Everything in it is as before (face, name, strength, time, bar, goods, tips; folding).
 Kites (D1327) seen in a window at midday: at 17–22 m and ×1.4 they flew above the top of the market's view (only
 their strings showed); now ×1.6 at 12–15 m, in sight from the usual camera.
+
+## D1331 — From the windowed screenshots: the alert under windows, warm goldfish lanterns, painted kite backs
+The owner: "yep fix them", after the D1330 screenshots.
+- The giant's (and the thief's) held notice was drawn over every window and card (the toast layer is 80), hiding
+  their titles. A held notice now steps aside while any pop-up or window is open (ModalGate.any_open) and comes back
+  when it closes; short plain notices still show over windows.
+- The level-7 card's "New to try" pictures were not broken: they sat below the card's fold (the card scrolls). Nothing
+  changed there.
+- The goldfish lanterns read pale cream at night: soft.gdshader mixes its warm cream glow_colour half into the
+  emission. Their red paper now glows red-orange (glow_colour (1, 0.3, 0.12), 2.4), the white paper low and warm (0.7).
+- From the market's camera a kite shows its back, which was plain red: the sun crest, ink ring and ink bands are now
+  painted on the back too (as seen through washi against the sky), under the spars. kite_a.glb rebuilt.

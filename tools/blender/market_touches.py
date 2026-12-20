@@ -353,6 +353,18 @@ def kite_a():
                0.011 + rnd.uniform(-0.003, 0.003), ink)
     for z, w in ((-0.52, 0.02), (-0.6, 0.012)):
         ip.rod("KiteInkBand", [front(-W / 2 + 0.06 + (W - 0.12) * s / 8, z + rnd.uniform(-0.004, 0.004), 0.006) for s in range(9)], w, ink)
+    # (D1331, the owner: "the kites are plain red squares": from the market's camera a kite shows its back; the crest
+    # shows through the washi there too, as on a real kite against the sky, the spars lying over it)
+    def back(x, z, lift):
+        return Vector((x, bow(x) + lift, z))
+    conform(painted("KitePaperCreamDiscBack", back(0, 0.1, 0.006), (0, 1, 0), 0.36, cream, rnd=rnd, wobble=0.03, verts=48), bow, -0.006)
+    conform(painted("KiteSunBack", back(0, 0.1, 0.008), (0, 1, 0), 0.2, k.mat("KiteSunRed", (0.86, 0.18, 0.12)), rnd=rnd, wobble=0.02, verts=40), bow, -0.008)
+    for i in range(16):
+        a0, a1 = i / 16 * math.tau, (i + 0.8) / 16 * math.tau
+        ip.rod("KiteInkStrokeBack", [back(0.3 * math.cos(a0 + (a1 - a0) * s2 / 3), 0.1 + 0.3 * math.sin(a0 + (a1 - a0) * s2 / 3), 0.009) for s2 in range(4)],
+               0.011 + rnd.uniform(-0.003, 0.003), ink)
+    for z, w in ((-0.52, 0.02), (-0.6, 0.012)):
+        ip.rod("KiteInkBandBack", [back(-W / 2 + 0.06 + (W - 0.12) * s2 / 8, z + rnd.uniform(-0.004, 0.004), 0.007) for s2 in range(9)], w, ink)
     bamboo = k.mat("BambooSpar", (0.74, 0.64, 0.40))
     for x in (-W / 2 + 0.02, -W / 4, 0.0, W / 4, W / 2 - 0.02):  # (spars behind the paper)
         ip.rod("BambooSpar", [(x, bow(x) + 0.012, -H / 2), (x, bow(x) + 0.012, H / 2)], 0.007, bamboo)
