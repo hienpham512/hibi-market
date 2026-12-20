@@ -23,11 +23,15 @@ Branch `feature/polish-05` (from main 2efe4fb8). Not pushed, not merged.
 | §1 nine island projects with stages, old saves migrated | D1257 | test_island_projects, test_old_island_save_migrates, test_island_rules |
 | §11 beauty scores (market, farm, house) | D1247 | not yet |
 
-## Half-done / not started (updated as the night goes)
-- UI for all of the above (ticket office, port, Import shop requests, mood bar, voyages, pirates mini-game): next.
-- Translations of the new texts: next, in one batch.
-- §10 Lantern Festival, §13 challenge markers, §14 milestones, the playtest bot, balance, art: after.
+## Later in the night
+- UI (D1258): Port Trade / Import requests tabs, ticket office tabs, voyage card with pirates, Leave the island?, mood
+  chip and Why?; all texts in 10 languages; fonts re-subset. Listening steps and the sea goals' buttons (D1259).
+- Balance bot (D1260) and the balance pass (D1261 XP table, D1262 koban 10 and island costs, Import shop at 9).
+- Window checks after 02:13: smoke play clean; d1242 Tetsu probe (13/13, a sliver fix); d1258 window screenshots
+  (docs/screenshots/polish05/, local only) → the voyage card's layout fixed; FPS (HANDOFF table); d1263 timed the
+  fishermen (0.02–0.08 ms) while looking for the market's hitch (not attributed).
+- Reports: HANDOFF's morning report, docs/progress/2026-12-20-balance-report.md, docs/requests/art-to-generate.md,
+  docs/island.md and docs/sea-trade.md.
 
-## Window-only checks (to run once the owner sleeps)
-- tools/smoke/d1242_tetsu_apart.gd (Tetsu seats on the owner's save, --no-save).
-- smoke_play, screenshots of the new windows, FPS per area.
+## Half-done / not started
+See the morning report at the top of HANDOFF.md (kept there, one list).

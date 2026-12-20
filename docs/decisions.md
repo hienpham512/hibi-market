@@ -12595,3 +12595,10 @@ the feel of D427 ("still so slow: put it back"); the newer polish-05 targets wer
   the bots raised the stone tower at 100 h (the target relights the flame at 60–80 h). Now ports to reef pier land at
   32–69 h. The bots never source the lodge's dyed cloth and porcelain (a bot limit: a loom and dye house chain, Seiran's
   porcelain every third ship), so the relight is a projection (~75–90 h), not a measurement.
+
+## D1263 — Overnight checks in a window (21 Dec 2026, after 02:13)
+Smoke play clean (median 9.7 ms market+farm, 10.0 forest). d1258_sea_windows: nine screenshots on the owner's save
+(--no-save): the voyage card's ship spilled out of its sea and its hook buttons drew the rope at full size (fixed: the
+sea clips, the ship 48 px, hook buttons 96×48 with 32 px icons); the crew tab had no icon ("person"). perf_spikes on
+the owner's save: the island 8.6 ms median; the market 12.6 ms with ~120 ms hitches about once a second — not the
+fishermen (d1263: 0.02–0.08 ms) nor the periodic jobs timed by d953 (≤12 ms); to compare with main on the same save.
