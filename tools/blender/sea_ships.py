@@ -52,6 +52,65 @@ def zd(x):
     return zt(tt(x)) - 0.5
 
 
+# --- the soft style (D1270, D1271: "the join does not look smooth, and not cute round"): every part soft-edged and
+# shaded smooth; rails, wales and ropes fully round.
+
+def soft(obj, angle=75):
+    try:
+        obj.data.set_sharp_from_angle(angle=math.radians(angle))
+    except Exception:
+        pass
+    return obj
+
+
+def box(name, size, loc, mat, bevel=0.03, rot=(0, 0, 0), segments=3):
+    r = max(bevel, min(0.06, min(size) * 0.28))
+    return soft(k.box(name, size, loc, mat, bevel=r, rot=rot, segments=3))
+
+
+def sweep(name, pts, w, h, mat, bevel=0.0, upright=False):
+    return soft(wo.sweep(name, pts, w, h, mat, bevel=min(w, h) * 0.47, upright=upright), 89)
+
+
+def loft(name, rings, mats, closed=False, caps=False, solid=0.0, face_mat=None):
+    return soft(wo.loft(name, rings, mats, closed=closed, caps=caps, solid=solid, face_mat=face_mat), 60)
+
+
+def cyl(name, r, depth, loc, mat, verts=20, r2=None, rot=(0, 0, 0), bevel=0.0):
+    return soft(k.cyl(name, r, depth, loc, mat, verts=max(verts, 12), r2=r2, rot=rot, bevel=max(bevel, min(r, depth) * 0.25)))
+
+
+def stud(name, loc, r, mat, facing=(0, 0, 0)):
+    """A round nail head (a little dome)."""
+    o = soft(k.lathe(name, [(0.0, 0.0), (r, 0.0), (r * 0.8, r * 0.5), (0.0, r * 0.7)], loc, mat, verts=8), 89)
+    o.rotation_euler = facing
+    return o
+
+
+def tile_roof_soft(rnd, w, d, rise, loc, tiles, ridge_mat, overhang=0.3):
+    """A small curved roof: the boards' slope sagging gently and lifting at the eaves, covered in rows of round tiles
+    (rods down the slope, side by side), a round ridge with rolled ends."""
+    x0, y0, z0 = loc
+    half = d / 2 + overhang
+    n = max(4, int((w + 2 * overhang) / 0.17))
+    for sy in (-1, 1):
+        for i in range(n + 1):
+            x = x0 - w / 2 - overhang + i * (w + 2 * overhang) / n
+            pts = []
+            for q in range(7):
+                t = q / 6
+                yy = sy * half * t
+                zz = z0 + rise * (1 - t) - 0.06 * math.sin(math.pi * t) + 0.1 * t ** 4
+                pts.append((x, y0 + yy, zz + 0.04))
+            sweep("RoofTileRow", pts, 0.15, 0.09, rnd.choice(tiles))
+        rings = [[(x0 - w / 2 - overhang, y0 + sy * half * t, z0 + rise * (1 - t) - 0.06 * math.sin(math.pi * t) + 0.1 * t ** 4),
+                  (x0 + w / 2 + overhang, y0 + sy * half * t, z0 + rise * (1 - t) - 0.06 * math.sin(math.pi * t) + 0.1 * t ** 4)] for t in [q / 6 for q in range(7)]]
+        loft("RoofBoard", rings, [k.mat("RoofBoard", (0.30, 0.22, 0.16))], solid=0.04)
+    sweep("RoofRidge", [(x0 - w / 2 - overhang - 0.05, y0, z0 + rise + 0.1), (x0 + w / 2 + overhang + 0.05, y0, z0 + rise + 0.1)], 0.2, 0.2, ridge_mat)
+    for sx in (-1, 1):
+        soft(k.lathe("RidgeEnd", [(0.0, 0.0), (0.13, 0.0), (0.14, 0.06), (0.0, 0.12)], (x0 + sx * (w / 2 + overhang + 0.08), y0, z0 + rise + 0.04), ridge_mat, verts=12))
+
+
 def side_pt(x, f, sy, out=0.0):
     """A point on the hull's side at height share f (0: the bottom's edge, 1: the sheer), pushed out by `out`."""
     t = tt(x)
@@ -70,16 +129,16 @@ def side_pt(x, f, sy, out=0.0):
 def hull(kt, rnd, worn):
     base = (0.60, 0.57, 0.51) if worn else (0.74, 0.53, 0.33)
     strakes = [k.mat("Strake", rp.jit(base, rnd, 0.07), grain=True) for _ in range(7)]
-    seam = k.mat("HullSeam", (0.20, 0.16, 0.12) if not worn else (0.24, 0.27, 0.20))
+    seam = k.mat("HullSeam", (0.44, 0.31, 0.20) if not worn else (0.40, 0.39, 0.33))
     sheer = k.mat("SheerVermilion", (0.78, 0.47, 0.40) if worn else (0.80, 0.24, 0.16), grain=True)
     flake = k.mat("SheerFlaked", (0.62, 0.58, 0.52), grain=True)
     stations = [XS0 + (XS1 - XS0) * i / 31 for i in range(32)]
     # the inner skin (the seams' colour shows between the strakes)
     rings = [[side_pt(x, f, sy) for sy, f in ((-1, 1.0), (-1, 0.5), (-1, 0.0), (1, 0.0), (1, 0.5), (1, 1.0))] for x in stations]
-    wo.loft("HullSkin", rings, [seam], caps=True, solid=0.08)
+    loft("HullSkin", rings, [seam], caps=True, solid=0.08)
     # the flat bottom, lacquered dark (worn: weed-green and patchy)
     bottom = k.mat("HullBottom", (0.20, 0.21, 0.17) if worn else (0.16, 0.13, 0.12))
-    wo.loft("Bottom", [[side_pt(x, 0.0, -1, 0.012), side_pt(x, 0.0, 1, 0.012)] for x in stations], [bottom], solid=0.05)
+    loft("Bottom", [[side_pt(x, 0.0, -1, 0.012), side_pt(x, 0.0, 1, 0.012)] for x in stations], [bottom], solid=0.05)
     n = 10
     nail = k.mat("NailHead", (0.22, 0.20, 0.19) if not worn else (0.45, 0.30, 0.20))
     for sy in (-1, 1):
@@ -91,24 +150,24 @@ def hull(kt, rnd, worn):
             parts = [(0, len(stations))] if cut is None else [(0, int(len(stations) * cut) + 1), (int(len(stations) * cut), len(stations))]
             for a, b in parts:
                 xs = stations[a:b]
-                lift = rnd.uniform(0.012, 0.022)
+                lift = rnd.uniform(0.006, 0.011)
                 if top:
                     mats = [sheer, flake] if worn else [sheer]
                     fm = (lambda i, j: 1 if (i * 7 + j * 3) % 5 == 0 else 0) if worn else None
                 else:
                     mats, fm = [strakes[rnd.randrange(len(strakes))]], None
-                wo.loft("Strake", [[side_pt(x, f0, sy, lift), side_pt(x, f1, sy, lift)] for x in xs], mats, solid=0.045, face_mat=fm)
+                loft("Strake", [[side_pt(x, f0, sy, lift), side_pt(x, f1, sy, lift)] for x in xs], mats, solid=0.045, face_mat=fm)
             # nail heads along every other seam
             if s % 2 == 1:
                 for x in stations[1:-1:2]:
                     p = side_pt(x + rnd.uniform(-0.1, 0.1), f1 + 0.003, sy, 0.05)
-                    k.box("Nail", (0.05, 0.03, 0.05), p, nail, bevel=0, segments=1)
+                    stud("Nail", p, 0.03, nail, facing=(sy * math.pi / 2, 0, 0))
     # wales and the heavy gunwale (charred)
     sx = [XS0 + 0.1 + (XS1 - 0.25 - XS0 - 0.1) * i / 20 for i in range(21)]
     for sy in (-1, 1):
         for f, size in ((0.58, 0.12), (0.82, 0.15)):
-            wo.sweep("Wale", [side_pt(x, f, sy, 0.09) for x in sx], 0.1, size, kt.charred, upright=True)
-        wo.sweep("Gunwale", [(x, sy * (w(tt(x)) + 0.05), zt(tt(x)) + 0.05) for x in sx], 0.17, 0.15, kt.charred, upright=True)
+            sweep("Wale", [side_pt(x, f, sy, 0.09) for x in sx], 0.1, size, kt.charred, upright=True)
+        sweep("Gunwale", [(x, sy * (w(tt(x)) + 0.05), zt(tt(x)) + 0.05) for x in sx], 0.17, 0.15, kt.charred, upright=True)
     if worn:  # barnacles and weed along the waterline; moss in the seams above it
         barn = [k.mat("Barnacle", rp.jit((0.80, 0.78, 0.72), rnd, 0.06)) for _ in range(3)]
         weed = [k.mat("Weed", rp.jit((0.30, 0.38, 0.20), rnd, 0.05)) for _ in range(3)]
@@ -119,49 +178,49 @@ def hull(kt, rnd, worn):
                 f = rnd.uniform(0.18, 0.46)
                 r = rnd.uniform(0.025, 0.06)
                 p = side_pt(x, f, sy, 0.05)
-                k.cyl("Barnacle", r, r * 1.1, p, barn[i % 3], verts=7, r2=r * 0.35, rot=(sy * 1.45, 0, 0))
+                cyl("Barnacle", r, r * 1.1, p, barn[i % 3], verts=7, r2=r * 0.35, rot=(sy * 1.45, 0, 0))
             for i in range(60):
                 x = rnd.uniform(XS0 + 0.8, XS1 - 1.4)
                 p = side_pt(x, rnd.uniform(0.2, 0.38), sy, 0.06)
-                k.box("WeedStrand", (rnd.uniform(0.04, 0.08), 0.015, rnd.uniform(0.18, 0.42)), (p[0], p[1], p[2] - 0.12), weed[i % 3],
+                box("WeedStrand", (rnd.uniform(0.04, 0.08), 0.015, rnd.uniform(0.18, 0.42)), (p[0], p[1], p[2] - 0.12), weed[i % 3],
                       bevel=0, rot=(rnd.uniform(-0.2, 0.2), rnd.uniform(-0.3, 0.3), 0), segments=1)
             for i in range(50):
                 x = rnd.uniform(XS0 + 0.6, XS1 - 1.0)
                 s = rnd.randrange(3, 9)
                 p = side_pt(x, s / 10, sy, 0.055)
-                k.box("Moss", (rnd.uniform(0.15, 0.5), 0.02, 0.035), p, moss[i % 2], bevel=0, segments=1)
+                box("Moss", (rnd.uniform(0.15, 0.5), 0.02, 0.035), p, moss[i % 2], bevel=0, segments=1)
 
 
 def deck(kt, rnd, worn):
     base = (0.66, 0.62, 0.55) if worn else (0.88, 0.72, 0.50)
     shades = [k.mat("DeckPlank", rp.jit(base, rnd, 0.06), grain=True) for _ in range(5)]
     xs = [XS0 + 0.3 + (XS1 - 0.8 - XS0 - 0.3) * i / 20 for i in range(21)]
-    wo.loft("DeckUnder", [[(x, -0.88 * w(tt(x)), zd(x) - 0.02), (x, 0.88 * w(tt(x)), zd(x) - 0.02)] for x in xs],
+    loft("DeckUnder", [[(x, -0.88 * w(tt(x)), zd(x) - 0.02), (x, 0.88 * w(tt(x)), zd(x) - 0.02)] for x in xs],
             [k.mat("DeckGap", (0.22, 0.17, 0.12))], solid=0.04)
     n = 14
     for j in range(n):
         a, b = -1 + 2 * j / n + 0.006, -1 + 2 * (j + 1) / n - 0.006
         lift = rnd.uniform(0.0, 0.008)
-        wo.loft("DeckPlank", [[(x, a * 0.86 * w(tt(x)), zd(x) + lift), (x, b * 0.86 * w(tt(x)), zd(x) + lift)] for x in xs],
+        loft("DeckPlank", [[(x, a * 0.86 * w(tt(x)), zd(x) + lift), (x, b * 0.86 * w(tt(x)), zd(x) + lift)] for x in xs],
                 [shades[rnd.randrange(len(shades))]], solid=0.04)
     # the lattice bulwarks along the waist
     bx = [-3.6 + 7.4 * i / 20 for i in range(21)]
     for sy in (-1, 1):
         top = [(x, sy * (w(tt(x)) + 0.02), zt(tt(x)) + 0.75) for x in bx]
-        wo.sweep("BulwarkRail", top, 0.12, 0.12, kt.charred, upright=True)
-        wo.sweep("BulwarkMid", [(x, y, z - 0.38) for x, y, z in top], 0.06, 0.06, kt.charred, upright=True)
+        sweep("BulwarkRail", top, 0.12, 0.12, kt.charred, upright=True)
+        sweep("BulwarkMid", [(x, y, z - 0.38) for x, y, z in top], 0.06, 0.06, kt.charred, upright=True)
         for i, x in enumerate(bx):
             t = tt(x)
             heavy = i % 4 == 0
-            k.box("BulwarkSlat", (0.1 if heavy else 0.05, 0.05, 0.72), (x, sy * (w(t) + 0.02), zt(t) + 0.4),
+            box("BulwarkSlat", (0.1 if heavy else 0.05, 0.05, 0.72), (x, sy * (w(t) + 0.02), zt(t) + 0.4),
                   kt.charred if heavy else kt.planks[rnd.randrange(len(kt.planks))], bevel=0, rot=(rnd.uniform(-0.02, 0.02), 0, 0))
         if worn:  # two slats gone, one hanging
-            k.box("SlatLoose", (0.05, 0.05, 0.7), (bx[7] + 0.1, sy * (w(tt(bx[7])) + 0.1), zt(tt(bx[7])) + 0.3), kt.wood, bevel=0, rot=(0.6 * sy, 0.2, 0))
+            box("SlatLoose", (0.05, 0.05, 0.7), (bx[7] + 0.1, sy * (w(tt(bx[7])) + 0.1), zt(tt(bx[7])) + 0.3), kt.wood, bevel=0, rot=(0.6 * sy, 0.2, 0))
 
 
 def bow(kt, rnd, worn):
-    wo.sweep("Stem", [(7.15, 0, 0.2), (7.7, 0, 1.3), (8.1, 0, 2.5), (8.35, 0, 3.4), (8.45, 0, 3.75)], 0.24, 0.32, kt.charred, bevel=0.02)
-    k.box("BowBoard", (0.9, 0.55, 0.12), (7.5, 0, zt(tt(7.4)) + 0.02), kt.charred, bevel=0, rot=(0, -0.45, 0))
+    sweep("Stem", [(7.15, 0, 0.2), (7.7, 0, 1.3), (8.1, 0, 2.5), (8.35, 0, 3.4), (8.45, 0, 3.75)], 0.24, 0.32, kt.charred, bevel=0.02)
+    box("BowBoard", (0.9, 0.55, 0.12), (7.5, 0, zt(tt(7.4)) + 0.02), kt.charred, bevel=0, rot=(0, -0.45, 0))
     rope = k.mat("Rope", wo.ROPE if not worn else (0.66, 0.60, 0.48), grain=True)
     for i, (x, z) in enumerate(((7.85, 1.75), (8.0, 2.1), (8.15, 2.45))):  # rope wrapped round the stem
         rp.rope_ring("StemWrap", (x, 0, z), 0.2, 0.03, rope, axis="x", z=0.0)
@@ -174,56 +233,56 @@ def bow(kt, rnd, worn):
             continue
         zz = a[2] - 0.18 * math.sin(math.pi * (y + 0.8) / 1.6) - 0.05
         for s in range(4):  # the zigzag paper, four folds
-            k.box("Shide", (0.012, 0.1, 0.08), (7.0, y + (0.03 if s % 2 else -0.03), zz - 0.07 * s), paper, bevel=0, segments=1)
+            box("Shide", (0.012, 0.1, 0.08), (7.0, y + (0.03 if s % 2 else -0.03), zz - 0.07 * s), paper, bevel=0, segments=1)
     for sy in (-1, 1):  # the anchors at the bow, their ropes coiled
         x = 6.3
         z = zt(tt(x))
-        k.cyl("AnchorShank", 0.05, 1.0, (x, sy * 0.95, z - 0.3), kt.iron, verts=6, rot=(0.25 * sy, 0.3, 0))
+        cyl("AnchorShank", 0.05, 1.0, (x, sy * 0.95, z - 0.3), kt.iron, verts=6, rot=(0.25 * sy, 0.3, 0))
         for a2 in range(4):
             ang = a2 * math.pi / 2
-            k.box("AnchorFluke", (0.32, 0.05, 0.05), (x + 0.13 * math.cos(ang), sy * 0.95 + 0.13 * math.sin(ang), z - 0.78), kt.iron, bevel=0, rot=(0, -0.6, ang))
+            box("AnchorFluke", (0.32, 0.05, 0.05), (x + 0.13 * math.cos(ang), sy * 0.95 + 0.13 * math.sin(ang), z - 0.78), kt.iron, bevel=0, rot=(0, -0.6, ang))
         for c in range(4):
             rp.rope_ring("AnchorCoil", (5.7, sy * 0.55, 0), 0.32 - 0.05 * c, 0.03, rope, z=zd(5.7) + 0.04 + 0.05 * c)
 
 
 def stern(kt, rnd, worn):
-    k.box("AfterDeck", (3.6, 2.7, 0.2), (-5.35, 0, 1.85), kt.light, bevel=0.02, segments=1)
-    k.box("AfterDeckFace", (0.08, 2.7, 0.9), (-3.55, 0, 1.4), kt.dark, bevel=0.01, segments=1)
+    box("AfterDeck", (3.6, 2.7, 0.2), (-5.35, 0, 1.85), kt.light, bevel=0.02, segments=1)
+    box("AfterDeckFace", (0.08, 2.7, 0.9), (-3.55, 0, 1.4), kt.dark, bevel=0.01, segments=1)
     hx0, hx1, hhw, hz0, hz1 = -6.8, -4.3, 1.05, 1.95, 3.25
     wall = [k.mat("HouseBoard", rp.jit((0.58, 0.55, 0.50) if worn else wo.WOOD_DARK, rnd, 0.05), grain=True) for _ in range(3)]
-    k.box("HouseCore", (hx1 - hx0 - 0.04, hhw * 2 - 0.04, hz1 - hz0), ((hx0 + hx1) / 2, 0, (hz0 + hz1) / 2), kt.dark, bevel=0, segments=1)
+    box("HouseCore", (hx1 - hx0 - 0.04, hhw * 2 - 0.04, hz1 - hz0), ((hx0 + hx1) / 2, 0, (hz0 + hz1) / 2), kt.dark, bevel=0, segments=1)
     for sy in (-1, 1):  # the walls as boards, one by one
         for i in range(10):
             z = hz0 + 0.04 + i * 0.13
-            k.box("HouseBoard", (hx1 - hx0, 0.04, 0.12), ((hx0 + hx1) / 2, sy * hhw, z), wall[rnd.randrange(3)], bevel=0.005, segments=1)
+            box("HouseBoard", (hx1 - hx0, 0.04, 0.12), ((hx0 + hx1) / 2, sy * hhw, z), wall[rnd.randrange(3)], bevel=0.005, segments=1)
     for x in (hx0, hx1):
         for sy in (-1, 1):
-            k.box("HousePost", (0.12, 0.12, hz1 - hz0), (x, sy * hhw, (hz0 + hz1) / 2), kt.charred, bevel=0.01, segments=1)
+            box("HousePost", (0.12, 0.12, hz1 - hz0), (x, sy * hhw, (hz0 + hz1) / 2), kt.charred, bevel=0.01, segments=1)
     shoji = kt.shoji if not worn else k.mat("ShojiTorn", (0.74, 0.70, 0.62))
     for sy in (-1, 1):
-        k.box("HouseWindow", (1.7, 0.03, 0.55), ((hx0 + hx1) / 2, sy * (hhw + 0.03), hz0 + 0.8), shoji, bevel=0)
+        box("HouseWindow", (1.7, 0.03, 0.55), ((hx0 + hx1) / 2, sy * (hhw + 0.03), hz0 + 0.8), shoji, bevel=0)
         for f in (-0.56, -0.28, 0.0, 0.28, 0.56):
-            k.box("HouseWindowBar", (0.03, 0.04, 0.55), ((hx0 + hx1) / 2 + f, sy * (hhw + 0.045), hz0 + 0.8), kt.charred, bevel=0)
+            box("HouseWindowBar", (0.03, 0.04, 0.55), ((hx0 + hx1) / 2 + f, sy * (hhw + 0.045), hz0 + 0.8), kt.charred, bevel=0)
         for z in (0.0, -0.18, 0.18):
-            k.box("HouseWindowRail", (1.7, 0.04, 0.025), ((hx0 + hx1) / 2, sy * (hhw + 0.045), hz0 + 0.8 + z), kt.charred, bevel=0)
-    k.box("HouseDoor", (0.03, 0.8, 1.0), (hx1 + 0.02, 0, hz0 + 0.5), shoji, bevel=0)
+            box("HouseWindowRail", (1.7, 0.04, 0.025), ((hx0 + hx1) / 2, sy * (hhw + 0.045), hz0 + 0.8 + z), kt.charred, bevel=0)
+    box("HouseDoor", (0.03, 0.8, 1.0), (hx1 + 0.02, 0, hz0 + 0.5), shoji, bevel=0)
     if not worn:  # an indigo noren at the door
         noren = k.mat("Noren", wo.INDIGO)
         for i in range(3):
-            k.box("Noren", (0.02, 0.26, 0.42), (hx1 + 0.06, -0.27 + 0.27 * i, hz0 + 0.8), noren, bevel=0, rot=(rnd.uniform(-0.04, 0.04), 0, 0))
-        tile = k.mat("RoofTile", (0.30, 0.32, 0.36))
-        k.gable_roof("HouseRoof", hx1 - hx0, hhw * 2, 0.45, ((hx0 + hx1) / 2, 0, hz1), tile, rows=6, overhang=0.3, thickness=0.12, rnd=rnd)
+            box("Noren", (0.02, 0.26, 0.42), (hx1 + 0.06, -0.27 + 0.27 * i, hz0 + 0.8), noren, bevel=0, rot=(rnd.uniform(-0.04, 0.04), 0, 0))
+        tiles = [k.mat("RoofTile", rp.jit((0.32, 0.34, 0.40), rnd, 0.04)) for _ in range(3)]
+        tile_roof_soft(rnd, hx1 - hx0, hhw * 2, 0.5, ((hx0 + hx1) / 2, 0, hz1), tiles, tiles[0], overhang=0.3)
     else:
         boards = [k.mat("RoofBoard", rp.jit((0.55, 0.53, 0.49), rnd, 0.05), grain=True) for _ in range(3)]
         k.board_roof("HouseRoof", hx1 - hx0, hhw * 2, 0.4, ((hx0 + hx1) / 2, 0, hz1 + 0.02), kt.charred, boards, rnd, overhang=0.28, thickness=0.08)
         moss = k.mat("RoofMoss", (0.40, 0.50, 0.26))
         for i in range(14):
-            k.box("RoofMoss", (rnd.uniform(0.2, 0.5), rnd.uniform(0.1, 0.3), 0.04), (rnd.uniform(hx0, hx1), rnd.uniform(-hhw, hhw), hz1 + 0.27), moss, bevel=0.01)
+            box("RoofMoss", (rnd.uniform(0.2, 0.5), rnd.uniform(0.1, 0.3), 0.04), (rnd.uniform(hx0, hx1), rnd.uniform(-hhw, hhw), hz1 + 0.27), moss, bevel=0.01)
     # the rudder, its iron bands, stock and tiller
-    k.box("Rudder", (1.5, 0.14, 2.6), (-8.0, 0, 0.1), kt.charred, bevel=0.03, rot=(0, 0.12, 0), segments=1)
+    box("Rudder", (1.5, 0.14, 2.6), (-8.0, 0, 0.1), kt.charred, bevel=0.03, rot=(0, 0.12, 0), segments=1)
     for z in (-0.6, 0.2, 1.0):
-        k.box("RudderBand", (1.52, 0.17, 0.08), (-8.0 + 0.12 * z, 0, z), kt.iron, bevel=0, rot=(0, 0.12, 0))
-    k.cyl("RudderStock", 0.13, 2.6, (-7.55, 0, 2.05), kt.dark, verts=8, rot=(0, 0.12, 0))
+        box("RudderBand", (1.52, 0.17, 0.08), (-8.0 + 0.12 * z, 0, z), kt.iron, bevel=0, rot=(0, 0.12, 0))
+    cyl("RudderStock", 0.13, 2.6, (-7.55, 0, 2.05), kt.dark, verts=8, rot=(0, 0.12, 0))
     wo.beam("Tiller", (-7.4, 0, 3.1), (-6.95, 0, 3.15), 0.12, 0.12, kt.dark)
 
 
@@ -233,7 +292,7 @@ def lanterns(kt, rnd, worn):
     if worn:  # one lantern left, torn and dark
         old = k.mat("ChochinOld", (0.70, 0.62, 0.52))
         rp.chochin(rnd, (-7.4, 0, 2.6), 0.16, 0.34, old, frame)
-        k.box("ChochinTear", (0.12, 0.02, 0.1), (-7.4, -0.16, 2.75), k.mat("Dark", (0.15, 0.12, 0.1)), bevel=0)
+        box("ChochinTear", (0.12, 0.02, 0.1), (-7.4, -0.16, 2.75), k.mat("Dark", (0.15, 0.12, 0.1)), bevel=0)
         return
     rp.chochin(rnd, (-7.4, 0, 2.6), 0.2, 0.42, paper, frame)
     for sy in (-1, 1):  # a line of chochin along each bulwark, each hanging on its cord
@@ -278,10 +337,10 @@ def cargo(kt, rnd, worn):
                 rr = rnd.random()
                 pick[(i // 3, j // 3)] = 3 if rr < 0.08 else (4 if rr < 0.13 else rnd.randrange(3))
             return pick[(i // 3, j // 3)]
-        wo.loft("Tarp", rings, tarps + patch, solid=0.02, face_mat=fm)
+        loft("Tarp", rings, tarps + patch, solid=0.02, face_mat=fm)
         for x in (-2.6, -1.0, 0.6, 2.2):  # the ropes over it, tied down to the rails
             i = min(range(len(xs)), key=lambda q: abs(xs[q] - x))
-            wo.sweep("TarpRope", [(p[0], p[1], p[2] + 0.03) for p in rings[i]], 0.04, 0.04, rope)
+            sweep("TarpRope", [(p[0], p[1], p[2] + 0.03) for p in rings[i]], 0.04, 0.04, rope)
         for (x, y) in ((3.55, -0.5), (3.6, 0.25), (-3.7, 0.6)):
             rp.barrel(rnd, (x, y, zd(x)), 0.27, 0.7, staves, hoop)
     for (x, y) in ((4.4, -0.6), (-3.2, -0.9)):  # coiled ropes and a bucket on deck
@@ -298,15 +357,15 @@ def cargo(kt, rnd, worn):
 
 def rig(kt, rnd, worn):
     mx = 0.4
-    k.cyl("Mast", 0.22, 13.6, (mx, 0, zd(mx) + 6.8), kt.dark, verts=12, r2=0.13)
-    k.box("MastPartner", (0.7, 0.9, 0.5), (mx, 0, zd(mx) + 0.25), kt.charred, bevel=0)
+    cyl("Mast", 0.22, 13.6, (mx, 0, zd(mx) + 6.8), kt.dark, verts=12, r2=0.13)
+    box("MastPartner", (0.7, 0.9, 0.5), (mx, 0, zd(mx) + 0.25), kt.charred, bevel=0)
     for z in (1.2, 3.0, 5.0):  # iron bands round the mast
-        k.cyl("MastBand", 0.215 - 0.006 * z, 0.08, (mx, 0, zd(mx) + z), kt.iron, verts=12)
-    k.cyl("MastHead", 0.16, 0.3, (mx, 0, zd(mx) + 13.55), kt.charred, verts=10)
+        cyl("MastBand", 0.215 - 0.006 * z, 0.08, (mx, 0, zd(mx) + z), kt.iron, verts=12)
+    cyl("MastHead", 0.16, 0.3, (mx, 0, zd(mx) + 13.55), kt.charred, verts=10)
     head = (mx, 0, zd(mx) + 13.4)
     yz = zd(mx) + (12.9 if not worn else 4.6)
     for sy in (-1, 1):
-        k.cyl("Yard", 0.14, 5.3, (mx + 0.25, sy * 2.6, yz), kt.light, verts=10, r2=0.07, rot=(-sy * math.pi / 2, 0, 0))
+        cyl("Yard", 0.14, 5.3, (mx + 0.25, sy * 2.6, yz), kt.light, verts=10, r2=0.07, rot=(-sy * math.pi / 2, 0, 0))
     if not worn:
         ztop, zbot, half = yz - 0.2, zd(mx) + 4.2, 4.7
         vs = [i / 16 for i in range(17)]
@@ -320,14 +379,14 @@ def rig(kt, rnd, worn):
             srings.append([(mx + 0.42 + 1.5 * math.sin(math.pi * u) ** 0.8 * math.sin(math.pi * min(1.0, v * 0.62))
                             + 0.04 * math.sin(u * 40.0), (-half + 2 * half * u) * (1 - 0.04 * v), z) for u in us])
         panel = {j: rnd.randrange(4) for j in range(len(us))}  # one cloth a panel (its own shade)
-        wo.loft("Sail", srings, cloth + [indigo], solid=0.03, face_mat=lambda i, j: 4 if i in bands else panel[j])
+        loft("Sail", srings, cloth + [indigo], solid=0.03, face_mat=lambda i, j: 4 if i in bands else panel[j])
         seam = k.mat("SailSeam", (0.66, 0.62, 0.54))
         for j in range(2, len(us) - 1, 2):
-            wo.sweep("SailSeam", [(srings[i][j][0] + 0.03, srings[i][j][1], srings[i][j][2]) for i in range(len(vs))], 0.03, 0.02, seam)
+            sweep("SailSeam", [(srings[i][j][0] + 0.03, srings[i][j][1], srings[i][j][2]) for i in range(len(vs))], 0.03, 0.02, seam)
         bolt = k.mat("BoltRope", wo.ROPE, grain=True)  # (the rope sewn round the sail's edges)
         for j in (0, len(us) - 1):
-            wo.sweep("BoltRope", [srings[i][j] for i in range(len(vs))], 0.05, 0.05, bolt)
-        wo.sweep("BoltRope", srings[-1], 0.05, 0.05, bolt)
+            sweep("BoltRope", [srings[i][j] for i in range(len(vs))], 0.05, 0.05, bolt)
+        sweep("BoltRope", srings[-1], 0.05, 0.05, bolt)
         for sy in (-1, 1):
             foot = srings[-1][0 if sy < 0 else -1]
             wo.rope("Sheet", foot, (-3.4, sy * 1.25, 2.0), sag=0.25, n=4)
@@ -342,7 +401,7 @@ def rig(kt, rnd, worn):
                 y = sy * (0.25 + 4.8 * i / 18)
                 rr = 0.46 * (1 - 0.5 * i / 18) * rnd.uniform(0.88, 1.15)
                 rings.append([(mx + 0.3 + rr * math.cos(a), y, yz - 0.28 + rr * math.sin(a) * 0.85) for a in [q / 10 * math.tau for q in range(10)]])
-            wo.loft("FurledSail", rings, canvas + [stain], closed=True, face_mat=lambda i, j: 3 if (i * 5 + j * 7) % 23 == 0 else (i // 3) % 3)  # (soft bands of canvas, a few stains)
+            loft("FurledSail", rings, canvas + [stain], closed=True, face_mat=lambda i, j: 3 if (i * 5 + j * 7) % 23 == 0 else (i // 3) % 3)  # (soft bands of canvas, a few stains)
             for i in range(1, 18, 2):
                 y = sy * (0.25 + 4.8 * i / 18)
                 rp.rope_ring("Lashing", (mx + 0.3, 0, yz - 0.28), 0.46 * (1 - 0.5 * i / 18) * 0.9, 0.026, rope, axis="y", z=y)
@@ -402,60 +461,65 @@ def ship_pirate_neko():
     stations = [-L + 2 * L * i / 22 for i in range(23)]
     tar = [k.mat("TarredStrake", rp.jit((0.30, 0.24, 0.20), rnd, 0.05), grain=True) for _ in range(4)]
     patch = k.mat("PatchPlank", (0.72, 0.55, 0.34), grain=True)
-    wo.loft("HullSkin", [[pt(x, f, sy) for sy, f in ((-1, 1.0), (-1, 0.0), (1, 0.0), (1, 1.0))] for x in stations],
+    loft("HullSkin", [[pt(x, f, sy) for sy, f in ((-1, 1.0), (-1, 0.0), (1, 0.0), (1, 1.0))] for x in stations],
             [k.mat("HullSeam", (0.14, 0.11, 0.09))], caps=True, solid=0.06)
     n = 7
     for sy in (-1, 1):
         for s in range(n):
             f0, f1 = s / n + 0.008, (s + 1) / n - 0.008
-            wo.loft("Strake", [[pt(x, f0, sy, 0.015), pt(x, f1, sy, 0.015)] for x in stations],
+            loft("Strake", [[pt(x, f0, sy, 0.015), pt(x, f1, sy, 0.015)] for x in stations],
                     [tar[rnd.randrange(4)]], solid=0.04)
         # one bright patch nailed over a hole, its nails
         x0 = 0.6 * sy
-        k.box("Patch", (0.6, 0.03, 0.32), pt(x0, 0.55, sy, 0.05), patch, bevel=0.01, rot=(0, 0, 0.05 * sy), segments=1)
+        box("Patch", (0.6, 0.03, 0.32), pt(x0, 0.55, sy, 0.05), patch, bevel=0.01, rot=(0, 0, 0.05 * sy), segments=1)
         for dx in (-0.25, 0.25):
             for dz in (-0.12, 0.12):
                 p = pt(x0 + dx, 0.55, sy, 0.07)
-                k.box("Nail", (0.04, 0.02, 0.04), (p[0], p[1], p[2] + dz), kt.iron, bevel=0, segments=1)
-        wo.sweep("Gunwale", [(x, sy * (hw(x) + 0.03), top(x) + 0.04) for x in stations[1:-1]], 0.1, 0.1, kt.charred, upright=True)
+                box("Nail", (0.04, 0.02, 0.04), (p[0], p[1], p[2] + dz), kt.iron, bevel=0, segments=1)
+        sweep("Gunwale", [(x, sy * (hw(x) + 0.03), top(x) + 0.04) for x in stations[1:-1]], 0.1, 0.1, kt.charred, upright=True)
     deck = [k.mat("DeckPlank", rp.jit((0.62, 0.48, 0.32), rnd, 0.06), grain=True) for _ in range(3)]
     for j in range(6):
         a, b = -1 + 2 * j / 6 + 0.01, -1 + 2 * (j + 1) / 6 - 0.01
-        wo.loft("DeckPlank", [[(x, a * hw(x) * 0.9, top(x) - 0.25), (x, b * hw(x) * 0.9, top(x) - 0.25)] for x in stations[2:-2]], [deck[j % 3]], solid=0.03)
+        loft("DeckPlank", [[(x, a * hw(x) * 0.9, top(x) - 0.25), (x, b * hw(x) * 0.9, top(x) - 0.25)] for x in stations[2:-2]], [deck[j % 3]], solid=0.03)
     # the stem and its cat-ear figurehead: a round carved head with two ears, painted eyes closed in a grin
-    wo.sweep("Stem", [(L - 0.1, 0, 0.0), (L + 0.2, 0, 0.8), (L + 0.35, 0, 1.4)], 0.16, 0.2, kt.charred)
+    sweep("Stem", [(L - 0.1, 0, 0.0), (L + 0.2, 0, 0.8), (L + 0.35, 0, 1.4)], 0.16, 0.2, kt.charred)
     fur = k.mat("CarvedHead", (0.86, 0.62, 0.34), grain=True)
     # the carved head: a lathed skull, a muzzle with a nose and a grin, cheek tufts, a rope collar with a bell
     hx, hz = L + 0.42, 1.55
-    k.lathe("FigureheadHead", [(0.0, -0.2), (0.14, -0.18), (0.2, -0.08), (0.21, 0.02), (0.18, 0.12), (0.1, 0.19), (0.0, 0.21)],
-            (hx, 0, hz), fur, verts=16)
     dark_fur = k.mat("CarvedHeadDark", (0.70, 0.48, 0.26), grain=True)
-    for i in range(7):  # carved fur grooves over the crown
-        a = (i - 3) * 0.22
-        k.box("FurGroove", (0.18, 0.015, 0.02), (hx - 0.02, math.sin(a) * 0.17, hz + 0.1 + 0.05 * math.cos(a)), dark_fur, bevel=0, rot=(a, 0.5, 0))
-    k.box("Muzzle", (0.12, 0.2, 0.11), (hx + 0.17, 0, hz - 0.06), fur, bevel=0.04, segments=2)
-    k.box("Nose", (0.04, 0.07, 0.04), (hx + 0.24, 0, hz - 0.02), k.mat("NosePink", (0.85, 0.50, 0.50)), bevel=0.015)
-    for sy in (-1, 1):
-        k.box("Grin", (0.02, 0.07, 0.015), (hx + 0.235, sy * 0.035, hz - 0.08), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.5, 0, 0))
-        for t in range(3):
-            k.prism("CheekTuft", [(-0.04, 0.0), (0.04, 0.0), (0.0, 0.09)], 0.03, (hx + 0.02, sy * (0.2 + 0.02 * t), hz - 0.04 - 0.05 * t), fur, bevel=0)
+    soft(k.lathe("FigureheadHead", [(0.0, -0.2), (0.12, -0.19), (0.19, -0.12), (0.215, -0.02), (0.2, 0.08), (0.15, 0.16), (0.08, 0.2), (0.0, 0.21)],
+                 (hx, 0, hz), fur, verts=28), 89)
+    pink = k.mat("EarPink", (0.92, 0.62, 0.62))
+    for sy in (-1, 1):  # round cone ears, pink inside
+        cyl("FigureheadEar", 0.085, 0.2, (hx - 0.02, sy * 0.12, hz + 0.24), fur, verts=16, r2=0.012, rot=(sy * 0.3, 0, 0))
+        cyl("FigureheadEarIn", 0.05, 0.13, (hx + 0.03, sy * 0.115, hz + 0.23), pink, verts=12, r2=0.008, rot=(sy * 0.3, 0, 0))
+    soft(k.lathe("Muzzle", [(0.0, -0.06), (0.08, -0.05), (0.1, 0.0), (0.08, 0.05), (0.0, 0.06)], (hx + 0.15, 0, hz - 0.06), fur, verts=20), 89).scale = (0.8, 1.3, 1.0)
+    stud("Nose", (hx + 0.235, 0, hz - 0.02), 0.035, k.mat("NosePink", (0.88, 0.52, 0.54)), facing=(0, math.pi / 2, 0))
+    ink = k.mat("Ink", (0.10, 0.08, 0.07))
+    for sy in (-1, 1):  # happy closed eyes: soft arcs; the mouth a little "w"
+        stud("Eye", (hx + 0.2, sy * 0.085, hz + 0.045), 0.04, ink, facing=(0, math.pi / 2, 0))
+        stud("EyeShine", (hx + 0.228, sy * 0.085 + 0.012, hz + 0.06), 0.012, k.mat("Shine", (1.0, 1.0, 1.0)), facing=(0, math.pi / 2, 0))
+        sweep("Mouth", [(hx + 0.235, sy * 0.0, hz - 0.075), (hx + 0.235, sy * 0.025, hz - 0.095), (hx + 0.23, sy * 0.05, hz - 0.075)], 0.014, 0.014, ink)
+    for i in range(5):  # soft carved fur lines on the crown
+        a = (i - 2) * 0.28
+        sweep("FurGroove", [(hx - 0.06, math.sin(a) * 0.16, hz + 0.12), (hx + 0.04, math.sin(a) * 0.18, hz + 0.15)], 0.02, 0.02, dark_fur)
     rope2 = k.mat("CollarRope", (0.78, 0.22, 0.18), grain=True)
     rp.rope_ring("Collar", (hx, 0, 0), 0.2, 0.025, rope2, z=hz - 0.19)
-    k.lathe("Bell", [(0.0, -0.06), (0.05, -0.05), (0.06, 0.0), (0.05, 0.04), (0.0, 0.06)], (hx + 0.18, 0, hz - 0.26), k.mat("Brass", (0.85, 0.68, 0.30)), verts=12)
+    soft(k.lathe("Bell", [(0.0, -0.06), (0.05, -0.05), (0.06, 0.0), (0.05, 0.04), (0.0, 0.06)], (hx + 0.18, 0, hz - 0.26), k.mat("Brass", (0.85, 0.68, 0.30)), verts=16), 89)
     for sy in (-1, 1):
         k.prism("FigureheadEar", [(-0.11, 0.0), (0.11, 0.0), (0.0, 0.24)], 0.07, (L + 0.42, sy * 0.13, 1.7), fur, bevel=0.01)
-        k.box("FigureheadEye", (0.02, 0.09, 0.02), (L + 0.63, sy * 0.08, 1.6), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.4, 0, 0))
+        box("FigureheadEye", (0.02, 0.09, 0.02), (L + 0.63, sy * 0.08, 1.6), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.4, 0, 0))
     for sy in (-1, 1):  # whiskers
         for dz in (-0.03, 0.03):
             wo.rope("Whisker", (L + 0.62, sy * 0.06, 1.5 + dz), (L + 0.75, sy * 0.3, 1.52 + dz * 2), r=0.006)
     # the mast, crow's nest and the patched sail with a paw
     mx = 0.2
-    k.cyl("Mast", 0.09, 5.2, (mx, 0, top(mx) + 2.3), kt.dark, verts=10, r2=0.06)
+    cyl("Mast", 0.09, 5.2, (mx, 0, top(mx) + 2.3), kt.dark, verts=10, r2=0.06)
     nest = [k.mat("NestSlat", rp.jit((0.55, 0.40, 0.25), rnd, 0.05), grain=True) for _ in range(3)]
     for i in range(14):
         a = i / 14 * math.tau
-        k.box("NestSlat", (0.1, 0.03, 0.4), (mx + 0.3 * math.cos(a), 0.3 * math.sin(a), top(mx) + 4.2), nest[i % 3], bevel=0, rot=(0, 0, a + math.pi / 2), segments=1)
-    k.cyl("NestFloor", 0.3, 0.05, (mx, 0, top(mx) + 4.0), kt.charred, verts=14)
+        box("NestSlat", (0.1, 0.03, 0.4), (mx + 0.3 * math.cos(a), 0.3 * math.sin(a), top(mx) + 4.2), nest[i % 3], bevel=0, rot=(0, 0, a + math.pi / 2), segments=1)
+    cyl("NestFloor", 0.3, 0.05, (mx, 0, top(mx) + 4.0), kt.charred, verts=14)
     rp.rope_ring("NestRim", (mx, 0, 0), 0.31, 0.022, k.mat("Rope", wo.ROPE, grain=True), z=top(mx) + 4.4)
     sail = [k.mat("Sail", rp.jit((0.86, 0.80, 0.68), rnd, 0.07)) for _ in range(3)]
     patchc = [k.mat("SailPatch", c) for c in ((0.62, 0.50, 0.38), (0.55, 0.60, 0.68))]
@@ -464,32 +528,32 @@ def ship_pirate_neko():
     us = [i / 12 for i in range(13)]
     rings = [[(mx + 0.12 + 0.45 * math.sin(math.pi * u) * math.sin(math.pi * min(1.0, v * 0.65)), -half + 2 * half * u, yz + (foot - yz) * v) for u in us] for v in vs]
     pmap = {(3, 9): 3, (4, 9): 3, (7, 2): 4, (7, 3): 4}
-    wo.loft("Sail", rings, sail + patchc, solid=0.02, face_mat=lambda i, j: pmap.get((i, j), (j // 2) % 3))
+    loft("Sail", rings, sail + patchc, solid=0.02, face_mat=lambda i, j: pmap.get((i, j), (j // 2) % 3))
     paw = k.mat("PawPrint", (0.30, 0.22, 0.20))
     cz = (yz + foot) / 2 - 0.2  # the paw: a pad and four toes, sewn on both faces of the sail at its belly
     vi = min(range(len(vs)), key=lambda q: abs((yz + (foot - yz) * vs[q]) - cz))
     belly = rings[vi][6][0]
     for cx in (belly + 0.03, belly - 0.03):
-        k.cyl("PawPad", 0.32, 0.015, (cx, 0, cz), paw, verts=16, rot=(0, math.pi / 2, 0))
+        cyl("PawPad", 0.32, 0.015, (cx, 0, cz), paw, verts=16, rot=(0, math.pi / 2, 0))
         for i, (dy, dz) in enumerate(((-0.34, 0.3), (-0.12, 0.45), (0.12, 0.45), (0.34, 0.3))):
-            k.cyl("PawToe", 0.12, 0.015, (cx, dy, cz + dz), paw, verts=12, rot=(0, math.pi / 2, 0))
+            cyl("PawToe", 0.12, 0.015, (cx, dy, cz + dz), paw, verts=12, rot=(0, math.pi / 2, 0))
     stitch = k.mat("Stitch", (0.45, 0.38, 0.30))
     for (i, j) in pmap:  # stitches round each patch
         a, b = rings[i][j], rings[i + 1][j + 1]
         for t in range(6):
             q = t / 5
-            k.box("Stitch", (0.02, 0.05, 0.01), (a[0] + 0.02, a[1] + (b[1] - a[1]) * q, a[2]), stitch, bevel=0)
-            k.box("Stitch", (0.02, 0.05, 0.01), (b[0] + 0.02, a[1] + (b[1] - a[1]) * q, b[2]), stitch, bevel=0)
-    k.cyl("Yard", 0.06, 3.2, (mx + 0.1, 0, yz + 0.05), kt.light, verts=8, rot=(math.pi / 2, 0, 0))
+            box("Stitch", (0.02, 0.05, 0.01), (a[0] + 0.02, a[1] + (b[1] - a[1]) * q, a[2]), stitch, bevel=0)
+            box("Stitch", (0.02, 0.05, 0.01), (b[0] + 0.02, a[1] + (b[1] - a[1]) * q, b[2]), stitch, bevel=0)
+    cyl("Yard", 0.06, 3.2, (mx + 0.1, 0, yz + 0.05), kt.light, verts=8, rot=(math.pi / 2, 0, 0))
     wo.rope("Forestay", (mx, 0, top(mx) + 4.9), (L + 0.2, 0, 0.9))
     wo.rope("Backstay", (mx, 0, top(mx) + 4.9), (-L + 0.2, 0, top(-L + 0.2)))
     # the pennant, a fish bone painted on it
     flag = k.mat("Pennant", (0.18, 0.16, 0.16))
     k.prism("Pennant", [(0.0, 0.0), (0.0, 0.4), (0.9, 0.2)], 0.02, (mx, 0, top(mx) + 4.95), flag, bevel=0)
     bone = k.mat("Bone", (0.95, 0.93, 0.86))
-    k.box("FishBone", (0.5, 0.025, 0.03), (mx + 0.4, 0.015, top(mx) + 5.15), bone, bevel=0)
+    box("FishBone", (0.5, 0.025, 0.03), (mx + 0.4, 0.015, top(mx) + 5.15), bone, bevel=0)
     for i in range(4):
-        k.box("FishRib", (0.02, 0.025, 0.14), (mx + 0.25 + 0.09 * i, 0.015, top(mx) + 5.15), bone, bevel=0)
+        box("FishRib", (0.02, 0.025, 0.14), (mx + 0.25 + 0.09 * i, 0.015, top(mx) + 5.15), bone, bevel=0)
     # grappling hooks on coiled lines, ready to throw; a barrel; a coil at the stern
     rope = k.mat("Rope", wo.ROPE, grain=True)
     for sy in (-1, 1):
@@ -497,14 +561,14 @@ def ship_pirate_neko():
             base = (x, sy * (hw(x) - 0.2), top(x) - 0.2)
             for c in range(4):
                 rp.rope_ring("HookCoil", (base[0], base[1], 0), 0.2 - 0.03 * c, 0.022, rope, z=base[2] + 0.04 * c)
-            k.cyl("HookShank", 0.03, 0.45, (base[0], base[1], base[2] + 0.4), kt.iron, verts=6)
+            cyl("HookShank", 0.03, 0.45, (base[0], base[1], base[2] + 0.4), kt.iron, verts=6)
             for a in range(3):
                 ang = a * math.tau / 3
-                wo.sweep("HookClaw", [(base[0], base[1], base[2] + 0.62), (base[0] + 0.12 * math.cos(ang), base[1] + 0.12 * math.sin(ang), base[2] + 0.66),
+                sweep("HookClaw", [(base[0], base[1], base[2] + 0.62), (base[0] + 0.12 * math.cos(ang), base[1] + 0.12 * math.sin(ang), base[2] + 0.66),
                                       (base[0] + 0.16 * math.cos(ang), base[1] + 0.16 * math.sin(ang), base[2] + 0.55)], 0.03, 0.03, kt.iron)
     staves = rp.shades("BarrelStave", wo.WOOD, rnd, 3, 0.05)
     rp.barrel(rnd, (-1.9, 0.3, top(-1.9) - 0.25), 0.25, 0.6, staves, k.mat("IronHoop", wo.IRON))
-    k.box("Tiller", (0.9, 0.06, 0.06), (-L + 0.2, 0, top(-L) - 0.1), kt.dark, bevel=0.01, rot=(0, 0.2, 0))
+    box("Tiller", (0.9, 0.06, 0.06), (-L + 0.2, 0, top(-L) - 0.1), kt.dark, bevel=0.01, rot=(0, 0.2, 0))
     return "ship_pirate_neko"
 
 
