@@ -28,18 +28,27 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - **§12 Balance bot** (tools/playtest/run_bot.sh) and three 110 h runs; **the XP curve and island costs rebalanced**
   to the targets (D1260–D1262). All new texts in 10 languages; fonts re-subset.
 
-### Partly done (honest)
-- Liner: no tourists' own look or souvenir goods; the tourists' ×1.5 spending is computed (SeaTrade.tourist_spend) but
-  not applied to sales yet. Mood: "customer left", "queue long", "stall empty" are wired as sources but the market
-  scene doesn't send them yet (the bot does). Mainland events while away (§5): not special-cased.
-- Level-10 card: no 3D mothership preview / "Show me" camera move. Forecast: doesn't list the ships yet.
-- Beauty: no beauty tasks in the daily list yet; helpers' tidy-farm bonus not applied.
-- Island: the scene shows the old models at the old spots for the new projects (art list); no island build mode/storehouse.
+### Since the morning (21 Dec, with the owner; D1265–D1306, all committed, 554 tests pass)
+- Art in Blender (ships, island projects, milestone decorations, new goods, icons); level pacing halved (D1279);
+  pop-up fixes: Hide tips (D1280), Esc countdowns (level-up 3 s; day report 3 s; reward card none: D1281–D1283,
+  D1295), red notices close everything (D1284), Esc never opens the menu behind a pop-up (D1288), clicks on cards
+  never reach the world (D1287), every window comes back after what was opened over it (D1286, D1289, D1292).
+- Gameplay: no giant on the night a level comes (D1283); chapter 6 order and hires (D1285, D1296); night guards
+  Komainu and Tengu, each guard on its own watch (D1290); seats go with their shop (D1291); talks earn XP and chapter 3
+  asks for 3 (D1293); Build steps count only what is kept (D1294); helpers a level sooner (D1296).
+- polish-05 leftovers: tourists' spending paid (D1297); the market feeds the mood (D1298); the liner and the Lantern
+  Festival in the forecast (D1299, D1303); beauty daily tasks, tidy-farm helpers (D1300) and chapter steps (D1306);
+  challenge status markers + Claim all (D1301); milestones tab, % in the Town overview and land office, 100% bonuses
+  (D1302); the Lantern Festival and the shrine calming giants (D1303); the level-10 card's Show me (D1304).
 
-### Not started
-- **§10 Lantern Festival** (after Project 8), **§13 challenge status markers**. **§14 milestones: rules only** (D1264:
-  stages 25/50/75/100 claimable once each, tested); their book tab, % bars, ✓ markers, bonuses and Steam hook not built. New partner goods (spices,
-  coconut, cocoa, coffee, books) and island crops need art first.
+### Still open (honest)
+- Not seen in a window yet: everything since the morning was tested headless only (owner at the Mac). To check when
+  windowed runs are allowed: markers on the Challenges button, the Milestones tab, Show me at level 10, the talk →
+  window return, night guards patrolling.
+- Liner: no tourists' own look or souvenir goods (art). Level-10 card: no 3D preview in the card (D1304).
+- Lantern Festival: rules, reward and forecast only; no festival scene (lanterns rising, giants strolling).
+- Island: the scene shows the old models at the old spots for the new projects (art list); no island build
+  mode/storehouse. Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
 
 ### Pacing vs the targets (balance bot, efficient player; a person lands a little later)
 | Milestone | Target | farm | market | decorator |
