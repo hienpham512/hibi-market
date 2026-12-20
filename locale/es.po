@@ -3327,6 +3327,9 @@ msgstr "Ayudantes de granja de día"
 msgid "Farm helpers by night"
 msgstr "Ayudantes de granja de noche"
 
+msgid "Farm landowner"
+msgstr "Terrateniente de la granja"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "El personal de la granja cuida cultivos, animales y huerto por ti; cada uno cobra a diario."
 
@@ -3335,6 +3338,9 @@ msgstr "Puesto de granja"
 
 msgid "Farm store"
 msgstr "Tienda de la granja"
+
+msgid "Farm waters"
+msgstr "Aguas de la granja"
 
 msgid "Farmhouse: look inside"
 msgstr "Casa de campo: mirar dentro"
@@ -3779,6 +3785,9 @@ msgstr "Cangrejo de río"
 
 msgid "Friend of every animal"
 msgstr "Amigo de los animales"
+
+msgid "Friend of the mountain"
+msgstr "Amigo de la montaña"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "Amistad %d/5 (%d contratos cumplidos)"
@@ -5121,6 +5130,12 @@ msgstr "Mantén tus tiendas surtidas después de las 19 h: los espíritus noctur
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Mantén tus puestos surtidos después de las 19 h: los espíritus compran de noche."
 
+msgid "Keeper of the farm's waters"
+msgstr "Guardián de las aguas de la granja"
+
+msgid "Keeper of the market's waters"
+msgstr "Guardián de las aguas del mercado"
+
 msgid "Keeper of the waters"
 msgstr "Guardián de las aguas"
 
@@ -5679,6 +5694,9 @@ msgstr "¡Hoy hay feria! Vienen más clientes; vende 30 productos para el premio
 msgid "Market gardener"
 msgstr "Hortelano"
 
+msgid "Market landowner"
+msgstr "Terrateniente del mercado"
+
 msgid "Market mood"
 msgstr "Ánimo del mercado"
 
@@ -5687,6 +5705,9 @@ msgstr "Ánimo del mercado: haz clic para ver por qué"
 
 msgid "Market shop"
 msgstr "Tienda del mercado"
+
+msgid "Market waters"
+msgstr "Aguas del mercado"
 
 msgid "Masa"
 msgstr "Masa"
@@ -5921,6 +5942,12 @@ msgstr "Barco nodriza"
 
 msgid "Mountain"
 msgstr "Montaña"
+
+msgid "Mountain cleared"
+msgstr "Montaña despejada"
+
+msgid "Mountain explorer"
+msgstr "Explorador de la montaña"
 
 msgid "Mountain guardian"
 msgstr "Guardián de la montaña"

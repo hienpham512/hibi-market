@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MilestoneData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/milestones/milestone_data.gd" id="1_m"]
+
+[resource]
+script = ExtResource("1_m")
+id = &"mountain_explorer"
+display_name = "Mountain explorer"
+order = 4
+progress = "all_mountain"
+stage_coins = 800
+stage_kokoro = 8
+big_coins = 8000
+big_kokoro = 80
+piece = "decor_mountain_shrine"
+title = "Mountain explorer"
+bonus = "A small mountain shrine."

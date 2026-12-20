@@ -3327,6 +3327,9 @@ msgstr "Người giúp việc nông trại ban ngày"
 msgid "Farm helpers by night"
 msgstr "Người giúp việc nông trại ban đêm"
 
+msgid "Farm landowner"
+msgstr "Chủ đất trang trại"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."
 
@@ -3335,6 +3338,9 @@ msgstr "Sạp nông trại"
 
 msgid "Farm store"
 msgstr "Cửa hàng trang trại"
+
+msgid "Farm waters"
+msgstr "Vùng nước trang trại"
 
 msgid "Farmhouse: look inside"
 msgstr "Nhà chính: xem bên trong"
@@ -3779,6 +3785,9 @@ msgstr "Cua suối"
 
 msgid "Friend of every animal"
 msgstr "Bạn của muôn loài"
+
+msgid "Friend of the mountain"
+msgstr "Bạn của núi"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "Hữu nghị %d/5 (%d hợp đồng đã xong)"
@@ -5121,6 +5130,12 @@ msgstr "Giữ cửa hàng đầy hàng sau 7 giờ tối: các yêu quái ban đ
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Giữ sạp có hàng sau 7 giờ tối: ban đêm yêu quái đi mua sắm."
 
+msgid "Keeper of the farm's waters"
+msgstr "Người giữ vùng nước trang trại"
+
+msgid "Keeper of the market's waters"
+msgstr "Người giữ vùng nước chợ"
+
 msgid "Keeper of the waters"
 msgstr "Người giữ sông nước"
 
@@ -5679,6 +5694,9 @@ msgstr "Hôm nay có hội chợ! Thêm nhiều khách; bán 30 món để nhậ
 msgid "Market gardener"
 msgstr "Người trồng rau"
 
+msgid "Market landowner"
+msgstr "Chủ đất khu chợ"
+
 msgid "Market mood"
 msgstr "Tâm trạng chợ"
 
@@ -5687,6 +5705,9 @@ msgstr "Tâm trạng chợ: bấm để xem lý do"
 
 msgid "Market shop"
 msgstr "Cửa hàng chợ"
+
+msgid "Market waters"
+msgstr "Vùng nước khu chợ"
 
 msgid "Masa"
 msgstr "Masa"
@@ -5921,6 +5942,12 @@ msgstr "Tàu mẹ"
 
 msgid "Mountain"
 msgstr "Núi"
+
+msgid "Mountain cleared"
+msgstr "Dọn sạch núi"
+
+msgid "Mountain explorer"
+msgstr "Nhà thám hiểm núi"
 
 msgid "Mountain guardian"
 msgstr "Người giữ núi"

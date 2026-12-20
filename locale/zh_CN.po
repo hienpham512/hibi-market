@@ -3327,6 +3327,9 @@ msgstr "白天的农场帮手"
 msgid "Farm helpers by night"
 msgstr "夜间的农场帮手"
 
+msgid "Farm landowner"
+msgstr "农场地主"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "农场员工替你照料作物、动物和果园；每天发工资。"
 
@@ -3335,6 +3338,9 @@ msgstr "农家小摊"
 
 msgid "Farm store"
 msgstr "农场商店"
+
+msgid "Farm waters"
+msgstr "农场水域"
 
 msgid "Farmhouse: look inside"
 msgstr "农舍：进去看看"
@@ -3779,6 +3785,9 @@ msgstr "溪蟹"
 
 msgid "Friend of every animal"
 msgstr "动物之友"
+
+msgid "Friend of the mountain"
+msgstr "山之友"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "友谊 %d/5（已完成 %d 份合同）"
@@ -5121,6 +5130,12 @@ msgstr "晚上7点后也要让店里有货：夜里的妖怪会来买东西。"
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "晚上7点后也要让摊位有货：夜里妖怪来买东西。"
 
+msgid "Keeper of the farm's waters"
+msgstr "农场水域的守护者"
+
+msgid "Keeper of the market's waters"
+msgstr "市场水域的守护者"
+
 msgid "Keeper of the waters"
 msgstr "水域守护者"
 
@@ -5679,6 +5694,9 @@ msgstr "今天是集市日！客人更多；卖出 30 件可得奖品。"
 msgid "Market gardener"
 msgstr "菜园农夫"
 
+msgid "Market landowner"
+msgstr "市场地主"
+
 msgid "Market mood"
 msgstr "市场心情"
 
@@ -5687,6 +5705,9 @@ msgstr "市场心情：点击查看原因"
 
 msgid "Market shop"
 msgstr "集市商店"
+
+msgid "Market waters"
+msgstr "市场水域"
 
 msgid "Masa"
 msgstr "政"
@@ -5921,6 +5942,12 @@ msgstr "母船"
 
 msgid "Mountain"
 msgstr "山"
+
+msgid "Mountain cleared"
+msgstr "清理全山"
+
+msgid "Mountain explorer"
+msgstr "山岳探险家"
 
 msgid "Mountain guardian"
 msgstr "山之守护者"

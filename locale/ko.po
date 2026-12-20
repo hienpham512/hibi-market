@@ -3327,6 +3327,9 @@ msgstr "낮의 농장 일꾼"
 msgid "Farm helpers by night"
 msgstr "밤의 농장 일꾼"
 
+msgid "Farm landowner"
+msgstr "농장 지주"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "농장 직원이 작물, 동물, 과수원을 돌봐 줘요. 급여는 매일."
 
@@ -3335,6 +3338,9 @@ msgstr "농가 직판대"
 
 msgid "Farm store"
 msgstr "농장 가게"
+
+msgid "Farm waters"
+msgstr "농장의 물"
 
 msgid "Farmhouse: look inside"
 msgstr "농가: 안을 보기"
@@ -3779,6 +3785,9 @@ msgstr "민물게"
 
 msgid "Friend of every animal"
 msgstr "모든 동물의 친구"
+
+msgid "Friend of the mountain"
+msgstr "산의 친구"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "우정 %d/5 (계약 %d건 완료)"
@@ -5121,6 +5130,12 @@ msgstr "저녁 7시 이후에도 가게를 채워 두세요: 밤의 요괴들이
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "오후 7시 이후에도 가판대를 채워 두세요: 밤엔 요괴가 장을 봐요."
 
+msgid "Keeper of the farm's waters"
+msgstr "농장 물의 지킴이"
+
+msgid "Keeper of the market's waters"
+msgstr "시장 물의 지킴이"
+
 msgid "Keeper of the waters"
 msgstr "물의 지킴이"
 
@@ -5679,6 +5694,9 @@ msgstr "오늘은 장날! 손님이 더 와요. 30개 팔면 상품을 받아요
 msgid "Market gardener"
 msgstr "채소 농부"
 
+msgid "Market landowner"
+msgstr "시장 지주"
+
 msgid "Market mood"
 msgstr "시장 분위기"
 
@@ -5687,6 +5705,9 @@ msgstr "시장 분위기: 클릭해서 이유 보기"
 
 msgid "Market shop"
 msgstr "시장 상점"
+
+msgid "Market waters"
+msgstr "시장의 물"
 
 msgid "Masa"
 msgstr "마사"
@@ -5921,6 +5942,12 @@ msgstr "모선"
 
 msgid "Mountain"
 msgstr "산"
+
+msgid "Mountain cleared"
+msgstr "산 정리 완료"
+
+msgid "Mountain explorer"
+msgstr "산 탐험가"
 
 msgid "Mountain guardian"
 msgstr "산의 수호자"

@@ -3327,6 +3327,9 @@ msgstr "Дневные помощники на ферме"
 msgid "Farm helpers by night"
 msgstr "Ночные помощники на ферме"
 
+msgid "Farm landowner"
+msgstr "Владелец фермы"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."
 
@@ -3335,6 +3338,9 @@ msgstr "Фермерский лоток"
 
 msgid "Farm store"
 msgstr "Фермерская лавка"
+
+msgid "Farm waters"
+msgstr "Воды фермы"
 
 msgid "Farmhouse: look inside"
 msgstr "Дом: заглянуть внутрь"
@@ -3779,6 +3785,9 @@ msgstr "Пресноводный краб"
 
 msgid "Friend of every animal"
 msgstr "Друг всех зверей"
+
+msgid "Friend of the mountain"
+msgstr "Друг горы"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "Дружба %d/5 (выполнено контрактов: %d)"
@@ -5121,6 +5130,12 @@ msgstr "Держите лавки полными после 19:00: ночные 
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Держите прилавки полными после 19:00: ночью покупают духи."
 
+msgid "Keeper of the farm's waters"
+msgstr "Хранитель вод фермы"
+
+msgid "Keeper of the market's waters"
+msgstr "Хранитель вод рынка"
+
 msgid "Keeper of the waters"
 msgstr "Хранитель вод"
 
@@ -5679,6 +5694,9 @@ msgstr "Сегодня ярмарка! Покупателей больше; пр
 msgid "Market gardener"
 msgstr "Огородник"
 
+msgid "Market landowner"
+msgstr "Владелец рынка"
+
 msgid "Market mood"
 msgstr "Настроение рынка"
 
@@ -5687,6 +5705,9 @@ msgstr "Настроение рынка: щёлкни, чтобы узнать �
 
 msgid "Market shop"
 msgstr "Лавка рынка"
+
+msgid "Market waters"
+msgstr "Воды рынка"
 
 msgid "Masa"
 msgstr "Маса"
@@ -5921,6 +5942,12 @@ msgstr "Флагман"
 
 msgid "Mountain"
 msgstr "Гора"
+
+msgid "Mountain cleared"
+msgstr "Гора расчищена"
+
+msgid "Mountain explorer"
+msgstr "Исследователь гор"
 
 msgid "Mountain guardian"
 msgstr "Страж горы"

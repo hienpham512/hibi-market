@@ -12602,3 +12602,13 @@ Smoke play clean (median 9.7 ms market+farm, 10.0 forest). d1258_sea_windows: ni
 sea clips, the ship 48 px, hook buttons 96×48 with 32 px icons); the crew tab had no icon ("person"). perf_spikes on
 the owner's save: the island 8.6 ms median; the market 12.6 ms with ~120 ms hitches about once a second — not the
 fishermen (d1263: 0.02–0.08 ms) nor the periodic jobs timed by d953 (≤12 ms); to compare with main on the same save.
+
+## D1264 — Milestone stages (polish-05 §14, rules)
+MilestoneStages (src/features/milestones) and six data files (data/milestones): Farm landowner (the farm's land
+areas), Farm waters, Market landowner (the market's plots), Market waters, Mountain explorer (areas open) and
+Mountain cleared (areas complete), counted from the D819 totals when asked. Stages 25/50/75 pay 800 coins and 8 心付,
+100% pays 8,000 and 80, a title, its unique decoration when that piece exists (the art list) and
+`milestone_<id>` recorded once (for its Steam achievement). claim_milestone {id, stage}: each stage once; saved in
+GameState.milestones (a JSON reload's floats read as stages: the bug the test caught). Test test_milestone_stages.
+Not built: the Milestones tab of the collection book, the % bars in the Town overview and land office, the gold ✓
+marker, the bonuses' effects (fishermen faster, more tourists, tools last longer) and the Steam hook itself.

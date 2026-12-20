@@ -3327,6 +3327,9 @@ msgstr "Hofhelfer am Tag"
 msgid "Farm helpers by night"
 msgstr "Hofhelfer in der Nacht"
 
+msgid "Farm landowner"
+msgstr "Hofbesitzer"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Hofhelfer kümmern sich um Felder, Tiere und Obstgarten; jeder wird täglich bezahlt."
 
@@ -3335,6 +3338,9 @@ msgstr "Hofstand"
 
 msgid "Farm store"
 msgstr "Hofladen"
+
+msgid "Farm waters"
+msgstr "Gewässer des Hofs"
 
 msgid "Farmhouse: look inside"
 msgstr "Bauernhaus: hineinschauen"
@@ -3779,6 +3785,9 @@ msgstr "Süßwasserkrabbe"
 
 msgid "Friend of every animal"
 msgstr "Freund aller Tiere"
+
+msgid "Friend of the mountain"
+msgstr "Freund des Berges"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "Freundschaft %d/5 (%d Verträge erfüllt)"
@@ -5121,6 +5130,12 @@ msgstr "Halte deine Läden nach 19 Uhr gefüllt: Nachtgeister kommen zum Kaufen.
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "Halte deine Stände nach 19 Uhr gefüllt: nachts kaufen Geister ein."
 
+msgid "Keeper of the farm's waters"
+msgstr "Hüter der Hofgewässer"
+
+msgid "Keeper of the market's waters"
+msgstr "Hüter der Marktgewässer"
+
 msgid "Keeper of the waters"
 msgstr "Hüter der Gewässer"
 
@@ -5679,6 +5694,9 @@ msgstr "Heute ist Markt-Fest! Mehr Kunden; verkaufe 30 Waren für den Preis."
 msgid "Market gardener"
 msgstr "Gemüsegärtner"
 
+msgid "Market landowner"
+msgstr "Marktbesitzer"
+
 msgid "Market mood"
 msgstr "Marktstimmung"
 
@@ -5687,6 +5705,9 @@ msgstr "Marktstimmung: klicken für das Warum"
 
 msgid "Market shop"
 msgstr "Marktladen"
+
+msgid "Market waters"
+msgstr "Gewässer des Markts"
 
 msgid "Masa"
 msgstr "Masa"
@@ -5921,6 +5942,12 @@ msgstr "Mutterschiff"
 
 msgid "Mountain"
 msgstr "Berg"
+
+msgid "Mountain cleared"
+msgstr "Berg geräumt"
+
+msgid "Mountain explorer"
+msgstr "Bergforscher"
 
 msgid "Mountain guardian"
 msgstr "Hüter des Berges"

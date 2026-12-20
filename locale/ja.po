@@ -3327,6 +3327,9 @@ msgstr "昼の農場の手伝い"
 msgid "Farm helpers by night"
 msgstr "夜の農場の手伝い"
 
+msgid "Farm landowner"
+msgstr "畑の地主"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"
 
@@ -3335,6 +3338,9 @@ msgstr "農家の直売所"
 
 msgid "Farm store"
 msgstr "農園の店"
+
+msgid "Farm waters"
+msgstr "畑の水辺"
 
 msgid "Farmhouse: look inside"
 msgstr "母屋：中を見る"
@@ -3779,6 +3785,9 @@ msgstr "サワガニ"
 
 msgid "Friend of every animal"
 msgstr "動物たちの友"
+
+msgid "Friend of the mountain"
+msgstr "山の友"
 
 msgid "Friendship %d/5 (%d contracts filled)"
 msgstr "友好 %d/5（契約 %d件 達成）"
@@ -5121,6 +5130,12 @@ msgstr "夜7時以降もお店の棚をいっぱいに：夜の妖怪が買い�
 msgid "Keep your stalls stocked after 7 pm: spirits shop at night."
 msgstr "夜7時以降も屋台に品を置きましょう：夜は妖怪が買い物に来ます。"
 
+msgid "Keeper of the farm's waters"
+msgstr "畑の水の守り手"
+
+msgid "Keeper of the market's waters"
+msgstr "市場の水の守り手"
+
 msgid "Keeper of the waters"
 msgstr "水辺の守り手"
 
@@ -5679,6 +5694,9 @@ msgstr "今日は市の日！お客さんが増えます。30個売るとご褒�
 msgid "Market gardener"
 msgstr "青物農家"
 
+msgid "Market landowner"
+msgstr "市場の地主"
+
 msgid "Market mood"
 msgstr "市場の気分"
 
@@ -5687,6 +5705,9 @@ msgstr "市場の気分：クリックで理由を見る"
 
 msgid "Market shop"
 msgstr "市場の店"
+
+msgid "Market waters"
+msgstr "市場の水辺"
 
 msgid "Masa"
 msgstr "政"
@@ -5921,6 +5942,12 @@ msgstr "母船"
 
 msgid "Mountain"
 msgstr "山"
+
+msgid "Mountain cleared"
+msgstr "山をすっかり片づけた"
+
+msgid "Mountain explorer"
+msgstr "山の探検家"
 
 msgid "Mountain guardian"
 msgstr "山の守り神"

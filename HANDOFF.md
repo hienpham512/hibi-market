@@ -2,8 +2,8 @@
 
 ## Morning report, 21 Dec 2026 (overnight on polish-05; branch `feature/polish-05`, not merged, not pushed)
 Read with: `docs/progress/2026-12-20-overnight.md` (the log), `docs/progress/2026-12-20-balance-report.md` (§12.4),
-`docs/requests/art-to-generate.md` (Tripo prompts), decisions **D1242–D1263** in `docs/decisions.md`.
-Checks at the end: **542 unit tests pass** (tools/run_tests.sh, translations and fonts included); smoke play (new game,
+`docs/requests/art-to-generate.md` (Tripo prompts), decisions **D1242–D1264** in `docs/decisions.md`.
+Checks at the end: **543 unit tests pass** (tools/run_tests.sh, translations and fonts included); smoke play (new game,
 window, test copy) **no errors**; probes on your save with `--no-save` (nothing written): Tetsu, the sea's windows.
 
 ### Done (tested)
@@ -37,8 +37,8 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - Island: the scene shows the old models at the old spots for the new projects (art list); no island build mode/storehouse.
 
 ### Not started
-- **§10 Lantern Festival** (after Project 8), **§13 challenge status markers**, **§14 milestone stages** (the D819
-  milestones exist; the 25/50/75% stages, rewards and Steam achievements are not built). New partner goods (spices,
+- **§10 Lantern Festival** (after Project 8), **§13 challenge status markers**. **§14 milestones: rules only** (D1264:
+  stages 25/50/75/100 claimable once each, tested); their book tab, % bars, ✓ markers, bonuses and Steam hook not built. New partner goods (spices,
   coconut, cocoa, coffee, books) and island crops need art first.
 
 ### Pacing vs the targets (balance bot, efficient player; a person lands a little later)
@@ -69,7 +69,7 @@ D427 ("still so slow"); it follows polish-05's newer targets. One table (GameSta
 D1242 Tetsu apart · D1243 working rules (headless while you were up) · D1244 levels · D1245 chapters 13–18 · D1246 mood ·
 D1247 beauty · D1250 sea trade · D1251 import requests · D1252 mothership · D1253 tickets and voyages · D1254 crew ·
 D1255 liner · D1257 Hoshimi-jima · D1258 the sea's windows · D1259 listening steps, Import shop at 9 · D1260 the bot ·
-D1261 XP table · D1262 koban 10, island costs. Readings for you: Haru as the mountain traveller, Isamu as the
+D1261 XP table · D1262 koban 10, island costs · D1263 window checks · D1264 milestone stages. Readings for you: Haru as the mountain traveller, Isamu as the
 lighthouse keeper, Lady Byakko as the fox shrine maiden; the three partners' goods (existing items only).
 
 ### Art you still need to generate

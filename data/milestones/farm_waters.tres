@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MilestoneData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/milestones/milestone_data.gd" id="1_m"]
+
+[resource]
+script = ExtResource("1_m")
+id = &"farm_waters"
+display_name = "Farm waters"
+order = 1
+progress = "all_farm_water"
+stage_coins = 800
+stage_kokoro = 8
+big_coins = 8000
+big_kokoro = 80
+piece = "decor_golden_koi_pond"
+title = "Keeper of the farm's waters"
+bonus = "A golden koi pond; fishermen work a little faster."
