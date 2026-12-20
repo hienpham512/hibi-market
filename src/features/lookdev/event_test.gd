@@ -75,9 +75,7 @@ func _ready() -> void:
 	giant_tools.add_child(_button("Market touches on/off", func() -> void:  # (D1311: all four, look only)
 		MarketTouches.debug_all = not MarketTouches.debug_all
 		_say("Market touches: all shown (look only)." if MarketTouches.debug_all else "Market touches: as the game has them.")))
-	giant_tools.add_child(_button("Lantern Festival now", func() -> void:  # (D1310: its scene, 10 minutes)
-		var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_festival", {}))
-		_say("The Lantern Festival is on (10 min): go to the market." if r.accepted else "Not while a giant is here."))
+	giant_tools.add_child(_button("Lantern Festival now", _festival_now))  # (D1310: its scene, 10 minutes)
 	box.add_child(giant_tools)
 	var guards := HBoxContainer.new()
 	guards.add_child(_button("Add a test guard (free)", func() -> void: _add_guard("e02_guard_b")))
@@ -337,3 +335,9 @@ func _remove_all() -> void:
 	for b: Node in _clips.get_children():
 		b.queue_free()
 	_refresh()
+
+
+## D1310: the Lantern Festival's scene now, for 10 minutes (refused while a giant is here).
+func _festival_now() -> void:
+	var r: BackendResult = await Backend.submit(BackendRequest.new(&"giant_debug_festival", {}))
+	_say("The Lantern Festival is on (10 min): go to the market." if r.accepted else "Not while a giant is here.")
