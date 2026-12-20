@@ -484,6 +484,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode == KEY_TAB:  # (the Toolkit takes Tab first when it is shown; else Tab swaps the farm and the market)
 		switch_to(&"market" if current != &"market" else &"farm")
 	elif key.keycode == KEY_ESCAPE:
+		# (D1288, the owner: "Esc during a reward card's countdown opened the Settings menu"): the menu never opens while a
+		# pop-up is on screen; Esc belongs to the pop-up
+		for n: Node in get_tree().get_nodes_in_group(ModalGate.GROUP):
+			if n.is_inside_tree() and not n.is_queued_for_deletion() and ModalGate._shown(n) and not n.has_meta(&"modal_aside"):
+				return
 		_open_menu()
 
 

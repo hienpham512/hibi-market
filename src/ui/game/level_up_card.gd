@@ -173,7 +173,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
-		get_viewport().set_input_as_handled()
+		get_viewport().set_input_as_handled()  # (D1288: taken even during the countdown: never the menu behind)
 		if CloseCountdown.open(_x):  # (D1281: not before its countdown)
 			_close()
 

@@ -466,9 +466,10 @@ func _sound(id: StringName) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _x.visible and CloseCountdown.open(_x):
-		get_viewport().set_input_as_handled()
-		close()
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()  # (D1288: taken even while it can't close yet: never the menu behind)
+		if _x.visible and CloseCountdown.open(_x):
+			close()
 
 
 func close() -> void:

@@ -12768,3 +12768,19 @@ The owner: "chapter 6: put reach town level 4 first, and the feed mill opens at 
 Reach town level 4, Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree, Harvest 20 times. The feed
 mill's unlock level 4 → 3 (data and tools/data/farm_buildings.py); its duck feed was already level 3, the other feeds
 keep their levels.
+
+## D1286 — The staff's welcome card closes with Esc; the staff window comes back after it
+The owner: "the hired staff's role card needs to close by Esc too; after Hire one now on the level-up card, closing it
+should reopen the staff window". A CatalogWindow stepped aside under a card (hidden by ModalGate) still answered Esc and
+closed itself, taking the card's Esc: now only a window on screen answers Esc. GamePlay._welcome remembers the staff
+window (its tab, day or night) open when someone was hired and reopens it if it is gone once the card closes.
+
+## D1287 — A click on a card never reaches the world under it
+The owner: "clicking a task on the chapter or challenge card also opened the shrine under it". A press that starts on
+the interface (GamePlay._input, ModalGate.pointer_over_ui) now never turns into a world click, even when its release
+reaches the world because the press redrew or closed the card it was on.
+
+## D1288 — Esc never opens the menu behind a pop-up
+The owner: "during the reward card's countdown, Esc on the level-up card opened the Settings menu". The level-up card
+and the pack picker take Esc even while their countdown runs, and Places opens its menu on Esc only when no pop-up is on
+screen (the pack card's first 0.6 s too).

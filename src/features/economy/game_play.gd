@@ -2262,6 +2262,20 @@ func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
 	return true
 
 
+## D1287 (the owner: "clicking a task on the chapter or challenge card also opened the shrine under it"): a press that
+## starts on the interface never becomes a click in the world, even when its release reaches the world (the card it was
+## on redrawn or closed by the press). Seen here before the interface takes the press.
+var _press_on_ui: bool = false
+
+
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+		_press_on_ui = ModalGate.pointer_over_ui(get_viewport())
+		if _press_on_ui:
+			_press_at = Vector2.INF
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
 		return  # (photo mode, the front view: the world is only looked at)
@@ -2299,8 +2313,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if held.is_empty() and _mountain_press(mb.position):  # (D772: holding on the mountain starts at the press)
 			_press_at = Vector2.INF
 		return
-	if _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
+	if _press_on_ui or _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
 		_press_at = Vector2.INF
+		_press_on_ui = false
 		return
 	_press_at = Vector2.INF
 	var p: PlaceBase = place()
@@ -13351,7 +13366,17 @@ func _welcome(who: String, d: StaffData, job: String) -> void:
 	elif not d.fixed_job.is_empty():
 		card.special_name = _job_name(d.fixed_job)
 		card.special_words = tr("Does it all by itself")
+	# (D1286, the owner: "after Hire one now on the level-up card, closing the welcome card should reopen the staff
+	# window"): the staff window open when they were hired comes back on its tab if it is gone once the card closes
+	var staff_tab: int = -1
+	if _window != null and is_instance_valid(_window) and _window.title.begins_with(tr("Staff")):
+		staff_tab = _window.tab
+	var night: bool = _staff_night
 	await _show_overlay(card, card.closed, true)  # (D1064: at once)
+	if staff_tab >= 0 and (_window == null or not is_instance_valid(_window) or _window.is_queued_for_deletion() or not _window.title.begins_with(tr("Staff"))):
+		open_staff(staff_tab, night)
+	elif staff_tab >= 0 and _window != null and is_instance_valid(_window) and not _window.visible and not _window.has_meta(&"modal_aside"):
+		_window.visible = true
 	staff_refresh_now()  # (D872, the owner: "remove going to the area after a hire: the pop-up is enough": D853/D864's tour is off)
 
 
