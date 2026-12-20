@@ -12656,3 +12656,9 @@ offering box, ferns and flowers).
 ## D1271 — The ships and the onsen in the soft style
 sea_ships.py routes its parts through soft wrappers (box, sweep, loft, cyl; round nail studs; tile_roof_soft), shared
 with island_p5.py: warmer, tighter hull seams; the stern house's roof of round tiles; the cat's face made friendly.
+
+## D1272 — The pirates' boat carries the game's own cat
+The owner: "the cat on the ship looks weird; take ref from the cat model we have and redraw". The hand-built carved head
+is gone: the bow carries the game's ginger cat itself (assets/models/animals/pet_ginger_cat.glb: its rest pose baked,
+its rig and a stray helper sphere dropped by sea_ships.place_model), 0.62 m tall on a round plinth, facing out to sea,
+a little black pirate cap with a white spot on its head. Same fur, eyes, collar and bell as the pet in the game.

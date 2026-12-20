@@ -111,6 +111,48 @@ def tile_roof_soft(rnd, w, d, rise, loc, tiles, ridge_mat, overhang=0.3):
         soft(k.lathe("RidgeEnd", [(0.0, 0.0), (0.13, 0.0), (0.14, 0.06), (0.0, 0.12)], (x0 + sx * (w / 2 + overhang + 0.08), y0, z0 + rise + 0.04), ridge_mat, verts=12))
 
 
+def place_model(path, foot, height, yaw=0.0):
+    """Import a game model (a rigged animal from Tripo), bake its rest pose, drop its armature and stand it with its feet
+    at `foot`, `height` tall, turned to `yaw`; returns its box (lo, hi) after placing, None if missing."""
+    full = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", path.replace("res://../", "")))
+    if not os.path.exists(full):
+        return None
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=full)
+    new = [o for o in bpy.data.objects if o not in before]
+    # (only the skinned body: Tripo files carry a stray helper sphere that isn't part of the animal)
+    meshes = [o for o in new if o.type == "MESH" and any(m.type == "ARMATURE" for m in o.modifiers)] \
+        or [o for o in new if o.type == "MESH"]
+    stray = [o for o in new if o.type == "MESH" and o not in meshes]
+    new = [o for o in new if o not in stray]
+    for o in stray:
+        bpy.data.objects.remove(o)
+    for o in meshes:
+        bpy.context.view_layer.objects.active = o
+        for m in list(o.modifiers):
+            if m.type == "ARMATURE":
+                bpy.ops.object.modifier_apply(modifier=m.name)
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+    for o in new:
+        if o.type != "MESH":
+            bpy.data.objects.remove(o)
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    sc = height / max(0.001, hi.z - lo.z)
+    centre = (lo + hi) / 2
+    from mathutils import Matrix
+    xf = Matrix.Translation(Vector(foot)) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Scale(sc, 4) @ Matrix.Translation(Vector((-centre.x, -centre.y, -lo.z)))
+    for o in meshes:
+        o.matrix_world = xf @ o.matrix_world
+        o.name = "ShipCat"
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    return (Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))),
+            Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts))))
+
+
 def side_pt(x, f, sy, out=0.0):
     """A point on the hull's side at height share f (0: the bottom's edge, 1: the sheer), pushed out by `out`."""
     t = tt(x)
@@ -481,37 +523,23 @@ def ship_pirate_neko():
     for j in range(6):
         a, b = -1 + 2 * j / 6 + 0.01, -1 + 2 * (j + 1) / 6 - 0.01
         loft("DeckPlank", [[(x, a * hw(x) * 0.9, top(x) - 0.25), (x, b * hw(x) * 0.9, top(x) - 0.25)] for x in stations[2:-2]], [deck[j % 3]], solid=0.03)
-    # the stem and its cat-ear figurehead: a round carved head with two ears, painted eyes closed in a grin
-    sweep("Stem", [(L - 0.1, 0, 0.0), (L + 0.2, 0, 0.8), (L + 0.35, 0, 1.4)], 0.16, 0.2, kt.charred)
-    fur = k.mat("CarvedHead", (0.86, 0.62, 0.34), grain=True)
-    # the carved head: a lathed skull, a muzzle with a nose and a grin, cheek tufts, a rope collar with a bell
-    hx, hz = L + 0.42, 1.55
-    dark_fur = k.mat("CarvedHeadDark", (0.70, 0.48, 0.26), grain=True)
-    soft(k.lathe("FigureheadHead", [(0.0, -0.2), (0.12, -0.19), (0.19, -0.12), (0.215, -0.02), (0.2, 0.08), (0.15, 0.16), (0.08, 0.2), (0.0, 0.21)],
-                 (hx, 0, hz), fur, verts=28), 89)
-    pink = k.mat("EarPink", (0.92, 0.62, 0.62))
-    for sy in (-1, 1):  # round cone ears, pink inside
-        cyl("FigureheadEar", 0.085, 0.2, (hx - 0.02, sy * 0.12, hz + 0.24), fur, verts=16, r2=0.012, rot=(sy * 0.3, 0, 0))
-        cyl("FigureheadEarIn", 0.05, 0.13, (hx + 0.03, sy * 0.115, hz + 0.23), pink, verts=12, r2=0.008, rot=(sy * 0.3, 0, 0))
-    soft(k.lathe("Muzzle", [(0.0, -0.06), (0.08, -0.05), (0.1, 0.0), (0.08, 0.05), (0.0, 0.06)], (hx + 0.15, 0, hz - 0.06), fur, verts=20), 89).scale = (0.8, 1.3, 1.0)
-    stud("Nose", (hx + 0.235, 0, hz - 0.02), 0.035, k.mat("NosePink", (0.88, 0.52, 0.54)), facing=(0, math.pi / 2, 0))
-    ink = k.mat("Ink", (0.10, 0.08, 0.07))
-    for sy in (-1, 1):  # happy closed eyes: soft arcs; the mouth a little "w"
-        stud("Eye", (hx + 0.2, sy * 0.085, hz + 0.045), 0.04, ink, facing=(0, math.pi / 2, 0))
-        stud("EyeShine", (hx + 0.228, sy * 0.085 + 0.012, hz + 0.06), 0.012, k.mat("Shine", (1.0, 1.0, 1.0)), facing=(0, math.pi / 2, 0))
-        sweep("Mouth", [(hx + 0.235, sy * 0.0, hz - 0.075), (hx + 0.235, sy * 0.025, hz - 0.095), (hx + 0.23, sy * 0.05, hz - 0.075)], 0.014, 0.014, ink)
-    for i in range(5):  # soft carved fur lines on the crown
-        a = (i - 2) * 0.28
-        sweep("FurGroove", [(hx - 0.06, math.sin(a) * 0.16, hz + 0.12), (hx + 0.04, math.sin(a) * 0.18, hz + 0.15)], 0.02, 0.02, dark_fur)
-    rope2 = k.mat("CollarRope", (0.78, 0.22, 0.18), grain=True)
-    rp.rope_ring("Collar", (hx, 0, 0), 0.2, 0.025, rope2, z=hz - 0.19)
-    soft(k.lathe("Bell", [(0.0, -0.06), (0.05, -0.05), (0.06, 0.0), (0.05, 0.04), (0.0, 0.06)], (hx + 0.18, 0, hz - 0.26), k.mat("Brass", (0.85, 0.68, 0.30)), verts=16), 89)
-    for sy in (-1, 1):
-        k.prism("FigureheadEar", [(-0.11, 0.0), (0.11, 0.0), (0.0, 0.24)], 0.07, (L + 0.42, sy * 0.13, 1.7), fur, bevel=0.01)
-        box("FigureheadEye", (0.02, 0.09, 0.02), (L + 0.63, sy * 0.08, 1.6), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.4, 0, 0))
-    for sy in (-1, 1):  # whiskers
-        for dz in (-0.03, 0.03):
-            wo.rope("Whisker", (L + 0.62, sy * 0.06, 1.5 + dz), (L + 0.75, sy * 0.3, 1.52 + dz * 2), r=0.006)
+    # the stem and the ship's cat on its bow: the game's own ginger cat (assets/models/animals/pet_ginger_cat.glb, the
+    # owner: "take ref from the cat model we have"), sitting on a round plinth, a black pirate bandana with a white paw
+    sweep("Stem", [(L - 0.1, 0, 0.0), (L + 0.2, 0, 0.8), (L + 0.32, 0, 1.25)], 0.16, 0.2, kt.charred)
+    plinth = [k.mat("Plinth", c, grain=True) for c in ((0.62, 0.44, 0.28), (0.40, 0.29, 0.20))]
+    soft(k.lathe("CatPlinth", [(0.0, 0.0), (0.15, 0.0), (0.16, 0.03), (0.15, 0.07), (0.12, 0.09), (0.0, 0.09)], (L + 0.32, 0, 1.22), plinth[0], verts=20))
+    cat = place_model("res://../assets/models/animals/pet_ginger_cat.glb", (L + 0.32, 0, 1.31), 0.62, yaw=math.pi / 2)
+    cloth = k.mat("Bandana", (0.14, 0.13, 0.14))
+    if cat is not None:
+        lo, hi = cat
+        hx, hz = (lo.x + hi.x) / 2 + (hi.x - lo.x) * 0.3, lo.z + (hi.z - lo.z) * 0.83
+        rr = (hi.y - lo.y) * 0.3
+        soft(k.lathe("Bandana", [(0.0, 0.0), (rr, 0.0), (rr * 1.02, 0.05), (rr * 0.7, 0.11), (0.0, 0.13)], (hx - 0.02, 0, hz), cloth, verts=20), 89)
+        for sy in (-1, 1):  # the knot's two tails at the back
+            sweep("BandanaTail", [(hx - rr, 0.0, hz + 0.03), (hx - rr - 0.06, sy * 0.05, hz - 0.03), (hx - rr - 0.1, sy * 0.07, hz - 0.1)], 0.05, 0.02, cloth)
+        stud("BandanaPaw", (hx + rr * 0.72, 0, hz + 0.075), 0.025, k.mat("PawWhite", (0.97, 0.96, 0.92)), facing=(0, math.pi / 2 - 0.5, 0))
+    for sy in (-1, 1):  # a rope hand-line along the stem
+        sweep("BowRope", [(L - 0.4, sy * 0.25, 0.95), (L + 0.0, sy * 0.12, 1.1), (L + 0.3, sy * 0.05, 1.22)], 0.03, 0.03, k.mat("Rope", wo.ROPE, grain=True))
     # the mast, crow's nest and the patched sail with a paw
     mx = 0.2
     cyl("Mast", 0.09, 5.2, (mx, 0, top(mx) + 2.3), kt.dark, verts=10, r2=0.06)
