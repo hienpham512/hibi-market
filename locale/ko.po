@@ -753,6 +753,9 @@ msgstr "50년 전 제자에게서 편지가 왔어요. 선생님은 점심시간
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "제자에게서 편지가 왔어요. 사십 년 만에요. 상상이 돼요?"
 
+msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
+msgstr "코가 긴 산의 정령. 어둠 속에서도 그 눈을 피할 수 없어요."
+
 msgid "A longer queue area"
 msgstr "더 긴 대기 줄 공간"
 
@@ -902,6 +905,9 @@ msgstr "나중에 배운 스킬이 아직 이것을 필요로 해요: 그것부�
 
 msgid "A stall empty for a long time"
 msgstr "가판대가 오래 비어 있었어요"
+
+msgid "A stone guardian lion-dog spirit who keeps the market safe all night."
+msgstr "돌로 된 수호 사자개 정령. 밤새 시장을 지켜요."
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "가게 앞을 밝히고 밤 손님을 맞는 석등."
@@ -5241,6 +5247,9 @@ msgstr "코마"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "코마는 낮에는 신사 문을 지켜요. 밤에는 시장에 오지만 여전히 꼿꼿이 서 있어요."
 
+msgid "Komainu"
+msgstr "고마이누"
+
 msgid "Kombu"
 msgstr "다시마"
 
@@ -9197,6 +9206,9 @@ msgstr "만 전"
 
 msgid "Ten upgrades"
 msgstr "업그레이드 열 번"
+
+msgid "Tengu"
+msgstr "텐구"
 
 msgid "Terakoya school"
 msgstr "데라코야 서당"

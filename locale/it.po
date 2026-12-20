@@ -753,6 +753,9 @@ msgstr "È arrivata una lettera da un alunno di cinquant'anni fa. La rilegge a o
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "È arrivata una lettera da una mia studentessa, dopo quarant'anni. Pensa!"
 
+msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
+msgstr "Uno spirito della montagna dal naso lungo; al buio nulla sfugge ai suoi occhi."
+
 msgid "A longer queue area"
 msgstr "Una zona di coda più lunga"
 
@@ -902,6 +905,9 @@ msgstr "Un'abilità imparata dopo ne ha ancora bisogno: riprendi prima quella."
 
 msgid "A stall empty for a long time"
 msgstr "Una bancarella vuota a lungo"
+
+msgid "A stone guardian lion-dog spirit who keeps the market safe all night."
+msgstr "Uno spirito guardiano cane-leone di pietra che protegge il mercato tutta la notte."
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Una lanterna di pietra che illumina il banco e accoglie i clienti notturni."
@@ -5241,6 +5247,9 @@ msgstr "Koma"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "Koma sorveglia il cancello del santuario di giorno. Di notte viene al mercato, sempre dritto come un fuso."
 
+msgid "Komainu"
+msgstr "Komainu"
+
 msgid "Kombu"
 msgstr "Kombu"
 
@@ -9197,6 +9206,9 @@ msgstr "Diecimila monete"
 
 msgid "Ten upgrades"
 msgstr "Dieci migliorie"
+
+msgid "Tengu"
+msgstr "Tengu"
 
 msgid "Terakoya school"
 msgstr "Scuola terakoya"

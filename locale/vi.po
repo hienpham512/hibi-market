@@ -753,6 +753,9 @@ msgstr "Một lá thư đến từ người học trò cô dạy năm mươi nă
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Một học trò cũ gửi thư cho tôi, sau bốn mươi năm. Tưởng tượng xem!"
 
+msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
+msgstr "Một linh hồn núi mũi dài; trong bóng tối không gì thoát khỏi mắt nó."
+
 msgid "A longer queue area"
 msgstr "Khu xếp hàng dài hơn"
 
@@ -902,6 +905,9 @@ msgstr "Một kỹ năng học sau vẫn cần nó: hãy lấy lại kỹ năng 
 
 msgid "A stall empty for a long time"
 msgstr "Một quầy trống quá lâu"
+
+msgid "A stone guardian lion-dog spirit who keeps the market safe all night."
+msgstr "Linh hồn sư tử đá canh giữ chợ suốt đêm."
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Đèn đá thắp sáng quầy và đón khách đêm."
@@ -5241,6 +5247,9 @@ msgstr "Koma"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "Koma canh cổng đền ban ngày. Ban đêm chú đến chợ, vẫn đứng thẳng tắp."
 
+msgid "Komainu"
+msgstr "Komainu"
+
 msgid "Kombu"
 msgstr "Tảo bẹ kombu"
 
@@ -9197,6 +9206,9 @@ msgstr "Mười nghìn xu"
 
 msgid "Ten upgrades"
 msgstr "Mười lần nâng cấp"
+
+msgid "Tengu"
+msgstr "Tengu"
 
 msgid "Terakoya school"
 msgstr "Trường terakoya"

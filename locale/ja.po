@@ -753,6 +753,9 @@ msgstr "五十年前の教え子から手紙が届きました。先生は毎日
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる？"
 
+msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
+msgstr "鼻の長い山の精霊。闇の中でもその目から逃れるものはない。"
+
 msgid "A longer queue area"
 msgstr "長い行列の場所"
 
@@ -902,6 +905,9 @@ msgstr "あとで覚えたスキルがまだこれを必要としています：
 
 msgid "A stall empty for a long time"
 msgstr "屋台が長く空っぽだった"
+
+msgid "A stone guardian lion-dog spirit who keeps the market safe all night."
+msgstr "石の守り神、狛犬の精霊。夜通し市場を守ってくれる。"
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "店先を照らし、夜のお客さんを迎える石灯籠。"
@@ -5241,6 +5247,9 @@ msgstr "狛"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "狛は昼間は神社の門を守っています。夜は市に来ますが、それでも背筋はぴんと伸びたまま。"
 
+msgid "Komainu"
+msgstr "狛犬"
+
 msgid "Kombu"
 msgstr "昆布"
 
@@ -9197,6 +9206,9 @@ msgstr "一万钱"
 
 msgid "Ten upgrades"
 msgstr "十回の改装"
+
+msgid "Tengu"
+msgstr "天狗"
 
 msgid "Terakoya school"
 msgstr "寺子屋"

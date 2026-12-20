@@ -368,20 +368,29 @@ static func guards_may_catch(state: GameState, kind: ThiefData, by: Array) -> bo
 	var seen: Dictionary = {}
 	for w: Variant in by:
 		var who := String(w)
-		if seen.has(who) or not state.staff.has(who) or not is_guard_job(String(state.staff[who].get("job", ""))):
+		if seen.has(who) or not state.staff.has(who) or not is_guard_job(String(state.staff[who].get("job", ""))) or not on_watch(state, who):
 			return false
 		seen[who] = true
 	return bool(state.thief.get("found", true)) and seen.size() >= (2 if kind.needs_two_guards else 1)
 
 
-## The hired guards on duty (a guard job), in order.
+## The hired guards on duty (a guard job, and their watch now: D1290, day guards by day, night guards by night), in order.
 static func guards(state: GameState) -> Array[String]:
 	var out: Array[String] = []
 	for w: Variant in state.staff:
-		if is_guard_job(String(state.staff[w].get("job", ""))):
+		if is_guard_job(String(state.staff[w].get("job", ""))) and on_watch(state, String(w)):
 			out.append(String(w))
 	out.sort()
 	return out
+
+
+## D1290 (the owner: "add guards by night too"): a guard keeps its own watch: the day guards from 5 am to 7 pm, the night
+## guards (Komainu, Tengu) from 7 pm to 5 am, by the market's clock.
+static func on_watch(state: GameState, who: String) -> bool:
+	var d: StaffData = state.staff_type(who)
+	if d == null or d.shift == "all":
+		return true
+	return GameState.is_day_hour(MarketRules.hour_of(state.now())) == (d.shift != "night")
 
 
 ## D1122: guard posts. A guard's job is "guard" (the town's own post, the bansho) or "guard:<piece uid>" (a guard post

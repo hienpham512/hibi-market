@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y12_komainu"
+display_name = "Komainu"
+role = 3
+fixed_job = ""
+favourite = ""
+hire_cost = 420
+start_level = 1
+special = ""
+shift = "night"
+wage = 24
+unlock_level = 5
+description = "A stone guardian lion-dog spirit who keeps the market safe all night."

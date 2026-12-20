@@ -37,8 +37,13 @@ STAFF = [
     # D1118: the market events' guards (docs/events.md); D1122: each placed at a guard post (no fixed job)
     ("e02_guard_b", "Kaze", "GUARD", "", "", 160, 22, 5, "A quick young ninja who never loses sight of a thief."),
     ("e01_guard_a", "Captain Gonzaemon", "GUARD", "", "", 240, 30, 6, "A calm samurai captain; his net never misses."),
+    # D1290 (the owner: "add guards by night too"): two spirits keep the night watch
+    ("y12_komainu", "Komainu", "GUARD", "", "", 168, 24, 5, "A stone guardian lion-dog spirit who keeps the market safe all night."),
+    ("y07_tengu", "Tengu", "GUARD", "", "", 248, 32, 6, "A long-nosed mountain spirit; nothing escapes its eyes in the dark."),
 ]
 
+
+NIGHT_GUARDS = {"y12_komainu", "y07_tengu"}  # (D1290)
 
 ## D501: each seller's and farm helper's special skill (StaffSkills.SKILLS)
 SPECIAL = {"s01_okane": "generous", "s02_momo": "sweet_tooth", "s03_shizu": "calm", "s04_jiro": "early_riser",
@@ -83,7 +88,7 @@ favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
 special = "{SPECIAL.get(sid, "")}"
-shift = "{'night' if sid.startswith('h') else 'day'}"{(chr(10) + 'size = %s' % SELLER_SIZE[sid]) if sid in SELLER_SIZE else ''}
+shift = "{'night' if sid.startswith('h') or sid in NIGHT_GUARDS else 'day'}"{(chr(10) + 'size = %s' % SELLER_SIZE[sid]) if sid in SELLER_SIZE else ''}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

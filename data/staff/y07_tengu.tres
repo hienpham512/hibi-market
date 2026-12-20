@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StaffData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/staff/staff_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"y07_tengu"
+display_name = "Tengu"
+role = 3
+fixed_job = ""
+favourite = ""
+hire_cost = 620
+start_level = 1
+special = ""
+shift = "night"
+wage = 32
+unlock_level = 6
+description = "A long-nosed mountain spirit; nothing escapes its eyes in the dark."

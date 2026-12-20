@@ -753,6 +753,9 @@ msgstr "Пришло письмо от ученика, которого она �
 msgid "A letter came from one of my students, forty years later. Imagine!"
 msgstr "Пришло письмо от моей ученицы, спустя сорок лет. Представляете!"
 
+msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
+msgstr "Длинноносый горный дух: в темноте от его глаз ничто не скроется."
+
 msgid "A longer queue area"
 msgstr "Более длинная зона очереди"
 
@@ -902,6 +905,9 @@ msgstr "Навык, изученный позже, всё ещё нуждает�
 
 msgid "A stall empty for a long time"
 msgstr "Прилавок долго пустовал"
+
+msgid "A stone guardian lion-dog spirit who keeps the market safe all night."
+msgstr "Каменный дух-страж, лев-пёс, всю ночь охраняет рынок."
 
 msgid "A stone lantern who lights the counter and keeps the night customers."
 msgstr "Каменный фонарь, что освещает прилавок и встречает ночных покупателей."
@@ -5241,6 +5247,9 @@ msgstr "Кома"
 msgid "Koma guards the shrine gate by day. At night he comes to the market, still standing very straight."
 msgstr "Кома днём охраняет ворота храма. Ночью он приходит на рынок, всё так же стоя навытяжку."
 
+msgid "Komainu"
+msgstr "Комаину"
+
 msgid "Kombu"
 msgstr "Комбу"
 
@@ -9197,6 +9206,9 @@ msgstr "Десять тысяч монет"
 
 msgid "Ten upgrades"
 msgstr "Десять улучшений"
+
+msgid "Tengu"
+msgstr "Тэнгу"
 
 msgid "Terakoya school"
 msgstr "Школа тэракоя"

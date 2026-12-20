@@ -12795,3 +12795,11 @@ the previous modal reopens for every modal closed".
 - open_window keeps any window already open (on screen or set aside) under a new one with another title, wherever the
   click came from (D426 needed a click inside it): closing the new one always returns to it. The same window opened
   again still replaces itself; travelling to another place still closes windows.
+
+## D1290 — Guards by night too
+The owner: "add guards by night too". Two night guards on the Guards tab's By night side: Komainu (the stone
+guardian lion-dog spirit, y12, level 5, 420 coins, wage 24) and Tengu (y07, level 6, 620 coins, wage 32), the cast's
+own models and portraits. Each guard keeps its watch by the market's clock (ThiefRules.on_watch): the day guards 5 am to
+7 pm, the night guards 7 pm to 5 am; only guards on watch patrol and catch (thieves come at any hour, events.tres).
+A spirit on watch is never also a customer (busy_ids). Before this, the day guards worked day and night: an older save
+now needs a night guard for the night. Tests test_staff_skills.test_night_guards_keep_the_night_watch.
