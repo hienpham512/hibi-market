@@ -1857,14 +1857,17 @@ msgstr "낮이든 밤이든: 츠쿠모가미 판매원이 먼저 열리고 저�
 msgid "By day, 5 am to 7 pm"
 msgstr "낮, 오전 5시부터 오후 7시까지"
 
+msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
+msgstr "낮에는 축제 깃발이 시장에 펄럭이고, 밤에는 등불이 강을 따라 흘러갑니다."
+
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "낮에는 갈매기가 모선을 따라다니고, 밤에는 바다 위에 불꽃이 핍니다."
 
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "낮에는 산의 매가 시장 위를 맴돌고, 밤에는 반딧불이가 가판대 사이에서 빛납니다."
 
-msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
-msgstr "낮에는 종이 연이 시장 하늘 높이 날고, 밤에는 등불이 강을 따라 흘러갑니다."
+msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
+msgstr "낮에는 종이 연이 시장 하늘 높이 날고, 밤에는 빛나는 금붕어 등불이 거리 위를 떠다닙니다."
 
 msgid "By day: %d/%d"
 msgstr "낮: %d/%d"
@@ -1874,9 +1877,6 @@ msgstr "밤"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "밤, 오후 7시부터 오전 5시까지"
-
-msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
-msgstr "밤에는 빛나는 금붕어 등롱이 거리 위를 헤엄치고, 낮에는 축제 깃발이 시장에 펄럭입니다."
 
 msgid "By night: %d/%d"
 msgstr "밤: %d/%d"
@@ -3525,6 +3525,9 @@ msgstr "축제 배"
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
 
+msgid "Festival flags and river lanterns"
+msgstr "축제 깃발과 강 등불"
+
 msgid "Festival street"
 msgstr "축제 거리"
 
@@ -4160,9 +4163,6 @@ msgstr "황금쌀"
 
 msgid "Goldfish bowl"
 msgstr "금붕어 어항"
-
-msgid "Goldfish lanterns"
-msgstr "금붕어 등롱"
 
 msgid "Goldfish scooping"
 msgstr "금붕어 건지기"
@@ -5322,9 +5322,6 @@ msgstr "부엌"
 msgid "Kite"
 msgstr "연"
 
-msgid "Kites and river lanterns"
-msgstr "연과 강 등불"
-
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "여우 석상 + 유부 재고 + 높은 분위기"
 
@@ -5633,6 +5630,9 @@ msgstr "나미"
 
 msgid "Little bell"
 msgstr "작은 방울"
+
+msgid "Little lantern festival"
+msgstr "작은 등불 축제"
 
 msgid "Live time"
 msgstr "실시간"

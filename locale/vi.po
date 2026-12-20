@@ -1857,14 +1857,17 @@ msgstr "Ban ngày hay ban đêm: người bán tsukumo mở trước và làm t�
 msgid "By day, 5 am to 7 pm"
 msgstr "Ban ngày, 5 giờ sáng đến 7 giờ tối"
 
+msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
+msgstr "Ban ngày, cờ lễ hội tung bay khắp khu chợ; ban đêm, đèn hoa đăng trôi xuôi dòng sông."
+
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "Ban ngày, hải âu bay theo tàu mẹ; ban đêm, pháo hoa nở rộ trên biển."
 
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Ban ngày, chim ưng từ núi lượn vòng trên chợ; ban đêm, đom đóm lấp lánh giữa các sạp hàng."
 
-msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
-msgstr "Ban ngày, diều giấy bay cao trên chợ; ban đêm, đèn lồng trôi xuôi dòng sông."
+msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
+msgstr "Ban ngày, diều giấy bay cao trên khu chợ; ban đêm, đèn lồng cá vàng phát sáng lơ lửng trên các con phố."
 
 msgid "By day: %d/%d"
 msgstr "Ban ngày: %d/%d"
@@ -1874,9 +1877,6 @@ msgstr "Ban đêm"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "Ban đêm, 7 giờ tối đến 5 giờ sáng"
-
-msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
-msgstr "Ban đêm, đèn lồng cá vàng phát sáng bơi trên các con phố; ban ngày, cờ lễ hội tung bay khắp chợ."
 
 msgid "By night: %d/%d"
 msgstr "Ban đêm: %d/%d"
@@ -3525,6 +3525,9 @@ msgstr "Thuyền lễ hội"
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
 
+msgid "Festival flags and river lanterns"
+msgstr "Cờ lễ hội và đèn hoa đăng"
+
 msgid "Festival street"
 msgstr "Phố lễ hội"
 
@@ -4160,9 +4163,6 @@ msgstr "Gạo vàng"
 
 msgid "Goldfish bowl"
 msgstr "Bể cá vàng"
-
-msgid "Goldfish lanterns"
-msgstr "Đèn lồng cá vàng"
 
 msgid "Goldfish scooping"
 msgstr "Vớt cá vàng"
@@ -5322,9 +5322,6 @@ msgstr "Bếp"
 msgid "Kite"
 msgstr "Diều"
 
-msgid "Kites and river lanterns"
-msgstr "Diều và đèn lồng thả sông"
-
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Tượng kitsune + có đậu phụ chiên + bầu không khí cao"
 
@@ -5633,6 +5630,9 @@ msgstr "Bé Nami"
 
 msgid "Little bell"
 msgstr "Chuông nhỏ"
+
+msgid "Little lantern festival"
+msgstr "Lễ hội đèn lồng nhỏ"
 
 msgid "Live time"
 msgstr "Giờ thật"

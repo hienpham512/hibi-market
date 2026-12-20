@@ -7,10 +7,10 @@ extends RefCounted
 ## was told (once), so the notice is the only thing granted here.
 
 const TOUCHES: Array[Dictionary] = [
-	{"id": "goldfish", "name": "Goldfish lanterns", "icon": "lantern",
-		"text": "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."},
-	{"id": "kites", "name": "Kites and river lanterns", "icon": "lantern",
-		"text": "By day, paper kites fly high over the market; by night, lanterns drift down the river."},
+	{"id": "goldfish", "name": "Little lantern festival", "icon": "lantern",
+		"text": "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."},
+	{"id": "kites", "name": "Festival flags and river lanterns", "icon": "lantern",
+		"text": "By day, festival flags flutter across the market; by night, lanterns drift down the river."},
 	{"id": "mountain", "name": "Hawks and fireflies", "icon": "star",
 		"text": "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."},
 	{"id": "harbour", "name": "Gulls and fireworks", "icon": "star",
@@ -80,10 +80,10 @@ func _touch_seen(r: BackendRequest) -> BackendResult:
 
 ## The touches' words, for the translation files (never called: TOUCHES holds them as data).
 func _words() -> void:
-	tr("Goldfish lanterns")
-	tr("By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market.")
-	tr("Kites and river lanterns")
-	tr("By day, paper kites fly high over the market; by night, lanterns drift down the river.")
+	tr("Little lantern festival")
+	tr("By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets.")
+	tr("Festival flags and river lanterns")
+	tr("By day, festival flags flutter across the market; by night, lanterns drift down the river.")
 	tr("Hawks and fireflies")
 	tr("By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls.")
 	tr("Gulls and fireworks")

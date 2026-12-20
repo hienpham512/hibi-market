@@ -1857,14 +1857,17 @@ msgstr "昼でも夜でも：付喪神の売り子が先に解放され、夜7�
 msgid "By day, 5 am to 7 pm"
 msgstr "昼、朝5時から夜7時まで"
 
+msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
+msgstr "昼は祭りの旗が市場にはためき、夜は灯籠が川を流れていきます。"
+
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "昼はカモメが母船のまわりを飛び、夜は海の上に花火が咲きます。"
 
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "昼は山の鷹が市場の上を舞い、夜は蛍が屋台のあいだで光ります。"
 
-msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
-msgstr "昼は紙の凧が市場の空高く舞い、夜は灯籠が川を流れていきます。"
+msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
+msgstr "昼は紙の凧が市場の空高く舞い、夜は光る金魚ちょうちんが通りの上を漂います。"
 
 msgid "By day: %d/%d"
 msgstr "昼: %d/%d"
@@ -1874,9 +1877,6 @@ msgstr "夜"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "夜、夜7時から朝5時まで"
-
-msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
-msgstr "夜は光る金魚ちょうちんが通りの上を泳ぎ、昼はお祭りの旗が市場にはためきます。"
 
 msgid "By night: %d/%d"
 msgstr "夜: %d/%d"
@@ -3525,6 +3525,9 @@ msgstr "祭りの舟"
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
 
+msgid "Festival flags and river lanterns"
+msgstr "祭りの旗と灯籠流し"
+
 msgid "Festival street"
 msgstr "お祭り通り"
 
@@ -4160,9 +4163,6 @@ msgstr "黄金米"
 
 msgid "Goldfish bowl"
 msgstr "金魚鉢"
-
-msgid "Goldfish lanterns"
-msgstr "金魚ちょうちん"
 
 msgid "Goldfish scooping"
 msgstr "金魚すくい"
@@ -5322,9 +5322,6 @@ msgstr "台所"
 msgid "Kite"
 msgstr "凧"
 
-msgid "Kites and river lanterns"
-msgstr "凧と灯籠流し"
-
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "狐の像＋油揚げの在庫＋高い雰囲気"
 
@@ -5633,6 +5630,9 @@ msgstr "なみちゃん"
 
 msgid "Little bell"
 msgstr "小さな鈴"
+
+msgid "Little lantern festival"
+msgstr "小さな灯籠祭り"
 
 msgid "Live time"
 msgstr "実時間"

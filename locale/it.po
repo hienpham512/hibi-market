@@ -1857,14 +1857,17 @@ msgstr "Di giorno o di notte: i venditori tsukumo arrivano per primi e lavorano 
 msgid "By day, 5 am to 7 pm"
 msgstr "Di giorno, dalle 5 alle 19"
 
+msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
+msgstr "Di giorno, bandierine di festa sventolano sul mercato; di notte, lanterne scendono lungo il fiume."
+
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "Di giorno, i gabbiani seguono la nave madre; di notte, i fuochi d'artificio sbocciano sul mare."
 
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Di giorno, falchi della montagna volteggiano sul mercato; di notte, lucciole brillano tra le bancarelle."
 
-msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
-msgstr "Di giorno, aquiloni di carta volano alti sul mercato; di notte, lanterne scendono lungo il fiume."
+msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
+msgstr "Di giorno, aquiloni di carta volano alti sul mercato; di notte, lanterne a pesce rosso luminose fluttuano sopra le strade."
 
 msgid "By day: %d/%d"
 msgstr "Di giorno: %d/%d"
@@ -1874,9 +1877,6 @@ msgstr "Di notte"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "Di notte, dalle 19 alle 5"
-
-msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
-msgstr "Di notte, lanterne a forma di pesce rosso nuotano sopra le strade; di giorno, bandierine di festa sventolano sul mercato."
 
 msgid "By night: %d/%d"
 msgstr "Di notte: %d/%d"
@@ -3525,6 +3525,9 @@ msgstr "Barca della festa"
 msgid "Festival days and shrine decorations"
 msgstr "Giorni di festa e decorazioni del santuario"
 
+msgid "Festival flags and river lanterns"
+msgstr "Bandierine di festa e lanterne sul fiume"
+
 msgid "Festival street"
 msgstr "Strada della festa"
 
@@ -4160,9 +4163,6 @@ msgstr "Riso dorato"
 
 msgid "Goldfish bowl"
 msgstr "Boccia dei pesci rossi"
-
-msgid "Goldfish lanterns"
-msgstr "Lanterne pesce rosso"
 
 msgid "Goldfish scooping"
 msgstr "Pesca dei pesci rossi"
@@ -5322,9 +5322,6 @@ msgstr "Cucina"
 msgid "Kite"
 msgstr "Aquilone"
 
-msgid "Kites and river lanterns"
-msgstr "Aquiloni e lanterne sul fiume"
-
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Statue di kitsune + tofu fritto in magazzino + bella atmosfera"
 
@@ -5633,6 +5630,9 @@ msgstr "Piccola Nami"
 
 msgid "Little bell"
 msgstr "Campanellino"
+
+msgid "Little lantern festival"
+msgstr "Piccola festa delle lanterne"
 
 msgid "Live time"
 msgstr "Ora reale"

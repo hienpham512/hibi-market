@@ -36,7 +36,7 @@ func test_touches_open_with_the_steps() -> void:
 	game.level = 7
 	assert_eq(MarketTouches.open_ids(game), ["goldfish"] as Array[String], "level 7: the goldfish lanterns")
 	game.chapter = 13
-	assert_true(MarketTouches.is_open(game, "kites"), "chapter 12 done: kites and river lanterns")
+	assert_true(MarketTouches.is_open(game, "kites"), "chapter 12 done: festival flags and river lanterns")
 	assert_false(MarketTouches.is_open(game, "mountain"), "the mountain chapter not yet done")
 	game.chapter = 14
 	assert_true(MarketTouches.is_open(game, "mountain"), "the mountain chapter done: hawks and fireflies")
@@ -63,7 +63,7 @@ func test_the_view_draws_day_and_night() -> void:
 	var all: Array[String] = ["goldfish", "kites", "mountain", "harbour"]
 	v.sync(all, false)
 	var day_n: int = v.get_child_count()
-	assert_true(day_n > 0, "by day: flags, kites, hawks, gulls")
+	assert_true(day_n > 0, "by day: kites, flags, hawks, gulls")
 	v._process(0.5)
 	v.sync(all, true)
 	await Engine.get_main_loop().process_frame
@@ -72,4 +72,22 @@ func test_the_view_draws_day_and_night() -> void:
 	v._firework_in = 0.0
 	v._process(0.1)
 	assert_true(v.get_children().any(func(c: Node) -> bool: return c is GPUParticles3D), "a firework over the sea")
+	host.free()
+
+
+## D1327 (the owner: "the little lantern festival at level 7: kites by day, lanterns floating by night").
+func test_level_seven_kites_by_day_lanterns_by_night() -> void:
+	var v := MarketTouchesView.new()
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(v)
+	var only: Array[String] = ["goldfish"]
+	v.sync(only, false)
+	var kinds: Array = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
+	assert_true(kinds.has("kite"), "by day: kites")
+	assert_false(kinds.has("fish"), "no lanterns by day")
+	v.sync(only, true)
+	kinds = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
+	assert_true(kinds.has("fish"), "by night: goldfish lanterns floating")
+	assert_false(kinds.has("kite"), "no kites by night")
 	host.free()

@@ -13060,3 +13060,10 @@ clock). Hiring puts a guard at the first post with room on their watch; the post
 The owner: "the item on this notification should be clickable to see the details". The goods' pictures in a
 notification (the giant's loved goods, D1189) sit on the notification's own button, so their usual click (D806) was
 off; each now takes the click itself and opens the good's card (pointing hand and "Click to see details").
+
+## D1327 — Level 7's little lantern festival: kites by day, goldfish lanterns by night
+The owner: "when the player reaches level 7, a little lantern festival: in the day the kites, at night the lanterns
+floating". Level 7's touch ("Little lantern festival") now shows the paper kites by day (they were chapter 12's) and
+the glowing goldfish lanterns floating over the streets by night, as before. The festival flag lines it had by day
+go to chapter 12's touch ("Festival flags and river lanterns"), which keeps the river lanterns by night. The touches'
+ids are unchanged (old saves keep what they were told). The full-moon Lantern Festival (D1303) is separate.

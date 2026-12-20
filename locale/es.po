@@ -1857,14 +1857,17 @@ msgstr "De día o de noche: los vendedores tsukumo llegan primero y trabajan de 
 msgid "By day, 5 am to 7 pm"
 msgstr "De día, de 5 a 19 h"
 
+msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
+msgstr "De día, los banderines de fiesta ondean sobre el mercado; de noche, los farolillos bajan por el río."
+
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "De día, las gaviotas siguen al barco nodriza; de noche, los fuegos artificiales florecen sobre el mar."
 
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "De día, halcones de la montaña vuelan en círculos sobre el mercado; de noche, luciérnagas brillan entre los puestos."
 
-msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
-msgstr "De día, cometas de papel vuelan alto sobre el mercado; de noche, linternas bajan flotando por el río."
+msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
+msgstr "De día, cometas de papel vuelan alto sobre el mercado; de noche, farolillos de pez dorado brillantes flotan sobre las calles."
 
 msgid "By day: %d/%d"
 msgstr "De día: %d/%d"
@@ -1874,9 +1877,6 @@ msgstr "De noche"
 
 msgid "By night, 7 pm to 5 am"
 msgstr "De noche, de 19 a 5 h"
-
-msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
-msgstr "De noche, farolillos de pez dorado nadan sobre las calles; de día, banderines de fiesta ondean sobre el mercado."
 
 msgid "By night: %d/%d"
 msgstr "De noche: %d/%d"
@@ -3525,6 +3525,9 @@ msgstr "Barca de festival"
 msgid "Festival days and shrine decorations"
 msgstr "Días de fiesta y adornos de santuario"
 
+msgid "Festival flags and river lanterns"
+msgstr "Banderines de fiesta y farolillos en el río"
+
 msgid "Festival street"
 msgstr "Calle de festival"
 
@@ -4160,9 +4163,6 @@ msgstr "Arroz dorado"
 
 msgid "Goldfish bowl"
 msgstr "Pecera"
-
-msgid "Goldfish lanterns"
-msgstr "Farolillos de pez dorado"
 
 msgid "Goldfish scooping"
 msgstr "Pesca de peces de colores"
@@ -5322,9 +5322,6 @@ msgstr "Cocina"
 msgid "Kite"
 msgstr "Cometa"
 
-msgid "Kites and river lanterns"
-msgstr "Cometas y linternas en el río"
-
 msgid "Kitsune statues + fried tofu in stock + high atmosphere"
 msgstr "Estatuas de kitsune + tofu frito en stock + buen ambiente"
 
@@ -5633,6 +5630,9 @@ msgstr "Pequeña Nami"
 
 msgid "Little bell"
 msgstr "Campanilla"
+
+msgid "Little lantern festival"
+msgstr "Pequeño festival de faroles"
 
 msgid "Live time"
 msgstr "Hora real"

@@ -1,8 +1,9 @@
 class_name MarketTouchesView
 extends Node3D
 ## D1311: draws the market's open touches (MarketTouches), by day or by night (a view only, built in code: no new art).
-##   goldfish  night: glowing goldfish lanterns swimming slowly over the streets · day: festival flag lines
-##   kites     day: paper kites bobbing high on their strings · night: lanterns drifting down the river
+##   goldfish  night: glowing goldfish lanterns floating slowly over the streets · day: paper kites bobbing high on their
+##             strings (D1327, the owner: "the little lantern festival at level 7: kites by day, lanterns floating by night")
+##   kites     day: festival flag lines · night: lanterns drifting down the river (the id kept for old saves)
 ##   mountain  day: hawks circling high · night: fireflies among the stalls
 ##   harbour   day: gulls circling the mothership · night: fireworks over the sea, now and then
 ## `sync(open, night)` rebuilds only when either changes.
@@ -40,12 +41,12 @@ func sync(open: Array[String], night: bool) -> void:
 				if night:
 					_goldfish()
 				else:
-					_flags()
+					_kites()
 			"kites":
 				if night:
 					_river_lanterns()
 				else:
-					_kites()
+					_flags()
 			"mountain":
 				if night:
 					_fireflies()
