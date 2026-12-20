@@ -13016,3 +13016,18 @@ spiced milk tea (tea roaster, level 9), coconut mochi (sweets kitchen, 9), pinea
 names in 10 languages. Island goya, books and the pearls stay as they are (goya in the vegetable store; books and
 pearls sold or asked for as they are). test_economy_check now counts the partners' imports and the island's yields as
 sources.
+
+## D1321 — The giant's card: health and goods together over it
+The owner's screenshot: "combine this both health bar and navbar together on top of the giant, make it look good".
+The satisfaction panel over its head (GiantMeter's sprite) and the goods strip at the bottom are one card now
+(GiantBar), on the screen over the giant's head and following it (kept inside the screen and above the bottom bar):
+the round portrait, its name and the night's strength as a coloured chip, the clock and time left (red in the last
+20 s); the bar that fills (the fine and grand packs' marks, the percent inside); the goods as tiles to click; what to
+do and the turning tips, small, under them. Folded: the face, name, time and the bar. GiantMeter stays as the point
+over its head the card follows (it no longer draws itself). A click on the giant bounces the card.
+
+## D1322 — A giant never stands stuck
+The owner's screenshot: "Yuki is stuck here". A stun (a brazier dazzling Yuki-nyūdō), or a frost breath that ended
+while a stun ran, stopped its walk, and nothing sent it on: it stood among the stalls till its time ran out. Each
+second now, a giant that should be walking (not at its stop, not counting down at a building, not stunned, not
+hopping) but stands still sets off again after 2 s; after 6 s still, it lets that target go and picks another.

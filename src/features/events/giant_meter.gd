@@ -26,6 +26,9 @@ var base_float: float = 0.0
 var giant_name: String = ""
 var strength: int = 1
 var almost: float = 0.6
+## D1321 (the owner: "combine the health bar and the goods bar together on top of the giant"): GiantBar draws it all
+## over the giant now; this stays as the point over its head that the panel follows (no picture of its own).
+var show_sprite: bool = true
 
 var _vp: SubViewport
 var _sprite: Sprite3D
@@ -38,6 +41,8 @@ var _target: float = 0.0
 func _ready() -> void:
 	name = "GiantMeter"
 	position = Vector3(0, height, 0)
+	if not show_sprite:
+		return
 	_vp = SubViewport.new()
 	_vp.size = Vector2i(W, H)
 	_vp.transparent_bg = true
@@ -163,9 +168,11 @@ class MeterBar:
 	extends Control
 	var share: float = 0.0
 	var almost: float = 0.6
+	var font_size: int = 26  # (D1321: smaller in the panel over the giant)
+	var diamond: float = 9.0
 
 	func _draw() -> void:
-		var r: Rect2 = Rect2(Vector2(0, 8), Vector2(size.x, size.y - 8))
+		var r: Rect2 = Rect2(Vector2(0, diamond * 0.9), Vector2(size.x, size.y - diamond * 0.9))
 		var rad: float = r.size.y * 0.5
 		var track := StyleBoxFlat.new()
 		track.bg_color = Color(0.03, 0.02, 0.06, 0.95)
@@ -173,7 +180,7 @@ class MeterBar:
 		track.set_border_width_all(2)
 		track.set_corner_radius_all(int(rad))
 		draw_style_box(track, r)
-		var inner: Rect2 = r.grow(-4)
+		var inner: Rect2 = r.grow(-maxf(2.0, r.size.y * 0.09))
 		var w: float = inner.size.x * share
 		if w > 2.0:
 			var c: Color = EMPTY.lerp(HALF, share * 2.0) if share < 0.5 else HALF.lerp(FULL, (share - 0.5) * 2.0)
@@ -186,16 +193,16 @@ class MeterBar:
 			gloss.set_corner_radius_all(int(inner.size.y * 0.25))
 			draw_style_box(gloss, Rect2(inner.position + Vector2(inner.size.y * 0.3, 3), Vector2(maxf(w - inner.size.y * 0.6, 2.0), inner.size.y * 0.32)))
 		for mark: Array in [[almost, FINE], [1.0, GRAND]]:  # (the packs' marks: fine at "almost", grand at full)
-			var x: float = inner.position.x + inner.size.x * float(mark[0]) - (6.0 if float(mark[0]) >= 1.0 else 0.0)
+			var x: float = inner.position.x + inner.size.x * float(mark[0]) - (diamond * 0.66 if float(mark[0]) >= 1.0 else 0.0)
 			var col: Color = mark[1]
-			draw_line(Vector2(x, inner.position.y + 2), Vector2(x, inner.end.y - 2), Color(col, 0.85), 3.0)
-			var d: float = 9.0
+			draw_line(Vector2(x, inner.position.y + 2), Vector2(x, inner.end.y - 2), Color(col, 0.85), maxf(2.0, diamond / 3.0))
+			var d: float = diamond
 			draw_colored_polygon(PackedVector2Array([Vector2(x, 0), Vector2(x + d, d), Vector2(x, d * 2), Vector2(x - d, d)]), col)
 		var pct: int = int(round(share * 100.0))
 		var words: String = GameLanguage.t("Full!") if pct >= 100 else "%d%%" % pct
 		var font: Font = UiStyle.TITLE_FONT
-		var fs: int = 26
+		var fs: int = font_size
 		var tw: Vector2 = font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		var at := Vector2(r.position.x + (r.size.x - tw.x) * 0.5, r.position.y + r.size.y * 0.5 + fs * 0.36)
-		draw_string_outline(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0.05, 0.03, 0.08))
+		draw_string_outline(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, maxi(3, fs / 4), Color(0.05, 0.03, 0.08))
 		draw_string(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1.0, 0.97, 0.92))

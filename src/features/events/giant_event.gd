@@ -321,6 +321,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	meter.set(&"base_float", g.float_m)  # (D1207: it follows the giant's float)
 	meter.set(&"strength", int(r.data.get("strength", 1)))
 	meter.set(&"almost", ThiefRules.config().giant_almost)
+	meter.set(&"show_sprite", false)  # (D1321: the card over its head is GiantBar's: name, time, bar and goods in one)
 	c.add_child(meter)
 	meter.call(&"set_time_left", int(r.data.get("until", play.game.now())) - play.game.now())
 	giant = c
@@ -417,6 +418,8 @@ func _animate(delta: float) -> void:
 	_eat(delta)
 	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
 		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
+	if bar != null and is_instance_valid(bar) and not play.game.giant.is_empty():
+		bar.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
 	if _cd_store != "" and (phase == Phase.WALK or phase == Phase.CENTRE):
 		_pound(delta)  # (D1169: at a building, pounding it while its countdown runs)
 	if phase == Phase.WALK:
@@ -456,7 +459,11 @@ func _show_bar() -> void:
 	add_child(bar)
 	var plan: Dictionary = GiantRules.tonight(play.game)
 	bar.call(&"set_giant", tr(data.display_name), tr(String(GiantRules.STRENGTH_WORDS[int(plan.get("strength", 1))])),
-		CustomerBook.portrait(StringName(String(data.character))))
+		CustomerBook.portrait(StringName(String(data.character))), int(plan.get("strength", 1)))
+	bar.set(&"anchor", meter)  # (D1321: the card follows the point over its head)
+	bar.call(&"set_almost", ThiefRules.config().giant_almost)
+	if not play.game.giant.is_empty():
+		bar.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
 	bar.connect(&"picked", func(id: String) -> void:  # (D1152: a click on a good throws it to the giant)
 		if giant != null and (phase == Phase.WALK or phase == Phase.CENTRE) and _left(id) > 0:
 			_throw(id))
@@ -477,6 +484,7 @@ func _refresh_bar() -> void:
 	bar.call(&"set_items", list)
 	if meter != null and is_instance_valid(meter):
 		meter.call(&"set_value", _meter, float(play.game.giant.get("need", 1.0)))
+	bar.call(&"set_value", _meter, float(play.game.giant.get("need", 1.0)))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1430,9 +1438,9 @@ func _pat() -> void:
 	play._sound(&"click")
 	if meter != null and is_instance_valid(meter):
 		meter.call(&"set_value", _meter, need)
-		var tw := meter.create_tween()
-		tw.tween_property(meter, "scale", Vector3.ONE * 1.06, 0.06)
-		tw.tween_property(meter, "scale", Vector3.ONE, 0.1)
+	if bar != null and is_instance_valid(bar):
+		bar.call(&"set_value", _meter, need)
+		bar.call(&"bounce")
 	if _meter >= need and _queue.is_empty():
 		_end("full")
 
@@ -1476,6 +1484,8 @@ func _roam(market: MarketBase) -> void:
 		_target = ""  # (content enough: no more smashing)
 		_end_countdown()
 		return
+	if _unstick():
+		return
 	if not _target.is_empty() and not play.game.damaged.has(_target):
 		await _at_target(market)  # (D1169: on its way there, or at it: its countdown)
 		return
@@ -1501,6 +1511,32 @@ func _roam(market: MarketBase) -> void:
 		_centre = at2 + (from - at2).normalized() * 3.0 if from.distance_to(at2) > 3.0 else at2
 		_walk_to(_centre)
 	phase = Phase.WALK
+
+
+## D1322 (the owner's screenshot: "Yuki is stuck here"): a stun, or a frost breath that ended during a stun, stopped
+## its walk and nothing sent it on again: it stood among the stalls till its time ran out. Each second, if it should be
+## walking (not at its stop, not counting down at a building, not stunned, not hopping) but stands still, it sets off
+## again; still not moving after STUCK_GIVE_UP seconds, it lets that target go and picks another. True: it was sent on.
+const STUCK_GIVE_UP: int = 6
+var _still: int = 0
+
+
+func _unstick() -> bool:
+	if giant == null or phase != Phase.WALK or not _landed.is_empty() or _hopping or _time < _stunned_until \
+			or (not _target.is_empty() and _cd_store == _target) or bool(giant.get(&"_moving_now")) or _arrived(_centre):
+		_still = 0
+		return false
+	_still += 1
+	if _still < 2:
+		return false
+	if _still >= STUCK_GIVE_UP:
+		_still = 0
+		_target = ""
+		_end_countdown()
+		return false  # (a new target this same second)
+	giant.stop_action()
+	_walk_to(_centre)
+	return true
 
 
 ## D1151 (the owner: "the customers run away from the giant"): every second, the customers and the strolling
