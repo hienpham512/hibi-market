@@ -135,6 +135,9 @@ msgstr "Đã cầm %d hạt giống hiếm."
 msgid "%d ready"
 msgstr "%d đã xong"
 
+msgid "%d rewards to collect"
+msgstr "%d phần thưởng chờ nhận"
+
 msgid "%d sea glass"
 msgstr "%d mảnh thủy tinh biển"
 
@@ -7233,6 +7236,9 @@ msgstr "Đặt %d đồ trang trí"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Đặt %d đồ trang trí: làm chợ và nông trại ấm cúng"
 
+msgid "Place %d lanterns"
+msgstr "Đặt %d chiếc đèn lồng"
+
 msgid "Place 3 decorations"
 msgstr "Đặt 3 món trang trí"
 
@@ -7514,6 +7520,9 @@ msgstr "Bánh flan"
 
 msgid "Purple carrot"
 msgstr "Cà rốt tím"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "Đặt %d món đồ nội thất trong nhà nông trại"
 
 msgid "Put back"
 msgstr "Cất"
@@ -10067,6 +10076,9 @@ msgstr "Tổng: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Tổng: %d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "Tàu du lịch cập cảng %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "Du khách ở lại qua đêm: vé ra đảo có giá gấp đôi."

@@ -135,6 +135,9 @@ msgstr "手上有 %d 颗稀有种子。"
 msgid "%d ready"
 msgstr "%d个已完成"
 
+msgid "%d rewards to collect"
+msgstr "%d 个奖励待领取"
+
 msgid "%d sea glass"
 msgstr "%d块海玻璃"
 
@@ -7233,6 +7236,9 @@ msgstr "放置 %d 件装饰"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "摆放%d件装饰：让市场和农场更温馨"
 
+msgid "Place %d lanterns"
+msgstr "放置 %d 盏灯笼"
+
 msgid "Place 3 decorations"
 msgstr "放置 3 个装饰"
 
@@ -7514,6 +7520,9 @@ msgstr "布丁"
 
 msgid "Purple carrot"
 msgstr "紫胡萝卜"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "在农舍里摆放 %d 件家具"
 
 msgid "Put back"
 msgstr "收回"
@@ -10067,6 +10076,9 @@ msgstr "合计：%d心付"
 
 msgid "Total: %d銭"
 msgstr "合计：%d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "游轮在港 %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "游客留宿：岛上船票价值翻倍。"

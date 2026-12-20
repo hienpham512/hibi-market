@@ -85,3 +85,23 @@ func test_unclaimed_task_reward_kept() -> void:
 	assert_true(r.accepted and (r.data.given as Array).size() == 1, "the next list: the reward given, not lost")
 	assert_eq(game.fox, kz + 7, "its 7 kokorozuke (the again's price paid from the rest)")
 	UtcClock.set_shared(null)
+
+
+func test_claim_all_and_the_most_urgent_marker() -> void:
+	# polish-05 §13, D1301: every challenge reward ready claimed in one request; the button shows the most urgent marker
+	_setup()
+	assert_true(_ask(&"daily_new", {}).accepted, "today's list")
+	assert_eq(_ask(&"daily_task_claim_all", {}).error, &"not_ready", "nothing ready yet")
+	var tasks: Array = game.day_orders.tasks
+	var ready: int = 0
+	for t: Variant in tasks:
+		if (t as Dictionary).has("reward") and ready < 2:
+			(t as Dictionary)["target"] = 0  # (done at once)
+			ready += 1
+	var r: BackendResult = _ask(&"daily_task_claim_all", {})
+	assert_true(r.accepted and (r.data.rewards as Array).size() == ready, "both claimed at once")
+	assert_eq(_ask(&"daily_task_claim_all", {}).error, &"not_ready", "nothing left")
+	var K := StatusMarker.Kind
+	assert_eq(StatusMarker.most_urgent([K.NEW, K.URGENT, K.NONE]), K.URGENT, "almost out of time over new")
+	assert_eq(StatusMarker.most_urgent([K.NEW, K.CLAIM, K.URGENT]), K.CLAIM, "a reward to claim first")
+	assert_eq(StatusMarker.most_urgent([K.NONE]), K.NONE, "ongoing: no marker")

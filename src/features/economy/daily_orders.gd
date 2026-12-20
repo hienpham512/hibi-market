@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again",
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_task_claim_all", &"daily_fix", &"daily_again",
 			&"chapter_pack", &"open_treasure"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
@@ -128,6 +128,14 @@ func _give_unclaimed() -> Array:
 			if r.accepted:
 				out.append(r.data.reward)
 	return out
+
+
+## Polish-05 §13, D1301: Claim all for the challenges: every task done and not claimed, in one request (its rewards).
+func _daily_task_claim_all(_r: BackendRequest) -> BackendResult:
+	var got: Array = _give_unclaimed()
+	if got.is_empty():
+		return BackendResult.refuse("", &"not_ready")
+	return BackendResult.accept("", {"rewards": got})
 
 
 ## D890 (the owner: "an option to start a new challenge list, paying coins and materials, and a little night coins"):

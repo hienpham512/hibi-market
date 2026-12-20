@@ -716,6 +716,12 @@ func _refresh_story_buttons() -> void:
 		_book_b.tooltip_text = tr("The challenges' book") if story_done else tr("The chapters' book")
 
 
+## Polish-05 §13, D1301: the most urgent challenge marker on the Challenges button (NONE clears it).
+func set_challenge_marker(kind: int, words: String = "") -> void:
+	if _challenges != null:
+		StatusMarker.put(_challenges, kind, words)
+
+
 ## D870: Chapters or Challenges pressed: its own view shown (unfolded), or the card folded when it already shows it.
 func _pick_view(which: String) -> void:
 	view_chosen = true
@@ -1275,6 +1281,8 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(pic)
+	if int(e.get("marker", 0)) != 0:  # (polish-05 §13, D1301: the challenge's status)
+		StatusMarker.put(pic, int(e.marker), String(e.get("marker_text", "")))
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 2)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

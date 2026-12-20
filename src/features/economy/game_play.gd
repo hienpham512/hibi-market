@@ -3382,7 +3382,7 @@ func _fill_today(w: CatalogWindow) -> void:
 		var text: String = DailyQuests.text_of(game, q)
 		var icon: String = String(q.item) if q.has("item") else String({"visit": "home", "plant": "seed_bag", "harvest": "sickle",
 			"collect": "storehouse", "sell": "coin", "order": "orders", "gather": "wood", "place_decor": "lantern", "feed": "egg",
-			"fish": "ayu"}.get(String(q.kind), "goals"))
+			"fish": "ayu", "place_lantern": "lantern", "furniture": "home"}.get(String(q.kind), "goals"))  # (D1300)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		var pic := TextureRect.new()
@@ -6603,11 +6603,51 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		_customer_extras(p, profile, c)
 
 
+## polish-05 §6, D1298: the market scene's mood sources. A line of QUEUE_LONG or more at a store, and a store with an
+## empty shelf for STALL_EMPTY_SECONDS while the market is open, each lower the mood once (then not again for that store
+## until MOOD_AGAIN_SECONDS have passed).
+const QUEUE_LONG: int = 6
+const STALL_EMPTY_SECONDS: int = 120  # (2 game hours: a game hour is a real minute)
+const MOOD_AGAIN_SECONDS: int = 300
+var _empty_since: Dictionary = {}
+var _mood_said: Dictionary = {}
+
+
+func _mood_watch() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null or market.layout == null or game.market_open_at <= 0:
+		_empty_since.clear()
+		return
+	var now: int = game.now()
+	for slot: BuildingSlot in market.layout.buildings:
+		if not slot.in_menu:
+			continue
+		var store := String(slot.id)
+		if market.visitors.line_length(store) >= QUEUE_LONG:
+			_mood_once(&"queue_long", store, now)
+		if game.stock_total(slot.id) == 0:
+			var since: int = int(_empty_since.get(store, now))
+			_empty_since[store] = since
+			if now - since >= STALL_EMPTY_SECONDS:
+				_mood_once(&"stall_empty_long", store, now)
+		else:
+			_empty_since.erase(store)
+
+
+func _mood_once(kind: StringName, store: String, now: int) -> void:
+	var key: String = String(kind) + ":" + store
+	if now - int(_mood_said.get(key, -MOOD_AGAIN_SECONDS)) < MOOD_AGAIN_SECONDS:
+		return
+	_mood_said[key] = now
+	game.record(kind)
+
+
 ## A customer gave up waiting in a place's line (D102): a sad face, counted for the report.
 func customer_walked_away(p: MarketBase, store: String, c: MarketCharacter) -> void:
 	p.float_text(c.position + Vector3(0, 1.7, 0), "…", Color(0.75, 0.8, 0.95))
 	game.tally("walked_away")
 	game.tally_in("walked_at", store)
+	game.record(&"customer_left")  # (polish-05 §6, D1298: the market's mood, a little lower)
 
 
 ## The player serves the first in a line (D102: stage 1, before sellers): clicking a waiting customer, or Serve.
@@ -7094,6 +7134,7 @@ func _process(delta: float) -> void:
 		_plate_ready()
 		_services_tick()
 		_ships_tick()
+		_mood_watch()
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -7104,7 +7145,7 @@ func _process(delta: float) -> void:
 			_sell_while_away()
 	_helper_tick -= delta
 	if _helper_tick <= 0.0:
-		_helper_tick = STAFF_ROUND / HELPER_PACE
+		_helper_tick = STAFF_ROUND / HELPER_PACE / Beauty.helper_speed(game)  # (polish-05 §11, D1300: a tidy farm, up to 10% faster)
 		_helpers_round()
 	_rest_tags_in -= delta
 	if _rest_tags_in <= 0.0:
@@ -14772,6 +14813,15 @@ func _show_day_orders() -> void:
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])
+	# polish-05 §13, D1301: each challenge's status marker (StatusMarker) and the most urgent on the Challenges button:
+	# new (not seen yet), almost out of time (its last 10% or under 5 minutes), a reward to claim
+	if hud.view == "challenges" and not hud._goals_hidden and hud._challenges != null and hud._challenges.visible:
+		d["seen"] = true  # (seen: the card showing the challenges)
+	var left_s: int = maxi(0, DailyOrders.seconds_left(game))
+	var span: int = maxi(1, int(d.get("ends", 0)) - int(d.get("start", 0)))
+	var urgent: bool = DailyOrders.running(game) and (left_s < 300 or float(left_s) < 0.1 * span)
+	var urgent_text: String = "%dm" % ceili(left_s / 60.0) if left_s >= 60 else "%ds" % left_s
+	var marks: Array = []
 	for ti: int in tasks_now.size():
 		var task: Dictionary = tasks_now[ti]
 		var have: int = DailyOrders.progress(game, task)
@@ -14793,6 +14843,14 @@ func _show_day_orders() -> void:
 		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
+		if row.has("claim"):
+			row["marker"] = StatusMarker.Kind.CLAIM
+		elif not bool(row.done) and urgent:
+			row["marker"] = StatusMarker.Kind.URGENT
+			row["marker_text"] = urgent_text
+		elif not bool(row.done) and not bool(d.get("seen", false)):
+			row["marker"] = StatusMarker.Kind.NEW
+		marks.append(int(row.get("marker", StatusMarker.Kind.NONE)))
 		rows.append(row)
 	# (D910, the owner: "show the challenges not done first"): to do first, then those with a reward to claim, then the
 	# claimed ones; each keeps its own guide
@@ -14823,6 +14881,8 @@ func _show_day_orders() -> void:
 		pack_row["text"] = tr("Every order done: open your reward pack!")
 		pack_row["done"] = true
 		pack_row["claim"] = _open_day_pack
+		pack_row["marker"] = StatusMarker.Kind.CLAIM
+		marks.append(StatusMarker.Kind.CLAIM)
 	elif bool(d.get("claimed", false)):
 		# (D1237, the owner: "the challenge's pack collected but not a task's reward: that task stays, to collect"): the
 		# tasks with a reward still to claim stay above the new-list row
@@ -14839,7 +14899,13 @@ func _show_day_orders() -> void:
 		rows.push_front(_chapter_packs_row(chapter_waiting))
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
-	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s" % [r.text, int(r.have), str(r.has("claim")), str(r.get("claimed", false))]))
+	var claimable: int = rows.filter(func(r: Dictionary) -> bool: return r.has("claim") and r.has("reward_icon") and not bool(r.get("pack", false))).size()
+	if claimable >= 2:  # (polish-05 §13, D1301: Claim all for the challenges too, one request)
+		rows.push_front({"icon": "bundle", "text": tr("%d rewards to collect") % claimable, "have": 1, "target": 1, "done": true,
+			"note": true, "action": _claim_day_all, "action_text": tr("Claim all") + " (%d)" % claimable, "marker": StatusMarker.Kind.CLAIM})
+	hud.set_challenge_marker(StatusMarker.most_urgent(marks), urgent_text if StatusMarker.most_urgent(marks) == StatusMarker.Kind.URGENT else "")
+	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s|%d|%s" % [r.text, int(r.have), str(r.has("claim")),
+		str(r.get("claimed", false)), int(r.get("marker", 0)), String(r.get("marker_text", ""))]))
 	if sig == _day_sig:  # (each second: the time only; the rows when they change, so a click is never lost)
 		hud.set_goals_title(title)
 		return
@@ -14909,6 +14975,21 @@ func _claim_day_task(i: int) -> void:
 	var rw: Dictionary = r.data.reward
 	var icon: String = _reward_icon(rw)
 	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
+	_day_sig = ""
+	_show_goals()
+
+
+## Polish-05 §13, D1301: every challenge reward ready, claimed in one request; one toast.
+func _claim_day_all() -> void:
+	var r: BackendResult = await ask(&"daily_task_claim_all", {})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	var words: Array[String] = []
+	for rw: Variant in r.data.rewards:
+		words.append(_reward_words(rw))
+	hud.toast(tr("Reward: %s") % ", ".join(words))
+	hud.fly("bundle", get_viewport().get_visible_rect().size * 0.3, "storehouse", mini(4, words.size()))
 	_day_sig = ""
 	_show_goals()
 
@@ -19559,6 +19640,9 @@ func _forecast_card(day: int, i: int, now: int) -> Control:
 			extras.append(tr("Special: %s ×2") % tr(special.display_name))
 	if Extras.is_fair(day):
 		extras.append(tr("Fair day"))
+	var liner: String = _forecast_liner(start)  # (polish-05 §4, D1299: the ships in the forecast)
+	if not liner.is_empty():
+		extras.append(liner)
 	if not extras.is_empty():
 		col.add_child(_plain("  ·  ".join(extras), 10, Color(UiPanel.TEXT, 0.85)))
 	var giant_row: Control = _forecast_giant(day, i)
@@ -19566,6 +19650,24 @@ func _forecast_card(day: int, i: int, now: int) -> Control:
 		col.add_child(giant_row)
 	panel.set_meta(&"no_card", true)
 	return panel
+
+
+## D1299: the tourist liner's time in port on this market day ("Tourist liner in port 06:00–18:00"), "" when it doesn't
+## come that day or the port isn't repaired.
+func _forecast_liner(start: int) -> String:
+	if not SeaTrade.port_ready(game):
+		return ""
+	var end: int = start + MarketRules.MARKET_SECONDS
+	var t0: int = start + SeaTrade.LINER_OFFSET
+	var visit: int = floori(float(t0) / SeaTrade.LINER_CYCLE) - 1
+	for k: int in 3:
+		var v: int = visit + k
+		var arrive: int = v * SeaTrade.LINER_CYCLE - SeaTrade.LINER_OFFSET
+		var leave: int = arrive + SeaTrade.LINER_DOCK
+		if leave <= start or arrive >= end or SeaTrade.tourists(game, v) <= 0:
+			continue
+		return tr("Tourist liner in port %s–%s") % [_clock_at(maxi(arrive, start)), _clock_at(mini(leave, end) - 1)]
+	return ""
 
 
 ## A game time as the clock shows it ("21:30").

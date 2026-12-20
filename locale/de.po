@@ -135,6 +135,9 @@ msgstr "%d seltene Samen in der Hand."
 msgid "%d ready"
 msgstr "%d fertig"
 
+msgid "%d rewards to collect"
+msgstr "%d Belohnungen abzuholen"
+
 msgid "%d sea glass"
 msgstr "%d Meerglas"
 
@@ -7233,6 +7236,9 @@ msgstr "%d Dekorationen platzieren"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Stelle %d Dekorationen auf: mach Markt und Hof gemütlich"
 
+msgid "Place %d lanterns"
+msgstr "%d Laternen aufstellen"
+
 msgid "Place 3 decorations"
 msgstr "Stelle 3 Dekorationen auf"
 
@@ -7514,6 +7520,9 @@ msgstr "Purin"
 
 msgid "Purple carrot"
 msgstr "Lila Karotte"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "%d Möbelstücke ins Bauernhaus stellen"
 
 msgid "Put back"
 msgstr "Zurücklegen"
@@ -10067,6 +10076,9 @@ msgstr "Gesamt: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Gesamt: %d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "Kreuzfahrtschiff im Hafen %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "Touristen übernachten: Inseltickets sind doppelt so viel wert."

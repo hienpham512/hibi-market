@@ -135,6 +135,9 @@ msgstr "희귀 씨앗 %d개를 손에 들었습니다."
 msgid "%d ready"
 msgstr "%d개 완성"
 
+msgid "%d rewards to collect"
+msgstr "받을 보상 %d개"
+
 msgid "%d sea glass"
 msgstr "바다 유리 %d개"
 
@@ -7233,6 +7236,9 @@ msgstr "장식 %d개 놓기"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "장식 %d개 놓기: 시장과 농장을 아늑하게"
 
+msgid "Place %d lanterns"
+msgstr "등롱 %d개 놓기"
+
 msgid "Place 3 decorations"
 msgstr "장식 3개 놓기"
 
@@ -7514,6 +7520,9 @@ msgstr "푸딩"
 
 msgid "Purple carrot"
 msgstr "보라 당근"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "농가에 가구 %d개 놓기"
 
 msgid "Put back"
 msgstr "넣기"
@@ -10067,6 +10076,9 @@ msgstr "합계: %d心付"
 
 msgid "Total: %d銭"
 msgstr "합계: %d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "관광선 입항 %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "관광객이 묵어 가요: 섬 표의 가치가 두 배."

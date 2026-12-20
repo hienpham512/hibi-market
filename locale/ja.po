@@ -135,6 +135,9 @@ msgstr "珍しい種を %d 個手にしました。"
 msgid "%d ready"
 msgstr "%d個できあがり"
 
+msgid "%d rewards to collect"
+msgstr "受け取れる報酬：%d"
+
 msgid "%d sea glass"
 msgstr "シーグラス%d個"
 
@@ -7233,6 +7236,9 @@ msgstr "飾りを%d個置く"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "飾りを%d置く：市場と農場を居心地よく"
 
+msgid "Place %d lanterns"
+msgstr "灯籠を%d個置く"
+
 msgid "Place 3 decorations"
 msgstr "飾りを3個置く"
 
@@ -7514,6 +7520,9 @@ msgstr "プリン"
 
 msgid "Purple carrot"
 msgstr "紫にんじん"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "農家に家具を%d個置く"
 
 msgid "Put back"
 msgstr "しまう"
@@ -10067,6 +10076,9 @@ msgstr "合計：%d心付"
 
 msgid "Total: %d銭"
 msgstr "合計: %d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "観光船が入港 %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "観光客が泊まっていく：島の切符が2倍の値打ちに。"

@@ -1026,6 +1026,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
 	if item != null:  # (D757: a good on sale pays its discount)
 		paid = PriorityRules.after_sale(game, String(item.id), paid)
+	# (polish-05 §4, D1297: while the liner is in port its tourists spend ×1.5: the crowd's average, SeaTrade)
+	paid = int(round(paid * SeaTrade.tourist_spend(game)))
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid

@@ -135,6 +135,9 @@ msgstr "%d редких семян в руке."
 msgid "%d ready"
 msgstr "готово: %d"
 
+msgid "%d rewards to collect"
+msgstr "Наград к получению: %d"
+
 msgid "%d sea glass"
 msgstr "Морское стекло: %d"
 
@@ -7233,6 +7236,9 @@ msgstr "Поставить украшений: %d"
 msgid "Place %d decorations: make the market and the farm cozy"
 msgstr "Поставьте %d украшений: сделайте рынок и ферму уютными"
 
+msgid "Place %d lanterns"
+msgstr "Поставить фонари: %d"
+
 msgid "Place 3 decorations"
 msgstr "Поставьте 3 украшения"
 
@@ -7514,6 +7520,9 @@ msgstr "Пурин"
 
 msgid "Purple carrot"
 msgstr "Фиолетовая морковь"
+
+msgid "Put %d pieces of furniture in your farmhouse"
+msgstr "Поставить мебель в доме: %d"
 
 msgid "Put back"
 msgstr "Убрать"
@@ -10067,6 +10076,9 @@ msgstr "Итого: %d心付"
 
 msgid "Total: %d銭"
 msgstr "Итого: %d銭"
+
+msgid "Tourist liner in port %s–%s"
+msgstr "Круизный лайнер в порту %s–%s"
 
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "Туристы остаются на ночь: билеты на остров стоят вдвое больше."

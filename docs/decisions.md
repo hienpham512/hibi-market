@@ -12837,3 +12837,27 @@ The owner: "helpers unlock a level sooner; add hiring staff, specific roles, fro
 unlock level −1 (night tsukumo 2 and 4, day helpers 4 and 6). Chapter 6 adds Hire a farm helper by day (helpers_day) and
 Hire a seller (sellers: a new kind, any seller by day or night; its guide opens Staff's Sellers tab; locked until the
 first seller's level). Both 60 coins, 15 XP, after Reach town level 4.
+
+## D1297 — The liner's tourists spend more
+polish-05 §4: SeaTrade.tourist_spend (×1.5 for the tourists' share of the crowd) was computed but never paid. Each sale
+while the liner is in port now pays it (MarketRules._sell, after specials, skills and discounts).
+
+## D1298 — The market scene feeds the mood
+polish-05 §6: "customer left" (a customer gives up on a line), "queue long" (6 or more waiting at a store) and "stall
+empty long" (a shelf empty 2 game hours while the market is open) now lower the mood from the market itself. Each
+store's queue and empty-shelf drops count once per 5 minutes, so a long line costs a little, not every second.
+
+## D1299 — The forecast shows the liner
+polish-05 §4: each forecast day lists "Tourist liner in port 06:00–18:00" when it docks that day (port repaired, a
+visit with tourists).
+
+## D1300 — Beauty: daily tasks and the tidy-farm bonus
+polish-05 §11: two daily tasks from level 3, Place 1–3 lanterns and Put 1–2 pieces of furniture in your farmhouse (they
+raise market beauty and coziness, buyable at that level). Farm helpers' rounds run up to 10% faster on a tidy farm
+(Beauty.helper_speed). "Reach beauty N" tasks wait: a score has no counter for "since the task came".
+
+## D1301 — Challenge status markers and Claim all
+polish-05 §13: StatusMarker, one shape each (white dot: new; orange pulsing diamond with the time left: its last 10% or
+under 5 minutes; gold round ✓: a reward to claim; ongoing: nothing, its row has its count). On each challenge row's
+picture, and the most urgent on the Challenges button (✓ > orange > white). New clears once the challenges card has
+been shown; ✓ clears once claimed. Claim all (2 or more ready): one request (daily_task_claim_all), one toast.
