@@ -21,6 +21,8 @@ var walk_speed: float = 0.5
 ## D1176 (the owner: "the animals in the forest and the mountain keep moving, never standing still, until caught"):
 ## a wild one wanders on from spot to spot with only short looks about, and never naps.
 var restless: bool = false
+## D1338: where it may go (world x, z; empty: anywhere): a mountain animal stays inside its fenced area.
+var bounds: Rect2 = Rect2()
 var _sprint: float = 1.0  # (D1178: a restless one sometimes dashes to its next spot: ×3.5)
 ## D1055 (the owner: "in the forest and on the mountain the animals move about, not just stand; never through each
 ## other; caught one by one, they run (not teleport), into a cave means it got away; a bug jumps to another tree"):
@@ -175,6 +177,12 @@ func _act(moving: bool, delta: float) -> void:
 	_player.speed_scale = speed * (_fix.speed if _fix != null else 1.0)
 
 
+func _kept_in(at: Vector3) -> Vector3:
+	if bounds.size == Vector2.ZERO:
+		return at
+	return Vector3(clampf(at.x, bounds.position.x, bounds.end.x), at.y, clampf(at.z, bounds.position.y, bounds.end.y))
+
+
 ## Alone: a few steps to a spot near home, then a rest there.
 func _roam(delta: float) -> bool:
 	if _state != &"walk":
@@ -192,7 +200,7 @@ func _roam(delta: float) -> bool:
 		p.y = float(ground.call(p.x, p.z))
 	model.global_position = p
 	var yaw: float = atan2(to.x, to.z)
-	model.rotation.y = lerp_angle(model.rotation.y, yaw, 1.0 - exp(-delta * 6.0))
+	_face(yaw, delta, 6.0)
 	return true
 
 
@@ -218,7 +226,7 @@ func _run(delta: float) -> bool:
 		var p: Vector3 = _fly_from.lerp(_run_to, _fly_t) + Vector3.UP * sin(_fly_t * PI) * minf(2.5, length * 0.35)
 		var dir: Vector3 = Vector3(_run_to.x - _fly_from.x, 0, _run_to.z - _fly_from.z)
 		if dir.length() > 0.01:
-			model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-delta * 8.0))
+			_face(atan2(dir.x, dir.z), delta, 8.0)
 		model.global_position = p
 		_wing_pose(delta, 1.0)
 		if _fly_t >= 1.0:
@@ -232,8 +240,17 @@ func _run(delta: float) -> bool:
 	if ground.is_valid():
 		p2.y = float(ground.call(p2.x, p2.z))
 	model.global_position = p2
-	model.rotation.y = lerp_angle(model.rotation.y, atan2(to.x, to.z), 1.0 - exp(-delta * 10.0))
+	_face(atan2(to.x, to.z), delta, 10.0)
 	return true
+
+
+## D1340 (the owner: "the animals run backwards: they should run forwards"): turned toward `world_yaw` (the way it goes,
+## in the world: the models' front is +Z), less the turn of what it stands on: the spot it lives on may be turned, and
+## its local turn alone then pointed it another way (half a turn on a spot turned round: backwards).
+func _face(world_yaw: float, delta: float, rate: float) -> void:
+	var parent := model.get_parent() as Node3D
+	var under: float = parent.global_rotation.y if parent != null and parent.is_inside_tree() else 0.0
+	model.rotation.y = lerp_angle(model.rotation.y, world_yaw - under, 1.0 - exp(-delta * rate))
 
 
 func _arrive() -> void:
@@ -296,7 +313,7 @@ func _pick_state() -> void:
 		for _try: int in 6:
 			var a: float = randf() * TAU
 			var r: float = randf_range(0.6, roam)
-			_target = _home + Vector3(cos(a) * r, 0, sin(a) * r)
+			_target = _kept_in(_home + Vector3(cos(a) * r, 0, sin(a) * r))
 			if not _crowded(_target):
 				break
 		_state = &"walk"

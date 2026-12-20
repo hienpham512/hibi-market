@@ -1287,6 +1287,9 @@ msgstr "明日葉"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "鉄じいに釣ってもらう：釣るものリスト"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "100%で捕まえられます。しばらく手を止めると、バーはゆっくり下がります。"
+
 msgid "At least 2 letters"
 msgstr "2文字以上"
 
@@ -2321,6 +2324,9 @@ msgstr "耕した畑をクリックしてその種を選ぶと手に持ちます
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "木や岩、草をクリックして、その道具で採集しましょう。"
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "野生の動物を何度もクリック：1回ごとに罠を1つ使い、頭上のバーがたまります。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "動物をクリックしてえさをあげ、準備ができたらもう一度クリックして集めます。\nえさやかごを手に持ったまま動物の上を動かすと、まとめてできます。"
@@ -7065,6 +7071,9 @@ msgstr "後で開放"
 msgid "Opens: %s"
 msgstr "開く部屋：%s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "または、カモシカに好物を与えて落ち着かせましょう。"
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "市場の水辺で鉄じいを雇うことも：獲るものを選ばないと、ゆっくり釣り（約1.5分に1匹）、珍しい魚はめったに釣れません。"
 
@@ -7565,6 +7574,9 @@ msgstr "M（またはマップボタン）を押して灯台島へ渡りまし�
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "M（またはマップボタン）を押して森へ行きましょう。"
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "Mキー（またはマップボタン）で山へ行きましょう。罠を持って行きます：岩男の店。"
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "M（または右下の「地図」）を押して農場へ。"

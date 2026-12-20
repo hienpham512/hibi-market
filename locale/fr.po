@@ -1287,6 +1287,9 @@ msgstr "Herbes d'ashitaba"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Demander au vieux Tetsu de le pêcher : sa liste À pêcher"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "À 100 %, il est attrapé. Arrêtez-vous un moment et la barre redescend lentement."
+
 msgid "At least 2 letters"
 msgstr "Au moins 2 lettres"
 
@@ -2321,6 +2324,9 @@ msgstr "Cliquez une parcelle labourée et choisissez ces graines : elles viennen
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Cliquez sur un arbre, un rocher ou une plante et récoltez-le avec son outil."
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "Cliquez encore et encore sur un animal sauvage : chaque clic utilise un piège et remplit la barre au-dessus de lui."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Cliquez sur un animal pour le nourrir ; quand il est prêt, cliquez à nouveau pour récolter.\nAvec de la nourriture ou le panier en main, passez sur les animaux pour tous les faire."
@@ -7065,6 +7071,9 @@ msgstr "Plus tard"
 msgid "Opens: %s"
 msgstr "Ouvre : %s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "Ou calmez un saro avec la nourriture qu'il aime."
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Ou engagez le vieux Tetsu à l'eau du marché : sans prise choisie, il pêche lentement (un poisson toutes les 1,5 minute environ) et attrape rarement un poisson rare."
 
@@ -7565,6 +7574,9 @@ msgstr "Appuyez sur M (ou le bouton Carte) et naviguez vers l'île du Phare."
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Appuyez sur M (ou le bouton Carte) et allez dans la forêt."
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "Appuyez sur M (ou le bouton Carte) et allez à la montagne. Prenez des pièges : boutique d'Iwao."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Appuyez sur M (ou le bouton Carte, en bas à droite) et allez à la ferme."

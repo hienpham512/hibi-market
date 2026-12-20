@@ -288,6 +288,11 @@ static func steps(g: GoalData) -> Array:
 			return [to_market,
 				["land", GoalGuide._t("Click the land office, or a For sale sign on the land around the town.")],
 				["storehouse", GoalGuide._t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
+		"mountain_animal":  # (D1338, the owner's screenshot: it said only "keep playing")
+			return [["mountain_permit", GoalGuide._t("Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop.")],
+				["net", GoalGuide._t("Click a wild animal again and again: each click uses one trap and fills the bar over it.")],
+				["star", GoalGuide._t("At 100% it is caught. Stop for a while and the bar slowly goes back down.")],
+				["animal_serow", GoalGuide._t("Or calm a serow with the food it likes.")]]
 		"level":
 			return [["star", GoalGuide._t("Everything you do gives experience: growing, making, selling, orders.")],
 				["orders", GoalGuide._t("Merchant boat orders give the most.")],

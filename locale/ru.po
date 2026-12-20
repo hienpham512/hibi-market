@@ -1287,6 +1287,9 @@ msgstr "Трава аситаба"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Попросить старика Тэцу поймать: его список «Что ловить»"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "На 100 % зверь пойман. Если остановиться, шкала медленно опустится."
+
 msgid "At least 2 letters"
 msgstr "Не меньше 2 букв"
 
@@ -2321,6 +2324,9 @@ msgstr "Щёлкните вскопанную грядку и выберите �
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Нажмите на дерево, камень или растение и соберите нужным инструментом."
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "Щёлкайте по дикому зверю снова и снова: каждый щелчок тратит одну ловушку и заполняет шкалу над ним."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Нажмите на животное, чтобы покормить его; когда оно готово, нажмите снова, чтобы собрать.\nС кормом или корзиной в руке проведите над животными, чтобы обойти всех."
@@ -7065,6 +7071,9 @@ msgstr "Откроется позже"
 msgid "Opens: %s"
 msgstr "Открывает: %s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "Или успокойте серау любимой едой."
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "Или наймите старика Тэцу у воды рынка: если улов не выбран, он ловит медленно (рыба примерно раз в 1,5 минуты) и редко вытаскивает редкую."
 
@@ -7565,6 +7574,9 @@ msgstr "Нажмите M (или кнопку карты) и плывите на
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Нажмите M (или кнопку карты) и отправляйтесь в лес."
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "Нажмите M (или кнопку «Карта») и отправляйтесь в горы. Возьмите ловушки: лавка Ивао."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на ферму."

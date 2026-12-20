@@ -1287,6 +1287,9 @@ msgstr "Hierbas ashitaba"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "Pide al viejo Tetsu que lo pesque: su lista Qué pescar"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "Al 100 % queda atrapado. Si paras un rato, la barra baja despacio."
+
 msgid "At least 2 letters"
 msgstr "Al menos 2 letras"
 
@@ -2321,6 +2324,9 @@ msgstr "Haz clic en una parcela labrada y elige esas semillas: van a tu mano."
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "Haz clic en un árbol, una roca o una planta y recógelo con su herramienta."
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "Haz clic una y otra vez en un animal salvaje: cada clic usa una trampa y llena la barra sobre él."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "Haz clic en un animal para alimentarlo; cuando esté listo, vuelve a hacer clic para recoger.\nCon comida o la cesta en la mano, pasa sobre los animales para hacerlos todos."
@@ -7065,6 +7071,9 @@ msgstr "Más adelante"
 msgid "Opens: %s"
 msgstr "Abre: %s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "O calma a un serau con la comida que le gusta."
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "O contrata al viejo Tetsu en el agua del mercado: sin nada elegido, pesca despacio (un pez cada 1,5 minutos) y rara vez saca uno raro."
 
@@ -7565,6 +7574,9 @@ msgstr "Pulsa M (o el botón Mapa) y navega a la isla del Faro."
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "Pulsa M (o el botón Mapa) y viaja al bosque."
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "Pulsa M (o el botón Mapa) y viaja a la montaña. Lleva trampas: tienda de Iwao."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "Pulsa M (o el botón Mapa, abajo a la derecha) y ve a la granja."

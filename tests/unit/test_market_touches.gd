@@ -180,3 +180,34 @@ func test_kites_and_lanterns_take_no_weather() -> void:
 		assert_eq(takes, 0, "%s: no part takes snow or rain" % path.get_file())
 	ToonMaterials.soft_world = was
 	host.free()
+
+
+## D1339 (the owner: "the lantern and flag strings are on the tiles: a building placed, its tiles appear, a string on
+## them too"): strings only over path tiles, and drawn again when tiles are laid.
+func test_strings_follow_the_tiles() -> void:
+	var v := MarketTouchesView.new()
+	var mk := MarketBase.new()
+	mk.world = MarketWorld.new()
+	var grid := MarketGrid.new()
+	mk.world.grid = grid
+	grid.owned = ["west_town"]
+	v.market = mk
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(v)
+	var only: Array[String] = ["goldfish"]
+	v.sync(only, true)
+	assert_eq(v._runs.size(), 0, "no tiles: no strings (none over the grass)")
+	var path: BuildPieceData = MarketGrid.piece_data(&"dirt_path")
+	var start: Vector2i = grid.cell_of(Vector3(-20, 0, -20))
+	for k: int in 2:  # (a building's short path: two tiles)
+		grid.add("p%d" % k, path, start + Vector2i(k, 0), 0)
+	v.sync(only, true)  # (the same touch and night: drawn again because tiles came)
+	assert_eq(v._runs.size(), 1, "the new tiles got their string")
+	var mid: Vector3 = (v._runs[0][0] + v._runs[0][1]) * 0.5
+	var c0: Vector2 = grid.center(start)
+	var c1: Vector2 = grid.center(start + Vector2i(1, 0))
+	assert_true(Vector2(mid.x, mid.z).distance_to((c0 + c1) * 0.5) < 0.1, "right over the tiles")
+	host.free()
+	mk.world.free()
+	mk.free()

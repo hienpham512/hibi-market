@@ -60,7 +60,7 @@ func sync(open: Array[String], night: bool) -> void:
 					_lantern_strings()
 				else:
 					_kites()
-					_flags(_runs.slice(0, maxi(10, _runs.size() * 2 / 3)))
+					_flags(_runs)  # (D1339: on every street, as the lantern strings by night)
 			"kites":  # (chapter 12: the flags reach across the whole market; river lanterns by night)
 				if night:
 					_river_lanterns()
@@ -219,16 +219,19 @@ func _flags(runs: Array) -> void:
 	_no_shadow(self)
 
 
+## D1339 (the owner: "a rule for the lantern and flag strings: they are on the tiles, so when the player places a
+## building and its tiles appear, the string appears on them too"): strings only over path tiles (never over open
+## ground), runs of 2 tiles or more, and the view is drawn again whenever the tiles change (_land_key).
 ## D1333 (the owner: "the strings are not organised: around the market, not just the gate; the same for the lanterns
 ## and kites"): the market's streets, from its grid: every straight run of path cells (along x or z) at least
 ## RUN_MIN cells long, cut into pieces of at most RUN_MOST, each a [from, to] STRING_HEIGHT above the ground; the
 ## longest first, none nearer than RUN_APART metres to one already kept (so they spread over the market), at most
 ## RUNS_MOST.
-const RUN_MIN: int = 4
+const RUN_MIN: int = 2  # (D1339: a building's short path gets its string too)
 const RUN_MOST: int = 7
-const RUN_APART: float = 7.0
-const RUNS_MOST: int = 16
-const RUNS_PER_PLOT: int = 6
+const RUN_APART: float = 5.0
+const RUNS_MOST: int = 24
+const RUNS_PER_PLOT: int = 10
 const STRING_HEIGHT: float = 4.0
 
 
@@ -252,13 +255,15 @@ func _at_cell(c: Vector2i, up: float) -> Vector3:
 
 func _street_runs() -> Array:
 	var cells: Dictionary = _street_cells()
-	if cells.is_empty():  # (no grid: a ring of strings round the middle, as before)
+	if market == null or market.world == null or market.world.grid == null:  # (no grid: a ring round the middle)
 		var ring: Array = []
 		for k: int in 8:
 			var a0: float = TAU * k / 8.0
 			ring.append([_centre + Vector3(cos(a0) * 11.0, STRING_HEIGHT, sin(a0) * 11.0),
 				_centre + Vector3(cos(a0 + PI * 0.6) * 11.0, STRING_HEIGHT, sin(a0 + PI * 0.6) * 11.0)])
 		return ring
+	if cells.is_empty():
+		return []  # (D1339: no tiles, no strings)
 	var runs: Array = []  # [length, a cell, b cell]
 	for axis: int in 2:
 		var step := Vector2i(1, 0) if axis == 0 else Vector2i(0, 1)
@@ -292,26 +297,6 @@ func _street_runs() -> Array:
 			continue
 		mids.append(mid)
 		kept.append([from, to])
-	# (D1335: a bought plot with no street yet gets strings of its own, between points of its open ground)
-	for id: String in _plots():
-		var rect: Rect2 = MarketGrid.PLOTS[id][0]
-		if mids.any(func(m: Vector3) -> bool: return rect.has_point(Vector2(m.x, m.z))):
-			continue
-		var pts: Array[Vector3] = []
-		for p: Vector3 in _places:
-			if rect.has_point(Vector2(p.x, p.z)):
-				pts.append(p)
-		var used: Dictionary = {}
-		for i: int in pts.size():
-			if used.size() >= 6:
-				break
-			for j: int in range(i + 1, pts.size()):
-				var d: float = pts[i].distance_to(pts[j])
-				if d > 8.0 and d < 14.0 and not used.has(i) and not used.has(j):
-					used[i] = true
-					used[j] = true
-					kept.append([pts[i] + Vector3.UP * STRING_HEIGHT, pts[j] + Vector3.UP * STRING_HEIGHT])
-					break
 	return kept
 
 
@@ -326,7 +311,10 @@ func _plots() -> Array:
 func _land_key() -> String:
 	if market == null or market.world == null or market.world.grid == null:
 		return ""
-	return "%s/%d" % [",".join(PackedStringArray(market.world.grid.owned)), market.world.grid.ground_at.size()]
+	var sum: int = 0  # (D1339: where the tiles are, not only how many: a tile moved draws the strings again too)
+	for c: Variant in market.world.grid.ground_at:
+		sum += (c as Vector2i).x * 7919 + (c as Vector2i).y * 104729
+	return "%s/%d/%d" % [",".join(PackedStringArray(market.world.grid.owned)), market.world.grid.ground_at.size(), sum]
 
 
 func _per_land(base: int, per_plot: int) -> int:

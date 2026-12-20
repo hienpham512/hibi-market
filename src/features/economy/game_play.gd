@@ -9710,6 +9710,12 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if r.data.has("fled") and not is_instance_valid(body):
 		_chasing.erase(index)
 		return
+	if r.data.has("fled") and not bug:  # (D1338: the meter fills; it runs on, and the next click may come at once)
+		_sound(&"click")
+		CatchMeter.on(body, game, key)
+		_chasing.erase(index)
+		_run_off(p, node, mo, false, false)
+		return
 	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
 		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
@@ -9785,6 +9791,8 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 	else:
 		var a: float = randf_range(-0.9, 0.9)  # (away from the player, a little to one side)
 		to = from + off.rotated(Vector3.UP, a) * (randf_range(4.5, 7.0) if not away else 14.0)
+	if not bug and not away and p.place_id == &"mountain":  # (D1338: inside the fences of the area it lives in)
+		to = _inside_its_area(p, node, to)
 	if not bug and p.terrain != null:
 		var local_to: Vector3 = p.to_local(to)
 		to.y = p.to_global(Vector3(local_to.x, p.terrain.height(local_to.x, local_to.z), local_to.z)).y
@@ -9804,6 +9812,23 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 			break
 	if not bug and not away and is_instance_valid(body):
 		_dust(p, p.to_local(body.global_position))
+
+
+## D1338 (the owner: "it should stay inside the fences of its area, not outside"): `to` kept inside the mountain area
+## (MountainClear's rect, fenced where it meets a closed one) that the animal's spot is in, AREA_MARGIN m from its edge.
+const AREA_MARGIN: float = 1.5
+
+
+func _inside_its_area(p: PlaceBase, node: Node3D, to: Vector3) -> Vector3:
+	var home: Vector3 = p.to_local(node.global_position)
+	var area: int = MountainClear.area_at(Vector2(home.x, home.z))
+	if area < 0:
+		return to
+	var r: Rect2 = MountainClear.area_rect(area).grow(-AREA_MARGIN)
+	var local_to: Vector3 = p.to_local(to)
+	local_to.x = clampf(local_to.x, r.position.x, r.end.x)
+	local_to.z = clampf(local_to.z, r.position.y, r.end.y)
+	return p.to_global(local_to)
 
 
 ## D1176, D1177: the spot index of a wild bug or animal whose body is within 48 px of the click, or of a bug that flew
@@ -11609,6 +11634,12 @@ func _add_motion(p: PlaceBase, model: Node3D, holder: Node, roam: float) -> void
 		motion.walk_speed = 0.85
 	var terrain: WorldTerrain = p.terrain
 	motion.ground = func(x: float, z: float) -> float: return terrain.height(x, z) if terrain != null else 0.0
+	if p.place_id == &"mountain":  # (D1338: it wanders inside its fenced area only)
+		var home: Vector3 = p.to_local(model.global_position) if model.is_inside_tree() else model.position
+		var area: int = MountainClear.area_at(Vector2(home.x, home.z))
+		if area >= 0:
+			var r: Rect2 = MountainClear.area_rect(area).grow(-AREA_MARGIN)
+			motion.bounds = Rect2(r.position + Vector2(p.global_position.x, p.global_position.z), r.size)
 	holder.add_child(motion)
 
 

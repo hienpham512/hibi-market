@@ -40,24 +40,36 @@ func test_chase_catch_keep_and_sell() -> void:
 	assert_eq(_ask(&"chase", {"spot": spot}).error, &"needs_tool_trap", "the trap first")
 	game.farm_items["tool_trap"] = 400
 	var uses: int = MarketRules.tool_uses(game, "tool_trap")
+	# D1338: a meter, no luck: each click (one trap use) adds 100 / (4 + tier) percent; it never gets away
+	var find: ForestFindData = MarketRules.forest_find(game, spot)
+	var need: int = CatchRules.METER_TRIES + int(find.tier)
 	var caught: int = 0
-	var fled: int = 0
-	var escaped: int = 0
-	for k: int in 200:
-		clock.time += 30000
-		var r: BackendResult = _ask(&"chase", {"spot": spot})
-		assert_true(r.accepted, "a try (%s)" % r.error)
-		if r.data.has("caught"):
-			caught += 1
-		elif r.data.has("escaped"):
-			escaped += 1
-		else:
-			fled += 1
-			assert_eq(int(game.chases[spot]), int(r.data.tries), "it hid: the tries counted")
-	assert_true(caught > 30 and fled > 30 and escaped > 3, "caught %d, ran %d, got away %d" % [caught, fled, escaped])
-	assert_eq(MarketRules.tool_uses(game, "tool_trap"), uses - 200, "D1176: every try used the trap once")
-	assert_eq(CatchRules.catch_chance(game, 0, true), 0.0, "D1178: an animal is never caught at its first try")
-	assert_true(CatchRules.catch_chance(game, 1, true) < CatchRules.catch_chance(game, 1), "D1178: animals are harder than bugs")
+	var clicks: int = 0
+	for round_n: int in 3:
+		for k: int in need:
+			clock.time += 1
+			var r: BackendResult = _ask(&"chase", {"spot": spot})
+			clicks += 1
+			assert_true(r.accepted, "a try (%s)" % r.error)
+			assert_false(r.data.has("escaped"), "D1338: an animal never gets away")
+			if k < need - 1:
+				assert_true(r.data.has("fled"), "it runs and hides (%d of %d)" % [k + 1, need])
+				assert_true(CatchRules.meter(game, spot) > 0.0, "the meter shows")
+			else:
+				assert_true(r.data.has("caught"), "caught at %d tries" % need)
+				caught += 1
+		clock.time += find.respawn_seconds + 10
+		game.gather_wait.clear()
+		game.gathered.clear()
+	assert_eq(MarketRules.tool_uses(game, "tool_trap"), uses - clicks, "D1176: every try used the trap once")
+	_ask(&"chase", {"spot": spot})
+	var one: float = CatchRules.meter(game, spot)
+	clock.time += 10
+	assert_near(CatchRules.meter(game, spot), one - (10 - CatchRules.METER_REST) * CatchRules.METER_FALL, 0.01, "D1338: it falls slowly once left alone")
+	clock.time += 3600
+	assert_eq(CatchRules.meter(game, spot), 0.0, "back to 0")
+	assert_true(_ask(&"chase", {"spot": spot}).data.has("fled"), "left too long: from the start again")
+	assert_true(CatchRules.catch_chance(game, 1) > 0.0, "bugs keep their luck")
 	assert_eq(game.catches.size(), caught, "each caught one waits for a choice")
 	var first: String = String(game.catches[0])
 	var kept: BackendResult = _ask(&"keep_catch", {"find": first})

@@ -21,6 +21,33 @@ const ANIMAL_FIRST: float = 0.15
 const ANIMAL_STEP: float = 0.1
 const ANIMAL_MOST: float = 0.6
 const ANIMAL_ESCAPE: float = 0.2
+## D1338 (the owner: "catching an animal: keep clicking it, each click one net; it keeps running and hiding; a
+## percentage bar on it; it stays inside its area's fences; the percentage goes back down slowly to 0 if the player
+## stops"): an animal (not a bug) is caught by a meter, no luck: each try (one use of its tool) adds METER_STEP_BASE /
+## (METER_TRIES + its tier) percent (more with the Gathering skills); 100 catches it; between tries the meter falls
+## METER_FALL percent a second, to 0. It never gets away now: it runs and hides until caught. `chases[spot]` keeps
+## {"p": percent, "t": when}.
+const METER_TRIES: int = 4
+const METER_STEP_BASE: float = 100.0
+const METER_FALL: float = 2.5
+const METER_REST: int = 3  # (it starts falling only this many seconds after the last try: when the player stopped)
+
+
+## The animal's meter at `spot` now (0–100), fallen since the last try.
+static func meter(state: GameState, spot: String) -> float:
+	var c: Variant = state.chases.get(spot, null)
+	if not c is Dictionary:
+		return 0.0
+	var at: int = int((c as Dictionary).get("t", state.now()))
+	return maxf(0.0, float((c as Dictionary).get("p", 0.0)) - METER_FALL * maxf(0.0, state.now() - at - METER_REST))
+
+
+## What one try adds to the meter for `find`.
+static func meter_step(state: GameState, find: ForestFindData) -> float:
+	var skill: float = MarketRules.skill_bonus(state, "gather_yield")
+	return METER_STEP_BASE / float(METER_TRIES + int(find.tier)) * (1.0 + skill)
+
+
 ## What a caught animal sells for, by its tier (common … mythic). D1182 (the owner: "selling an animal caught in the
 ## forest should give night coins and more coins, now it is too low"): three times the coins it was (40 … 1000), and
 ## kokorozuke too (SELL_KOKORO), now that an animal takes several tries and a trap use each.
@@ -75,7 +102,8 @@ func _chase(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if MarketRules.tool_uses(game, String(find.tool)) <= 0:
 		return _no(StringName("needs_" + String(find.tool)))
-	var tries: int = int(game.chases.get(spot, 0))
+	var was: Variant = game.chases.get(spot, 0)
+	var tries: int = int(was) if not was is Dictionary else int((was as Dictionary).get("n", 0))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("chase:%s:%d:%d" % [spot, tries, game.now()])
 	var roll: float = rng.randf()
@@ -83,7 +111,11 @@ func _chase(r: BackendRequest) -> BackendResult:
 	MarketRules.use_tool(game, String(find.tool))  # (D1176, the owner: "each catch costs a use of the tool": every try)
 	out.data["uses_left"] = MarketRules.tool_uses(game, String(find.tool))
 	var animal: bool = find.group != &"critter"
-	if roll < catch_chance(game, tries, animal):
+	var filled: float = 0.0
+	if animal:  # (D1338: the meter, no luck)
+		filled = minf(100.0, meter(game, spot) + meter_step(game, find))
+		out.data["meter"] = filled
+	if (animal and filled >= 100.0) or (not animal and roll < catch_chance(game, tries, animal)):
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
 		var bug: bool = find.group == &"critter"
@@ -98,7 +130,7 @@ func _chase(r: BackendRequest) -> BackendResult:
 			game.record(&"mountain_animal")
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
-	if tries >= 1 and roll > 1.0 - (ANIMAL_ESCAPE if animal else ESCAPE):
+	if not animal and tries >= 1 and roll > 1.0 - ESCAPE:  # (D1338: an animal never gets away now)
 		_gone(spot, find)
 		var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
 		if rng.randf() < 0.5:
@@ -108,7 +140,7 @@ func _chase(r: BackendRequest) -> BackendResult:
 		else:
 			out.data.merge({"escaped": true, "count": 0})
 		return out
-	game.chases[spot] = tries + 1  # (it runs and hides: try again)
+	game.chases[spot] = {"p": filled, "t": game.now(), "n": tries + 1} if animal else tries + 1  # (it runs and hides: try again)
 	out.data["fled"] = true
 	return out
 

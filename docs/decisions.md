@@ -13147,3 +13147,28 @@ no part that takes snow.
 The owner: "from level 7 to level 8 takes too long, reduce it to a third". LEVEL_XP[7]: 3570 → 1190. It is now below
 level 6 to 7 (2140); the "each level longer" test skips that step. The owner's save (level 7, 3076 XP) reaches level 8
 with the next XP, carrying the rest.
+
+## D1338 — Catching a wild animal: a meter, kept inside its fences
+The owner (on Chapter 13's "Catch or calm a wild mountain animal"): "keep clicking it, each click one net; it keeps
+running and hiding; it should have the percentage bar; it should stay inside its area's fences; the percentage goes
+back down slowly to 0 if the player stops". An animal (not a bug: bugs keep their luck) is now caught by a meter in
+the rules (CatchRules.meter): each try, one use of its tool (the trap), adds 100 / (4 + tier) percent (more with the
+Gathering skills); 100 catches it; 3 s after the last try it falls 2.5 % a second, to 0. It never gets away now: it
+runs and hides until caught. The ring with its percent (the mountain clearing's) follows over it (CatchMeter), sized
+in screen pixels; the next click may come while it runs. On the mountain it runs and wanders only inside the area its
+spot is in (MountainClear's rect, fenced where it meets a closed one; AnimalMotion.bounds), 1.5 m from the edge. The
+goal's "How to do it" now tells this (it said only "keep playing"). Seen in a window on the owner's save: 27.5 %,
+55 %, falling when left, caught at the fifth click, inside its area after every run.
+
+## D1339 — The lantern and flag strings are on the tiles
+The owner: "a rule for the lantern and flag strings: they are on the tiles, so when the player places a building and
+its tiles appear, the string appears on them too". The strings run only over path tiles (D1335's strings over open
+ground are gone), runs of 2 tiles or more (a building's short path too), 5 m apart, up to 24 + 10 a plot bought; the
+flags by day on every street, like the lanterns by night; the view is drawn again when tiles are laid, taken up or
+moved (its key has where the tiles are, not only how many). No tiles, no strings.
+
+## D1340 — The animals run forwards
+The owner: "the animals run backwards: they should run forwards". AnimalMotion turned the model by its own turn
+toward the way it went, in the world; a model on a turned spot (the woods' and the mountain's animals) then faced
+another way, backwards on a spot turned round. Now the way it goes less the turn of what it stands on (_face). In the
+window: its front along its run (0.96–1.0).

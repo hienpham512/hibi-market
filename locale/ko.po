@@ -1287,6 +1287,9 @@ msgstr "신선초"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "테츠 할아버지에게 잡아 달라고 하기: 잡을 것 목록"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "100%가 되면 잡힙니다. 잠시 멈추면 막대가 천천히 줄어듭니다."
+
 msgid "At least 2 letters"
 msgstr "2글자 이상"
 
@@ -2321,6 +2324,9 @@ msgstr "갈아 둔 밭을 클릭하고 그 씨앗을 고르면 손에 들어요.
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "나무, 바위, 식물을 클릭해 맞는 도구로 채집하세요."
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "야생 동물을 계속 클릭하세요: 클릭할 때마다 덫 하나를 쓰고 머리 위 막대가 찹니다."
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "동물을 클릭해 먹이를 주고, 준비되면 다시 클릭해 거두세요.\n먹이나 바구니를 든 채 동물 위로 움직이면 한꺼번에 할 수 있어요."
@@ -7065,6 +7071,9 @@ msgstr "나중에 열림"
 msgid "Opens: %s"
 msgstr "열리는 방: %s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "또는 산양에게 좋아하는 먹이를 주어 진정시키세요."
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "시장 물가에서 테츠 할아버지를 고용해도 됩니다: 잡을 것을 고르지 않으면 천천히(약 1.5분에 1마리) 낚고, 희귀한 물고기는 드뭅니다."
 
@@ -7565,6 +7574,9 @@ msgstr "M(또는 지도 버튼)을 눌러 등대섬으로 가세요."
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "M(또는 지도 버튼)을 눌러 숲으로 가세요."
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "M키(또는 지도 버튼)를 눌러 산으로 가세요. 덫을 챙기세요: 이와오의 가게."
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "M(또는 오른쪽 아래 지도 버튼)을 눌러 농장으로 가세요."

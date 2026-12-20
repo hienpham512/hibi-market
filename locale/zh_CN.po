@@ -1287,6 +1287,9 @@ msgstr "明日叶"
 msgid "Ask Old Tetsu to catch it: his What to catch list"
 msgstr "请铁爷爷帮你钓：他的“要钓什么”清单"
 
+msgid "At 100% it is caught. Stop for a while and the bar slowly goes back down."
+msgstr "达到100%即可捕获。停下一会儿，进度条会慢慢回落。"
+
 msgid "At least 2 letters"
 msgstr "至少 2 个字"
 
@@ -2321,6 +2324,9 @@ msgstr "点一块翻好的地，选那种种子：拿在手里。"
 
 msgid "Click a tree, a rock or a plant and gather it with its tool."
 msgstr "点击一棵树、一块岩石或一株植物，用对应工具采集。"
+
+msgid "Click a wild animal again and again: each click uses one trap and fills the bar over it."
+msgstr "反复点击野生动物：每次点击用掉一个陷阱，并填充它头上的进度条。"
 
 msgid "Click an animal to feed it; when it is ready, click again to collect.\nWith feed or the basket in hand, move over the animals to do them all."
 msgstr "点击动物喂食；准备好后再次点击收取。\n手拿饲料或篮子时，在动物上移动即可全部完成。"
@@ -7065,6 +7071,9 @@ msgstr "稍后开放"
 msgid "Opens: %s"
 msgstr "开放：%s"
 
+msgid "Or calm a serow with the food it likes."
+msgstr "或者用羚羊喜欢的食物让它平静下来。"
+
 msgid "Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one."
 msgstr "也可以在市场水边雇铁爷爷：没选要钓什么时，他钓得慢（约1.5分钟一条），很少钓到稀有鱼。"
 
@@ -7565,6 +7574,9 @@ msgstr "按M（或地图按钮）航向灯塔岛。"
 
 msgid "Press M (or the Map button) and travel to the forest."
 msgstr "按M（或地图按钮）前往森林。"
+
+msgid "Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop."
+msgstr "按M（或地图按钮）前往山上。带上陷阱：岩男的店。"
 
 msgid "Press M (or the Map button, bottom right) and travel to the farm."
 msgstr "按M（或右下的“地图”按钮），前往农场。"
