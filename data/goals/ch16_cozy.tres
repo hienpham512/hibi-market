@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch16_cozy"
+order = 121
+text = "Reach farmhouse coziness 30"
+kind = &"beauty_house"
+target = 30
+coins = 1500
+fox = 20
+xp = 150
+chapter = 16
+state = true

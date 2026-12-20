@@ -10,7 +10,7 @@ const NEEDS: Dictionary = {
 	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"], "build_tofu_shop": ["start"],
 	"stock": ["build_vegetable_store", "build_sweets_store", "build_tea_store", "build_shop"],
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
-	"residents": ["resident", "build_home"], "place_decor": ["start"], "talk": ["start"], "place_lantern": ["start"],
+	"residents": ["resident", "build_home"], "place_decor": ["start"], "talk": ["start"], "beauty_market": ["start"], "beauty_farm": ["start"], "beauty_house": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
 	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
 	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "sellers": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)

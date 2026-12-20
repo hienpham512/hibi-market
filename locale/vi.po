@@ -954,6 +954,9 @@ msgstr "Có trộm đang lấy đồ ở %s! Hãy đến chợ bắt nó!"
 msgid "A thousand sold"
 msgstr "Bán được một nghìn"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "Nông trại gọn gàng giúp người phụ việc làm nhanh hơn một chút."
+
 msgid "A tilled plot is ready for a seed."
 msgstr "Ô đất đã xới sẵn sàng để gieo hạt."
 
@@ -3045,6 +3048,9 @@ msgstr "Mỗi lần cho ăn đều tính."
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "Mỗi lần trò chuyện đầu tiên cho kinh nghiệm, và họ kể đơn hàng hay mong muốn của mình."
 
+msgid "Each furnished room adds more."
+msgstr "Mỗi phòng có nội thất cộng thêm điểm."
+
 msgid "Each good bought counts."
 msgstr "Mỗi món mua đều tính."
 
@@ -3357,6 +3363,9 @@ msgstr "Trang trại"
 msgid "Farm animals"
 msgstr "Vật nuôi trong trại"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "Công trình và chuồng tính gấp đôi; ruộng đã mua cũng được tính."
+
 msgid "Farm helpers"
 msgstr "Người giúp trang trại"
 
@@ -3381,8 +3390,14 @@ msgstr "Sạp nông trại"
 msgid "Farm store"
 msgstr "Cửa hàng trang trại"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "Độ gọn gàng nông trại tăng theo những gì bạn đặt: hàng rào, lối đi, đồ trang trí."
+
 msgid "Farm waters"
 msgstr "Vùng nước trang trại"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "Độ ấm cúng của nhà nông trại tăng theo đồ nội thất."
 
 msgid "Farmhouse: look inside"
 msgstr "Nhà chính: xem bên trong"
@@ -5340,6 +5355,9 @@ msgstr "Ngọc trai hồ"
 msgid "Lakeside, north"
 msgstr "Bờ hồ, phía bắc"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "Đèn, đèn lồng, cây, hoa và thảm tính gấp đôi."
+
 msgid "Land"
 msgstr "Đất"
 
@@ -5747,6 +5765,9 @@ msgstr "Cây phong"
 
 msgid "Market"
 msgstr "Chợ"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "Vẻ đẹp chợ tăng theo không khí: đồ trang trí, đèn lồng, cây, ghế dài."
 
 msgid "Market day %d report"
 msgstr "Báo cáo phiên chợ thứ %d"
@@ -7665,6 +7686,15 @@ msgstr "Hạt hiếm: ở góc hàng hiếm của cửa hàng, trả bằng koko
 msgid "Rare!"
 msgstr "Hiếm!"
 
+msgid "Reach farm tidiness 40"
+msgstr "Đạt độ gọn gàng nông trại 40"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "Đạt độ ấm cúng nhà 30"
+
+msgid "Reach market beauty 50"
+msgstr "Đạt vẻ đẹp chợ 50"
+
 msgid "Reach town level 4"
 msgstr "Đưa thị trấn lên cấp 4"
 
@@ -8207,6 +8237,9 @@ msgstr "Chỗ ngồi: %d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "Bảo vệ khu vực trong bán kính %d m: lính gác tuần tra ngày đêm và đuổi bắt mọi kẻ trộm ở đó. Tối đa %d lính gác."
+
+msgid "See every score in Market mood: Why?"
+msgstr "Xem mọi điểm trong Tâm trạng chợ: Tại sao?"
 
 msgid "See the report"
 msgstr "Xem báo cáo"
@@ -9134,6 +9167,9 @@ msgstr "Nhấn Xây (G) và mở Cầu."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Nhấn Xây (G) và mở Quán ăn."
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "Bấm Xây dựng (G) ở chợ và đặt đồ trang trí; những món đầu tiên có tác dụng nhất."
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "Nhấn Xây (G) trong Hộp đồ."

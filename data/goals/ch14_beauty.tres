@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch14_beauty"
+order = 112
+text = "Reach market beauty 50"
+kind = &"beauty_market"
+target = 50
+coins = 1500
+fox = 20
+xp = 150
+chapter = 14
+state = true

@@ -954,6 +954,9 @@ msgstr "도둑이 %s에서 훔치고 있어요! 시장으로 가서 잡으세요
 msgid "A thousand sold"
 msgstr "천 개 판매"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "깔끔한 농장에서는 일꾼들이 조금 더 빨리 일해요."
+
 msgid "A tilled plot is ready for a seed."
 msgstr "갈아 둔 밭에는 씨앗을 심을 수 있어요."
 
@@ -3045,6 +3048,9 @@ msgstr "먹이 줄 때마다 세요."
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "처음 대화할 때마다 경험치를 얻고, 주문이나 소원도 알려 줘요."
 
+msgid "Each furnished room adds more."
+msgstr "가구를 둔 방마다 더 올라가요."
+
 msgid "Each good bought counts."
 msgstr "산 물건마다 세요."
 
@@ -3357,6 +3363,9 @@ msgstr "밭"
 msgid "Farm animals"
 msgstr "농장 동물"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "농장 건물과 우리는 두 배, 산 밭도 포함돼요."
+
 msgid "Farm helpers"
 msgstr "농장 일꾼"
 
@@ -3381,8 +3390,14 @@ msgstr "농가 직판대"
 msgid "Farm store"
 msgstr "농장 가게"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "농장 정돈도는 농장에 놓은 것(울타리, 길, 장식)으로 올라가요."
+
 msgid "Farm waters"
 msgstr "농장의 물"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "농가의 아늑함은 가구로 올라가요."
 
 msgid "Farmhouse: look inside"
 msgstr "농가: 안을 보기"
@@ -5340,6 +5355,9 @@ msgstr "호수 진주"
 msgid "Lakeside, north"
 msgstr "호숫가 (북쪽)"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "램프, 등롱, 식물, 꽃, 깔개는 두 배예요."
+
 msgid "Land"
 msgstr "토지"
 
@@ -5747,6 +5765,9 @@ msgstr "단풍나무"
 
 msgid "Market"
 msgstr "시장"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "시장 아름다움은 분위기로 올라가요: 장식, 등롱, 나무, 벤치."
 
 msgid "Market day %d report"
 msgstr "%d번째 장 보고서"
@@ -7665,6 +7686,15 @@ msgstr "희귀 씨앗: 농장 상점의 희귀 코너에서 고코로즈케로 �
 msgid "Rare!"
 msgstr "희귀!"
 
+msgid "Reach farm tidiness 40"
+msgstr "농장 정돈도 40 달성"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "농가 아늑함 30 달성"
+
+msgid "Reach market beauty 50"
+msgstr "시장 아름다움 50 달성"
+
 msgid "Reach town level 4"
 msgstr "마을 레벨 4 달성"
 
@@ -8207,6 +8237,9 @@ msgstr "좌석: %d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "주변 %d미터를 지켜요: 경비가 밤낮으로 돌며 그곳의 도둑을 쫓아요. 경비는 최대 %d명."
+
+msgid "See every score in Market mood: Why?"
+msgstr "모든 점수는 시장 분위기: 왜?에서 볼 수 있어요."
 
 msgid "See the report"
 msgstr "보고서 보기"
@@ -9134,6 +9167,9 @@ msgstr "건설(G)에서 다리를 여세요."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "건설(G)에서 식당을 여세요."
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "시장에서 건설(G)을 눌러 장식을 놓으세요. 처음 것이 가장 효과가 커요."
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "도구함의 건설(G)을 누르세요."

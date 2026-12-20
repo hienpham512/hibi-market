@@ -9,7 +9,7 @@ extends RefCounted
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish",
-			"rush_field", "rush_make"] \
+			"rush_field", "rush_make", "beauty_farm", "beauty_house"] \
 			or kind.begins_with("plant_") or kind.begins_with("grow_") \
 			or kind.begins_with("make_") or kind.begins_with("made_at_"):  # (D854)
 		return "farm"
@@ -194,6 +194,18 @@ static func steps(g: GoalData) -> Array:
 			return [["home", GoalGuide._t("Build homes: each gives room for citizens (24 at most).")],
 				["person", GoalGuide._t("New residents move in by themselves when there is room.")],
 				["lantern", GoalGuide._t("A nicer town (atmosphere) draws them sooner.")]]
+		"beauty_market":  # (D1306)
+			return [["lantern", GoalGuide._t("Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches.")],
+				["build", GoalGuide._t("Tap Build (G) at the market and place decorations; the first ones count most.")],
+				["star", GoalGuide._t("See every score in Market mood: Why?")]]
+		"beauty_farm":
+			return [["build", GoalGuide._t("Farm tidiness grows with what you place on the farm: fences, paths, decorations.")],
+				["fac_chicken_coop", GoalGuide._t("Farm buildings and pens count double; bought fields count too.")],
+				["star", GoalGuide._t("A tidy farm makes the farm helpers a little faster.")]]
+		"beauty_house":
+			return [["home", GoalGuide._t("Farmhouse coziness grows with furniture in the farmhouse.")],
+				["lantern", GoalGuide._t("Lamps, lanterns, plants, flowers and rugs count double.")],
+				["star", GoalGuide._t("Each furnished room adds more.")]]
 		"atmosphere":
 			return [["lantern", GoalGuide._t("Every decoration and attraction adds atmosphere.")],
 				["build", GoalGuide._t("Tap Build (G): lanterns, gardens, shrines, sets.")],

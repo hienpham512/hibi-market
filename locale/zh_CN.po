@@ -954,6 +954,9 @@ msgstr "小偷正在偷%s的东西！快去市场抓住他！"
 msgid "A thousand sold"
 msgstr "卖出一千件"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "整洁的农场让农场帮手干活稍快一些。"
+
 msgid "A tilled plot is ready for a seed."
 msgstr "翻好的地块就可以播种了。"
 
@@ -3045,6 +3048,9 @@ msgstr "每次喂食都算。"
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "每次第一次交谈都能获得经验，他们还会告诉你订单或心愿。"
 
+msgid "Each furnished room adds more."
+msgstr "每个摆了家具的房间都会再加分。"
+
 msgid "Each good bought counts."
 msgstr "每买一件都算。"
 
@@ -3357,6 +3363,9 @@ msgstr "农田"
 msgid "Farm animals"
 msgstr "农场动物"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "农场建筑和畜栏算双倍，买下的田地也算。"
+
 msgid "Farm helpers"
 msgstr "农场帮手"
 
@@ -3381,8 +3390,14 @@ msgstr "农家小摊"
 msgid "Farm store"
 msgstr "农场商店"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "农场整洁度随你在农场放置的东西提高：栅栏、小路、装饰。"
+
 msgid "Farm waters"
 msgstr "农场水域"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "农舍的舒适度随家具增加。"
 
 msgid "Farmhouse: look inside"
 msgstr "农舍：进去看看"
@@ -5340,6 +5355,9 @@ msgstr "湖珍珠"
 msgid "Lakeside, north"
 msgstr "湖畔（北）"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "灯、灯笼、植物、花和地毯算双倍。"
+
 msgid "Land"
 msgstr "土地"
 
@@ -5747,6 +5765,9 @@ msgstr "枫树"
 
 msgid "Market"
 msgstr "市集"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "市场美观度随氛围提高：装饰、灯笼、树木、长椅。"
 
 msgid "Market day %d report"
 msgstr "第%d天市集报告"
@@ -7665,6 +7686,15 @@ msgstr "稀有种子：在农具店的稀有角，用心付购买"
 msgid "Rare!"
 msgstr "稀有！"
 
+msgid "Reach farm tidiness 40"
+msgstr "农场整洁度达到 40"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "农舍舒适度达到 30"
+
+msgid "Reach market beauty 50"
+msgstr "市场美观度达到 50"
+
 msgid "Reach town level 4"
 msgstr "小镇达到等级 4"
 
@@ -8207,6 +8237,9 @@ msgstr "座位：%d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "守护周围%d米：守卫日夜巡逻，追捕那里的小偷。最多%d名守卫。"
+
+msgid "See every score in Market mood: Why?"
+msgstr "所有分数可在“市场心情：为什么？”中查看。"
 
 msgid "See the report"
 msgstr "查看报告"
@@ -9134,6 +9167,9 @@ msgstr "点“建造”（G），打开“桥”。"
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "点“建造”（G），打开“餐馆”。"
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "在市场点击建造（G）放置装饰；最先放的最有效。"
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "点工具箱里的“建造”（G）。"

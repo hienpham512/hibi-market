@@ -954,6 +954,9 @@ msgstr "泥棒が%sから盗んでいます！市場へ行って捕まえて！"
 msgid "A thousand sold"
 msgstr "千個売れた"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "整った農場では手伝いが少し速く働きます。"
+
 msgid "A tilled plot is ready for a seed."
 msgstr "耕した区画には種をまけます。"
 
@@ -3045,6 +3048,9 @@ msgstr "えさやり1回ごとに数えます。"
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "初めて話すたびに経験値がもらえ、注文や願いも教えてくれます。"
 
+msgid "Each furnished room adds more."
+msgstr "家具のある部屋ごとにさらに上がります。"
+
 msgid "Each good bought counts."
 msgstr "買った品1つごとに数えます。"
 
@@ -3357,6 +3363,9 @@ msgstr "畑"
 msgid "Farm animals"
 msgstr "農園の動物"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "農場の建物と囲いは2倍、買った畑も数えます。"
+
 msgid "Farm helpers"
 msgstr "農園の手伝い"
 
@@ -3381,8 +3390,14 @@ msgstr "農家の直売所"
 msgid "Farm store"
 msgstr "農園の店"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "農場の整い度は、柵・小道・飾りなど農場に置いたもので上がります。"
+
 msgid "Farm waters"
 msgstr "畑の水辺"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "農家の居心地は家具で上がります。"
 
 msgid "Farmhouse: look inside"
 msgstr "母屋：中を見る"
@@ -5340,6 +5355,9 @@ msgstr "湖の真珠"
 msgid "Lakeside, north"
 msgstr "湖畔（北）"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "ランプ・灯籠・植物・花・敷物は2倍です。"
+
 msgid "Land"
 msgstr "土地"
 
@@ -5747,6 +5765,9 @@ msgstr "カエデ"
 
 msgid "Market"
 msgstr "市場"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "市場の美しさは雰囲気で上がります：飾り、灯籠、木、ベンチ。"
 
 msgid "Market day %d report"
 msgstr "市の%d日目の報告"
@@ -7665,6 +7686,15 @@ msgstr "珍しい種：農具店の珍品コーナーで、心付けで買えま
 msgid "Rare!"
 msgstr "珍しい！"
 
+msgid "Reach farm tidiness 40"
+msgstr "農場の整い度40にする"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "農家の居心地30にする"
+
+msgid "Reach market beauty 50"
+msgstr "市場の美しさ50にする"
+
 msgid "Reach town level 4"
 msgstr "町のレベル4にする"
 
@@ -8207,6 +8237,9 @@ msgstr "席：%d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "周り%dメートルを守ります：警備が昼も夜も見回り、そこにいる泥棒を追います。警備は%d人まで。"
+
+msgid "See every score in Market mood: Why?"
+msgstr "スコアは「市場の気分：なぜ？」で見られます。"
 
 msgid "See the report"
 msgstr "報告を見る"
@@ -9134,6 +9167,9 @@ msgstr "「建てる」（G）で「橋」を開きます。"
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "「建てる」（G）で「食事処」を開きます。"
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "市場で「建てる（G）」から飾りを置きましょう。最初の飾りほどよく効きます。"
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "道具箱の「建てる」（G）を押します。"

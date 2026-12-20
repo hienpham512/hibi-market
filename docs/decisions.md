@@ -12887,3 +12887,8 @@ the card itself (a picture-in-card viewport costs frames on the level-up moment;
 polish-05 §5 "while away": thieves already resolve without the player (D1123: guards round the stall catch them, else
 they get away with the usual capped loss). Giants only come while the player is at the market, so a night spent on the
 island or at sea passes with no giant: kinder than "defences only", in line with D96 (no friction). Kept.
+
+## D1306 — Beauty chapter steps
+polish-05 §11 ("add a few chapter steps"): Reach market beauty 50 (chapter 14), Reach farm tidiness 40 (chapter 15),
+Reach farmhouse coziness 30 (chapter 16), each read as it stands (state goals), 1,500 coins, 20 kokorozuke, 150 XP, with
+their guides. Targets sit mid-curve on Beauty's eased scales (about 150 atmosphere, 20 farm pieces, 11 cozy points).

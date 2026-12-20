@@ -954,6 +954,9 @@ msgstr "Un ladro sta rubando da %s! Vai al mercato a prenderlo!"
 msgid "A thousand sold"
 msgstr "Mille vendite"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "Una fattoria ordinata rende gli aiutanti un po' più veloci."
+
 msgid "A tilled plot is ready for a seed."
 msgstr "Un appezzamento arato è pronto per un seme."
 
@@ -3045,6 +3048,9 @@ msgstr "Ogni pasto conta."
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "Ogni prima chiacchierata dà esperienza, e ti dicono il loro ordine o desiderio."
 
+msgid "Each furnished room adds more."
+msgstr "Ogni stanza arredata aggiunge di più."
+
 msgid "Each good bought counts."
 msgstr "Ogni merce comprata conta."
 
@@ -3357,6 +3363,9 @@ msgstr "Fattoria"
 msgid "Farm animals"
 msgstr "Gli animali della fattoria"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "Edifici e recinti contano doppio; contano anche i campi comprati."
+
 msgid "Farm helpers"
 msgstr "Aiutanti della fattoria"
 
@@ -3381,8 +3390,14 @@ msgstr "Banco della fattoria"
 msgid "Farm store"
 msgstr "Negozio della fattoria"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "L'ordine della fattoria cresce con ciò che vi metti: recinti, sentieri, decorazioni."
+
 msgid "Farm waters"
 msgstr "Acque della fattoria"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "L'accoglienza della casa cresce con i mobili."
 
 msgid "Farmhouse: look inside"
 msgstr "Casale: guarda dentro"
@@ -5340,6 +5355,9 @@ msgstr "Perla del lago"
 msgid "Lakeside, north"
 msgstr "Riva del lago, nord"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "Lampade, lanterne, piante, fiori e tappeti contano doppio."
+
 msgid "Land"
 msgstr "Terreno"
 
@@ -5747,6 +5765,9 @@ msgstr "Acero"
 
 msgid "Market"
 msgstr "Mercato"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "La bellezza del mercato cresce con l'atmosfera: decorazioni, lanterne, alberi, panchine."
 
 msgid "Market day %d report"
 msgstr "Resoconto della giornata di mercato %d"
@@ -7665,6 +7686,15 @@ msgstr "Semi rari: nell'angolo rarità del negozio, pagati in kokorozuke"
 msgid "Rare!"
 msgstr "Raro!"
 
+msgid "Reach farm tidiness 40"
+msgstr "Raggiungi ordine della fattoria 40"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "Raggiungi accoglienza della casa 30"
+
+msgid "Reach market beauty 50"
+msgstr "Raggiungi bellezza del mercato 50"
+
 msgid "Reach town level 4"
 msgstr "Raggiungi il livello della città 4"
 
@@ -8207,6 +8237,9 @@ msgstr "Posti: %d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "Protegge la zona entro %d m: le sue guardie la percorrono giorno e notte e inseguono ogni ladro. Fino a %d guardie."
+
+msgid "See every score in Market mood: Why?"
+msgstr "Vedi ogni punteggio in Umore del mercato: Perché?"
 
 msgid "See the report"
 msgstr "Vedi il resoconto"
@@ -9134,6 +9167,9 @@ msgstr "Tocca Costruisci (G) e apri Ponti."
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Tocca Costruisci (G) e apri Ristoranti."
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "Tocca Costruisci (G) al mercato e metti decorazioni; le prime contano di più."
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "Tocca Costruisci (G) nella Cassetta."

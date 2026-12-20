@@ -954,6 +954,9 @@ msgstr "Вор обкрадывает %s! Скорее на рынок, лови
 msgid "A thousand sold"
 msgstr "Тысяча продаж"
 
+msgid "A tidy farm makes the farm helpers a little faster."
+msgstr "На опрятной ферме помощники работают чуть быстрее."
+
 msgid "A tilled plot is ready for a seed."
 msgstr "Вспаханная грядка готова к посеву."
 
@@ -3045,6 +3048,9 @@ msgstr "Считается каждая кормёжка."
 msgid "Each first talk gives experience, and they tell you their order or wish."
 msgstr "Каждый первый разговор даёт опыт, и они расскажут свой заказ или желание."
 
+msgid "Each furnished room adds more."
+msgstr "Каждая обставленная комната добавляет ещё."
+
 msgid "Each good bought counts."
 msgstr "Считается каждый купленный товар."
 
@@ -3357,6 +3363,9 @@ msgstr "Ферма"
 msgid "Farm animals"
 msgstr "Животные фермы"
 
+msgid "Farm buildings and pens count double; bought fields count too."
+msgstr "Постройки и загоны считаются вдвойне; купленные поля тоже."
+
 msgid "Farm helpers"
 msgstr "Помощники фермы"
 
@@ -3381,8 +3390,14 @@ msgstr "Фермерский лоток"
 msgid "Farm store"
 msgstr "Фермерская лавка"
 
+msgid "Farm tidiness grows with what you place on the farm: fences, paths, decorations."
+msgstr "Опрятность фермы растёт от того, что вы ставите: заборы, дорожки, украшения."
+
 msgid "Farm waters"
 msgstr "Воды фермы"
+
+msgid "Farmhouse coziness grows with furniture in the farmhouse."
+msgstr "Уют дома растёт с мебелью."
 
 msgid "Farmhouse: look inside"
 msgstr "Дом: заглянуть внутрь"
@@ -5340,6 +5355,9 @@ msgstr "Озёрная жемчужина"
 msgid "Lakeside, north"
 msgstr "Берег озера, север"
 
+msgid "Lamps, lanterns, plants, flowers and rugs count double."
+msgstr "Лампы, фонари, растения, цветы и ковры считаются вдвойне."
+
 msgid "Land"
 msgstr "Земля"
 
@@ -5747,6 +5765,9 @@ msgstr "Клён"
 
 msgid "Market"
 msgstr "Рынок"
+
+msgid "Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches."
+msgstr "Красота рынка растёт с атмосферой: украшения, фонари, деревья, скамейки."
 
 msgid "Market day %d report"
 msgstr "Отчёт за рыночный день %d"
@@ -7665,6 +7686,15 @@ msgstr "Редкие семена: в редком уголке лавки, за
 msgid "Rare!"
 msgstr "Редкое!"
 
+msgid "Reach farm tidiness 40"
+msgstr "Опрятность фермы 40"
+
+msgid "Reach farmhouse coziness 30"
+msgstr "Уют дома 30"
+
+msgid "Reach market beauty 50"
+msgstr "Красота рынка 50"
+
 msgid "Reach town level 4"
 msgstr "Достигните 4-го уровня города"
 
@@ -8207,6 +8237,9 @@ msgstr "Мест: %d"
 
 msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
 msgstr "Охраняет округу радиусом %d м: стражники обходят её днём и ночью и гонятся за любым вором. До %d стражников."
+
+msgid "See every score in Market mood: Why?"
+msgstr "Все значения — в «Настроение рынка: Почему?»."
 
 msgid "See the report"
 msgstr "Открыть отчёт"
@@ -9134,6 +9167,9 @@ msgstr "Нажмите «Строить» (G) и откройте «Мосты»
 
 msgid "Tap Build (G) and open Restaurants."
 msgstr "Нажмите «Строить» (G) и откройте «Харчевни»."
+
+msgid "Tap Build (G) at the market and place decorations; the first ones count most."
+msgstr "Нажмите «Строить» (G) на рынке и ставьте украшения; первые важнее всего."
 
 msgid "Tap Build (G) in the Toolkit."
 msgstr "Нажмите «Строить» (G) в наборе инструментов."

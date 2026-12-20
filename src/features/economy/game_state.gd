@@ -523,6 +523,12 @@ func goal_have(g: GoalData) -> int:
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
 					return d != null and d.role == StaffData.Role.HELPER and (d.shift == "night") == night).size()
+			"beauty_market":  # (polish-05 §11, D1306: the beauty scores, as they stand)
+				return Beauty.market(self)
+			"beauty_farm":
+				return Beauty.farm(self)
+			"beauty_house":
+				return Beauty.house(self)
 			"sellers":  # (D1296: sellers hired, by day or night)
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
