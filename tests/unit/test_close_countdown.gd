@@ -17,7 +17,7 @@ func test_close_waits_for_its_countdown() -> void:
 	b.queue_free()
 
 
-func test_level_up_card_counts_five_seconds() -> void:
+func test_level_up_card_counts_three_seconds() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	var card := LevelUpCard.new()
 	card.level = 4
@@ -25,5 +25,5 @@ func test_level_up_card_counts_five_seconds() -> void:
 	await tree.process_frame
 	var x: Button = card._x
 	assert_true(x != null and not CloseCountdown.open(x), "the level-up card's ✕ waits")
-	assert_eq((x.get_node("CloseCountdown") as CloseCountdown).left > 4.0, true, "about 5 seconds")
+	assert_eq((x.get_node("CloseCountdown") as CloseCountdown).left > 2.0, true, "about 3 seconds")
 	card.queue_free()

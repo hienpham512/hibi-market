@@ -12743,3 +12743,6 @@ button) holds the ✕ shut and dimmed for its seconds, the seconds left written 
 waits for it too. LevelUpCard: 5 s from when it opens (its Open the skill tree / Hire one now buttons still work at
 once). PackPick: after a card is picked and the packs have turned, its ✕ and Esc after 3 s (before a pick the ✕
 closes at once: nothing claimed, D997). Test test_close_countdown.
+
+## D1282 — The level-up card's countdown is 3 s too
+The owner: "reduce level up to 3 s as well". LevelUpCard.CLOSE_AFTER 5 → 3 s, the same as the picked reward pack.

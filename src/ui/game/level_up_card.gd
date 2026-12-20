@@ -6,7 +6,7 @@ extends CanvasLayer
 
 signal closed
 
-const CLOSE_AFTER: float = 5.0
+const CLOSE_AFTER: float = 3.0  # (D1282: was 5)
 var _x: Button
 ## D583: "Hire one now" pressed (the game opens the staff window to hire).
 signal hire_pressed
@@ -45,7 +45,7 @@ func _ready() -> void:
 	var xrow: HBoxContainer = Icons.close_row(_close)  # (11 Dec: every pop-up has its ✕)
 	col.add_child(xrow)
 	_x = xrow.get_node("Close") as Button
-	CloseCountdown.lock(_x, CLOSE_AFTER)  # (D1281: the ✕ and Esc work after a 5 s countdown)
+	CloseCountdown.lock(_x, CLOSE_AFTER)  # (D1281, D1282: the ✕ and Esc work after a 3 s countdown)
 	var star := Control.new()
 	star.custom_minimum_size = Vector2(64, 64)
 	col.add_child(star)
