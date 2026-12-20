@@ -1956,9 +1956,13 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		return null
 	if p.place_id in [&"forest", &"mountain"] and held.is_empty():  # (D702: the day's finds: their names by the mouse)
 		var wv := p.get_node_or_null("Wilds") as WildsView
-		var wh: Array = wv.hit(point) if wv != null else []
+		var wh: Array = _view_pick(p, wv, at, point)  # (D1344: by its shape, nearer than anything else under the mouse)
 		if not wh.is_empty():
 			return wv.node_of(String(wh[1]))
+	if p is MountainBase and held.is_empty():  # (D1344: the mountain's object under the mouse glows, alone)
+		var mv0 := p.get_node_or_null("MountainClear") as MountainView
+		if mv0 != null and not _view_pick(p, mv0, at, point).is_empty():
+			return mv0._nodes.get(mv0.last_key) as Node3D
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(offering)) as Node3D
@@ -2498,13 +2502,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if point != Vector3.INF and held.is_empty() and p is MountainBase:  # (D772: the mountain's clearing)
 		var mv := _mountain_view()
-		var mh: Array = mv.hit(point) if mv != null else []
+		var mh: Array = _view_pick(p, mv, mb.position, point)  # (D1344)
 		if not mh.is_empty():
 			_mountain_click(p, mv, mh)
 			return
 	if point != Vector3.INF and held.is_empty() and p.place_id in [&"forest", &"mountain"]:  # (D695: the day's wilds)
 		var wv := p.get_node_or_null("Wilds") as WildsView
-		var wh: Array = wv.hit(point) if wv != null else []
+		var wh: Array = _view_pick(p, wv, mb.position, point)  # (D1344)
 		if not wh.is_empty():
 			_wilds_click(p, wv, String(wh[0]), String(wh[1]))
 			return
@@ -9571,7 +9575,7 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	if old != null:
 		old.queue_free()
 	var find: ForestFindData = _find_at(p, node) if on else null
-	if find == null or find.group == &"critter":  # (D1177: a bug's tree: the net itself swings when clicked)
+	if find == null:  # (D1345: a bug's tree too: the net and its uses)
 		return
 	var sp := Sprite3D.new()
 	sp.name = "ToolHint"
@@ -9585,6 +9589,24 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	sp.scale = Vector3.ONE / maxf(node.scale.y, 0.01) * (0.7 if node.has_meta(&"big") else 1.0)
 	sp.position = Vector3(0, _top_of(node) + 0.6, 0) / maxf(node.scale.y, 0.01)
 	node.add_child(sp)
+	# D1345 (the owner: "in the forest the chopping, picking and catching use tools: show the tool and how many are left
+	# on hover"): its uses left (or the food in hand, for an animal calmed with food) as a badge on its picture, red at 0
+	var left: int = game.count(find.tool) if game.items.has(find.tool) else MarketRules.tool_uses(game, String(find.tool))
+	var badge := Label3D.new()
+	badge.name = "UsesLeft"
+	badge.text = "×%d" % left
+	badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	badge.no_depth_test = true
+	badge.render_priority = 12
+	badge.outline_render_priority = 11
+	badge.pixel_size = 0.006
+	badge.font_size = 40
+	badge.outline_size = 10
+	badge.modulate = Color("ff8a7a") if left <= 0 else Color("fff4dc")
+	badge.outline_modulate = Color(0.08, 0.06, 0.1)
+	var half: float = (sp.texture.get_width() if sp.texture != null else 96) * sp.pixel_size * 0.5
+	badge.position = Vector3(0, -half - 0.12, 0)  # (just under the picture: on it, the two blurred together)
+	sp.add_child(badge)
 	if not UiMotion.is_reduced():  # (a soft bob)
 		var t := sp.create_tween().set_loops()
 		t.tween_property(sp, ^"position:y", sp.position.y + 0.15, 0.5).set_trans(Tween.TRANS_SINE)
@@ -9710,7 +9732,8 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if r.data.has("fled") and not is_instance_valid(body):
 		_chasing.erase(index)
 		return
-	if r.data.has("fled") and not bug:  # (D1338: the meter fills; it runs on, and the next click may come at once)
+	if r.data.has("fled") and not bug and CatchRules.uses_meter(key):  # (D1338: the meter fills; it runs on, and the
+		# next click may come at once; D1342: the mountain's only, the forest's keep their chance)
 		_sound(&"click")
 		CatchMeter.on(body, game, key)
 		_chasing.erase(index)
@@ -9788,6 +9811,12 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 			_marker(node, "", 0.0, "")  # (the first tree's bug picture goes)
 	elif away and _cave_near(p, from) != Vector3.INF:  # (D1178: into the nearest cave's mouth, forest or mountain)
 		to = _cave_near(p, from)
+	elif not away and p.place_id == &"forest" and _cave_near(p, from) != Vector3.INF:
+		# D1342 (the owner: "when it is being caught, let it run toward the cave to escape"): a forest animal runs off
+		# toward the nearest cave, stopping short of it (in it, it got away)
+		var cave: Vector3 = _cave_near(p, from)
+		var way := Vector3(cave.x - from.x, 0, cave.z - from.z)
+		to = from + way.normalized().rotated(Vector3.UP, randf_range(-0.25, 0.25)) * minf(randf_range(4.5, 7.0), maxf(0.0, way.length() - 2.5))
 	else:
 		var a: float = randf_range(-0.9, 0.9)  # (away from the player, a little to one side)
 		to = from + off.rotated(Vector3.UP, a) * (randf_range(4.5, 7.0) if not away else 14.0)
@@ -9814,6 +9843,42 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 		_dust(p, p.to_local(body.global_position))
 
 
+## D1341 (the owner: "the animal should be inside the fences, not outside"; and its blinking): a mountain animal whose
+## spot is in an area not open yet lives in one that is: a place fixed by its spot's number in an open area (the one
+## its number picks), AREA_MARGIN + 1.5 m from the edges. Its spot's node is moved there (the layout keeps the old place).
+func _mountain_home(p: PlaceBase, node: Node3D, index: int) -> void:
+	var opened: Array = game.mountain.get("open", [MountainClear.FIRST])
+	if opened.is_empty():
+		return
+	var at: Vector3 = p.layout.pieces[index].position
+	var area: int = MountainClear.area_at(Vector2(at.x, at.z))
+	if area >= 0 and MountainClear.is_open(game, area):
+		if node.has_meta(&"moved_home"):
+			node.position = at
+			node.remove_meta(&"moved_home")
+		return
+	var key: String = "%d/%s" % [index, str(opened)]
+	if String(node.get_meta(&"moved_home", "")) == key:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("home:%d" % index)
+	var r: Rect2 = MountainClear.area_rect(int(opened[rng.randi() % opened.size()])).grow(-(AREA_MARGIN + 1.5))
+	var x: float = rng.randf_range(r.position.x, r.end.x)
+	var z: float = rng.randf_range(r.position.y, r.end.y)
+	node.position = Vector3(x, p.terrain.height(x, z) if p.terrain != null else at.y, z)
+	node.set_meta(&"moved_home", key)
+	var motion: AnimalMotion = _motion_of(node)
+	if motion != null:  # (already alive: starts again from its new home, its fences round it; taken out at once, so the
+		# refresh right after makes them new)
+		var live: Node3D = node.get_node_or_null("Live") as Node3D
+		if live != null:
+			node.remove_child(live)
+			live.queue_free()
+		elif motion.get_parent() != null:
+			motion.get_parent().remove_child(motion)
+			motion.queue_free()
+
+
 ## D1338 (the owner: "it should stay inside the fences of its area, not outside"): `to` kept inside the mountain area
 ## (MountainClear's rect, fenced where it meets a closed one) that the animal's spot is in, AREA_MARGIN m from its edge.
 const AREA_MARGIN: float = 1.5
@@ -9829,6 +9894,31 @@ func _inside_its_area(p: PlaceBase, node: Node3D, to: Vector3) -> Vector3:
 	local_to.x = clampf(local_to.x, r.position.x, r.end.x)
 	local_to.z = clampf(local_to.z, r.position.y, r.end.y)
 	return p.to_global(local_to)
+
+
+## D1344 (the owner: "fix the hover to the exact object in the forest and the mountain"): the mountain's object (or
+## the woods' find) under the mouse in `view`: by its own shape first, and then only if it is nearer than anything else
+## to use under the mouse (a gathering spot, an animal, a field, a building); by the ground point near it only when
+## nothing to use is under the mouse at all. Before, the nearest by the ground point won even with an animal or another
+## plant right under the mouse (a tall tree's top pointed at the ground behind it).
+const _PICK_KINDS: Array = [PlacePiece.Kind.GATHER, PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD,
+	PlacePiece.Kind.FISHING]
+
+
+func _view_pick(p: PlaceBase, view: Node, at: Vector2, point: Vector3) -> Array:
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	if view == null or cam == null:
+		return []
+	var exact: Array = view.call(&"hit_ray", cam.project_ray_origin(at), cam.project_ray_normal(at))
+	var under: Dictionary = _object_under(p, at)
+	var blocks: bool = not under.is_empty() and (String(under.type) == "building" or (under.piece as PlacePiece).kind in _PICK_KINDS)
+	var under_d: float = float(under.get("d", INF)) if blocks else INF
+	if not exact.is_empty():
+		var d: float = float(exact.pop_back())
+		return exact if d <= under_d else []
+	if not blocks and point != Vector3.INF and _chased_near(p, at, under) < 0:
+		return view.call(&"hit", point)
+	return []
 
 
 ## D1176, D1177: the spot index of a wild bug or animal whose body is within 48 px of the click, or of a bug that flew
@@ -11501,6 +11591,8 @@ func _show_orchard(p: PlaceBase) -> void:
 			if group in ["herb", "forage", "dig"]:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
 			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
+				if p.place_id == &"mountain":
+					_mountain_home(p, node, i)  # (D1341: inside the fences of an open area)
 				node.visible = grown
 				if not node.has_meta(&"big"):  # (D512, the owner: "too small to see: 3x bigger")
 					node.set_meta(&"big", true)
@@ -17356,8 +17448,8 @@ func _mountain_ring_tick() -> void:
 		return
 	var now_s: float = Time.get_ticks_msec() / 1000.0
 	if _hold.is_empty() and held.is_empty():
-		var point: Vector3 = p.ground_point(get_viewport().get_mouse_position())
-		var mh: Array = mv.hit(point) if point != Vector3.INF else []
+		var mouse: Vector2 = get_viewport().get_mouse_position()
+		var mh: Array = _view_pick(p, mv, mouse, p.ground_point(mouse))  # (D1344)
 		if not mh.is_empty() and String(mh[0]) == "object" and MountainClear.is_open(game, int(mh[1])) \
 				and not MountainClear.is_cleared(game, int(mh[1]), int(mh[2])):
 			var need: int = MountainClear.swings_of(int(mh[1]), int(mh[2]))
@@ -17434,14 +17526,14 @@ func _mountain_press(at: Vector2) -> bool:
 		return false
 	var point: Vector3 = p.ground_point(at)
 	var mv := _mountain_view()
-	var mh: Array = mv.hit(point) if mv != null and point != Vector3.INF else []
+	var mh: Array = _view_pick(p, mv, at, point) if mv != null else []  # (D1344)
 	if mh.is_empty() or String(mh[0]) != "object" or not MountainClear.is_open(game, int(mh[1])):
 		return false
 	var o: Dictionary = MountainClear.objects(int(mh[1]))[int(mh[2])]
 	if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
 		return false  # (the release explains what it takes)
 	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once
-	# (holding goes on swinging, about 5 a second); quick clicks on the same object add up, none lost
+	# (D1343: holding no longer goes on swinging); quick clicks on the same object add up, none lost
 	if not _hold.is_empty() and int(_hold.area) == int(mh[1]) and int(_hold.index) == int(mh[2]):
 		_hold.carry = float(_hold.carry) + 1.0
 	else:
@@ -17501,7 +17593,7 @@ func _mountain_hold_tick(delta: float) -> void:
 	var area: int = int(_hold.area)
 	var index: int = int(_hold.index)
 	var holding: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mv != null
-	_hold.carry = float(_hold.carry) + (delta * MountainClear.SWINGS_A_SECOND if holding else 0.0)
+	# (D1343, the owner: "once a click, not going on": holding adds no swings now; each press is one, _mountain_press)
 	_hold.sent_t = float(_hold.sent_t) + delta
 	var need: int = MountainClear.swings_of(area, index)
 	if mv != null:

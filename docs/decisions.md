@@ -13172,3 +13172,40 @@ The owner: "the animals run backwards: they should run forwards". AnimalMotion t
 toward the way it went, in the world; a model on a turned spot (the woods' and the mountain's animals) then faced
 another way, backwards on a spot turned round. Now the way it goes less the turn of what it stands on (_face). In the
 window: its front along its run (0.96–1.0).
+
+## D1341 — The mountain's animals live inside the open area's fences, and stop blinking
+The owner: "when I interact with anything on the mountain, the animal model blinks" (and, D1338: "inside the fences,
+not outside"). The mountain view (MountainView._gather_spots) hid every gathering spot of an area not yet cleared,
+and the game's refresh (_show_orchard) showed the animals there again: they flipped at every interaction (270 times in
+a probe's refreshes). All of them lived in areas not open (0, 1, 2, 7; the owner has area 4). Now a mountain animal
+whose spot is in an area not open lives at a place fixed by its spot's number in an open area (_mountain_home), and
+only the game shows or hides an animal. In the window: 0 flips, all nine in area 4.
+
+## D1342 — The forest keeps its catch chance; its animals run for the caves; three more caves
+The owner: "in the forest don't show the percentage: it has the rate of catching; when the animal runs into a cave
+it got away: place more caves in the forest; let the animal being caught run toward the cave to escape". The meter
+(D1338) is the mountain's only (CatchRules.uses_meter); the forest's animals keep their chance a try and may get away
+into a cave, as before. A forest animal that runs off now runs toward the nearest cave, stopping 2.5 m short (in it,
+it got away). Three more caves in the forest (tools/data/forest_layout.py, added last: every older piece keeps its
+number), 20 m or more from the first three.
+
+## D1343 — Clearing the mountain: a click is a swing, holding no longer goes on
+The owner: "chopping trees, picking rocks: once a click, not continuing"; chose "about 10× fewer". Holding the mouse
+no longer swings on (it did, about 5 a second); each press is one swing, and every object needs a tenth of its swings
+(MountainClear.need_of, at least 1): a bush 2, a small tree 6, a rock 8, a big tree 15, a cave 20 clicks. One tool use
+per object and the same experience as before; a helper's turn 3 swings (was 25). In the window: one press, one hit.
+
+## D1344 — The hover picks the object under the mouse, on the mountain and in the woods
+The owner: "fix the hover to the exact object in the forest and the mountain". The mountain's objects and the woods'
+finds were picked by the ground point nearest them, before anything else: a tall tree's top pointed at the ground
+behind it, and an object near an animal or a plant took its hover and click. Now (RayPick) each is hit by its own
+shape along the mouse's ray, and only if nearer than any spot, field or building under the mouse; the ground point
+only when nothing to use is under the mouse. The mountain's object under the mouse glows alone. In the window, the
+tops of 33 objects: 24 picked as themselves (the ground pick: 3); the rest the probe's point off the object, or one
+standing in front.
+
+## D1345 — The forest's tools on hover: the tool and its uses left
+The owner: "in the forest the chopping, picking and catching use tools: show the tool's animation and how many are
+left on hover". The hover's tool picture (D511) now has its uses left under it ("×1132"; the food in hand for an
+animal calmed with food), red at 0; a bug's tree shows the net too. The tool's own animation at a click was there
+(_tool_work; the net's swing at a chase).

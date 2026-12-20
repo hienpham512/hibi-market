@@ -187,6 +187,12 @@ def main():
         pieces[i] = (W + "hare_a.glb", "GATHER", x, z, y)
     pieces += [(W + "cave_a.glb", "DECORATION", x, z, y) for x, z, y in caves]
     pieces += [(W + "hare_a.glb", "GATHER", x, z, y) for x, z, y in near[len(hare_at):]]
+    # D1342 (the owner: "when the animal runs into a cave it got away: place more caves in the forest"): three more
+    # caves, the next places the same pick finds (the first three stay where they were); added last, so every older
+    # piece keeps its number
+    more = [c for c in pick_caves(pieces, CLEARING, 12, keep, apart=20.0) if all((c[0] - a) ** 2 + (c[1] - b) ** 2 > 400.0 for a, b, _y in caves)][:3]
+    pieces += [(W + "cave_a.glb", "DECORATION", x, z, y) for x, z, y in more]
+    print("MORE CAVES", more, "first", caves)
     paths = []
     for p in pieces:
         if p[0] not in paths:

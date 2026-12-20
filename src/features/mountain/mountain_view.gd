@@ -198,7 +198,16 @@ func _gather_spots() -> void:
 		var area: int = MountainClear.area_at(Vector2(piece.position.x, piece.position.z))
 		var done: bool = area < 0 or MountainClear.area_done(game, area)
 		if piece.kind == PlacePiece.Kind.GATHER:
-			(place.piece_nodes[i] as Node3D).visible = done
+			# D1341 (the owner: "when I interact with anything on the mountain, the animal blinks"): shown only when its
+			# area is done AND it is there now, as the game's own refresh (_show_orchard) shows it: this showed a caught
+			# animal (still growing back) at every interaction, and the game hid it again a moment later. A bug's tree
+			# stays (only the bug goes); one vanishing is left to its tween.
+			var node: Node3D = place.piece_nodes[i]
+			if node.has_meta(&"vanishing") or MarketRules.group_of(piece) in ["animal", "serow"]:
+				continue  # (D1341: an animal's showing is the game's alone (_show_orchard): it lives in an open area)
+			var away: bool = MarketRules.gather_left(game, "gather:mountain:%d" % i) > 0 \
+				and MarketRules.group_of(piece) != "critter"
+			node.visible = done and not away
 		else:
 			(place.piece_nodes[i] as Node3D).visible = done or not shown.has(area)
 
@@ -209,9 +218,42 @@ static func spot_out(state: GameState, at: Vector3) -> bool:
 	return area < 0 or MountainClear.area_done(state, area)
 
 
+## D1344: what the mouse's ray meets first among the objects, signs, chests and the area's animal, by their own
+## shapes: [what, area, index, distance], or [] if none (then `hit` by the ground point is the fallback).
+var last_key: String = ""  # (D1344: the node's key of the last hit, for its glow)
+
+
+func hit_ray(from: Vector3, dir: Vector3) -> Array:
+	var best: Array = []
+	var best_d: float = INF
+	last_key = ""
+	for key: Variant in _nodes:
+		var n := _nodes[key] as Node3D
+		var k: String = String(key)
+		if n == null or not is_instance_valid(n) or k.begins_with("e:"):
+			continue
+		var d: float = RayPick.distance(n, from, dir)
+		if d < best_d:
+			best_d = d
+			last_key = k
+			match k[0]:
+				"o":
+					best = ["object", int(k.get_slice(":", 1)), int(k.get_slice(":", 2))]
+				"c":
+					best = ["chest", _area_of_node(k)]
+				"n":
+					best = ["animal", _area_of_node(k)]
+				"s":
+					best = ["sign", _area_of_node(k)]
+	if not best.is_empty():
+		best.append(best_d)
+	return best
+
+
 func hit(point: Vector3) -> Array:
 	var best: Array = []
 	var best_d: float = REACH
+	last_key = ""
 	for key: Variant in _nodes:
 		var n := _nodes[key] as Node3D
 		if n == null or not is_instance_valid(n):
@@ -223,6 +265,7 @@ func hit(point: Vector3) -> Array:
 		var d: float = Vector2(n.global_position.x - point.x, n.global_position.z - point.z).length()
 		if d < minf(best_d, reach):
 			best_d = d
+			last_key = k
 			match k[0]:
 				"o":
 					best = ["object", int(k.get_slice(":", 1)), int(k.get_slice(":", 2))]

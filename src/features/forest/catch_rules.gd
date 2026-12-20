@@ -33,6 +33,12 @@ const METER_FALL: float = 2.5
 const METER_REST: int = 3  # (it starts falling only this many seconds after the last try: when the player stopped)
 
 
+## D1342 (the owner: "in the forest don't show the percentage: it has the rate of catching"): the meter is the
+## mountain's (and the island's); the forest's animals keep their chance a try, and may get away into a cave.
+static func uses_meter(spot: String) -> bool:
+	return MarketRules.gather_place(spot) != "forest"
+
+
 ## The animal's meter at `spot` now (0–100), fallen since the last try.
 static func meter(state: GameState, spot: String) -> float:
 	var c: Variant = state.chases.get(spot, null)
@@ -111,11 +117,12 @@ func _chase(r: BackendRequest) -> BackendResult:
 	MarketRules.use_tool(game, String(find.tool))  # (D1176, the owner: "each catch costs a use of the tool": every try)
 	out.data["uses_left"] = MarketRules.tool_uses(game, String(find.tool))
 	var animal: bool = find.group != &"critter"
+	var metered: bool = animal and uses_meter(spot)
 	var filled: float = 0.0
-	if animal:  # (D1338: the meter, no luck)
+	if metered:  # (D1338: the meter, no luck: the mountain's animals)
 		filled = minf(100.0, meter(game, spot) + meter_step(game, find))
 		out.data["meter"] = filled
-	if (animal and filled >= 100.0) or (not animal and roll < catch_chance(game, tries, animal)):
+	if (metered and filled >= 100.0) or (not metered and roll < catch_chance(game, tries, animal)):
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
 		var bug: bool = find.group == &"critter"
@@ -130,7 +137,8 @@ func _chase(r: BackendRequest) -> BackendResult:
 			game.record(&"mountain_animal")
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
-	if not animal and tries >= 1 and roll > 1.0 - ESCAPE:  # (D1338: an animal never gets away now)
+	if not metered and tries >= 1 and roll > 1.0 - (ANIMAL_ESCAPE if animal else ESCAPE):  # (D1338: a mountain
+		# animal never gets away; D1342: the forest's still do, into a cave)
 		_gone(spot, find)
 		var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
 		if rng.randf() < 0.5:
@@ -140,7 +148,7 @@ func _chase(r: BackendRequest) -> BackendResult:
 		else:
 			out.data.merge({"escaped": true, "count": 0})
 		return out
-	game.chases[spot] = {"p": filled, "t": game.now(), "n": tries + 1} if animal else tries + 1  # (it runs and hides: try again)
+	game.chases[spot] = {"p": filled, "t": game.now(), "n": tries + 1} if metered else tries + 1  # (it runs and hides: try again)
 	out.data["fled"] = true
 	return out
 

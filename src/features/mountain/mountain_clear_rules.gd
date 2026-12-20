@@ -32,7 +32,10 @@ const MAN_MADE: Array[String] = ["lawn_stone", "lantern", "signpost", "hokora", 
 ## The Town level each further area needs: the 2nd, the 3rd, … area opened.
 const AREA_LEVELS: Array[int] = [0, 8, 9, 9, 10, 10, 11, 11, 12]  # (polish-05 §2, D1244: the mountain opens at 8)  # (D822, the owner: "unlock everything sooner, don't make the game too long": was up to 20)
 const SWINGS_A_SECOND: float = 5.0
-const HELPER_SWINGS: int = 25              # (a Gathering helper's turn)
+## D1343 (the owner: "chopping, picking rocks: once a click, not going on while held"; chose "about 10× fewer"): each
+## click one swing, and every object needs a tenth of its KINDS swings (at least 1); a helper's turn a tenth too.
+const CLICK_SCALE: float = 10.0
+const HELPER_SWINGS: int = 3               # (a Gathering helper's turn: was 25 of the old swings)
 ## What covers the mountain: model, tool, swings, finds [[good, from, to, chance]], scale, weight.
 # (21 Dec, the owner: "the time to chop and pick everything is too long, half it": every swings count halved)
 const KINDS: Dictionary = {
@@ -228,7 +231,12 @@ static func hits(state: GameState, area: int, index: int) -> int:
 
 static func swings_of(area: int, index: int) -> int:
 	var list: Array = objects(area)
-	return int(KINDS[String(list[index].kind)].swings) if index >= 0 and index < list.size() else 0
+	return need_of(KINDS[String(list[index].kind)]) if index >= 0 and index < list.size() else 0
+
+
+## The clicks an object of `spec` needs (D1343: a tenth of its swings).
+static func need_of(spec: Dictionary) -> int:
+	return maxi(1, int(ceil(float(spec.swings) / CLICK_SCALE)))
 
 
 ## How much of an area is cleared (0..1).
@@ -316,7 +324,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 	var key: String = "%d:%d" % [area, index]
 	var was_hits: int = int((m.hits as Dictionary).get(key, 0))
 	var now_hits: int = was_hits + n
-	var need: int = int(spec.swings)
+	var need: int = need_of(spec)
 	# D1073 (the owner: "it drops materials while clearing the mountain, but much less than the forest"): bits of its
 	# main good fall as it gives way, at a quarter, half and three quarters (1-2 each), on top of the haul at the end
 	var bits: Dictionary = {}
@@ -344,7 +352,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 			var k: int = int(round(rng.randi_range(int(fa[1]), int(fa[2])) * HAUL))  # (D1073: half as much again)
 			game.add_item(StringName(String(fa[0])), k)
 			got[String(fa[0])] = int(got.get(String(fa[0]), 0)) + k
-	game.add_xp(maxi(1, need / 40))
+	game.add_xp(maxi(1, int(spec.swings) / 40))  # (by its old swings: the same experience as before D1343)
 	game.record(&"gather")
 	game.record(&"clear_mountain")
 	var done: bool = area_done(game, area)

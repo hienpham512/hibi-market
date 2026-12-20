@@ -61,9 +61,11 @@ func test_swings_and_clearing() -> void:
 	assert_eq(_ask(&"mountain_swing", {"area": a, "index": 0, "swings": 5}).error, &"needs_tool", "its tool first")
 	game.farm_items[String(MountainClear.KINDS[String(o.kind)].tool)] = 999
 	var r: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 0, "swings": 9999})
-	assert_true(r.accepted and not bool(r.data.cleared), "the player's pace is kept: not all at once")
-	var c: BackendResult = _clear(a, 0)
-	assert_true(c.accepted and bool(c.data.cleared), "cleared at last")
+	assert_true(r.accepted and int(r.data.hits) <= 7, "the player's pace is kept: 9999 swings at once count as 7 at most")
+	assert_eq(MountainClear.swings_of(a, 0), maxi(1, ceili(float(MountainClear.KINDS[String(o.kind)].swings) / 10.0)), "D1343: a tenth of its swings, a click each")
+	if not bool(r.data.cleared):
+		var c: BackendResult = _clear(a, 0)
+		assert_true(c.accepted and bool(c.data.cleared), "cleared at last")
 	assert_true(MountainClear.is_cleared(game, a, 0), "it stays cleared (nothing grows back)")
 	assert_eq(_ask(&"mountain_swing", {"area": 0, "index": 0, "swings": 5, "by": "h"}).error, &"bad_request", "a closed area can't be worked")
 	_teardown()

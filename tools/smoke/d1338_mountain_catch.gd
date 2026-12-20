@@ -7,6 +7,10 @@ var mt
 var spot_i: int = -1
 var busy: bool = false
 var clicks: int = 0
+var flips: int = 0
+var live_flips: int = 0
+var live_was: Dictionary = {}
+var was_vis = null
 const OUT := "/Users/thihienpham/Documents/GitHub/games/hibi-market/docs/screenshots/d1338/"
 
 
@@ -72,6 +76,27 @@ func _process(_d: float) -> bool:
 			mt.camera.target_zoom = 0.3
 	if spot_i < 0:
 		return false
+	if frame > 420 and frame < 540:  # (D1341: refreshed again and again: do the live animals blink?)
+		var mv0 = mt.get_node_or_null(^"MountainClear")
+		if frame % 7 == 0 and mv0 != null:
+			mv0.sync()
+		if frame % 11 == 0:
+			pl.play._show_orchard(mt)
+		var mr0 = load("res://src/features/economy/market_rules.gd")
+		for i in mt.layout.pieces.size():
+			if mr0.forest_group(i, "mountain") != "animal":
+				continue
+			var v: bool = mt.piece_nodes[i].visible
+			if live_was.has(i) and live_was[i] != v:
+				live_flips += 1
+			live_was[i] = v
+	if frame == 540:
+		var mc0 = load("res://src/features/mountain/mountain_clear_rules.gd")
+		var areas: Array = []
+		for i in live_was:
+			var q: Vector3 = mt.to_local(mt.piece_nodes[i].global_position)
+			areas.append(mc0.area_at(Vector2(q.x, q.z)))
+		print("LIVE blinks while refreshed ", live_flips, " shown ", live_was.values().count(true), "/", live_was.size(), " areas ", areas, " open ", pl.play.game.mountain.get("open"))
 	if frame == 560 or frame == 600:
 		_click()
 	if frame == 700:
@@ -96,6 +121,18 @@ func _process(_d: float) -> bool:
 				pass
 	if frame == 1600:
 		_shot("3_clicking_again.png")
+	if frame > 2000 and frame < 2600:  # (D1341: refreshed again and again after the catch: does the caught one blink?)
+		var mv = mt.get_node_or_null(^"MountainClear")
+		if frame % 7 == 0 and mv != null:
+			mv.sync()
+		if frame % 11 == 0:
+			pl.play._show_orchard(mt)
+		var vis: bool = mt.piece_nodes[spot_i].visible
+		if was_vis != null and vis != was_vis:
+			flips += 1
+		was_vis = vis
+	if frame == 2600:
+		print("BLINK flips after the catch ", flips, " shown ", was_vis)
 	if frame == 2650:
 		_shot("4_caught.png")
 		quit()
