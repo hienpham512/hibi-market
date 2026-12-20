@@ -975,6 +975,9 @@ msgstr "Ein gepflügtes Beet ist bereit für einen Samen."
 msgid "A town of friends"
 msgstr "Eine Stadt voller Freunde"
 
+msgid "A trap is there already."
+msgstr "Dort liegt schon eine Reuse."
+
 msgid "A traveller"
 msgstr "Ein Reisender"
 
@@ -1082,6 +1085,12 @@ msgstr "Im Hintergrund benachrichtigen (Schiffe, ausverkaufte Stände)"
 
 msgid "All"
 msgstr "Alle"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "Alle %d Reusen sind ausgelegt: leere zuerst eine."
+
+msgid "All %d traps are out"
+msgstr "Alle %d Reusen draußen"
 
 msgid "All customers %d/%d"
 msgstr "Alle Gäste %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "Fischteich"
 msgid "Fish trap"
 msgstr "Reuse"
 
+msgid "Fish trap: %s left"
+msgstr "Reuse: noch %s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "Reuse: voll, klicken zum Leeren"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Reuse: Stell sie an eine Angelstelle eines offenen Gewässers; nach einer Weile hält sie 3 Fänge dieses Wassers."
 
@@ -5091,6 +5106,9 @@ msgstr "Das gibt es nicht auf dem Hof."
 msgid "It can't sit on that"
 msgstr "Das kann dort nicht stehen"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "Sie fängt von selbst %d Fische in %d Minuten: Klicke sie dann zum Leeren an, oder dein Fischer macht es."
+
 msgid "It comes back in %s."
 msgstr "Kommt in %s wieder."
 
@@ -5099,9 +5117,6 @@ msgstr "Jedes Gericht wird vorab bis zu %d aus den geladenen Zutaten ins Regal g
 
 msgid "It eats one crop from your storehouse."
 msgstr "Es frisst eine Ernte aus deinem Lager."
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "Sie füllt sich in %d Minuten von selbst mit Fischen: Klicke dann auf die Stelle, um sie zu leeren."
 
 msgid "It flew off over the trees."
 msgstr "Es flog über die Bäume davon."
@@ -6506,6 +6521,9 @@ msgstr "Keine Dekorationen gelagert."
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "Kein Futter? Mach es in der Futtermühle oder kauf es in Tamas Hofladen."
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "Keine Reusen mehr: Tamas Hofladen verkauft sie."
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Kein Obst unterwegs: pflanze zuerst Bäume im Obstgarten."
@@ -10518,11 +10536,11 @@ msgstr "Auf Stufe %d ausbilden"
 msgid "Trap set · %s"
 msgstr "Falle steht · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "Reuse ausgelegt: %d Fische in %d Minuten. Klicke zum Leeren, oder dein Fischer macht es."
+
 msgid "Trap set: come back in %s."
 msgstr "Falle gestellt: komm in %s wieder."
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "Reuse ausgelegt: Sie füllt sich von selbst. Klicke auf die Stelle, um sie zu leeren, wenn sie voll ist."
 
 msgid "Travel"
 msgstr "Reisen"

@@ -975,6 +975,9 @@ msgstr "Вспаханная грядка готова к посеву."
 msgid "A town of friends"
 msgstr "Город друзей"
 
+msgid "A trap is there already."
+msgstr "Там уже стоит ловушка."
+
 msgid "A traveller"
 msgstr "Путник"
 
@@ -1082,6 +1085,12 @@ msgstr "Оповещать в фоне (корабли, распроданные
 
 msgid "All"
 msgstr "Все"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "Все %d ловушек уже стоят: сначала опустошите одну."
+
+msgid "All %d traps are out"
+msgstr "Все %d ловушек стоят"
 
 msgid "All customers %d/%d"
 msgstr "Все гости %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "Пруд с рыбой"
 msgid "Fish trap"
 msgstr "Рыбная ловушка"
 
+msgid "Fish trap: %s left"
+msgstr "Ловушка: ещё %s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "Ловушка: полна, нажмите, чтобы опустошить"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Ловушка: поставьте её у места рыбалки на открытой воде; через время в ней будет 3 улова этой воды."
 
@@ -5091,6 +5106,9 @@ msgstr "Это нельзя получить на ферме."
 msgid "It can't sit on that"
 msgstr "Это туда не поставить"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "Она сама поймает %d рыб за %d мин: потом нажмите, чтобы опустошить, или это сделает ваш рыбак."
+
 msgid "It comes back in %s."
 msgstr "Вернётся через %s."
 
@@ -5099,9 +5117,6 @@ msgstr "Каждое блюдо готовится заранее на полк�
 
 msgid "It eats one crop from your storehouse."
 msgstr "Съедает один урожай со склада."
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "Она сама наполнится рыбой за %d мин: тогда нажмите на место, чтобы опустошить её."
 
 msgid "It flew off over the trees."
 msgstr "Улетел за деревья."
@@ -6506,6 +6521,9 @@ msgstr "Нет убранных украшений."
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "Нет корма? Сделайте его на кормовой мельнице или купите у Тамы."
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "Ловушек не осталось: они продаются в лавке Тамы."
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Плодов пока нет: сначала посадите деревья в саду."
@@ -10518,11 +10536,11 @@ msgstr "Обучить до уровня %d"
 msgid "Trap set · %s"
 msgstr "Ловушка стоит · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "Ловушка поставлена: %d рыб за %d мин. Нажмите, чтобы опустошить, или это сделает ваш рыбак."
+
 msgid "Trap set: come back in %s."
 msgstr "Ловушка поставлена: вернитесь через %s."
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "Ловушка поставлена: она сама наполнится рыбой. Когда будет полна, нажмите на место, чтобы опустошить."
 
 msgid "Travel"
 msgstr "В путь"

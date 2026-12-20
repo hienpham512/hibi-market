@@ -975,6 +975,9 @@ msgstr "翻好的地块就可以播种了。"
 msgid "A town of friends"
 msgstr "朋友之镇"
 
+msgid "A trap is there already."
+msgstr "那里已经有鱼笼了。"
+
 msgid "A traveller"
 msgstr "一位旅人"
 
@@ -1082,6 +1085,12 @@ msgstr "在后台提醒我（船只、摊位缺货）"
 
 msgid "All"
 msgstr "全部"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "%d个鱼笼都已放出:先收一个。"
+
+msgid "All %d traps are out"
+msgstr "%d个都已放出"
 
 msgid "All customers %d/%d"
 msgstr "全部客人 %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "鱼塘"
 msgid "Fish trap"
 msgstr "鱼笼"
 
+msgid "Fish trap: %s left"
+msgstr "鱼笼:还剩%s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "鱼笼:满了,点击取出"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "鱼笼：放在已开放水域的钓鱼点，过一会儿就会装着 3 条那里的鱼。"
 
@@ -5091,6 +5106,9 @@ msgstr "在农场无法获得。"
 msgid "It can't sit on that"
 msgstr "不能放在那上面"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "它会自己捕%d条鱼,用时%d分钟:到时点击取出,或交给渔夫。"
+
 msgid "It comes back in %s."
 msgstr "%s后回来。"
 
@@ -5099,9 +5117,6 @@ msgstr "用你放入的食材，每道菜最多提前做好%d份摆上架。仓�
 
 msgid "It eats one crop from your storehouse."
 msgstr "它会吃掉仓库里的一个作物。"
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "%d分钟后会自己装满鱼:到时点击这里取出。"
 
 msgid "It flew off over the trees."
 msgstr "它飞过树梢走了。"
@@ -6506,6 +6521,9 @@ msgstr "没有存放的装饰。"
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "没有饲料？在饲料坊做，或在珠的农场商店买。"
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "没有鱼笼了:珠的农具店有卖。"
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "没有正在结的果子：先在果园种树吧。"
@@ -10518,11 +10536,11 @@ msgstr "训练到%d级"
 msgid "Trap set · %s"
 msgstr "陷阱已设 · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "鱼笼放好了:%d条鱼,%d分钟。点击取出,或交给渔夫。"
+
 msgid "Trap set: come back in %s."
 msgstr "陷阱已设：%s后再来。"
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "鱼笼放好了:它会自己装满鱼。满了就点击这里取出。"
 
 msgid "Travel"
 msgstr "前往"

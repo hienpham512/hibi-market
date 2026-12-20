@@ -13376,3 +13376,13 @@ it); Deliver, lit when everything is in the storehouse.
 The owner: "export can get night coins too". When an export line reaches what the boats want, it pays night coins on
 top of the coins: about a tenth of the line's value (Ships.EXPORT_KOKORO_PER, 300 coins a night coin), at least 1.
 Each line in the Export tab shows what it pays when filled. test_boats_asks covers it.
+
+## D1370 — Fish traps on the farm's water: the choice, 12 fish in 20 minutes, 12 at most, the fisher empties them
+The owner: "click a bought water part on the farm: two options, a fish trap here or fishing; a trap catches 12 fish in
+20 minutes; at most 12 on the farm; the player collects, or the fisher helper does". A click on a farm water part
+the player owns opens the fishing card with Start fishing and "Set a trap here (N in hand)" (or "All 12 traps are
+out"); with no rod, the card still opens when there are traps. The trap goes where the water was clicked
+("trap:<x10>:<z10>", kept with its place; not within 1.2 m of another), bobs on the water, and shows its catch when
+full; a click on it empties it (12 fish, each rolled as a helper's catch: mostly the common ones). The old fishing
+spots take traps too; all count to the 12. The fisher helper empties full traps first on his round (his card said he
+did; he never had). test_farm_v2 covers the rules.

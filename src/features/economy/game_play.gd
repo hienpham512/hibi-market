@@ -2551,8 +2551,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not (p is MarketBase) and not MarketRules.farm_water_plots(p.terrain).has(body):
 			body = ""  # (D812: the farm's lake is scenery, not for sale)
 		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
+		if not (p is MarketBase) and not _water_trap_near(point).is_empty():  # (D1370: a trap there: empty it)
+			_water_trap_click(p, _water_trap_near(point))
+			return
 		if not body.is_empty() and owned_it:  # (D651: your water: fish it; D656: the market's too)
-			_fish_part(p, body)
+			_fish_part(p, body, point)
 			return
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
@@ -2885,6 +2888,12 @@ func _reason(error: StringName) -> String:
 			return tr("A new area takes a Mountain permit, drawn up at the town hall in the market.")
 		&"area_uncleared":
 			return tr("Clear this area of the mountain first.")
+		&"traps_most":  # (D1370)
+			return tr("All %d fish traps are out: empty one first.") % MarketRules.TRAP_MOST
+		&"trap_set":
+			return tr("A trap is there already.")
+		&"no_trap":
+			return tr("No fish traps left: Tama's farm store sells them.")
 		&"needs_cleaning_tool":  # (polish-02 #31: no collect points: the forest's trees, rocks and bushes take the tool)
 			return tr("This takes the clearing tool, from Tama's store.")
 		&"no_cleaning_tool":
@@ -11463,6 +11472,78 @@ const TRAP_OFFSETS: Array[Vector2] = [Vector2(-2.6, 2.4), Vector2(0.0, 3.4), Vec
 var _wtrap_nodes: Dictionary = {}  # "wtrap:<place>:<n>" -> Node3D (the spot; its trap model while set)
 
 
+## D1370: the fish traps set on the farm's water parts, each where it was set: bobbing in the water, its catch's
+## picture over it when full (an empty trap's line: the time left on hover).
+var _water_trap_nodes: Dictionary = {}  # spot key -> Node3D
+
+
+func _show_water_traps(p: PlaceBase) -> void:
+	if p.place_id != &"farm":
+		return
+	for key: Variant in _water_trap_nodes.keys():
+		if not game.traps.has(String(key)):
+			var gone: Node = _water_trap_nodes[key]
+			if is_instance_valid(gone):
+				_marker(gone as Node3D, "", 0.0, "")
+				gone.queue_free()
+			_water_trap_nodes.erase(key)
+	for k: Variant in game.traps:
+		var key := String(k)
+		var at: Vector3 = MarketRules.trap_at(game, key)
+		if at == Vector3.INF:
+			continue  # (an old fishing spot's: drawn on its spot)
+		var node: Node3D = _water_trap_nodes.get(key) as Node3D
+		if node == null or not is_instance_valid(node):
+			node = Node3D.new()
+			node.name = "WaterTrap"
+			node.position = Vector3(at.x, LookDev.WATER_LEVEL - 0.05, at.z)
+			var model := (load("res://assets/models/items/fish_trap.glb") as PackedScene).instantiate() as Node3D
+			model.scale = Vector3.ONE * 2.2
+			model.rotation_degrees = Vector3(0, randf() * 360.0, 70)
+			node.add_child(model)
+			ToonMaterials.apply(node)
+			p.add_child(node)
+			var bob := node.create_tween().set_loops()  # (a float on the water, rising and falling)
+			bob.tween_property(node, ^"position:y", LookDev.WATER_LEVEL + 0.06, 1.6).set_trans(Tween.TRANS_SINE)
+			bob.tween_property(node, ^"position:y", LookDev.WATER_LEVEL - 0.05, 1.6).set_trans(Tween.TRANS_SINE)
+			_water_trap_nodes[key] = node
+		var left: int = MarketRules.trap_left(game, key)
+		node.set_meta(&"tooltip", tr("Fish trap: full, click to empty") if left == 0 else tr("Fish trap: %s left") % OrderRings.time_text(left))
+		if left == 0:
+			_marker(node, _catch_icon(String(game.traps[key].water)), 1.6, "", false, true)
+		else:
+			_marker(node, "fish_trap", 1.6, "")
+
+
+## D1370: the trap set on the farm's water near `point` ("" none).
+func _water_trap_near(point: Vector3) -> String:
+	for k: Variant in game.traps:
+		var at: Vector3 = MarketRules.trap_at(game, String(k))
+		if at != Vector3.INF and Vector2(at.x, at.z).distance_to(Vector2(point.x, point.z)) < 1.6:
+			return String(k)
+	return ""
+
+
+## D1370: a click on a trap on the water: emptied when full, else its time left.
+func _water_trap_click(p: PlaceBase, key: String) -> void:
+	var left: int = MarketRules.trap_left(game, key)
+	if left > 0:
+		hud.toast(tr("The trap is filling: %s left.") % OrderRings.time_text(left))
+		return
+	var water := String(game.traps[key].water)
+	var at: Vector3 = MarketRules.trap_at(game, key)
+	var t: BackendResult = await ask(&"empty_trap", {"spot": key})
+	if not t.accepted:
+		hud.toast(_reason(t.error))
+		return
+	_sound(&"pop")
+	var where: Vector3 = Vector3(at.x, LookDev.WATER_LEVEL + 1.4, at.z)
+	for id: Variant in t.data.items:
+		p.float_pop(where, String(id), "+%d" % int(t.data.items[id]))
+		_fly_from(p, where, String(id), "storehouse", int(t.data.items[id]))
+	_show_water_traps(p)
+
+
 func _show_wild_traps(p: PlaceBase) -> void:
 	if not WILD_SITES.has(p.place_id):
 		return
@@ -11820,6 +11901,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 ## bears), the fruit's picture over a tree that bears, and the gathering spots smaller while they grow back.
 func _show_orchard(p: PlaceBase) -> void:
 	_show_wild_traps(p)  # (D514: the lake's and the cave's traps)
+	_show_water_traps(p)  # (D1370: the fish traps on the farm's water)
 	for i: int in p.layout.pieces.size():
 		var piece: PlacePiece = p.layout.pieces[i]
 		if i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
@@ -12490,6 +12572,24 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 2, 0), "+%d" % int(r.data.count))
 						return
 		"fishing":
+			# D1370 (the owner: "the player collects the fish, or the fisher helper does"): a full trap emptied first
+			for tk: Variant in game.traps.keys():
+				if MarketRules.trap_left(game, String(tk)) != 0:
+					continue
+				var tat: Vector3 = MarketRules.trap_at(game, String(tk))
+				if tat == Vector3.INF:
+					var ti: int = int(String(tk).trim_prefix("fishing:"))
+					tat = farm.piece_nodes[ti].position if ti >= 0 and ti < farm.piece_nodes.size() and farm.piece_nodes[ti] != null else Vector3.INF
+				if tat == Vector3.INF or not _claim_spot(who, tat):
+					continue
+				var tpart: String = String((game.traps[tk] as Dictionary).get("part", ""))
+				var tshore: Vector3 = _part_shore(farm, tpart) if not tpart.is_empty() else tat
+				await _go_work(who, farm, tshore if tshore != Vector3.INF else tat, tat)
+				var rt: BackendResult = await _staff_ask(&"empty_trap", {"spot": String(tk)}, who)
+				if rt.accepted:
+					_staff_float(farm, Vector3(tat.x, LookDev.WATER_LEVEL + 1.6, tat.z), "+%d" % int(rt.data.count))
+					_show_water_traps(farm)
+					return
 			for i: int in farm.layout.pieces.size():
 				var fp: PlacePiece = farm.layout.pieces[i]
 				var w: String = water_of(fp)
@@ -14653,6 +14753,8 @@ func _fishing(p: PlaceBase, index: int) -> void:
 ## card shows (FishCatchCard: rays and sparkles for rare and better, "New!" the first time); too early or too late it
 ## gets away.
 var _casting: bool = false
+var _trap_part: String = ""  # (D1370: the farm water part clicked, for "Set a trap here")
+var _trap_point: Vector3 = Vector3.INF
 
 
 func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into: Vector3, rod: bool) -> void:
@@ -14668,9 +14770,17 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		if int(game.lifetime.get("catch_" + String(it.id), 0)) > 0:
 			ask_card.found += 1
 	ask_card.rod_uses = MarketRules.tool_uses(game, "tool_rod")
-	# D1364: a farm fishing spot with no trap on it, and traps in hand: the card can set one instead
-	if not rod and spot.begins_with("fishing:") and MarketRules.trap_left(game, spot) < 0:
+	# D1364, D1370: on the farm, with traps in hand, the card offers "Set a trap here" beside Start fishing: on an old
+	# fishing spot without a trap, or on a water part the player owns (where it was clicked, else where the float lands)
+	var part_trap: String = _trap_part if rod else ""
+	var trap_here: bool = (not rod and spot.begins_with("fishing:") and MarketRules.trap_left(game, spot) < 0) or not part_trap.is_empty()
+	var trap_point: Vector3 = _trap_point if _trap_point != Vector3.INF else into
+	_trap_part = ""
+	_trap_point = Vector3.INF
+	if trap_here:
 		ask_card.traps = int(game.farm_items.get("fish_trap", 0))
+		ask_card.traps_out = MarketRules.traps_out(game)
+		ask_card.traps_most = MarketRules.TRAP_MOST
 		var trap_type: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
 		ask_card.trap_minutes = int(trap_type.amount) if trap_type != null else 0
 	var trap_pick: Array = [false]
@@ -14680,13 +14790,21 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 	if not start:
 		_casting = false
 		if bool(trap_pick[0]):
-			var r: BackendResult = await ask(&"set_trap", {"spot": spot, "water": water})
+			var payload: Dictionary = {"spot": spot, "water": water}
+			if not part_trap.is_empty():
+				payload = {"part": part_trap, "water": water, "x": trap_point.x, "z": trap_point.z}
+			var r: BackendResult = await ask(&"set_trap", payload)
 			if r.accepted:
 				_sound(&"knock")
-				p.float_pop(into + Vector3(0, 1.2, 0), "fish_trap")
-				hud.toast(tr("Trap set: it fills with fish by itself. Click the spot to empty it when it's full."))
+				p.float_pop(Vector3(trap_point.x, LookDev.WATER_LEVEL + 1.2, trap_point.z), "fish_trap")
+				hud.toast(tr("Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will.") % [MarketRules.TRAP_CATCH, ask_card.trap_minutes])
+				_show_water_traps(p)
 			else:
 				hud.toast(_reason(r.error))
+		return
+	if rod and MarketRules.tool_uses(game, "tool_rod") <= 0:  # (D1370: came for the trap, chose to fish: the rod first)
+		_casting = false
+		_need_tool("tool_rod")
 		return
 	# D699 ("only quit when Quit is clicked; otherwise keep fishing, even after a catch"): cast after cast, the view kept
 	var cast: FishingCast = null
@@ -14885,15 +15003,19 @@ func _stick(root: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) 
 
 ## D651 (the owner: "the player can fish too, with a rod"): a click on a part of the farm's water the player owns:
 ## with a rod, the timing catch, the line out from the shore; without one, where to buy one.
-func _fish_part(farm: PlaceBase, part: String) -> void:
+func _fish_part(farm: PlaceBase, part: String, clicked: Vector3 = Vector3.INF) -> void:
 	var info: Dictionary = parts_of(farm).get(part, {})
 	if info.is_empty():
 		return
 	var water: String = String(info.water)
 	var key: String = "fishing:" + part
-	if MarketRules.tool_uses(game, "tool_rod") <= 0:
+	# (D1370: on the farm, a trap can be set here instead: the card offers both; no rod and no trap: the rod's card)
+	var trap_ok: bool = farm.place_id == &"farm" and part.begins_with("farm_") and int(game.farm_items.get("fish_trap", 0)) > 0
+	if MarketRules.tool_uses(game, "tool_rod") <= 0 and not trap_ok:
 		_need_tool("tool_rod")  # (D804)
 		return
+	_trap_part = part if trap_ok else ""
+	_trap_point = clicked
 	var c2: Vector2 = info.centre  # (D689: a water part fishes on and on: no waiting)
 	var shore: Vector3 = _part_shore(farm, part)
 	var stand: Vector3 = walk.hero.global_position if walk != null and walk.active and walk.hero != null else shore

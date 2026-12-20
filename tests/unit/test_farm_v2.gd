@@ -115,8 +115,8 @@ func test_fish_traps_and_sushi() -> void:
 	clock.time += 20 * 60
 	var r: BackendResult = _ask(&"empty_trap", {"spot": "fishing:1"})
 	var trapped: ItemData = game.items.get(StringName(String(r.data.item))) as ItemData if r.accepted else null
-	assert_true(trapped != null and trapped.water == &"river" and game.count(trapped.id) == int(r.data.count) and int(r.data.count) >= 1,
-		"D662: the river's catch: three of a common one, or a single rarer one")
+	assert_true(trapped != null and trapped.water == &"river" and int(r.data.count) == MarketRules.TRAP_CATCH,
+		"D1370: the river's catch: 12 fish")
 	game.add_item(&"ayu", 3 - game.count(&"ayu"))  # (the sushi below is made of ayu)
 	assert_false(game.traps.has("fishing:1"), "the trap is used up")
 	assert_eq(_ask(&"build_farm", {"id": "sushi_bench"}).error, &"bad_request", "no sushi bench on the farm now (D253)")
@@ -197,4 +197,29 @@ func test_tasks_at_every_level_are_doable() -> void:
 				ok = level >= 2
 			assert_true(ok, "level %d: %s can be done now" % [level, kind])
 	assert_eq(last, 30, "30 at the top")
+	_teardown()
+
+
+## D1370 (the owner: "a fish trap on a bought water part; 12 fish in 20 minutes; at most 12 on the farm"):
+func test_traps_on_water_parts_and_the_most() -> void:
+	_setup()
+	game.level = 12
+	game.coins += 20000
+	assert_true(_ask(&"open_water", {"water": "river"}).accepted, "the river")
+	game.farm_items["fish_trap"] = 20
+	assert_eq(_ask(&"set_trap", {"part": "farm_river_0_0", "water": "river", "x": 1.0, "z": 1.0}).error, &"bad_request",
+		"only a part the player owns")
+	game.water_plots.append("farm_river_0_0")
+	var r: BackendResult = _ask(&"set_trap", {"part": "farm_river_0_0", "water": "river", "x": 1.0, "z": 1.0})
+	assert_true(r.accepted, "set where it was clicked")
+	assert_eq(MarketRules.trap_at(game, String(r.data.spot)), Vector3(1.0, 0.0, 1.0), "its place kept")
+	assert_eq(_ask(&"set_trap", {"part": "farm_river_0_0", "water": "river", "x": 1.5, "z": 1.0}).error, &"trap_set", "not on top of another")
+	for i: int in MarketRules.TRAP_MOST - 1:
+		assert_true(_ask(&"set_trap", {"part": "farm_river_0_0", "water": "river", "x": 5.0 + i * 2.0, "z": 1.0}).accepted, "trap %d" % (i + 2))
+	assert_eq(MarketRules.traps_out(game), MarketRules.TRAP_MOST, "12 out")
+	assert_eq(_ask(&"set_trap", {"part": "farm_river_0_0", "water": "river", "x": 60.0, "z": 1.0}).error, &"traps_most", "no 13th")
+	clock.time += 20 * 60
+	var e: BackendResult = _ask(&"empty_trap", {"spot": String(r.data.spot), "by": "f02_ume"})
+	assert_true(e.accepted and int(e.data.count) == MarketRules.TRAP_CATCH, "12 fish, emptied by the fisher too")
+	assert_eq(MarketRules.traps_out(game), MarketRules.TRAP_MOST - 1, "a place free again")
 	_teardown()

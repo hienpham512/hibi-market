@@ -975,6 +975,9 @@ msgstr "Una parcela labrada está lista para una semilla."
 msgid "A town of friends"
 msgstr "Un pueblo de amigos"
 
+msgid "A trap is there already."
+msgstr "Ya hay una nasa ahí."
+
 msgid "A traveller"
 msgstr "Un viajero"
 
@@ -1082,6 +1085,12 @@ msgstr "Avisarme en segundo plano (barcos, puestos agotados)"
 
 msgid "All"
 msgstr "Todos"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "Las %d nasas están puestas: vacía una primero."
+
+msgid "All %d traps are out"
+msgstr "Las %d nasas puestas"
 
 msgid "All customers %d/%d"
 msgstr "Todos los clientes %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "Estanque de peces"
 msgid "Fish trap"
 msgstr "Nasa"
 
+msgid "Fish trap: %s left"
+msgstr "Nasa: quedan %s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "Nasa: llena, haz clic para vaciarla"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Nasa: ponla en un lugar de pesca de un agua abierta; al rato tendrá 3 capturas de esa agua."
 
@@ -5091,6 +5106,9 @@ msgstr "No se puede conseguir en la granja."
 msgid "It can't sit on that"
 msgstr "No puede ir encima de eso"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "Atrapa %d peces sola en %d minutos: haz clic entonces para vaciarla, o lo hará tu pescador."
+
 msgid "It comes back in %s."
 msgstr "Vuelve en %s."
 
@@ -5099,9 +5117,6 @@ msgstr "Cocina cada plato de antemano en el estante, hasta %d, con los ingredien
 
 msgid "It eats one crop from your storehouse."
 msgstr "Come un cultivo de tu almacén."
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "Se llena de peces sola en %d minutos: haz clic entonces en el sitio para vaciarla."
 
 msgid "It flew off over the trees."
 msgstr "Se fue volando sobre los árboles."
@@ -6506,6 +6521,9 @@ msgstr "No hay decoraciones guardadas."
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "¿Sin pienso? Hazlo en el molino o cómpralo en la tienda de Tama."
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "No te quedan nasas: la tienda de Tama las vende."
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "No hay fruta en camino: planta primero árboles en el huerto."
@@ -10518,11 +10536,11 @@ msgstr "Entrenar al nivel %d"
 msgid "Trap set · %s"
 msgstr "Trampa puesta · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "Nasa puesta: %d peces en %d minutos. Haz clic para vaciarla, o lo hará tu pescador."
+
 msgid "Trap set: come back in %s."
 msgstr "Trampa puesta: vuelve en %s."
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "Nasa puesta: se llena sola. Haz clic en el sitio para vaciarla cuando esté llena."
 
 msgid "Travel"
 msgstr "Viajar"

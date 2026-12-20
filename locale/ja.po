@@ -975,6 +975,9 @@ msgstr "耕した区画には種をまけます。"
 msgid "A town of friends"
 msgstr "仲間の町"
 
+msgid "A trap is there already."
+msgstr "そこにはもう仕掛けがあります。"
+
 msgid "A traveller"
 msgstr "旅の人"
 
@@ -1082,6 +1085,12 @@ msgstr "バックグラウンドで知らせる（船、売り切れ）"
 
 msgid "All"
 msgstr "すべて"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "仕掛けは%d個すべて出ています。まず1つ取り出そう。"
+
+msgid "All %d traps are out"
+msgstr "%d個すべて出ています"
 
 msgid "All customers %d/%d"
 msgstr "すべてのお客さま %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "釣り池"
 msgid "Fish trap"
 msgstr "魚わな"
 
+msgid "Fish trap: %s left"
+msgstr "魚の仕掛け:あと%s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "魚の仕掛け:いっぱい、クリックで取り出す"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "魚わな：開いた水辺の釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
 
@@ -5091,6 +5106,9 @@ msgstr "農場では手に入りません。"
 msgid "It can't sit on that"
 msgstr "それの上には置けません"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "魚%d匹が%d分で勝手に入ります。そのときクリックして取り出すか、釣り手に任せよう。"
+
 msgid "It comes back in %s."
 msgstr "%sで戻ってきます。"
 
@@ -5099,9 +5117,6 @@ msgstr "積んだ材料で、料理を一品ずつ%d個まで先に作って並�
 
 msgid "It eats one crop from your storehouse."
 msgstr "倉庫の作物を1つ食べます。"
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "%d分で魚が勝手に入ります。そのときこの場所をクリックして取り出そう。"
 
 msgid "It flew off over the trees."
 msgstr "木々の上へ飛んでいってしまった。"
@@ -6506,6 +6521,9 @@ msgstr "しまってある飾りはありません。"
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "えさがない？飼料小屋で作るか、珠の農具屋で買いましょう。"
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "魚の仕掛けがありません。タマの農具店で売っています。"
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "実りかけの果物はありません。まず果樹園に木を植えましょう。"
@@ -10518,11 +10536,11 @@ msgstr "レベル%dに鍛える"
 msgid "Trap set · %s"
 msgstr "罠を仕掛け中 · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "仕掛けを置きました:魚%d匹が%d分で。クリックで取り出すか、釣り手に任せよう。"
+
 msgid "Trap set: come back in %s."
 msgstr "罠を仕掛けました：%s後にまた来て。"
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "仕掛けを置きました。魚は勝手に入ります。いっぱいになったら場所をクリックして取り出そう。"
 
 msgid "Travel"
 msgstr "行く"

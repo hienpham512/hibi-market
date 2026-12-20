@@ -975,6 +975,9 @@ msgstr "갈아 둔 밭에는 씨앗을 심을 수 있어요."
 msgid "A town of friends"
 msgstr "친구들의 마을"
 
+msgid "A trap is there already."
+msgstr "거기에는 이미 통발이 있어요."
+
 msgid "A traveller"
 msgstr "나그네"
 
@@ -1082,6 +1085,12 @@ msgstr "백그라운드 알림(배, 품절)"
 
 msgid "All"
 msgstr "전체"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "통발 %d개가 모두 나가 있어요. 먼저 하나를 비우세요."
+
+msgid "All %d traps are out"
+msgstr "%d개 모두 나가 있어요"
 
 msgid "All customers %d/%d"
 msgstr "모든 손님 %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "연못"
 msgid "Fish trap"
 msgstr "통발"
 
+msgid "Fish trap: %s left"
+msgstr "통발: %s 남음"
+
+msgid "Fish trap: full, click to empty"
+msgstr "통발: 가득, 클릭해서 비우기"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "통발: 열린 물가의 낚시터에 설치하면 잠시 뒤 그 물의 물고기 3마리가 들어 있어요."
 
@@ -5091,6 +5106,9 @@ msgstr "농장에서는 얻을 수 없어요."
 msgid "It can't sit on that"
 msgstr "그 위에는 놓을 수 없어요"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "물고기 %d마리를 %d분 만에 저절로 잡아요. 그때 클릭해 비우거나 낚시꾼에게 맡기세요."
+
 msgid "It comes back in %s."
 msgstr "%s 후에 돌아와요."
 
@@ -5099,9 +5117,6 @@ msgstr "넣어 둔 재료로 요리마다 %d개까지 미리 만들어 진열해
 
 msgid "It eats one crop from your storehouse."
 msgstr "창고의 작물 하나를 먹어요."
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "%d분이면 물고기가 저절로 차요. 그때 이 자리를 클릭해 비우세요."
 
 msgid "It flew off over the trees."
 msgstr "나무 위로 날아가 버렸어요."
@@ -6506,6 +6521,9 @@ msgstr "보관한 장식이 없어요."
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "먹이가 없나요? 사료 방앗간에서 만들거나 타마의 상점에서 사세요."
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "통발이 없어요. 타마의 농장 가게에서 팔아요."
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "열리는 중인 과일이 없습니다: 먼저 과수원에 나무를 심으세요."
@@ -10518,11 +10536,11 @@ msgstr "레벨 %d로 훈련"
 msgid "Trap set · %s"
 msgstr "덫 설치됨 · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "통발을 놓았어요: 물고기 %d마리, %d분. 클릭해서 비우거나 낚시꾼에게 맡기세요."
+
 msgid "Trap set: come back in %s."
 msgstr "덫을 놓았어요: %s 후에 다시 와요."
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "통발을 놓았어요. 물고기가 저절로 들어와요. 가득 차면 자리를 클릭해 비우세요."
 
 msgid "Travel"
 msgstr "이동"

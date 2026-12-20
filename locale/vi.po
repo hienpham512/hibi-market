@@ -975,6 +975,9 @@ msgstr "Ô đất đã xới sẵn sàng để gieo hạt."
 msgid "A town of friends"
 msgstr "Thị trấn bạn bè"
 
+msgid "A trap is there already."
+msgstr "Ở đó đã có bẫy rồi."
+
 msgid "A traveller"
 msgstr "Một lữ khách"
 
@@ -1082,6 +1085,12 @@ msgstr "Báo khi chạy nền (tàu, quầy hết hàng)"
 
 msgid "All"
 msgstr "Tất cả"
+
+msgid "All %d fish traps are out: empty one first."
+msgstr "Cả %d bẫy cá đều đã đặt: hãy lấy cá một bẫy trước."
+
+msgid "All %d traps are out"
+msgstr "Đã đặt đủ %d bẫy"
 
 msgid "All customers %d/%d"
 msgstr "Tất cả khách %d/%d"
@@ -3753,6 +3762,12 @@ msgstr "Ao cá"
 msgid "Fish trap"
 msgstr "Lờ cá"
 
+msgid "Fish trap: %s left"
+msgstr "Bẫy cá: còn %s"
+
+msgid "Fish trap: full, click to empty"
+msgstr "Bẫy cá: đầy, bấm để lấy cá"
+
 msgid "Fish trap: set it at an open water's fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Lờ cá: đặt ở chỗ câu của vùng nước đã mở; một lúc sau sẽ có 3 con cá của vùng nước đó."
 
@@ -5091,6 +5106,9 @@ msgstr "Không thể có ở nông trại."
 msgid "It can't sit on that"
 msgstr "Không đặt lên đó được"
 
+msgid "It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will."
+msgstr "Bẫy tự bắt %d con cá trong %d phút: khi đó bấm để lấy cá, hoặc người câu cá sẽ làm."
+
 msgid "It comes back in %s."
 msgstr "Quay lại sau %s."
 
@@ -5099,9 +5117,6 @@ msgstr "Mỗi món được nấu sẵn lên kệ, tối đa %d, từ nguyên li
 
 msgid "It eats one crop from your storehouse."
 msgstr "Nó ăn một nông sản trong kho."
-
-msgid "It fills with fish by itself in %d minutes: click the spot then to empty it."
-msgstr "Bẫy tự đầy cá sau %d phút: khi đó bấm vào chỗ này để lấy cá."
 
 msgid "It flew off over the trees."
 msgstr "Nó bay qua ngọn cây mất rồi."
@@ -6506,6 +6521,9 @@ msgstr "Không có đồ trang trí đang cất."
 
 msgid "No feed? Make it at the feed mill, or buy it at Tama's farm store."
 msgstr "Hết thức ăn? Làm ở cối xay thức ăn, hoặc mua ở cửa hàng của Tama."
+
+msgid "No fish traps left: Tama's farm store sells them."
+msgstr "Hết bẫy cá: tiệm nông trại của Tama có bán."
 
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Chưa có quả nào đang ra: hãy trồng cây trong vườn trước."
@@ -10518,11 +10536,11 @@ msgstr "Huấn luyện lên cấp %d"
 msgid "Trap set · %s"
 msgstr "Đã đặt bẫy · %s"
 
+msgid "Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will."
+msgstr "Đã đặt bẫy: %d con cá trong %d phút. Bấm để lấy cá, hoặc người câu cá sẽ làm."
+
 msgid "Trap set: come back in %s."
 msgstr "Đã đặt bẫy: quay lại sau %s."
-
-msgid "Trap set: it fills with fish by itself. Click the spot to empty it when it's full."
-msgstr "Đã đặt bẫy: bẫy tự đầy cá. Khi đầy, bấm vào chỗ đó để lấy cá."
 
 msgid "Travel"
 msgstr "Đi"

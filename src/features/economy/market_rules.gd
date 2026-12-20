@@ -5139,10 +5139,15 @@ func _cast_line(r: BackendRequest) -> BackendResult:
 	return out
 
 
-## A fish trap (D99, Hay Day's way of fishing while away): set at an open water's spot (one a spot), it fills while
-## the player does other things; emptied after its wait, it gives 3 of that water's catch (a finer one a third of the
-## time) and is used up.
-const TRAP_CATCH: int = 3
+## A fish trap (D99, Hay Day's way of fishing while away): set on the farm's water, it fills while the player does
+## other things; emptied after its wait (the trap's `amount`, 20 minutes), it gives its catch and is used up.
+## D1370 (the owner: "click a bought water part on the farm: two options, a fish trap here or fishing; a trap catches
+## 12 fish in 20 minutes; at most 12 on the farm; the player collects, or the fisher helper"): a trap goes on any
+## point of a farm water part the player owns ("trap:<x10>:<z10>", its place kept), or on an old fishing spot
+## ("fishing:<index>"); TRAP_MOST at once; each holds TRAP_CATCH fish, rolled one by one (mostly the common ones).
+const TRAP_CATCH: int = 12
+const TRAP_MOST: int = 12
+const TRAP_APART: float = 1.2  # (metres between two traps on the water)
 
 
 static func trap_left(state: GameState, spot: String) -> int:
@@ -5151,22 +5156,53 @@ static func trap_left(state: GameState, spot: String) -> int:
 	return maxi(0, int(state.traps[spot].ready) - state.now())
 
 
+## The traps out on the farm's water now.
+static func traps_out(state: GameState) -> int:
+	return state.traps.size()
+
+
+## A trap's place on the water (Vector3.INF for one on an old fishing spot: its spot's place).
+static func trap_at(state: GameState, spot: String) -> Vector3:
+	var t: Dictionary = state.traps.get(spot, {})
+	if not t.has("x"):
+		return Vector3.INF
+	return Vector3(float(t.x), 0.0, float(t.z))
+
+
 func _set_trap(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
 	var water := String(r.payload.get("water", ""))
-	if not spot.begins_with("fishing:") or not WATERS.has(water):
+	var part := String(r.payload.get("part", ""))
+	var x: float = float(r.payload.get("x", 0.0))
+	var z: float = float(r.payload.get("z", 0.0))
+	if not part.is_empty():  # (D1370: a point on a farm water part the player owns)
+		if not part.begins_with("farm_") or not game.water_plots.has(part):
+			return _no(&"bad_request")
+		spot = "trap:%d:%d" % [roundi(x * 10.0), roundi(z * 10.0)]
+		for k: Variant in game.traps:
+			var at: Vector3 = trap_at(game, String(k))
+			if at != Vector3.INF and Vector2(at.x, at.z).distance_to(Vector2(x, z)) < TRAP_APART:
+				return _no(&"trap_set")  # (one there already)
+	elif not spot.begins_with("fishing:"):
+		return _no(&"bad_request")
+	if not WATERS.has(water):
 		return _no(&"bad_request")
 	if not game.waters_open.has(water):
 		return _no(&"water_closed")
 	if game.traps.has(spot):
 		return _no(&"trap_set")
+	if traps_out(game) >= TRAP_MOST:
+		return _no(&"traps_most")
 	var trap: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
 	if trap == null or int(game.farm_items.get("fish_trap", 0)) <= 0:
 		return _no(&"no_trap")
 	game.farm_items["fish_trap"] = int(game.farm_items["fish_trap"]) - 1
-	game.traps[spot] = {"water": water, "ready": game.now() + int(trap.amount * 60.0)}
+	var t: Dictionary = {"water": water, "ready": game.now() + int(trap.amount * 60.0)}
+	if not part.is_empty():
+		t.merge({"x": x, "z": z, "part": part})
+	game.traps[spot] = t
 	var out := _ok()
-	out.data = {"have": int(game.farm_items["fish_trap"])}
+	out.data = {"have": int(game.farm_items["fish_trap"]), "spot": spot}
 	return out
 
 
@@ -5177,19 +5213,31 @@ func _empty_trap(r: BackendRequest) -> BackendResult:
 	var water := String(game.traps[spot].water)
 	if not has_room(TRAP_CATCH):
 		return _no(&"storehouse_full")
-	# (D662: a trap catches as the helpers do, mostly the common fish: three of one, or a single rarer thing)
-	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready)))
-	if catch == null:
+	# (D1370: TRAP_CATCH fish, each rolled as the helpers catch: mostly the common ones, now and then a finer one)
+	var got: Dictionary = {}
+	var first: String = ""
+	for i: int in TRAP_CATCH:
+		var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready) + str(i)))
+		if catch == null:
+			continue
+		got[String(catch.id)] = int(got.get(String(catch.id), 0)) + 1
+		if first.is_empty():
+			first = String(catch.id)
+	if got.is_empty():
 		return _no(&"bad_request")
-	var n: int = TRAP_CATCH if CatchRoll.rank(catch) == 0 and catch.catch_kind != &"junk" else 1
 	game.traps.erase(spot)
-	game.add_item(catch.id, n)
-	game.record(StringName("catch_" + String(catch.id)), n)
+	var total: int = 0
+	for id: Variant in got:
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		var n: int = int(got[id])
+		game.add_item(StringName(String(id)), n)
+		game.record(StringName("catch_" + String(id)), n)
+		game.add_xp((it.xp if it != null else 1) * n)
+		total += n
 	game.record(&"fish")
-	game.add_xp(catch.xp * n)
-	game.tally("harvests", n)
+	game.tally("harvests", total)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": n}
+	out.data = {"item": first, "count": total, "items": got}
 	return out
 
 
