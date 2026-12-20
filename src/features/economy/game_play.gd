@@ -2911,9 +2911,9 @@ func _reason(error: StringName) -> String:
 		&"too_many_keepers":
 			return tr("Four order keepers at most.")
 		&"too_many_guards":  # (D1118, D1122)
-			return tr("Every guard post is full (%d guards each): build another guard post (Build, Services).") % ThiefRules.config().guards_per_post
+			return tr("Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services).") % [ThiefRules.config().guards_per_post, ThiefRules.config().guards_per_post]
 		&"post_full":
-			return tr("This guard post has %d guards already.") % ThiefRules.config().guards_per_post
+			return tr("This guard post has %d guards on that watch already.") % ThiefRules.config().guards_per_post
 		&"held_for_orders":
 			return tr("Those goods are kept for the orders.")
 		&"store_full_of_staff":
@@ -13276,6 +13276,24 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 var _rush_cap_told: Dictionary = {}  # who -> when the player was last told the keeper's rush limit is used up
 
 
+## D1326 (the owner: "the item on this notification should be clickable to see the details"): a good's tile in a
+## notification sits on the notification's own button (which opens what it is about), so Icons' own click (D806) is
+## off there; the tile takes the click itself and opens the good's card, the notification left as it is.
+func _note_good_clickable(t: Control, id: String) -> void:
+	if not open_info(id, true):
+		return
+	t.mouse_filter = Control.MOUSE_FILTER_STOP
+	t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	t.tooltip_text = Icons.name_of(id) + "\n" + tr("Click to see details")
+	for c: Node in t.find_children("*", "Control", true, false):
+		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			t.accept_event()
+			open_info(id))
+
+
 ## D983 (the owner: "when he has spent all the rushes allowed in 24 minutes, a notification in the list and a pop-up
 ## saying so; from there the player opens their card to change the limit"): once per 24 minutes at most.
 func _rush_cap_reached(who: String, error: StringName) -> void:
@@ -17785,6 +17803,7 @@ func _note_row(note: Dictionary) -> Control:
 		for id: Variant in goods:
 			var t: Control = Icons.amount(String(id), "%d" % game.count(StringName(String(id))), 34.0)
 			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_note_good_clickable(t, String(id))  # (D1326: each good opens its details)
 			tiles.add_child(t)
 		col.add_child(tiles)
 		row.add_child(col)
@@ -20362,11 +20381,19 @@ func post_name(uid: String) -> String:
 func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 	var cfg: EventsConfig = ThiefRules.config()
 	var job: String = ThiefRules.job_for_post(game, uid)
-	var here: Array[String] = ThiefRules.guards_at(game, uid)
-	w.note(tr("Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards.") % [int(cfg.post_radius), cfg.guards_per_post])
-	w.row(Icons.amount("guard", tr("Guards here: %d/%d") % [here.size(), cfg.guards_per_post], 22.0, Color("ffd27a")))
+	var here: Array[String] = ThiefRules.assigned_at(game, uid)  # (D1325: both watches)
+	var cap: int = cfg.guards_per_post
+	var day_n: int = ThiefRules.watch_count(game, uid, "day")
+	var night_n: int = ThiefRules.watch_count(game, uid, "night")
+	w.note(tr("Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night.") % [int(cfg.post_radius), cap, cap])
+	var counts := HBoxContainer.new()
+	counts.add_theme_constant_override(&"separation", 24)
+	counts.add_child(Icons.amount("day", tr("By day: %d/%d") % [day_n, cap], 22.0, Color("ffd27a")))
+	counts.add_child(Icons.amount("moon", tr("By night: %d/%d") % [night_n, cap], 22.0, Color("b9c8ff")))
+	w.row(counts)
 	for who: String in here:
-		var row: HBoxContainer = _staff_pick_row(who, _plain(tr("On rounds"), 10, Color("9fd88a")))
+		var on_now: bool = ThiefRules.on_watch(game, who)
+		var row: HBoxContainer = _staff_pick_row(who, _plain(tr("On rounds") if on_now else (tr("Night watch") if ThiefRules.watch_of(game, who) == "night" else tr("Day watch")), 10, Color("9fd88a") if on_now else Color(UiPanel.TEXT, 0.6)))
 		var off: Button = UiStyle.night_button(tr("Take off"), 9)
 		var wk: String = who
 		off.pressed.connect(func() -> void:
@@ -20374,7 +20401,7 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			_refresh_window())
 		row.add_child(off)
 		w.row(row)
-	var room: bool = here.size() < cfg.guards_per_post
+	var room: bool = day_n < cap or night_n < cap
 	if not room:
 		w.note(tr("This post is full: build another guard post (Build, Services) for more guards."))
 	else:  # (D1124, the owner: "the ones to hire on top, the other guards at the bottom")
@@ -20394,9 +20421,12 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
 			var hire: Button = UiStyle.button(tr("Hire here") + "  " + Money.t("%d銭") % d.hire_cost, 10)
 			UiStyle.kind(hire, &"primary")
-			hire.disabled = d.unlock_level > game.level
-			if hire.disabled:
+			var full_watch: bool = (night_n if d.shift == "night" else day_n) >= cap
+			hire.disabled = d.unlock_level > game.level or full_watch
+			if d.unlock_level > game.level:
 				hire.tooltip_text = tr("Opens at Town level %d") % d.unlock_level
+			elif full_watch:
+				hire.tooltip_text = tr("This post has %d guards on that watch already.") % cap
 			hire.pressed.connect(func() -> void:
 				await _hire(dd, job)
 				_refresh_window())
@@ -20413,7 +20443,7 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			var now_job: String = String(game.staff[who].get("job", ""))
 			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(now_job) if not now_job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
 			var put: Button = UiStyle.button(tr("Work here"), 10)
-			put.disabled = not room
+			put.disabled = ThiefRules.watch_count(game, uid, ThiefRules.watch_of(game, who)) >= cap
 			var wk: String = who
 			put.pressed.connect(func() -> void:
 				await _assign(wk, job)

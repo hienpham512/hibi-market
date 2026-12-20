@@ -4782,7 +4782,7 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"too_many_takers")  # (D449)
 	var first_job: String = d.fixed_job
 	if d.role == StaffData.Role.GUARD:  # (D1118, D1122: a guard starts at a post with room, the bansho first)
-		first_job = ThiefRules.post_with_room(game)
+		first_job = ThiefRules.post_with_room(game, "night" if d.shift == "night" else "day")
 		if first_job.is_empty():
 			return _no(&"too_many_guards")
 	if game.coins < d.hire_cost:
@@ -4811,10 +4811,8 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 		var uid: String = ThiefRules.post_of(game, job)
 		if ThiefRules.job_for_post(game, uid) != job:
 			return _no(&"bad_request")
-		var there: Array[String] = ThiefRules.guards_at(game, uid)
-		there.erase(who)
-		if there.size() >= ThiefRules.config().guards_per_post:
-			return _no(&"post_full")
+		if ThiefRules.watch_count(game, uid, ThiefRules.watch_of(game, who), who) >= ThiefRules.config().guards_per_post:
+			return _no(&"post_full")  # (D1325: four of each watch)
 		game.staff[who]["job"] = job
 		return _ok()
 	if d.role == StaffData.Role.SELLER and job == "take_orders":

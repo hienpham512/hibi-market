@@ -1866,6 +1866,9 @@ msgstr "Tagsüber kreisen Falken vom Berg über dem Markt; nachts leuchten Glüh
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "Tagsüber fliegen Papierdrachen hoch über dem Markt; nachts treiben Laternen den Fluss hinab."
 
+msgid "By day: %d/%d"
+msgstr "Tagsüber: %d/%d"
+
 msgid "By night"
 msgstr "Nachts"
 
@@ -1874,6 +1877,9 @@ msgstr "Nachts, 19 bis 5 Uhr"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "Nachts schwimmen leuchtende Goldfischlaternen über die Straßen; tagsüber flattern Festfahnen über dem Markt."
+
+msgid "By night: %d/%d"
+msgstr "Nachts: %d/%d"
 
 msgid "By place"
 msgstr "Nach Ort"
@@ -2865,6 +2871,9 @@ msgstr "Gäste am Tag"
 msgid "Day report"
 msgstr "Tagesbericht"
 
+msgid "Day watch"
+msgstr "Tagwache"
+
 msgid "Days"
 msgstr "Tage"
 
@@ -3261,8 +3270,8 @@ msgstr "Jede verkaufte Ware zählt, tags und nachts."
 msgid "Every good sold there counts."
 msgstr "Jede dort verkaufte Ware zählt."
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "Alle Wachposten sind voll (je %d Wachen): Baue einen weiteren Wachposten (Bauen, Einrichtungen)."
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "Jede Wachstube ist voll (je %d tagsüber und %d nachts): Baue eine weitere (Bauen, Dienste)."
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Jeder Auftrag zählt: die Auftragstafel, Kundenbestellungen, Nachbarwünsche und Schiffskisten."
@@ -4343,9 +4352,6 @@ msgstr "Wachposten %d"
 
 msgid "Guards"
 msgstr "Wachen"
-
-msgid "Guards here: %d/%d"
-msgstr "Wachen hier: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Gründling"
@@ -6375,6 +6381,9 @@ msgstr "Nachtangeln braucht:"
 msgid "Night owl"
 msgstr "Nachteule"
 
+msgid "Night watch"
+msgstr "Nachtwache"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Nacht: Geister kommen einkaufen und geben etwas öfter Trinkgeld."
 
@@ -8313,8 +8322,8 @@ msgstr "Jahreszeit"
 msgid "Seats: %d"
 msgstr "Sitze: %d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "Sichert das Gebiet im Umkreis von %d m: Seine Wachen machen Tag und Nacht ihre Runden und jagen jeden Dieb dort. Bis zu %d Wachen."
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "Sichert den Bereich im Umkreis von %d m: Die Wachen drehen ihre Runden und jagen jeden Dieb dort. Bis zu %d Wachen tagsüber und %d nachts."
 
 msgid "See every score in Market mood: Why?"
 msgstr "Alle Werte unter Marktstimmung: Warum?"
@@ -9981,8 +9990,8 @@ msgstr "Dieses Gebiet ist freigeräumt: seine Sammelstellen sind da, und das nä
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Dieses Schild verkauft Land neben deinen Feldern.\nKauf hier die nächsten Beete. Wenn das ganze eingezäunte Land dir gehört, kannst du überall auf dem Hof neue Beete anlegen."
 
-msgid "This guard post has %d guards already."
-msgstr "Dieser Wachposten hat schon %d Wachen."
+msgid "This guard post has %d guards on that watch already."
+msgstr "Diese Wachstube hat für diese Wache schon %d Wachen."
 
 msgid "This is our name"
 msgstr "Das ist unser Name"
@@ -10004,6 +10013,9 @@ msgstr "Dieser Wasserteil gehört dir: darauf darf etwas stehen."
 
 msgid "This piece belongs in another room"
 msgstr "Dieses Stück gehört in einen anderen Raum"
+
+msgid "This post has %d guards on that watch already."
+msgstr "Diese Wachstube hat für diese Wache schon %d Wachen."
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "Dieser Posten ist voll: Baue einen weiteren Wachposten (Bauen, Einrichtungen) für mehr Wachen."

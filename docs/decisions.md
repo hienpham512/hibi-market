@@ -13041,3 +13041,22 @@ recipes; and in a factory he rushed only the front batch, not the one the order 
 short by what is stored and ready to collect (growing or cooking counts as short: it is what a rush is for); a batch
 already cooking needs no ingredients hurried for it; every batch of every factory is looked at, the needed one rushed
 itself; ripe trees count as ready. Still one rush at a time, paid with coins (else kokorozuke), when he is allowed to.
+
+## D1324 — The pharmacy by the school
+The owner: "move the pharmacy somewhere else", then "by the school". It moves (its uid kept, Midori-sensei with it)
+to the school's south-west corner (PHARMACY_AT (29, 50)), its door on the school lane, the quiet side away from the
+shops; the nearest place there that fits on the player's own land first, its door on a path or a short dirt path
+(at most 4 tiles, laid for it like a placed building's, D605) laid to it, the turn needing the fewest tiles. Every
+save once (town_extras 12) and every new game. On the owner's save: (25, 39) → (29, 50), one dirt tile.
+
+## D1325 — Four guards by day and four by night at each post
+The owner: "the guard post can have up to 8: 4 by night, 4 by day". guards_per_post (4) is now each watch's limit:
+the day guards (the two human guards) and the night guards (Komainu, Tengu) are counted apart, every guard placed
+there counted whether on watch now or not (before, only the ones on watch now counted, so the limit moved with the
+clock). Hiring puts a guard at the first post with room on their watch; the post's window shows "By day n/4" and
+"By night n/4", each guard's watch, and greys out hiring or moving one whose watch is full.
+
+## D1326 — A notification's goods open their details
+The owner: "the item on this notification should be clickable to see the details". The goods' pictures in a
+notification (the giant's loved goods, D1189) sit on the notification's own button, so their usual click (D806) was
+off; each now takes the click itself and opens the good's card (pointing hand and "Click to see details").

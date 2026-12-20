@@ -255,3 +255,25 @@ func test_away_guards_cover_the_stall() -> void:  # (D1123)
 	_ask(&"thief_steal", {"away": true})
 	assert_eq(_ask(&"thief_caught", {"by": ["e02_guard_b"], "away": true}).error, &"bad_request", "no guard covers that stall")
 	_teardown()
+
+
+func test_a_post_holds_four_by_day_and_four_by_night() -> void:  # (D1325)
+	_setup()
+	game.coins = 500000
+	game.level = 40
+	var per: int = ThiefRules.config().guards_per_post
+	assert_eq(per, 4, "four of each watch")
+	for i: int in per:
+		assert_true(_ask(&"hire_staff", {"who": "e02_guard_b"}).accepted, "day guard %d" % (i + 1))
+	for i: int in per:
+		assert_true(_ask(&"hire_staff", {"who": "y12_komainu"}).accepted, "night guard %d" % (i + 1))
+	assert_eq(ThiefRules.assigned_at(game, "f1").size(), 2 * per, "eight at the bansho")
+	assert_eq(ThiefRules.watch_count(game, "f1", "day"), per, "four by day")
+	assert_eq(ThiefRules.watch_count(game, "f1", "night"), per, "four by night")
+	assert_eq(_ask(&"hire_staff", {"who": "e01_guard_a"}).error, &"too_many_guards", "no fifth day guard")
+	assert_eq(_ask(&"hire_staff", {"who": "y07_tengu"}).error, &"too_many_guards", "no fifth night guard")
+	game.market_pieces.append({"uid": "p9", "id": "guard_post", "x": 10, "z": 10, "turn": 0, "bp": false, "paid": 800})
+	assert_true(_ask(&"hire_staff", {"who": "y07_tengu"}).accepted, "a new post takes him")
+	assert_eq(ThiefRules.post_of(game, String(game.staff["y07_tengu"].job)), "p9", "at the new post")
+	assert_eq(_ask(&"assign_staff", {"who": "y07_tengu", "job": "guard"}).error, &"post_full", "the bansho's night watch is full")
+	_teardown()

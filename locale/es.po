@@ -1866,6 +1866,9 @@ msgstr "De día, halcones de la montaña vuelan en círculos sobre el mercado; d
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "De día, cometas de papel vuelan alto sobre el mercado; de noche, linternas bajan flotando por el río."
 
+msgid "By day: %d/%d"
+msgstr "De día: %d/%d"
+
 msgid "By night"
 msgstr "De noche"
 
@@ -1874,6 +1877,9 @@ msgstr "De noche, de 19 a 5 h"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "De noche, farolillos de pez dorado nadan sobre las calles; de día, banderines de fiesta ondean sobre el mercado."
+
+msgid "By night: %d/%d"
+msgstr "De noche: %d/%d"
 
 msgid "By place"
 msgstr "Por lugar"
@@ -2865,6 +2871,9 @@ msgstr "Clientes de día"
 msgid "Day report"
 msgstr "Informe del día"
 
+msgid "Day watch"
+msgstr "Guardia de día"
+
 msgid "Days"
 msgstr "Días"
 
@@ -3261,8 +3270,8 @@ msgstr "Cada producto vendido cuenta, de día y de noche."
 msgid "Every good sold there counts."
 msgstr "Cada producto vendido allí cuenta."
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "Todos los puestos de guardia están llenos (%d guardias cada uno): construye otro (Construir, Servicios)."
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "Todos los puestos de guardia están llenos (%d de día y %d de noche cada uno): construye otro (Construir, Servicios)."
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Cuenta cualquier pedido: el tablón, los pedidos de clientes, los deseos de los vecinos y las cajas de los barcos."
@@ -4343,9 +4352,6 @@ msgstr "Puesto de guardia %d"
 
 msgid "Guards"
 msgstr "Guardias"
-
-msgid "Guards here: %d/%d"
-msgstr "Guardias aquí: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Gobio"
@@ -6375,6 +6381,9 @@ msgstr "La pesca nocturna necesita:"
 msgid "Night owl"
 msgstr "Ave nocturna"
 
+msgid "Night watch"
+msgstr "Guardia de noche"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Noche: los espíritus vienen de compras y dan propina un poco más."
 
@@ -8313,8 +8322,8 @@ msgstr "Estación"
 msgid "Seats: %d"
 msgstr "Asientos: %d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "Protege la zona en %d m a la redonda: sus guardias la recorren día y noche y persiguen a cualquier ladrón. Hasta %d guardias."
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "Protege la zona en %d m a su alrededor: sus guardias hacen la ronda y persiguen a cualquier ladrón. Hasta %d guardias de día y %d de noche."
 
 msgid "See every score in Market mood: Why?"
 msgstr "Mira cada puntuación en Ánimo del mercado: ¿Por qué?"
@@ -9981,8 +9990,8 @@ msgstr "Esta zona está despejada: sus puntos de recolección han salido y se pu
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Este cartel vende más terreno junto a tus campos.\nCompra aquí las siguientes parcelas. Cuando todo el terreno vallado sea tuyo, podrás colocar parcelas nuevas en cualquier parte de la granja."
 
-msgid "This guard post has %d guards already."
-msgstr "Este puesto de guardia ya tiene %d guardias."
+msgid "This guard post has %d guards on that watch already."
+msgstr "Este puesto ya tiene %d guardias en ese turno."
 
 msgid "This is our name"
 msgstr "Este es nuestro nombre"
@@ -10004,6 +10013,9 @@ msgstr "Esta parte del agua es tuya: puedes poner cosas."
 
 msgid "This piece belongs in another room"
 msgstr "Este mueble va en otra habitación"
+
+msgid "This post has %d guards on that watch already."
+msgstr "Este puesto ya tiene %d guardias en ese turno."
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "Este puesto está lleno: construye otro puesto de guardia (Construir, Servicios) para más guardias."

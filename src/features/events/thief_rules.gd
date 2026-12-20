@@ -449,10 +449,37 @@ static func guards_at(state: GameState, uid: String) -> Array[String]:
 	return out
 
 
-## A post with room for one more guard (its job), the bansho first; "" when every post is full (or there is none).
-static func post_with_room(state: GameState) -> String:
+## D1325 (the owner: "the guard post can have up to 8: 4 by night, 4 by day"): guards_per_post is each watch's limit;
+## a guard's watch is "night" (Komainu, Tengu) or "day" (the others).
+static func watch_of(state: GameState, who: String) -> String:
+	var d: StaffData = state.staff_type(who)
+	return "night" if d != null and d.shift == "night" else "day"
+
+
+## Every guard placed at a post (on watch now or not), in order.
+static func assigned_at(state: GameState, uid: String) -> Array[String]:
+	var out: Array[String] = []
+	for w: Variant in state.staff:
+		var job := String(state.staff[w].get("job", ""))
+		if is_guard_job(job) and post_of(state, job) == uid:
+			out.append(String(w))
+	out.sort()
+	return out
+
+
+## How many of a watch a post has (`but` left out: the guard being moved).
+static func watch_count(state: GameState, uid: String, watch: String, but: String = "") -> int:
+	var n: int = 0
+	for w: String in assigned_at(state, uid):
+		if w != but and watch_of(state, w) == watch:
+			n += 1
+	return n
+
+
+## A post with room for one more guard of this watch (its job), the bansho first; "" when every post is full.
+static func post_with_room(state: GameState, watch: String = "day") -> String:
 	for p: Dictionary in posts(state):
-		if guards_at(state, String(p.uid)).size() < config().guards_per_post:
+		if watch_count(state, String(p.uid), watch) < config().guards_per_post:
 			return job_for_post(state, String(p.uid))
 	return ""
 
@@ -464,7 +491,7 @@ func _thief_debug_guard(r: BackendRequest) -> BackendResult:
 	var d: StaffData = game.staff_type(base)
 	if d == null or d.role != StaffData.Role.GUARD:
 		return BackendResult.refuse("", &"bad_request")
-	var job: String = post_with_room(game)
+	var job: String = post_with_room(game, "night" if d.shift == "night" else "day")
 	if job.is_empty():
 		return BackendResult.refuse("", &"too_many_guards")
 	var who: String = game.next_staff_key(base)

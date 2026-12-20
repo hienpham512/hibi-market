@@ -1866,6 +1866,9 @@ msgstr "Ban ngày, chim ưng từ núi lượn vòng trên chợ; ban đêm, đo
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "Ban ngày, diều giấy bay cao trên chợ; ban đêm, đèn lồng trôi xuôi dòng sông."
 
+msgid "By day: %d/%d"
+msgstr "Ban ngày: %d/%d"
+
 msgid "By night"
 msgstr "Ban đêm"
 
@@ -1874,6 +1877,9 @@ msgstr "Ban đêm, 7 giờ tối đến 5 giờ sáng"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "Ban đêm, đèn lồng cá vàng phát sáng bơi trên các con phố; ban ngày, cờ lễ hội tung bay khắp chợ."
+
+msgid "By night: %d/%d"
+msgstr "Ban đêm: %d/%d"
 
 msgid "By place"
 msgstr "Theo quầy"
@@ -2865,6 +2871,9 @@ msgstr "Khách ban ngày"
 msgid "Day report"
 msgstr "Báo cáo ngày"
 
+msgid "Day watch"
+msgstr "Ca ngày"
+
 msgid "Days"
 msgstr "Số ngày"
 
@@ -3261,8 +3270,8 @@ msgstr "Mỗi món bán ra đều tính, cả ngày lẫn đêm."
 msgid "Every good sold there counts."
 msgstr "Mỗi món bán ở đó đều tính."
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "Trạm canh nào cũng đã đủ người (mỗi trạm %d lính gác): hãy xây thêm trạm canh (Xây, Dịch vụ)."
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "Mọi trạm gác đều đã đủ người (mỗi trạm %d ban ngày và %d ban đêm): hãy xây thêm trạm gác (Xây dựng, Dịch vụ)."
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Mọi loại đơn đều tính: bảng đơn, đơn của khách, mong muốn của hàng xóm và thùng hàng của tàu."
@@ -4343,9 +4352,6 @@ msgstr "Trạm canh %d"
 
 msgid "Guards"
 msgstr "Lính gác"
-
-msgid "Guards here: %d/%d"
-msgstr "Lính gác ở đây: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Cá đục"
@@ -6375,6 +6381,9 @@ msgstr "Câu đêm cần:"
 msgid "Night owl"
 msgstr "Cú đêm"
 
+msgid "Night watch"
+msgstr "Ca đêm"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Đêm: yêu quái đến mua sắm và boa thường hơn một chút."
 
@@ -8313,8 +8322,8 @@ msgstr "Mùa"
 msgid "Seats: %d"
 msgstr "Chỗ ngồi: %d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "Bảo vệ khu vực trong bán kính %d m: lính gác tuần tra ngày đêm và đuổi bắt mọi kẻ trộm ở đó. Tối đa %d lính gác."
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "Bảo vệ khu vực trong vòng %d m: lính gác đi tuần quanh đó và đuổi bắt mọi tên trộm. Tối đa %d lính gác ban ngày và %d ban đêm."
 
 msgid "See every score in Market mood: Why?"
 msgstr "Xem mọi điểm trong Tâm trạng chợ: Tại sao?"
@@ -9981,8 +9990,8 @@ msgstr "Khu này đã dọn xong: các chỗ hái lượm đã hiện ra, và c�
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "Tấm bảng này bán thêm đất cạnh ruộng của bạn.\nMua các ô tiếp theo ở đây. Khi toàn bộ đất trong rào là của bạn, bạn có thể đặt ô mới ở bất cứ đâu trong trại."
 
-msgid "This guard post has %d guards already."
-msgstr "Trạm canh này đã có %d lính gác."
+msgid "This guard post has %d guards on that watch already."
+msgstr "Trạm gác này đã có %d lính gác cho ca đó."
 
 msgid "This is our name"
 msgstr "Đây là tên của chúng ta"
@@ -10004,6 +10013,9 @@ msgstr "Phần nước này là của bạn: có thể đặt đồ lên."
 
 msgid "This piece belongs in another room"
 msgstr "Món này thuộc phòng khác"
+
+msgid "This post has %d guards on that watch already."
+msgstr "Trạm gác này đã có %d lính gác cho ca đó."
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "Trạm này đã đủ người: hãy xây thêm trạm canh (Xây, Dịch vụ) để có thêm lính gác."

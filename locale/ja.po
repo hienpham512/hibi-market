@@ -1866,6 +1866,9 @@ msgstr "昼は山の鷹が市場の上を舞い、夜は蛍が屋台のあいだ
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "昼は紙の凧が市場の空高く舞い、夜は灯籠が川を流れていきます。"
 
+msgid "By day: %d/%d"
+msgstr "昼: %d/%d"
+
 msgid "By night"
 msgstr "夜"
 
@@ -1874,6 +1877,9 @@ msgstr "夜、夜7時から朝5時まで"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "夜は光る金魚ちょうちんが通りの上を泳ぎ、昼はお祭りの旗が市場にはためきます。"
+
+msgid "By night: %d/%d"
+msgstr "夜: %d/%d"
 
 msgid "By place"
 msgstr "お店ごと"
@@ -2865,6 +2871,9 @@ msgstr "昼のお客さま"
 msgid "Day report"
 msgstr "一日の報告"
 
+msgid "Day watch"
+msgstr "昼の番"
+
 msgid "Days"
 msgstr "日数"
 
@@ -3261,8 +3270,8 @@ msgstr "昼も夜も、売れた品はすべて数えます。"
 msgid "Every good sold there counts."
 msgstr "そこで売れた品はすべて数えます。"
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "どの番所も満員です（各%d人）：番所をもう一つ建ててください（建てる・施設）。"
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "どの番所も満員です（各 昼%d人・夜%d人）：番所をもう一つ建てましょう（建築・施設）。"
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "どんな注文も数えます：注文板、お客の注文、ご近所の願い、船の荷。"
@@ -4343,9 +4352,6 @@ msgstr "番所 %d"
 
 msgid "Guards"
 msgstr "警備"
-
-msgid "Guards here: %d/%d"
-msgstr "ここの警備：%d/%d"
 
 msgid "Gudgeon"
 msgstr "モロコ"
@@ -6375,6 +6381,9 @@ msgstr "夜釣りに必要："
 msgid "Night owl"
 msgstr "夜ふかし"
 
+msgid "Night watch"
+msgstr "夜の番"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜：妖怪たちが買い物に来ます。心付けも少し多めです。"
 
@@ -8313,8 +8322,8 @@ msgstr "季節"
 msgid "Seats: %d"
 msgstr "席：%d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "周り%dメートルを守ります：警備が昼も夜も見回り、そこにいる泥棒を追います。警備は%d人まで。"
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "周囲%dmを守ります：番人が見回り、そこにいる泥棒を追いかけます。昼は最大%d人、夜は最大%d人。"
 
 msgid "See every score in Market mood: Why?"
 msgstr "スコアは「市場の気分：なぜ？」で見られます。"
@@ -9981,8 +9990,8 @@ msgstr "この山の区域が整地されました。採集場所が現れ、次
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "この看板で畑のとなりの土地を売っています。\nここで次の区画を買いましょう。囲いの中の土地がすべて自分の物になったら、農園のどこにでも新しい畑を置けます。"
 
-msgid "This guard post has %d guards already."
-msgstr "この番所にはもう%d人の警備がいます。"
+msgid "This guard post has %d guards on that watch already."
+msgstr "この番所のその番には、もう%d人います。"
 
 msgid "This is our name"
 msgstr "この名前にする"
@@ -10004,6 +10013,9 @@ msgstr "この区画はあなたのもの：物を置けます。"
 
 msgid "This piece belongs in another room"
 msgstr "これは別の部屋に置く物です"
+
+msgid "This post has %d guards on that watch already."
+msgstr "この番所のその番には、もう%d人います。"
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "この番所は満員です：警備を増やすには番所をもう一つ建ててください（建てる・施設）。"

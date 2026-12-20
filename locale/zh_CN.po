@@ -1866,6 +1866,9 @@ msgstr "白天，山里的鹰在市场上空盘旋；夜晚，萤火虫在摊位
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "白天，纸风筝在市场上空高飞；夜晚，河灯顺流漂去。"
 
+msgid "By day: %d/%d"
+msgstr "白天：%d/%d"
+
 msgid "By night"
 msgstr "夜里"
 
@@ -1874,6 +1877,9 @@ msgstr "夜里，晚上7点到早上5点"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "夜晚，发光的金鱼灯笼在街道上空游动；白天，节日彩旗在市场上飘扬。"
+
+msgid "By night: %d/%d"
+msgstr "夜晚：%d/%d"
 
 msgid "By place"
 msgstr "按店铺"
@@ -2865,6 +2871,9 @@ msgstr "白天的客人"
 msgid "Day report"
 msgstr "每日报告"
 
+msgid "Day watch"
+msgstr "白班"
+
 msgid "Days"
 msgstr "天数"
 
@@ -3261,8 +3270,8 @@ msgstr "日夜卖出的每件都算。"
 msgid "Every good sold there counts."
 msgstr "在那里卖出的每件都算。"
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "每个番所都满了（各%d名）：再建一个番所（建造·设施）。"
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "所有岗亭都满了（每处白天%d人、夜晚%d人）：再建一座岗亭（建造，设施）。"
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "任何订单都算：订单板、顾客订单、邻居的心愿和船的货箱。"
@@ -4343,9 +4352,6 @@ msgstr "番所 %d"
 
 msgid "Guards"
 msgstr "守卫"
-
-msgid "Guards here: %d/%d"
-msgstr "这里的守卫：%d/%d"
 
 msgid "Gudgeon"
 msgstr "麦穗鱼"
@@ -6375,6 +6381,9 @@ msgstr "夜钓需要："
 msgid "Night owl"
 msgstr "夜猫子"
 
+msgid "Night watch"
+msgstr "夜班"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "夜晚：妖怪来购物了，给小费也更勤一些。"
 
@@ -8313,8 +8322,8 @@ msgstr "季节"
 msgid "Seats: %d"
 msgstr "座位：%d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "守护周围%d米：守卫日夜巡逻，追捕那里的小偷。最多%d名守卫。"
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "守护周围%d米：守卫在附近巡逻，追捕那里的小偷。白天最多%d人，夜晚最多%d人。"
 
 msgid "See every score in Market mood: Why?"
 msgstr "所有分数可在“市场心情：为什么？”中查看。"
@@ -9981,8 +9990,8 @@ msgstr "山的这个区域清理完了：采集点出现了，可以开放下一
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "这块告示牌出售你田地旁边的土地。\n在这里购买下一批地块。围起来的土地都归你之后，就可以在农场任意位置放置新地块。"
 
-msgid "This guard post has %d guards already."
-msgstr "这个番所已有%d名守卫。"
+msgid "This guard post has %d guards on that watch already."
+msgstr "这座岗亭的这一班已有%d名守卫。"
 
 msgid "This is our name"
 msgstr "就用这个名字"
@@ -10004,6 +10013,9 @@ msgstr "这块水域归你了：可以在上面放东西。"
 
 msgid "This piece belongs in another room"
 msgstr "这件家具属于另一个房间"
+
+msgid "This post has %d guards on that watch already."
+msgstr "这座岗亭的这一班已有%d名守卫。"
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "这个番所满了：要更多守卫，请再建一个番所（建造·设施）。"

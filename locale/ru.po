@@ -1866,6 +1866,9 @@ msgstr "Днём над рынком кружат горные ястребы, �
 msgid "By day, paper kites fly high over the market; by night, lanterns drift down the river."
 msgstr "Днём над рынком высоко летают бумажные змеи, а ночью по реке плывут фонари."
 
+msgid "By day: %d/%d"
+msgstr "Днём: %d/%d"
+
 msgid "By night"
 msgstr "Ночью"
 
@@ -1874,6 +1877,9 @@ msgstr "Ночью, с 19:00 до 5:00"
 
 msgid "By night, glowing goldfish lanterns swim over the streets; by day, festival flags flutter across the market."
 msgstr "Ночью над улицами плавают светящиеся фонарики-рыбки, а днём над рынком развеваются праздничные флажки."
+
+msgid "By night: %d/%d"
+msgstr "Ночью: %d/%d"
 
 msgid "By place"
 msgstr "По местам"
@@ -2865,6 +2871,9 @@ msgstr "Дневные гости"
 msgid "Day report"
 msgstr "Отчёт за день"
 
+msgid "Day watch"
+msgstr "Дневной дозор"
+
 msgid "Days"
 msgstr "Дней"
 
@@ -3261,8 +3270,8 @@ msgstr "Считается каждый проданный товар, днём 
 msgid "Every good sold there counts."
 msgstr "Считается каждый товар, проданный там."
 
-msgid "Every guard post is full (%d guards each): build another guard post (Build, Services)."
-msgstr "Все сторожевые посты заполнены (по %d стражника): постройте ещё один (Стройка, Службы)."
+msgid "Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services)."
+msgstr "Все посты охраны заполнены (по %d днём и %d ночью): постройте ещё один (Стройка, Службы)."
 
 msgid "Every kind of order counts: the order board, customers' orders, neighbours' wishes and ship crates."
 msgstr "Считается любой заказ: доска заказов, заказы покупателей, просьбы соседей и ящики для кораблей."
@@ -4343,9 +4352,6 @@ msgstr "Сторожевой пост %d"
 
 msgid "Guards"
 msgstr "Стражники"
-
-msgid "Guards here: %d/%d"
-msgstr "Стражники здесь: %d/%d"
 
 msgid "Gudgeon"
 msgstr "Пескарь"
@@ -6375,6 +6381,9 @@ msgstr "Для ночной рыбалки нужно:"
 msgid "Night owl"
 msgstr "Сова"
 
+msgid "Night watch"
+msgstr "Ночной дозор"
+
 msgid "Night: spirits come to shop, and they tip a little more often."
 msgstr "Ночь: духи приходят за покупками и чуть чаще оставляют чаевые."
 
@@ -8313,8 +8322,8 @@ msgstr "Сезон"
 msgid "Seats: %d"
 msgstr "Мест: %d"
 
-msgid "Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards."
-msgstr "Охраняет округу радиусом %d м: стражники обходят её днём и ночью и гонятся за любым вором. До %d стражников."
+msgid "Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night."
+msgstr "Охраняет всё в радиусе %d м: стража обходит округу и ловит воров. До %d стражей днём и %d ночью."
 
 msgid "See every score in Market mood: Why?"
 msgstr "Все значения — в «Настроение рынка: Почему?»."
@@ -9981,8 +9990,8 @@ msgstr "Этот участок расчищен: появились места 
 msgid "This board sells more land next to your fields.\nBuy the next plots here. Once the fenced land is all yours, you can place new plots anywhere on the farm."
 msgstr "На этой доске продаётся земля рядом с вашими полями.\nПокупайте здесь следующие участки. Когда вся огороженная земля станет вашей, новые грядки можно ставить где угодно на ферме."
 
-msgid "This guard post has %d guards already."
-msgstr "На этом посту уже %d стражника."
+msgid "This guard post has %d guards on that watch already."
+msgstr "На этом посту в эту смену уже %d стражей."
 
 msgid "This is our name"
 msgstr "Это наше имя"
@@ -10004,6 +10013,9 @@ msgstr "Этот участок воды ваш: на нём можно став
 
 msgid "This piece belongs in another room"
 msgstr "Этому предмету место в другой комнате"
+
+msgid "This post has %d guards on that watch already."
+msgstr "На этом посту в эту смену уже %d стражей."
 
 msgid "This post is full: build another guard post (Build, Services) for more guards."
 msgstr "Пост заполнен: постройте ещё один сторожевой пост (Стройка, Службы), чтобы нанять больше стражников."
