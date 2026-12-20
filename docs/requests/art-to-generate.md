@@ -1,5 +1,11 @@
 # Art to generate (owner, morning of 21 Dec 2026)
 
+> **Update 21 Dec (D1265–D1275):** made in Blender in the soft realistic style and in the game now: the mothership
+> (worn and repaired), the cat pirates' boat, the onsen, lodge, Lantern Shrine (3 stages), reef pier, sea cave, sugar-cane
+> fields (each with its abandoned look), the six milestone decorations, and the nine new goods' pictures. **Still for
+> Tripo:** the crew (sailor, lookout, cook), the three cat pirates, and the tourist props (hat, camera, suitcase) below.
+
+
 Everything below has a placeholder in the game tonight (D1250–D1258); generate in Tripo, drop the raw .glb as
 `docs/object-prompts.md` §5 says, and ask Claude Code to process it. Prompts follow `object-prompts.md` and `npc-prompts.md`
 (style blocks included, each under 1,000 characters). Negative prompt: the one in `object-prompts.md` §6.
