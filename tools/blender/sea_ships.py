@@ -376,7 +376,139 @@ def ship_mothership_worn():
     return mothership(True)
 
 
-SHIPS = {f.__name__: f for f in (ship_mothership, ship_mothership_worn)}
+def ship_pirate_neko():
+    """The Kaizoku-neko's little boat (polish-05 §5: comic, never scary), about 6 m: a chubby round hull of single
+    strakes (tarred dark, one bright patch), a cat-ear figurehead on the stem, a short mast with a crow's nest, a patched
+    sail with a cat's paw sewn on in darker cloth, grappling hooks hanging on ropes ready to throw, a barrel, a fish-bone
+    pennant (painted), coiled lines."""
+    k.reset()
+    kt = wo.Kit(903)
+    rnd = random.Random(78)
+    L, B = 3.0, 1.15
+
+    def hw(x):
+        return max(0.12, B * (1 - (abs(x) / L) ** 2.2))
+
+    def top(x):
+        return 0.9 + 0.35 * (abs(x) / L) ** 2
+
+    def bot(x):
+        return -0.35 + 0.45 * (abs(x) / L) ** 2
+
+    def pt(x, f, sy, out=0.0):
+        y = hw(x) * (0.45 + 0.55 * math.sin(f * math.pi / 2))
+        z = bot(x) + (top(x) - bot(x)) * f
+        return (x, sy * (y + out), z)
+    stations = [-L + 2 * L * i / 22 for i in range(23)]
+    tar = [k.mat("TarredStrake", rp.jit((0.30, 0.24, 0.20), rnd, 0.05), grain=True) for _ in range(4)]
+    patch = k.mat("PatchPlank", (0.72, 0.55, 0.34), grain=True)
+    wo.loft("HullSkin", [[pt(x, f, sy) for sy, f in ((-1, 1.0), (-1, 0.0), (1, 0.0), (1, 1.0))] for x in stations],
+            [k.mat("HullSeam", (0.14, 0.11, 0.09))], caps=True, solid=0.06)
+    n = 7
+    for sy in (-1, 1):
+        for s in range(n):
+            f0, f1 = s / n + 0.008, (s + 1) / n - 0.008
+            wo.loft("Strake", [[pt(x, f0, sy, 0.015), pt(x, f1, sy, 0.015)] for x in stations],
+                    [tar[rnd.randrange(4)]], solid=0.04)
+        # one bright patch nailed over a hole, its nails
+        x0 = 0.6 * sy
+        k.box("Patch", (0.6, 0.03, 0.32), pt(x0, 0.55, sy, 0.05), patch, bevel=0.01, rot=(0, 0, 0.05 * sy), segments=1)
+        for dx in (-0.25, 0.25):
+            for dz in (-0.12, 0.12):
+                p = pt(x0 + dx, 0.55, sy, 0.07)
+                k.box("Nail", (0.04, 0.02, 0.04), (p[0], p[1], p[2] + dz), kt.iron, bevel=0, segments=1)
+        wo.sweep("Gunwale", [(x, sy * (hw(x) + 0.03), top(x) + 0.04) for x in stations[1:-1]], 0.1, 0.1, kt.charred, upright=True)
+    deck = [k.mat("DeckPlank", rp.jit((0.62, 0.48, 0.32), rnd, 0.06), grain=True) for _ in range(3)]
+    for j in range(6):
+        a, b = -1 + 2 * j / 6 + 0.01, -1 + 2 * (j + 1) / 6 - 0.01
+        wo.loft("DeckPlank", [[(x, a * hw(x) * 0.9, top(x) - 0.25), (x, b * hw(x) * 0.9, top(x) - 0.25)] for x in stations[2:-2]], [deck[j % 3]], solid=0.03)
+    # the stem and its cat-ear figurehead: a round carved head with two ears, painted eyes closed in a grin
+    wo.sweep("Stem", [(L - 0.1, 0, 0.0), (L + 0.2, 0, 0.8), (L + 0.35, 0, 1.4)], 0.16, 0.2, kt.charred)
+    fur = k.mat("CarvedHead", (0.86, 0.62, 0.34), grain=True)
+    # the carved head: a lathed skull, a muzzle with a nose and a grin, cheek tufts, a rope collar with a bell
+    hx, hz = L + 0.42, 1.55
+    k.lathe("FigureheadHead", [(0.0, -0.2), (0.14, -0.18), (0.2, -0.08), (0.21, 0.02), (0.18, 0.12), (0.1, 0.19), (0.0, 0.21)],
+            (hx, 0, hz), fur, verts=16)
+    dark_fur = k.mat("CarvedHeadDark", (0.70, 0.48, 0.26), grain=True)
+    for i in range(7):  # carved fur grooves over the crown
+        a = (i - 3) * 0.22
+        k.box("FurGroove", (0.18, 0.015, 0.02), (hx - 0.02, math.sin(a) * 0.17, hz + 0.1 + 0.05 * math.cos(a)), dark_fur, bevel=0, rot=(a, 0.5, 0))
+    k.box("Muzzle", (0.12, 0.2, 0.11), (hx + 0.17, 0, hz - 0.06), fur, bevel=0.04, segments=2)
+    k.box("Nose", (0.04, 0.07, 0.04), (hx + 0.24, 0, hz - 0.02), k.mat("NosePink", (0.85, 0.50, 0.50)), bevel=0.015)
+    for sy in (-1, 1):
+        k.box("Grin", (0.02, 0.07, 0.015), (hx + 0.235, sy * 0.035, hz - 0.08), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.5, 0, 0))
+        for t in range(3):
+            k.prism("CheekTuft", [(-0.04, 0.0), (0.04, 0.0), (0.0, 0.09)], 0.03, (hx + 0.02, sy * (0.2 + 0.02 * t), hz - 0.04 - 0.05 * t), fur, bevel=0)
+    rope2 = k.mat("CollarRope", (0.78, 0.22, 0.18), grain=True)
+    rp.rope_ring("Collar", (hx, 0, 0), 0.2, 0.025, rope2, z=hz - 0.19)
+    k.lathe("Bell", [(0.0, -0.06), (0.05, -0.05), (0.06, 0.0), (0.05, 0.04), (0.0, 0.06)], (hx + 0.18, 0, hz - 0.26), k.mat("Brass", (0.85, 0.68, 0.30)), verts=12)
+    for sy in (-1, 1):
+        k.prism("FigureheadEar", [(-0.11, 0.0), (0.11, 0.0), (0.0, 0.24)], 0.07, (L + 0.42, sy * 0.13, 1.7), fur, bevel=0.01)
+        k.box("FigureheadEye", (0.02, 0.09, 0.02), (L + 0.63, sy * 0.08, 1.6), k.mat("Ink", (0.08, 0.07, 0.06)), bevel=0, rot=(sy * 0.4, 0, 0))
+    for sy in (-1, 1):  # whiskers
+        for dz in (-0.03, 0.03):
+            wo.rope("Whisker", (L + 0.62, sy * 0.06, 1.5 + dz), (L + 0.75, sy * 0.3, 1.52 + dz * 2), r=0.006)
+    # the mast, crow's nest and the patched sail with a paw
+    mx = 0.2
+    k.cyl("Mast", 0.09, 5.2, (mx, 0, top(mx) + 2.3), kt.dark, verts=10, r2=0.06)
+    nest = [k.mat("NestSlat", rp.jit((0.55, 0.40, 0.25), rnd, 0.05), grain=True) for _ in range(3)]
+    for i in range(14):
+        a = i / 14 * math.tau
+        k.box("NestSlat", (0.1, 0.03, 0.4), (mx + 0.3 * math.cos(a), 0.3 * math.sin(a), top(mx) + 4.2), nest[i % 3], bevel=0, rot=(0, 0, a + math.pi / 2), segments=1)
+    k.cyl("NestFloor", 0.3, 0.05, (mx, 0, top(mx) + 4.0), kt.charred, verts=14)
+    rp.rope_ring("NestRim", (mx, 0, 0), 0.31, 0.022, k.mat("Rope", wo.ROPE, grain=True), z=top(mx) + 4.4)
+    sail = [k.mat("Sail", rp.jit((0.86, 0.80, 0.68), rnd, 0.07)) for _ in range(3)]
+    patchc = [k.mat("SailPatch", c) for c in ((0.62, 0.50, 0.38), (0.55, 0.60, 0.68))]
+    yz, foot, half = top(mx) + 3.85, top(mx) + 0.9, 1.5
+    vs = [i / 10 for i in range(11)]
+    us = [i / 12 for i in range(13)]
+    rings = [[(mx + 0.12 + 0.45 * math.sin(math.pi * u) * math.sin(math.pi * min(1.0, v * 0.65)), -half + 2 * half * u, yz + (foot - yz) * v) for u in us] for v in vs]
+    pmap = {(3, 9): 3, (4, 9): 3, (7, 2): 4, (7, 3): 4}
+    wo.loft("Sail", rings, sail + patchc, solid=0.02, face_mat=lambda i, j: pmap.get((i, j), (j // 2) % 3))
+    paw = k.mat("PawPrint", (0.30, 0.22, 0.20))
+    cz = (yz + foot) / 2 - 0.2  # the paw: a pad and four toes, sewn on both faces of the sail at its belly
+    vi = min(range(len(vs)), key=lambda q: abs((yz + (foot - yz) * vs[q]) - cz))
+    belly = rings[vi][6][0]
+    for cx in (belly + 0.03, belly - 0.03):
+        k.cyl("PawPad", 0.32, 0.015, (cx, 0, cz), paw, verts=16, rot=(0, math.pi / 2, 0))
+        for i, (dy, dz) in enumerate(((-0.34, 0.3), (-0.12, 0.45), (0.12, 0.45), (0.34, 0.3))):
+            k.cyl("PawToe", 0.12, 0.015, (cx, dy, cz + dz), paw, verts=12, rot=(0, math.pi / 2, 0))
+    stitch = k.mat("Stitch", (0.45, 0.38, 0.30))
+    for (i, j) in pmap:  # stitches round each patch
+        a, b = rings[i][j], rings[i + 1][j + 1]
+        for t in range(6):
+            q = t / 5
+            k.box("Stitch", (0.02, 0.05, 0.01), (a[0] + 0.02, a[1] + (b[1] - a[1]) * q, a[2]), stitch, bevel=0)
+            k.box("Stitch", (0.02, 0.05, 0.01), (b[0] + 0.02, a[1] + (b[1] - a[1]) * q, b[2]), stitch, bevel=0)
+    k.cyl("Yard", 0.06, 3.2, (mx + 0.1, 0, yz + 0.05), kt.light, verts=8, rot=(math.pi / 2, 0, 0))
+    wo.rope("Forestay", (mx, 0, top(mx) + 4.9), (L + 0.2, 0, 0.9))
+    wo.rope("Backstay", (mx, 0, top(mx) + 4.9), (-L + 0.2, 0, top(-L + 0.2)))
+    # the pennant, a fish bone painted on it
+    flag = k.mat("Pennant", (0.18, 0.16, 0.16))
+    k.prism("Pennant", [(0.0, 0.0), (0.0, 0.4), (0.9, 0.2)], 0.02, (mx, 0, top(mx) + 4.95), flag, bevel=0)
+    bone = k.mat("Bone", (0.95, 0.93, 0.86))
+    k.box("FishBone", (0.5, 0.025, 0.03), (mx + 0.4, 0.015, top(mx) + 5.15), bone, bevel=0)
+    for i in range(4):
+        k.box("FishRib", (0.02, 0.025, 0.14), (mx + 0.25 + 0.09 * i, 0.015, top(mx) + 5.15), bone, bevel=0)
+    # grappling hooks on coiled lines, ready to throw; a barrel; a coil at the stern
+    rope = k.mat("Rope", wo.ROPE, grain=True)
+    for sy in (-1, 1):
+        for x in (-1.2, 1.0):
+            base = (x, sy * (hw(x) - 0.2), top(x) - 0.2)
+            for c in range(4):
+                rp.rope_ring("HookCoil", (base[0], base[1], 0), 0.2 - 0.03 * c, 0.022, rope, z=base[2] + 0.04 * c)
+            k.cyl("HookShank", 0.03, 0.45, (base[0], base[1], base[2] + 0.4), kt.iron, verts=6)
+            for a in range(3):
+                ang = a * math.tau / 3
+                wo.sweep("HookClaw", [(base[0], base[1], base[2] + 0.62), (base[0] + 0.12 * math.cos(ang), base[1] + 0.12 * math.sin(ang), base[2] + 0.66),
+                                      (base[0] + 0.16 * math.cos(ang), base[1] + 0.16 * math.sin(ang), base[2] + 0.55)], 0.03, 0.03, kt.iron)
+    staves = rp.shades("BarrelStave", wo.WOOD, rnd, 3, 0.05)
+    rp.barrel(rnd, (-1.9, 0.3, top(-1.9) - 0.25), 0.25, 0.6, staves, k.mat("IronHoop", wo.IRON))
+    k.box("Tiller", (0.9, 0.06, 0.06), (-L + 0.2, 0, top(-L) - 0.1), kt.dark, bevel=0.01, rot=(0, 0.2, 0))
+    return "ship_pirate_neko"
+
+
+SHIPS = {f.__name__: f for f in (ship_mothership, ship_mothership_worn, ship_pirate_neko)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
