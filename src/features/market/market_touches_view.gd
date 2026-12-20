@@ -7,6 +7,12 @@ extends Node3D
 ##   harbour   day: gulls circling the mothership · night: fireworks over the sea, now and then
 ## `sync(open, night)` rebuilds only when either changes.
 
+const GOLDFISH: String = "res://assets/models/world/goldfish_lantern_a.glb"
+const KITE: String = "res://assets/models/world/kite_a.glb"
+const RIVER_LANTERN: String = "res://assets/models/world/river_lantern_a.glb"
+const HAWK: String = "res://assets/models/world/hawk_a.glb"
+const GULL: String = "res://assets/models/world/gull_a.glb"
+
 var market: MarketBase
 var _key: String = ""
 var _time: float = 0.0
@@ -44,13 +50,13 @@ func sync(open: Array[String], night: bool) -> void:
 				if night:
 					_fireflies()
 				else:
-					_birds(3, Color(0.35, 0.25, 0.18), 1.4, 26.0, 18.0, _centre)
+					_birds(3, HAWK, 1.6, 26.0, 18.0, _centre)
 			"harbour":
 				var ship: Vector3 = _ship_at()
 				if night:
 					_sea_at = ship
 				else:
-					_birds(6, Color(0.96, 0.96, 0.94), 0.8, 12.0, 9.0, ship)
+					_birds(6, GULL, 1.0, 12.0, 9.0, ship)
 
 
 func _process(delta: float) -> void:
@@ -63,32 +69,32 @@ func _process(delta: float) -> void:
 			"fish":  # (a slow circle round its own centre, bobbing, its tail swinging)
 				var a: float = _time * float(m.speed) + float(m.phase)
 				var c: Vector3 = m.c
-				n.position = c + Vector3(cos(a) * float(m.r), sin(_time * 1.3 + float(m.phase)) * 0.35, sin(a) * float(m.r))
-				n.rotation.y = -a + (PI if float(m.speed) < 0.0 else 0.0)
-				var tail := n.get_node_or_null(^"Tail") as Node3D
-				if tail != null:
-					tail.rotation.y = sin(_time * 5.0 + float(m.phase)) * 0.45
+				var at: Vector3 = c + Vector3(cos(a) * float(m.r), sin(_time * 1.3 + float(m.phase)) * 0.35, sin(a) * float(m.r))
+				_face_along(n, at)
+				var tail := m.get("tail") as Node3D
+				if tail != null and is_instance_valid(tail):
+					tail.rotation.y = sin(_time * 4.0 + float(m.phase)) * 0.35
 			"kite":
 				var c2: Vector3 = m.c
 				n.position = c2 + Vector3(sin(_time * 0.7 + float(m.phase)) * 1.2, sin(_time * 1.1 + float(m.phase)) * 0.8, 0)
-				n.rotation.z = sin(_time * 0.9 + float(m.phase)) * 0.25
+				n.look_at(m.face, Vector3.UP, true)
+				n.rotate_object_local(Vector3.FORWARD, sin(_time * 0.9 + float(m.phase)) * 0.25)
 				var line := m.line as MeshInstance3D
 				if is_instance_valid(line):
 					_stretch(line, m.anchor, n.position)
 			"bird":
 				var a2: float = _time * float(m.speed) + float(m.phase)
 				var c3: Vector3 = m.c
-				n.position = c3 + Vector3(cos(a2) * float(m.r), sin(_time * 0.5 + float(m.phase)) * 1.5, sin(a2) * float(m.r))
-				n.rotation.y = -a2
-				var wings := n.get_node_or_null(^"Wings") as Node3D
-				if wings != null:
-					wings.rotation.z = sin(_time * float(m.flap) + float(m.phase)) * 0.35
+				var at2: Vector3 = c3 + Vector3(cos(a2) * float(m.r), sin(_time * 0.5 + float(m.phase)) * 1.5, sin(a2) * float(m.r))
+				_face_along(n, at2)
+				n.rotate_object_local(Vector3.FORWARD, -0.35 * signf(float(m.speed)))  # (banking into its circle)
 			"drift":  # (along the river line, round again at its end)
 				var pts: PackedVector2Array = m.pts
 				var t: float = fposmod(_time * float(m.speed) + float(m.phase), float(pts.size() - 1))
 				var i: int = int(t)
 				var p: Vector2 = pts[i].lerp(pts[mini(i + 1, pts.size() - 1)], t - i) + Vector2(m.off)
-				n.position = Vector3(p.x, LookDev.WATER_LEVEL + 0.12 + sin(_time * 2.0 + float(m.phase)) * 0.03, p.y)
+				n.position = Vector3(p.x, LookDev.WATER_LEVEL + 0.02 + sin(_time * 2.0 + float(m.phase)) * 0.03, p.y)
+				n.rotation.y = float(m.phase) + _time * 0.05
 			"fly":  # (a firefly wandering, its glow pulsing)
 				var c4: Vector3 = m.c
 				n.position = c4 + Vector3(sin(_time * 0.6 + float(m.phase)) * 1.5, sin(_time * 0.9 + float(m.phase) * 2.0) * 0.6,
@@ -104,64 +110,20 @@ func _process(delta: float) -> void:
 # --- goldfish lanterns (kingyo chōchin) -----------------------------------------------------------------------------
 
 func _goldfish() -> void:
-	var body := _glow(Color(1.0, 0.32, 0.18), Color(1.0, 0.35, 0.15), 2.2)
-	var belly := _glow(Color(1.0, 0.92, 0.8), Color(1.0, 0.8, 0.55), 1.6)
-	var eye := StandardMaterial3D.new()
-	eye.albedo_color = Color(0.08, 0.05, 0.05)
 	for i: int in 14:
-		var f := Node3D.new()
-		var b := MeshInstance3D.new()
-		var s := SphereMesh.new()
-		s.radius = 0.32
-		s.height = 0.56
-		s.material = body
-		b.mesh = s
-		b.scale = Vector3(1.0, 0.9, 1.35)
-		f.add_child(b)
-		var w := MeshInstance3D.new()  # (the white paper band round its middle)
-		var band := CylinderMesh.new()
-		band.top_radius = 0.33
-		band.bottom_radius = 0.33
-		band.height = 0.08
-		band.material = belly
-		w.mesh = band
-		w.rotation.x = PI * 0.5
-		f.add_child(w)
-		var tail := Node3D.new()
-		tail.name = "Tail"
-		tail.position = Vector3(0, 0, -0.42)
-		for side: float in [-1.0, 1.0]:
-			var fin := MeshInstance3D.new()
-			var q := PrismMesh.new()
-			q.size = Vector3(0.36, 0.42, 0.04)
-			q.material = body
-			fin.mesh = q
-			fin.rotation = Vector3(PI * 0.5, 0, side * 0.5)
-			fin.position = Vector3(side * 0.1, 0, -0.12)
-			tail.add_child(fin)
-		f.add_child(tail)
-		for side2: float in [-1.0, 1.0]:
-			var e := MeshInstance3D.new()
-			var es := SphereMesh.new()
-			es.radius = 0.045
-			es.height = 0.09
-			es.material = eye
-			e.mesh = es
-			e.position = Vector3(side2 * 0.22, 0.06, 0.32)
-			f.add_child(e)
+		var f: Node3D = _model(GOLDFISH)
+		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
 		if i % 3 == 0:
 			var o := OmniLight3D.new()
 			o.light_color = Color(1.0, 0.5, 0.3)
 			o.light_energy = 1.4
 			o.omni_range = 6.0
 			f.add_child(o)
-		_no_shadow(f)
-		add_child(f)
 		var a: float = _rng.randf() * TAU
 		var r: float = sqrt(_rng.randf()) * 16.0
 		_movers.append({"node": f, "kind": "fish", "c": _centre + Vector3(cos(a) * r, _rng.randf_range(4.5, 7.5), sin(a) * r),
 			"r": _rng.randf_range(1.5, 4.0), "speed": _rng.randf_range(0.12, 0.25) * (1.0 if i % 2 == 0 else -1.0),
-			"phase": _rng.randf() * TAU})
+			"phase": _rng.randf() * TAU, "tail": f.find_child("Tail", true, false)})
 
 
 # --- festival flags (by day) ----------------------------------------------------------------------------------------
@@ -204,40 +166,11 @@ func _flags() -> void:
 # --- kites (by day) -------------------------------------------------------------------------------------------------
 
 func _kites() -> void:
-	var faces: Array[Color] = [Color("c8392b"), Color("2e5e8c"), Color("e3a72f")]
 	for i: int in 3:
 		var a: float = TAU * i / 3.0 + 0.4
 		var anchor: Vector3 = _centre + Vector3(cos(a) * 8.0, 0.5, sin(a) * 8.0)
-		var kite := Node3D.new()
-		var sheet := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(1.6, 2.0, 0.03)
-		var m := StandardMaterial3D.new()
-		m.albedo_color = faces[i]
-		box.material = m
-		sheet.mesh = box
-		kite.add_child(sheet)
-		var mark := MeshInstance3D.new()  # (a pale round crest in its middle)
-		var disc := CylinderMesh.new()
-		disc.top_radius = 0.45
-		disc.bottom_radius = 0.45
-		disc.height = 0.02
-		var dm := StandardMaterial3D.new()
-		dm.albedo_color = Color("f4ecd8")
-		disc.material = dm
-		mark.mesh = disc
-		mark.rotation.x = PI * 0.5
-		mark.position.z = 0.02
-		kite.add_child(mark)
-		for t: int in 4:  # (its tail of paper bows)
-			var bow := MeshInstance3D.new()
-			var bm := BoxMesh.new()
-			bm.size = Vector3(0.3, 0.12, 0.02)
-			bm.material = dm
-			bow.mesh = bm
-			bow.position = Vector3(0, -1.2 - t * 0.45, 0)
-			kite.add_child(bow)
-		add_child(kite)
+		var kite: Node3D = _model(KITE)
+		kite.scale = Vector3.ONE * 1.4
 		var line := MeshInstance3D.new()
 		var lc := CylinderMesh.new()
 		lc.top_radius = 0.01
@@ -247,12 +180,12 @@ func _kites() -> void:
 		lm.albedo_color = Color(0.9, 0.88, 0.82)
 		lc.material = lm
 		line.mesh = lc
+		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(line)
 		var c: Vector3 = anchor + Vector3(cos(a) * 6.0, _rng.randf_range(17.0, 22.0), sin(a) * 6.0)
 		kite.position = c
-		kite.look_at_from_position(c, _centre + Vector3(0, c.y, 0))
-		_movers.append({"node": kite, "kind": "kite", "c": c, "anchor": anchor, "line": line, "phase": _rng.randf() * TAU})
-	_no_shadow(self)
+		_movers.append({"node": kite, "kind": "kite", "c": c, "anchor": anchor, "line": line, "phase": _rng.randf() * TAU,
+			"face": _centre + Vector3(0, c.y - 4.0, 0)})
 
 
 # --- river lanterns (tōrō nagashi, by night) ------------------------------------------------------------------------
@@ -264,33 +197,16 @@ func _river_lanterns() -> void:
 	var pts: PackedVector2Array = terrain.rivers[0]
 	if pts.size() < 2:
 		return
-	var paper := _glow(Color(1.0, 0.9, 0.7), Color(1.0, 0.72, 0.38), 2.4)
-	var wood := StandardMaterial3D.new()
-	wood.albedo_color = Color(0.32, 0.2, 0.12)
 	for i: int in 18:
-		var l := Node3D.new()
-		var base := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.42, 0.06, 0.42)
-		bm.material = wood
-		base.mesh = bm
-		l.add_child(base)
-		var box := MeshInstance3D.new()
-		var pm := BoxMesh.new()
-		pm.size = Vector3(0.32, 0.36, 0.32)
-		pm.material = paper
-		box.mesh = pm
-		box.position.y = 0.21
-		l.add_child(box)
+		var l: Node3D = _model(RIVER_LANTERN)
+		l.scale = Vector3.ONE * 1.6
 		if i % 4 == 0:
 			var o := OmniLight3D.new()
 			o.light_color = Color(1.0, 0.7, 0.4)
 			o.light_energy = 1.2
 			o.omni_range = 5.0
-			o.position.y = 0.4
+			o.position.y = 0.3
 			l.add_child(o)
-		_no_shadow(l)
-		add_child(l)
 		_movers.append({"node": l, "kind": "drift", "pts": pts, "speed": _rng.randf_range(0.04, 0.07),
 			"phase": _rng.randf() * float(pts.size() - 1), "off": Vector2(_rng.randf_range(-1.5, 1.5), _rng.randf_range(-1.5, 1.5))})
 
@@ -318,35 +234,13 @@ func _fireflies() -> void:
 
 # --- birds: hawks by day (mountain), gulls by day (harbour) ---------------------------------------------------------
 
-func _birds(count: int, colour: Color, size: float, height: float, radius: float, at: Vector3) -> void:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = colour
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+func _birds(count: int, path: String, size: float, height: float, radius: float, at: Vector3) -> void:
 	for i: int in count:
-		var b := Node3D.new()
-		var body := MeshInstance3D.new()
-		var cap := CapsuleMesh.new()
-		cap.radius = 0.08 * size
-		cap.height = 0.5 * size
-		cap.material = m
-		body.mesh = cap
-		body.rotation.x = PI * 0.5
-		b.add_child(body)
-		var wings := Node3D.new()
-		wings.name = "Wings"
-		var wm := MeshInstance3D.new()
-		var pm := PrismMesh.new()
-		pm.size = Vector3(1.4 * size, 0.3 * size, 0.02)
-		pm.material = m
-		wm.mesh = pm
-		wm.rotation.x = -PI * 0.5
-		wings.add_child(wm)
-		b.add_child(wings)
-		_no_shadow(b)
-		add_child(b)
+		var b: Node3D = _model(path)
+		b.scale = Vector3.ONE * size * _rng.randf_range(0.9, 1.1)
 		_movers.append({"node": b, "kind": "bird", "c": at + Vector3(_rng.randf_range(-4, 4), height + _rng.randf_range(-2, 3), _rng.randf_range(-4, 4)),
-			"r": radius * _rng.randf_range(0.7, 1.2), "speed": _rng.randf_range(0.15, 0.3), "phase": _rng.randf() * TAU,
-			"flap": _rng.randf_range(2.0, 4.0) if size < 1.0 else 1.2})
+			"r": radius * _rng.randf_range(0.7, 1.2), "speed": _rng.randf_range(0.15, 0.3) * (1.0 if i % 2 == 0 else -1.0),
+			"phase": _rng.randf() * TAU})
 
 
 # --- fireworks (by night, harbour) ----------------------------------------------------------------------------------
@@ -397,7 +291,29 @@ func _firework(at: Vector3) -> void:
 			p.queue_free())
 
 
-# --- helpers --------------------------------------------------------------------------------------------------------
+# --- helpers ---------------------------------------------------------------------------------------------------------
+
+## One of the touches' models (tools/blender/market_touches.py), in the game's materials, its static parts joined
+## (`keep` leaves its parts apart: the goldfish's tail swings).
+func _model(path: String, keep: bool = false) -> Node3D:
+	var scene := load(path) as PackedScene
+	var n: Node3D = scene.instantiate() as Node3D if scene != null else Node3D.new()
+	add_child(n)  # (in the scene first: the materials and the join read where its parts are)
+	ToonMaterials.apply(n)
+	if not keep and n.find_child("Tail", true, false) == null:
+		MeshMerge.merge(n)
+	_no_shadow(n)
+	return n
+
+
+## Moves to `at` facing the way it goes (the models' front is +Z).
+func _face_along(n: Node3D, at: Vector3) -> void:
+	var was: Vector3 = n.position
+	n.position = at
+	var d: Vector3 = at - was
+	d.y *= 0.3
+	if d.length() > 0.0005:
+		n.look_at(at + d, Vector3.UP, true)
 
 func _glow(albedo: Color, emission: Color, energy: float) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

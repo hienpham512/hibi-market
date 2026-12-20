@@ -11,6 +11,7 @@ const LIGHTS: int = 5             # (a few real lights: the rest glow by their o
 const SPREAD: float = 14.0        # (metres round the middle they rise from)
 const TOP: float = 34.0           # (where they fade out)
 const GIANT_SIZE: float = 2.0     # (as GiantEvent.SIZE)
+const SKY_LANTERN: String = "res://assets/models/world/sky_lantern_a.glb"  # (21 Dec: its own model)
 const STROLLERS: Array[String] = ["daidarabotchi", "mikoshi_nyudo", "yuki_nyudo", "ogama"]
 
 var market: MarketBase
@@ -24,36 +25,13 @@ var _giants: Array[Node3D] = []
 
 func _ready() -> void:
 	_centre = _middle()
-	var paper := StandardMaterial3D.new()
-	paper.albedo_color = Color(1.0, 0.62, 0.28)
-	paper.emission_enabled = true
-	paper.emission = Color(1.0, 0.55, 0.18)
-	paper.emission_energy_multiplier = 2.6
-	paper.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.24
-	mesh.bottom_radius = 0.17
-	mesh.height = 0.46
-	mesh.radial_segments = 10
-	mesh.rings = 1
-	mesh.material = paper
-	var rim := StandardMaterial3D.new()  # (the dark frame ring at its foot)
-	rim.albedo_color = Color(0.25, 0.14, 0.08)
-	var foot := TorusMesh.new()
-	foot.inner_radius = 0.15
-	foot.outer_radius = 0.19
-	foot.material = rim
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17
+	var scene := load(SKY_LANTERN) as PackedScene
 	for i: int in LANTERNS:
-		var l := MeshInstance3D.new()
-		l.mesh = mesh
-		l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var f := MeshInstance3D.new()
-		f.mesh = foot
-		f.position = Vector3(0, -0.23, 0)
-		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		l.add_child(f)
+		var l: Node3D = scene.instantiate() as Node3D if scene != null else Node3D.new()
+		l.scale = Vector3.ONE * rng.randf_range(0.55, 0.75)
+		_no_shadow(l)
 		if i < LIGHTS:
 			var o := OmniLight3D.new()
 			o.light_color = Color(1.0, 0.66, 0.32)
@@ -62,7 +40,9 @@ func _ready() -> void:
 			o.shadow_enabled = false
 			l.add_child(o)
 		add_child(l)
-		var e: Dictionary = {"node": l, "speed": rng.randf_range(0.55, 1.05), "phase": rng.randf() * TAU,
+		ToonMaterials.apply(l)  # (in the scene first)
+		MeshMerge.merge(l)
+		var e: Dictionary = {"node": l, "size": l.scale.x, "speed": rng.randf_range(0.55, 1.05), "phase": rng.randf() * TAU,
 			"sway": rng.randf_range(0.25, 0.7)}
 		_place(e, rng, rng.randf() * TOP)  # (the first ones already on their way up)
 		_lanterns.append(e)
@@ -73,7 +53,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	var rng := RandomNumberGenerator.new()
 	for e: Dictionary in _lanterns:
-		var l := e.node as MeshInstance3D
+		var l := e.node as Node3D
 		if not is_instance_valid(l):
 			continue
 		var p: Vector3 = l.position
@@ -84,7 +64,7 @@ func _process(delta: float) -> void:
 		l.position = p
 		l.rotation.y += delta * 0.2
 		var fade: float = clampf((TOP - p.y) / 6.0, 0.0, 1.0) * clampf(p.y / 1.5, 0.0, 1.0)
-		l.scale = Vector3.ONE * maxf(0.05, fade)
+		l.scale = Vector3.ONE * float(e.size) * maxf(0.05, fade)
 		if p.y >= TOP:
 			rng.randomize()
 			_place(e, rng, 0.0)
@@ -145,6 +125,13 @@ func _strollers(rng: RandomNumberGenerator) -> void:
 		c.walk(mine, true)
 		_giants.append(c)
 	rng.randomize()
+
+
+func _no_shadow(n: Node) -> void:
+	if n is GeometryInstance3D:
+		(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for c: Node in n.get_children():
+		_no_shadow(c)
 
 
 func _middle() -> Vector3:

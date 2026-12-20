@@ -12938,3 +12938,13 @@ mothership". Four touches (MarketTouches, drawn by MarketTouchesView, built in c
 - The mothership, Gulls and fireworks: gulls circling the ship by day; a firework over the sea every few seconds by night.
 Each is told once at the market ("New for the market: …", `touch_seen`, rule 6). F8 → "Market touches on/off" shows all
 four (look only). Tested headless only; the CJK font subset still needs a rerun (deferred while the game is open).
+
+## D1312 — The touches' and the festival's own models
+The owner: "you generate". tools/blender/market_touches.py makes six models in the milestone decorations' soft
+realistic style, previewed first (docs/screenshots/touches, local): a paper sky lantern (ribbed washi, bamboo hoop and
+cross wires, the fuel cake's flame), a goldfish lantern (ribbed red paper, white belly, bulging eyes, dorsal and side
+fins, a split fan tail as its own part "Tail" that the game swings, a cord loop), a river lantern (a float of three
+boards, battens, washi walls with a painted lotus, a candle), an Edo kite (bamboo spars, a red sheet with a sun crest,
+bridle, a tail of bows), a gliding hawk and a gull. The festival's lanterns and the market touches now use them in
+place of the code shapes; birds glide and bank round their circle. The first goldfish (a ball with sticks) and the
+river lantern's ink mark were redrawn after the first preview.
