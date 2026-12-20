@@ -2445,6 +2445,15 @@ msgstr "Nhiều mây"
 msgid "Cobbles"
 msgstr "Đá cuội"
 
+msgid "Cocoa"
+msgstr "Ca cao"
+
+msgid "Coconut"
+msgstr "Dừa"
+
+msgid "Coffee beans"
+msgstr "Hạt cà phê"
+
 msgid "Coin pouch"
 msgstr "Túi tiền"
 
@@ -4893,6 +4902,9 @@ msgstr "Đảo"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "Cây trồng trên đảo: mía làm kokuto."
 
+msgid "Island goya"
+msgstr "Mướp đắng đảo"
+
 msgid "Island lodge (ryokan)"
 msgstr "Nhà trọ trên đảo (ryokan)"
 
@@ -6663,6 +6675,9 @@ msgstr "Mỏ neo cũ"
 msgid "Old bees' nest"
 msgstr "Tổ ong cũ"
 
+msgid "Old books"
+msgstr "Sách cổ"
+
 msgid "Old cedar"
 msgstr "Cây tuyết tùng già"
 
@@ -7014,6 +7029,9 @@ msgstr "Đèn lồng giấy có giá"
 msgid "Paper umbrella"
 msgstr "Ô giấy"
 
+msgid "Parrotfish"
+msgstr "Cá vẹt"
+
 msgid "Part of the old town"
 msgstr "Một phần của phố cũ"
 
@@ -7166,6 +7184,9 @@ msgstr "Trụ cột của thị trấn"
 
 msgid "Pine tree"
 msgstr "Cây thông"
+
+msgid "Pineapple"
+msgstr "Dứa"
 
 msgid "Pipe"
 msgstr "Tẩu thuốc"
@@ -8352,6 +8373,9 @@ msgstr "Shiba"
 msgid "Shijimi clams"
 msgstr "Nghêu shijimi"
 
+msgid "Shikwasa"
+msgstr "Quýt Shikwasa"
+
 msgid "Shimenawa rope gate"
 msgstr "Cổng dây shimenawa"
 
@@ -8660,6 +8684,9 @@ msgstr "Chi"
 
 msgid "Spent today"
 msgstr "Chi tiêu hôm nay"
+
+msgid "Spices"
+msgstr "Gia vị"
 
 msgid "Spirit market"
 msgstr "Chợ yêu quái"

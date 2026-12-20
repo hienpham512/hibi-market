@@ -12684,3 +12684,12 @@ roof and chigi, a bell rope, a torii, a stone lantern, a mossy boulder, ferns) a
 white hare on a coiled straw cushion). Each is a build piece tagged "gift" and "milestone": never in the shop, given by
 its milestone's 100% (MilestoneStages). Catalogue icons rendered from the models in Blender (lit, transparent); the
 game's own icon capture needs a window and can redo them later.
+
+## D1275 — Nine new goods: the partners' imports and the island's own
+Items (data/items): spices, coconut (Port Kohaku sells them now), cocoa, coffee beans, old books (Port Seiran), all
+imported goods from level 9 (so the Import shop's requests can ask for them); shikwasa, pineapple, island goya (fruit,
+the vegetable store) and parrotfish (reef_fish, an island fish) from level 10. Hoshimi-jima's projects now yield them:
+the port and beach parrotfish (was isaki), the keeper's house goya (was ashitaba), the onsen pineapple, the lodge
+shikwasa. Pictures: tools/blender/new_goods.py in the soft realistic style (each grain, bean, wart, scale and fruitlet a
+part of its own), rendered lit and transparent into assets/ui/art/items; hand-drawn line icons (64 grid, white strokes,
+svg scale 2). No recipes use them yet.

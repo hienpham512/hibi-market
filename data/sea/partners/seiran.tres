@@ -11,5 +11,5 @@ order = 2
 description = "A far western port of glass, porcelain and old books."
 flag_colour = Color(0.30, 0.52, 0.72, 1)
 wants = PackedStringArray("cloth", "yunomi", "sake_bottle", "rice")
-sells = PackedStringArray("porcelain", "glassware")
+sells = PackedStringArray("porcelain", "glassware", "cocoa", "coffee_beans", "books")
 wants_later = PackedStringArray("pearl")

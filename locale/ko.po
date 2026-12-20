@@ -2445,6 +2445,15 @@ msgstr "흐림"
 msgid "Cobbles"
 msgstr "자갈 포장"
 
+msgid "Cocoa"
+msgstr "카카오"
+
+msgid "Coconut"
+msgstr "코코넛"
+
+msgid "Coffee beans"
+msgstr "커피콩"
+
 msgid "Coin pouch"
 msgstr "동전 주머니"
 
@@ -4893,6 +4902,9 @@ msgstr "섬"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "섬 작물: 흑설탕이 되는 사탕수수."
 
+msgid "Island goya"
+msgstr "섬 여주"
+
 msgid "Island lodge (ryokan)"
 msgstr "섬 숙소(료칸)"
 
@@ -6663,6 +6675,9 @@ msgstr "낡은 닻"
 msgid "Old bees' nest"
 msgstr "오래된 벌집"
 
+msgid "Old books"
+msgstr "옛 책"
+
 msgid "Old cedar"
 msgstr "오래된 삼나무"
 
@@ -7014,6 +7029,9 @@ msgstr "제등 스탠드"
 msgid "Paper umbrella"
 msgstr "종이 우산"
 
+msgid "Parrotfish"
+msgstr "비늘돔"
+
 msgid "Part of the old town"
 msgstr "옛 마을의 일부예요"
 
@@ -7166,6 +7184,9 @@ msgstr "마을의 기둥"
 
 msgid "Pine tree"
 msgstr "소나무"
+
+msgid "Pineapple"
+msgstr "파인애플"
 
 msgid "Pipe"
 msgstr "곰방대"
@@ -8352,6 +8373,9 @@ msgstr "시바견"
 msgid "Shijimi clams"
 msgstr "재첩"
 
+msgid "Shikwasa"
+msgstr "시콰사"
+
 msgid "Shimenawa rope gate"
 msgstr "시메나와 문"
 
@@ -8660,6 +8684,9 @@ msgstr "지출"
 
 msgid "Spent today"
 msgstr "오늘 지출"
+
+msgid "Spices"
+msgstr "향신료"
 
 msgid "Spirit market"
 msgstr "요괴 시장"

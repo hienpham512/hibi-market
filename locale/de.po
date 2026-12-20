@@ -2445,6 +2445,15 @@ msgstr "Bewölkt"
 msgid "Cobbles"
 msgstr "Kopfsteinpflaster"
 
+msgid "Cocoa"
+msgstr "Kakao"
+
+msgid "Coconut"
+msgstr "Kokosnuss"
+
+msgid "Coffee beans"
+msgstr "Kaffeebohnen"
+
 msgid "Coin pouch"
 msgstr "Geldbeutel"
 
@@ -4893,6 +4902,9 @@ msgstr "Insel"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "Inselpflanzen: Zuckerrohr für Kokuto."
 
+msgid "Island goya"
+msgstr "Insel-Goya"
+
 msgid "Island lodge (ryokan)"
 msgstr "Die Inselherberge (Ryokan)"
 
@@ -6663,6 +6675,9 @@ msgstr "Alter Anker"
 msgid "Old bees' nest"
 msgstr "Altes Bienennest"
 
+msgid "Old books"
+msgstr "Alte Bücher"
+
 msgid "Old cedar"
 msgstr "Alte Zeder"
 
@@ -7014,6 +7029,9 @@ msgstr "Papierlaterne mit Ständer"
 msgid "Paper umbrella"
 msgstr "Papierschirm"
 
+msgid "Parrotfish"
+msgstr "Papageifisch"
+
 msgid "Part of the old town"
 msgstr "Teil der Altstadt"
 
@@ -7166,6 +7184,9 @@ msgstr "Säule der Stadt"
 
 msgid "Pine tree"
 msgstr "Kiefer"
+
+msgid "Pineapple"
+msgstr "Ananas"
 
 msgid "Pipe"
 msgstr "Pfeife"
@@ -8352,6 +8373,9 @@ msgstr "Shiba"
 msgid "Shijimi clams"
 msgstr "Shijimi-Muscheln"
 
+msgid "Shikwasa"
+msgstr "Shikwasa"
+
 msgid "Shimenawa rope gate"
 msgstr "Shimenawa-Seiltor"
 
@@ -8660,6 +8684,9 @@ msgstr "Ausgaben"
 
 msgid "Spent today"
 msgstr "Heute ausgegeben"
+
+msgid "Spices"
+msgstr "Gewürze"
 
 msgid "Spirit market"
 msgstr "Geistermarkt"

@@ -11,5 +11,5 @@ order = 0
 description = "A warm southern port of sugar cane and fruit."
 flag_colour = Color(0.93, 0.62, 0.22, 1)
 wants = PackedStringArray("rice", "tsukemono", "tea_leaves", "green_tea", "candle")
-sells = PackedStringArray("kokuto", "banana", "silk")
+sells = PackedStringArray("kokuto", "banana", "silk", "spices", "coconut")
 wants_later = PackedStringArray()

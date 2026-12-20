@@ -2445,6 +2445,15 @@ msgstr "Облачно"
 msgid "Cobbles"
 msgstr "Брусчатка"
 
+msgid "Cocoa"
+msgstr "Какао"
+
+msgid "Coconut"
+msgstr "Кокос"
+
+msgid "Coffee beans"
+msgstr "Кофейные зёрна"
+
 msgid "Coin pouch"
 msgstr "Кошелёк"
 
@@ -4893,6 +4902,9 @@ msgstr "Остров"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "Островные культуры: сахарный тростник для кокуто."
 
+msgid "Island goya"
+msgstr "Островная горькая тыква"
+
 msgid "Island lodge (ryokan)"
 msgstr "Островная гостиница (рёкан)"
 
@@ -6663,6 +6675,9 @@ msgstr "Старый якорь"
 msgid "Old bees' nest"
 msgstr "Старое пчелиное гнездо"
 
+msgid "Old books"
+msgstr "Старые книги"
+
 msgid "Old cedar"
 msgstr "Старый кедр"
 
@@ -7014,6 +7029,9 @@ msgstr "Бумажный фонарь на подставке"
 msgid "Paper umbrella"
 msgstr "Бумажный зонт"
 
+msgid "Parrotfish"
+msgstr "Рыба-попугай"
+
 msgid "Part of the old town"
 msgstr "Часть старого города"
 
@@ -7166,6 +7184,9 @@ msgstr "Опора города"
 
 msgid "Pine tree"
 msgstr "Сосна"
+
+msgid "Pineapple"
+msgstr "Ананас"
 
 msgid "Pipe"
 msgstr "Трубка"
@@ -8352,6 +8373,9 @@ msgstr "Сиба"
 msgid "Shijimi clams"
 msgstr "Моллюски сидзими"
 
+msgid "Shikwasa"
+msgstr "Шикуваса"
+
 msgid "Shimenawa rope gate"
 msgstr "Ворота симэнава"
 
@@ -8660,6 +8684,9 @@ msgstr "Расходы"
 
 msgid "Spent today"
 msgstr "Потрачено сегодня"
+
+msgid "Spices"
+msgstr "Пряности"
 
 msgid "Spirit market"
 msgstr "Рынок духов"

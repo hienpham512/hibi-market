@@ -31,9 +31,9 @@ func test_island_restoration() -> void:
 		clock.time += d.seconds + 1
 		ask.call(&"island_finish", {"place": "port_beach"})
 	assert_eq(IslandRules.next_place(game), "keeper_house", "then the keeper's house")
-	var fish: int = game.count(&"isaki")
+	var fish: int = game.count(&"reef_fish")
 	assert_true((ask.call(&"island_collect", {"place": "port_beach"}) as BackendResult).accepted, "the port's first catch")
-	assert_eq(game.count(&"isaki"), fish + d.yield_count, "isaki in the storehouse")
+	assert_eq(game.count(&"reef_fish"), fish + d.yield_count, "parrotfish in the storehouse")
 	assert_eq((ask.call(&"island_collect", {"place": "port_beach"}) as BackendResult).error, &"not_ready", "then not yet full")
 	assert_eq(IslandRules.yield_left(game, "fields"), -1, "an unrestored place makes nothing")
 	game.add_item(&"sea_glass", 8)

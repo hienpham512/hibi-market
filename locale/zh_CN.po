@@ -2445,6 +2445,15 @@ msgstr "多云"
 msgid "Cobbles"
 msgstr "鹅卵石路"
 
+msgid "Cocoa"
+msgstr "可可"
+
+msgid "Coconut"
+msgstr "椰子"
+
+msgid "Coffee beans"
+msgstr "咖啡豆"
+
 msgid "Coin pouch"
 msgstr "零钱袋"
 
@@ -4893,6 +4902,9 @@ msgstr "岛"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "岛上作物：可制黑糖的甘蔗。"
 
+msgid "Island goya"
+msgstr "岛苦瓜"
+
 msgid "Island lodge (ryokan)"
 msgstr "岛上旅馆（日式旅馆）"
 
@@ -6663,6 +6675,9 @@ msgstr "旧锚"
 msgid "Old bees' nest"
 msgstr "旧蜂巢"
 
+msgid "Old books"
+msgstr "旧书"
+
 msgid "Old cedar"
 msgstr "老杉树"
 
@@ -7014,6 +7029,9 @@ msgstr "灯笼架"
 msgid "Paper umbrella"
 msgstr "纸伞"
 
+msgid "Parrotfish"
+msgstr "鹦嘴鱼"
+
 msgid "Part of the old town"
 msgstr "旧城镇的一部分"
 
@@ -7166,6 +7184,9 @@ msgstr "城镇支柱"
 
 msgid "Pine tree"
 msgstr "松树"
+
+msgid "Pineapple"
+msgstr "菠萝"
 
 msgid "Pipe"
 msgstr "烟斗"
@@ -8352,6 +8373,9 @@ msgstr "柴犬"
 msgid "Shijimi clams"
 msgstr "蚬"
 
+msgid "Shikwasa"
+msgstr "扁实柠檬"
+
 msgid "Shimenawa rope gate"
 msgstr "注连绳门"
 
@@ -8660,6 +8684,9 @@ msgstr "支出"
 
 msgid "Spent today"
 msgstr "今日支出"
+
+msgid "Spices"
+msgstr "香料"
 
 msgid "Spirit market"
 msgstr "精灵集市"

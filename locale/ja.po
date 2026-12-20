@@ -2445,6 +2445,15 @@ msgstr "くもり"
 msgid "Cobbles"
 msgstr "石畳"
 
+msgid "Cocoa"
+msgstr "カカオ"
+
+msgid "Coconut"
+msgstr "ココナッツ"
+
+msgid "Coffee beans"
+msgstr "コーヒー豆"
+
 msgid "Coin pouch"
 msgstr "小銭入れ"
 
@@ -4893,6 +4902,9 @@ msgstr "島"
 msgid "Island crops: sugar cane for kokuto."
 msgstr "島の作物：黒糖になるサトウキビ。"
 
+msgid "Island goya"
+msgstr "島ゴーヤー"
+
 msgid "Island lodge (ryokan)"
 msgstr "島の宿（旅館）"
 
@@ -6663,6 +6675,9 @@ msgstr "古い錨"
 msgid "Old bees' nest"
 msgstr "古い蜂の巣"
 
+msgid "Old books"
+msgstr "古い和本"
+
 msgid "Old cedar"
 msgstr "杉の古木"
 
@@ -7014,6 +7029,9 @@ msgstr "提灯スタンド"
 msgid "Paper umbrella"
 msgstr "和傘"
 
+msgid "Parrotfish"
+msgstr "ブダイ"
+
 msgid "Part of the old town"
 msgstr "古い町の一部です"
 
@@ -7166,6 +7184,9 @@ msgstr "町の柱"
 
 msgid "Pine tree"
 msgstr "松の木"
+
+msgid "Pineapple"
+msgstr "パイナップル"
 
 msgid "Pipe"
 msgstr "キセル"
@@ -8352,6 +8373,9 @@ msgstr "柴犬"
 msgid "Shijimi clams"
 msgstr "しじみ"
 
+msgid "Shikwasa"
+msgstr "シークヮーサー"
+
 msgid "Shimenawa rope gate"
 msgstr "しめ縄の門"
 
@@ -8660,6 +8684,9 @@ msgstr "支出"
 
 msgid "Spent today"
 msgstr "今日の支出"
+
+msgid "Spices"
+msgstr "香辛料"
 
 msgid "Spirit market"
 msgstr "妖怪市"
