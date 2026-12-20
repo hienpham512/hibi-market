@@ -12803,3 +12803,10 @@ own models and portraits. Each guard keeps its watch by the market's clock (Thie
 7 pm, the night guards 7 pm to 5 am; only guards on watch patrol and catch (thieves come at any hour, events.tres).
 A spirit on watch is never also a customer (busy_ids). Before this, the day guards worked day and night: an older save
 now needs a night guard for the night. Tests test_staff_skills.test_night_guards_keep_the_night_watch.
+
+## D1291 — A shop's seats go with it
+The owner (a picture of stools and tray tables left on the grass): "after placing the dango café and clicking ✕, its
+seats were left on the ground; check all the others". The seats (eating stools, tray tables, the waiting bench and its
+待 plaque) are drawn in their own holder (Seats_<lot>) beside the shop, and nothing removed it when the shop went. Each
+view refresh (also in build mode) now drops the holders of shops no longer standing: taken back with ✕, sold, stored,
+moved to another lot. It was the only drawing of a shop's kept outside its own model.

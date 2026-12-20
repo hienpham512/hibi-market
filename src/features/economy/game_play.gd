@@ -7218,6 +7218,7 @@ func _process(delta: float) -> void:
 					pmark.pixel_size *= 0.5
 	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
 		_town_hall_marker(p)  # (D1057)
+		_drop_orphan_seats(p as MarketBase)  # (D1291)
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
 				continue
@@ -22383,6 +22384,19 @@ func _decor_id(piece: PlacePiece) -> String:
 			if String(e.get("kind", "")) == "decor":
 				_decor_ids[String(e.get("model", ""))] = String(e.id)
 	return String(_decor_ids.get(path, ""))
+
+
+## D1291 (the owner: "after placing the dango café and clicking ✕, its seats were left on the ground; check all the
+## others"): the seats drawn for a shop (Seats_<slot>) go with it: a shop taken back, sold, stored, moved off its lot or
+## smashed into another kind leaves no stools, tables or waiting benches behind.
+func _drop_orphan_seats(market: MarketBase) -> void:
+	var live: Dictionary = {}
+	for slot: BuildingSlot in market.layout.buildings:
+		if slot.in_menu and market.building_nodes.has(slot.id) and is_instance_valid(market.building_nodes[slot.id]):
+			live["Seats_" + String(slot.id)] = true
+	for c: Node in market.get_children():
+		if String(c.name).begins_with("Seats_") and not live.has(String(c.name)):
+			c.queue_free()
 
 
 ## Polish-01 item 13: the seats a stall bought, as little benches out to the sides of its line (made once per count).
