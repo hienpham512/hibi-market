@@ -65,9 +65,13 @@ var _fresh: Dictionary = {}  # (D1159: smashed just now: its fall is animated)
 var _smashed_now: Array = []  # (D1174: [uid, name] smashed this visit)
 
 
+var _away: bool = false  # (D1307: the player is away from the market mid-visit: it waits)
+
+
 func _process(delta: float) -> void:
 	_time += delta
-	_animate(delta)
+	if not _away and (giant == null or giant.is_inside_tree()):  # (D1307: nothing moves while the market is away)
+		_animate(delta)
 	_tick -= delta
 	if _tick > 0.0 or _busy or play == null or play.game == null:
 		return
@@ -130,9 +134,27 @@ func _step() -> void:
 		_near_notice(g)
 	var market := _market()
 	var at_market: bool = market != null and play.places.current == &"market"
-	if giant != null and not at_market:  # (the player left: it goes, no loss, no reward)
-		await _end("left")
+	# D1307 (the owner: "the giant's bar resets when I go to another area and come back; the shrine bell too, and its
+	# place"): the player leaving the market no longer ends the visit (it came back fresh: a full bar, the bells anew,
+	# from the gate). The visit waits, as it is: its meter, what it ate, the bells' rests, where it stands; its time
+	# stops while the player is away (giant_pause / giant_resume), and it goes on when they are back.
+	if giant != null and not at_market:
+		if not _away:
+			_away = true
+			if bar != null and is_instance_valid(bar):
+				bar.set(&"visible", false)  # (its goods bar waits with it)
+			_busy = true
+			await Backend.submit(BackendRequest.new(&"giant_pause", {}))
+			_busy = false
 		return
+	if giant != null and _away:
+		_away = false
+		if bar != null and is_instance_valid(bar):
+			bar.set(&"visible", true)
+		_busy = true
+		await Backend.submit(BackendRequest.new(&"giant_resume", {}))
+		_busy = false
+		_refresh_bar()
 	if giant == null and game.giant.is_empty() and at_market and market.layout != null \
 			and game.now() >= int(plan.from) and game.now() <= int(plan.to) and not bool(plan.get("came", false)):
 		await _arrive(market, g)

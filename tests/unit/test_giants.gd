@@ -490,3 +490,17 @@ func test_lantern_festival_on_full_moons_once_relit() -> void:
 	assert_eq(backend.submit(BackendRequest.new(&"festival_claim", {})).error, &"already_claimed", "once a night")
 	assert_false(GiantRules.lantern_festival_on(game, day + 1), "not the next night")
 	_teardown()
+
+
+func test_a_visit_waits_while_the_player_is_away() -> void:
+	# D1307: leaving the market mid-visit pauses it: back, its time is moved on by the time away, bells' rests too
+	_setup()
+	game.giant = {"giant": "e07_daidarabotchi", "since": game.now(), "until": game.now() + 100, "bells": {"t1": game.now()}, "need": 10.0}
+	assert_true(_ask(&"giant_pause").accepted, "paused")
+	clock.time += 40
+	assert_true(_ask(&"giant_resume").accepted, "back")
+	assert_eq(int(game.giant.until), game.now() + 100 - 0, "its time waited")
+	assert_eq(int(game.giant.bells.t1), game.now(), "the bell's rest waited too")
+	assert_false(game.giant.has("paused_at"), "running again")
+	assert_eq(float(game.giant.need), 10.0, "the rest as it was")
+	_teardown()

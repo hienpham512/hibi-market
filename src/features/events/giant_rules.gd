@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim"]:
+			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim", &"giant_pause", &"giant_resume"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -345,6 +345,28 @@ func _pack_reward(g: GiantData, pack: String, strength: int, fav_share: float) -
 			rolls = g.reward_rolls + 1 + (1 if fav_share >= 0.5 else 0) + (1 if strength == 2 else 0)
 	got.append_array(_reward(g, strength, 0.0, rolls * 2, 0.6 if pack == "normal" else 1.0))  # (D1195: twice the rolls)
 	return ThiefRules._merge(got)
+
+
+## D1307: the player left the market mid-visit: its time stops (paused_at) until they are back.
+func _giant_pause(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	if not game.giant.has("paused_at"):
+		game.giant["paused_at"] = game.now()
+	return _ok_empty()
+
+
+## D1307: back at the market: the time away is added to its time; everything else is as it was.
+func _giant_resume(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty() or not game.giant.has("paused_at"):
+		return BackendResult.refuse("", &"bad_request")
+	var away: int = maxi(0, game.now() - int(game.giant.paused_at))
+	game.giant["until"] = int(game.giant.get("until", game.now())) + away
+	var bells: Dictionary = game.giant.get("bells", {})
+	for uid: Variant in bells:  # (the bells' rests wait too)
+		bells[uid] = int(bells[uid]) + away
+	game.giant.erase("paused_at")
+	return _ok_empty()
 
 
 func _giant_tidy(_r: BackendRequest) -> BackendResult:

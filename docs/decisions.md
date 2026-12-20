@@ -12892,3 +12892,11 @@ island or at sea passes with no giant: kinder than "defences only", in line with
 polish-05 §11 ("add a few chapter steps"): Reach market beauty 50 (chapter 14), Reach farm tidiness 40 (chapter 15),
 Reach farmhouse coziness 30 (chapter 16), each read as it stands (state goals), 1,500 coins, 20 kokorozuke, 150 XP, with
 their guides. Targets sit mid-curve on Beauty's eased scales (about 150 atmosphere, 20 farm pieces, 11 cozy points).
+
+## D1307 — A giant's visit waits while the player is away from the market
+The owner: "the giant's bar resets when I go to another area and come back; the shrine bell too, and its position".
+Leaving the market ended the visit as "left" and reopened the night (D1195), so on return the giant came again from
+the gate with a full bar and fresh bells. Now the visit waits: the giant stays where it stood (the market scene is
+only set aside), its meter, what it ate and the bells' rests are kept, its goods bar hides; its time stops while away
+(giant_pause / giant_resume move `until` and the bells' rests on by the time away). A game closed mid-visit still
+tidies it away with no loss (D1195).
