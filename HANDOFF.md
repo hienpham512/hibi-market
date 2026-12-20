@@ -1,6 +1,20 @@
 # HANDOFF — start here
 
-## Latest (20 Dec 2026 evening, polish-05, not pushed): D1332–D1354
+## Latest (20 Dec 2026 night, polish-05, not pushed): D1355–D1370
+- Lag and load: the festival batched (D1359); Old Tetsu's seat search was 8–26 s a tick on the owner's save: searched
+  along his own water now, failures remembered (D1360); the market back at 60 fps, the loading screen 5–7 s after
+  "Lighting the lanterns" (was 25 s).
+- Mountain: worn-down objects clear with no tool (the stuck 98% area, D1362).
+- Goals: every chapter goal has steps (D1361, test_guides fails on a bare one); the import requests say when the next
+  comes and show their goods as pictures (D1361, D1368).
+- Factories can be paused for the helpers (D1363). Koban for night coins at the temples, a Junk dealer service
+  (30 junk a night coin, D1366); filled export lines pay night coins (D1369); the mothership costs no koban and says
+  what is short (D1365, D1367).
+- Fish traps: set from the fishing card on any bought farm water part, 12 fish in 20 min, 12 at most, the fisher
+  empties them (D1364, D1370).
+- Not seen in the game yet: the factory pause row, the junk dealer placed in the market, the temple's Exchange tab.
+
+## Earlier (20 Dec 2026 evening, polish-05, not pushed): D1332–D1354
 - Level 7 festival decorations over all owned land, on the tiles (D1332–D1336); level 7→8 XP a third (D1337).
 - Wild animals: forest and mountain animals run non-stop for their caves from tree to tree (forest: gone in the cave
   after 14 s; mountain: hide under objects not cleared, never lost), a cage on each click, the net for bugs only
