@@ -13248,7 +13248,7 @@ The owner, pointing at it: "remove this". Each challenge's reward is claimed on 
 
 ## D1352 — A challenge gives experience, shown on its row
 The owner: "doing a challenge gives a lot of XP: show how much in the challenge". Each challenge claimed gives 6% of
-what the player's level needs (in fives, at least 20; 70 XP at level 8), "+70 XP" on its row and in the claim's line.
+what the player's level needs (in fives, at least 20; 310 XP at level 8), "+310 XP" on its row and in the claim's line; six challenges a list come to about a third of a level.
 
 ## D1353 — A pet's wish follows the pet
 The owner: "the needed feed on a pet doesn't follow the pet when it moves". A pet from the wild walks its model inside

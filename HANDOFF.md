@@ -1,5 +1,17 @@
 # HANDOFF — start here
 
+## Latest (20 Dec 2026 evening, polish-05, not pushed): D1332–D1354
+- Level 7 festival decorations over all owned land, on the tiles (D1332–D1336); level 7→8 XP a third (D1337).
+- Wild animals: forest and mountain animals run non-stop for their caves from tree to tree (forest: gone in the cave
+  after 14 s; mountain: hide under objects not cleared, never lost), a cage on each click, the net for bugs only
+  (D1346); mountain animals 1–2 per area, out once their area opens, caught with traps (the serow too) (D1347).
+- Clearing: one forest job at a time (D1348); on the mountain a swing is a tool use, held it strikes on until let
+  go, a tenth of the old swings (D1343, D1349); hover picks the exact object (D1344); forest hover shows tool uses (D1345).
+- Giant's time runs while away (D1350); challenges' Claim all row gone (D1351); challenges give XP, shown (D1352);
+  a pet's wish follows it (D1353); the order keeper makes a hungry pen's feed (D1354).
+- Checks: 587 unit tests pass; windowed probes on the owner's save (--no-save): d1342_forest_mountain,
+  d1346_chase_run, d1350_giant_away. Open with the owner: GodotSteam download; full-moon festival length.
+
 ## Morning report, 21 Dec 2026 (overnight on polish-05; branch `feature/polish-05`, not merged, not pushed)
 Read with: `docs/progress/2026-12-20-overnight.md` (the log), `docs/progress/2026-12-20-balance-report.md` (§12.4),
 `docs/requests/art-to-generate.md` (Tripo prompts), decisions **D1242–D1264** in `docs/decisions.md`.
