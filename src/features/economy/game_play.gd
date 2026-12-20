@@ -20124,6 +20124,13 @@ func _show_tetsu(market: MarketBase) -> void:
 	for part: Variant in _tetsu.keys():
 		if not game.water_plots.has(String(part)):
 			_drop_tetsu(String(part))
+	# (polish-05 §0, D1242: one fisherman per owned water body, each at his own water, never in a group: the seats taken
+	# are kept apart by TETSU_APART)
+	var taken: Array[Vector2] = []
+	for part: Variant in _tetsu:
+		var seat0: Vector3 = (_tetsu[part] as Dictionary).get("seat", Vector3.INF)
+		if seat0 != Vector3.INF:
+			taken.append(Vector2(seat0.x, seat0.z))
 	for id: Variant in game.water_plots:
 		var part: String = String(id)
 		if part.begins_with("farm_") or not parts.has(part):
@@ -20134,7 +20141,9 @@ func _show_tetsu(market: MarketBase) -> void:
 			_drop_tetsu(part)
 			e = {}
 		if e.is_empty():
-			var seat: Array = _shore_seat(market, parts[part].centre)
+			var seat: Array = _shore_seat(market, parts[part].centre, taken, part)
+			if not seat.is_empty():
+				taken.append(Vector2((seat[0] as Vector3).x, (seat[0] as Vector3).z))
 			if seat.is_empty():
 				continue
 			e = _add_tetsu(market, part, state, seat[0], seat[1], String(parts[part].get("water", "")) == "sea")
@@ -20658,28 +20667,34 @@ func _boat_spot(market: MarketBase, seat: Vector3, dir: Vector3) -> Vector3:
 	return Vector3(f.x, LookDev.WATER_LEVEL, f.z)
 
 
-func _shore_seat(market: MarketBase, near: Vector2) -> Array:
-	# (D1209, the owner: "let Tetsu stand somewhere not locked, free: nothing put there"): on the player's own land with
-	# nothing on its cell first; then a path or ground piece allowed; then anywhere on the shore, as before
+## Polish-05 §0 (D1242): how far apart two fishermen sit (metres).
+const TETSU_APART: float = 9.0
+
+
+func _shore_seat(market: MarketBase, near: Vector2, taken: Array[Vector2] = [], part: String = "") -> Array:
+	# (D1209, the owner: "let Tetsu stand somewhere not locked, free: nothing put there"): a cell with nothing on it
+	# first; then a path or ground piece allowed; then anywhere on the shore, as before. Polish-05 §0 (D1242, newer: "owning
+	# the water is enough, the land beside it need not be bought"): ownership no longer counts, and the line must reach
+	# his own water part (`part`), at least TETSU_APART from the other fishermen's seats (`taken`).
 	for strict: int in [2, 1, 0]:
-		var seat: Array = _shore_seat_pass(market, near, strict)
+		var seat: Array = _shore_seat_pass(market, near, strict, taken, part)
 		if not seat.is_empty():
 			return seat
-	return []
+	return _shore_seat_pass(market, near, 0, [], part) if not taken.is_empty() else []
 
 
-## D1209: is this shore point free for Tetsu (`strict` 2: owned, nothing on its cell; 1: owned, no object; 0: any)?
+## D1209: is this shore point free for Tetsu (`strict` 2: nothing on its cell; 1: no object; 0: any)? (D1242: owned or not)
 func _seat_free(market: MarketBase, p: Vector2, strict: int) -> bool:
 	if strict <= 0 or market.world == null or market.world.grid == null:
 		return true
 	var grid: MarketGrid = market.world.grid
 	var c: Vector2i = grid.cell_of(Vector3(p.x, 0.0, p.y))
-	if not grid.owned_cell(c) or grid.object_at.has(c) or not (grid.half_cells.get(c, []) as Array).is_empty():
+	if grid.object_at.has(c) or not (grid.half_cells.get(c, []) as Array).is_empty():
 		return false
 	return strict < 2 or not grid.ground_at.has(c)
 
 
-func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
+func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int, taken: Array[Vector2] = [], part: String = "") -> Array:
 	var water: float = LookDev.WATER_LEVEL
 	var best: Array = []
 	var best_d: float = INF
@@ -20690,12 +20705,14 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
 			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)
 			var h: float = market.walk_height(p.x, p.y)
-			if h < water + 0.12 or not _seat_free(market, p, strict):
+			if h < water + 0.12 or not _seat_free(market, p, strict) \
+					or taken.any(func(t: Vector2) -> bool: return t.distance_to(p) < TETSU_APART):
 				continue
-			for d: int in 8:  # (water within two metres, deep enough for a line)
+			for d: int in 8:  # (water within two metres, deep enough for a line; D1242: his own part's water)
 				var b: float = TAU * float(d) / 8.0
 				var q: Vector2 = p + Vector2(cos(b), sin(b)) * 2.0
-				if market.walk_height(q.x, q.y) < water - 0.35:
+				if market.walk_height(q.x, q.y) < water - 0.35 and (part.is_empty() or market.terrain == null
+						or MarketRules.water_plot_at(market.terrain, q.x, q.y) == part):
 					var dist: float = p.distance_to(near)
 					if dist < best_d:
 						best_d = dist
