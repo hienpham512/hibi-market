@@ -13271,3 +13271,10 @@ level 8). Told as "+N XP" once the rules accept it.
 The owner: "the object in the forest only disappears when the tool's animation is done". The refresh after the rules
 said yes hid it at once (it was regrowing); it is marked as going before the ask, so it stands while the tool works,
 then shrinks away. In the window: hidden during the work 11 frames of 11 before, 0 after.
+
+## D1357 — The serow's picture is its model's; the island's two wait for new models
+The owner, with the catch card of a serow: "wrong icon in the animal catch modal on the mountain; check and fix all of
+them". The serow's picture was an old realistic render (D908) while the serow seen is the chibi Tripo one: re-rendered
+from it (render_icon.py). Every catch card's picture checked against its model: the forest's and the mountain's all
+match now. The Amami rabbit's and the gull's match their models, but those are the old realistic ones: Tripo prompts
+in docs/animal-prompts.md; once made, models and pictures are redone together.
