@@ -96,6 +96,9 @@ msgstr "Encore %d d'expérience pour le niveau %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Encore %d d'expérience pour le niveau %d : récoltez, fabriquez, servez les clients et remplissez les commandes."
 
+msgid "%d more pieces for a night coin."
+msgstr "Encore %d pièces pour un kokorozuke."
+
 msgid "%d of %d bought"
 msgstr "%d sur %d achetés"
 
@@ -128,6 +131,9 @@ msgstr "%d sachets · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d pièces copiées : V pour coller"
+
+msgid "%d pieces → %d心付"
+msgstr "%d pièces → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d points dans cette branche"
@@ -3366,6 +3372,18 @@ msgstr "Tout ce que vous récoltez et fabriquez attend ici. Il n'a pas de limite
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "Tout ce que vous avez placé, déplacé ou rangé revient comme avant."
 
+msgid "Exchange"
+msgstr "Échange"
+
+msgid "Exchange 1"
+msgstr "Échanger 1"
+
+msgid "Exchange all (%d)"
+msgstr "Tout échanger (%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "Échangé : +%d心付"
+
 msgid "Expand"
 msgstr "Agrandir"
 
@@ -5223,6 +5241,9 @@ msgstr "Saute sur les toits."
 msgid "Junk"
 msgstr "Bric-à-brac"
 
+msgid "Junk dealer"
+msgstr "Brocanteur"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Le terrain tel quel, sans les carrés des parcelles"
 
@@ -6486,11 +6507,17 @@ msgstr "Pas de nourriture ? Faites-en au moulin ou achetez-en chez Tama."
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Aucun fruit en route : plantez d'abord des arbres au verger."
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "Pas encore de koban d'or : on en trouve dans les grottes de la montagne, dans les coffres et parfois en pêchant."
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "Pas encore de maison : construisez-en une au marché (Construire, Maisons)."
 
 msgid "No job"
 msgstr "Sans travail"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "Pas de bric-à-brac dans l'entrepôt. La pêche en remonte de temps en temps."
 
 msgid "No longer working here."
 msgstr "Ne travaille plus ici."
@@ -6896,6 +6923,9 @@ msgstr "Vieux livres"
 
 msgid "Old cedar"
 msgstr "Vieux cèdre"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "Vieux socques, sandales, bois flotté, varech, parapluies cassés… %d pièces de bric-à-brac, mélangées, pour un kokorozuke. Les plus courantes partent d'abord."
 
 msgid "Old gate"
 msgstr "Vieille porte"
@@ -8508,11 +8538,17 @@ msgstr "Vendre 40 produits aux esprits la nuit"
 msgid "Sell 5 goods to customers"
 msgstr "Vendre 5 articles aux clients"
 
+msgid "Sell all (%d)"
+msgstr "Tout vendre (%d)"
+
 msgid "Sell for half"
 msgstr "Vendre à moitié prix"
 
 msgid "Sell it?"
 msgstr "Le vendre ?"
+
+msgid "Sell junk"
+msgstr "Vendre le bric-à-brac"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Vendez vos produits et plats plus chers : ce que paient les clients compte."
@@ -8892,6 +8928,9 @@ msgstr "Épuisé : pas de vendeur ici la nuit : remplissez l'étal vous-même ou
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "Épuisé : réapprovisionné dès que l'entrepôt en a"
 
+msgid "Sold: +%d心付"
+msgstr "Vendu : +%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "Vendu : +%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "Pas japonais"
 
 msgid "Still missing: %s"
 msgstr "Il manque encore : %s"
+
+msgid "Still short: %d / %d心付"
+msgstr "Il manque encore : %d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "Il manque encore : %d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Garnissez vos étals avant le crépuscule, pour qu'ils soient pleins à l'arrivée des esprits."
@@ -9959,6 +10004,9 @@ msgstr "La cloche du temple"
 
 msgid "The temple gate"
 msgstr "La porte du temple"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "Le temple accepte les koban d'or en offrande et rend des kokorozuke : %d par koban."
 
 msgid "The thief has gone."
 msgstr "Le voleur est parti."

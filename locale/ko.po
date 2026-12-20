@@ -96,6 +96,9 @@ msgstr "경험치 %d을 더 모으면 레벨 %d이 돼요."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "경험치 %d 더 모으면 레벨 %d이 돼요. 수확, 상품 만들기, 손님 응대, 주문으로 모여요."
 
+msgid "%d more pieces for a night coin."
+msgstr "%d개 더 있으면 고코로즈케 1닢."
+
 msgid "%d of %d bought"
 msgstr "%d/%d 구입"
 
@@ -128,6 +131,9 @@ msgstr "%d봉지 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d개 복사: V로 붙여넣기"
+
+msgid "%d pieces → %d心付"
+msgstr "%d개 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "이 계열에 %d포인트"
@@ -3366,6 +3372,18 @@ msgstr "수확하고 만든 것은 모두 여기 보관돼요. 한도는 없어�
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "배치하거나 옮기거나 넣어 둔 모든 것이 원래대로 돌아가요."
 
+msgid "Exchange"
+msgstr "교환"
+
+msgid "Exchange 1"
+msgstr "1닢 교환"
+
+msgid "Exchange all (%d)"
+msgstr "모두 교환(%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "교환했어요: +%d心付"
+
 msgid "Expand"
 msgstr "넓히기"
 
@@ -5223,6 +5241,9 @@ msgstr "지붕 위로 뛰어올라요."
 msgid "Junk"
 msgstr "잡동사니"
 
+msgid "Junk dealer"
+msgstr "고물상"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "구획 테두리 없이 땅 그대로 보기"
 
@@ -6486,11 +6507,17 @@ msgstr "먹이가 없나요? 사료 방앗간에서 만들거나 타마의 상�
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "열리는 중인 과일이 없습니다: 먼저 과수원에 나무를 심으세요."
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "아직 금 고반이 없어요. 산의 동굴, 상자, 가끔 낚시에서 나와요."
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "아직 집이 없어요: 시장에 지어 보세요 (건설, 집)."
 
 msgid "No job"
 msgstr "일 없음"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "창고에 고물이 없어요. 낚시하다 보면 가끔 걸려 나와요."
 
 msgid "No longer working here."
 msgstr "더 이상 여기서 일하지 않아요."
@@ -6896,6 +6923,9 @@ msgstr "옛 책"
 
 msgid "Old cedar"
 msgstr "오래된 삼나무"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "낡은 게타, 짚신, 유목, 다시마, 부서진 우산… 아무 고물이나 섞어서 %d개에 고코로즈케 1닢. 흔한 것부터 가져가요."
 
 msgid "Old gate"
 msgstr "옛 문"
@@ -8508,11 +8538,17 @@ msgstr "밤에 요괴에게 물건 40개 팔기"
 msgid "Sell 5 goods to customers"
 msgstr "손님에게 물건 5개 팔기"
 
+msgid "Sell all (%d)"
+msgstr "모두 팔기(%d)"
+
 msgid "Sell for half"
 msgstr "반값에 팔기"
 
 msgid "Sell it?"
 msgstr "팔까요?"
+
+msgid "Sell junk"
+msgstr "고물 팔기"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "비싼 물건과 요리를 파세요: 손님이 낸 돈이 세져요."
@@ -8892,6 +8928,9 @@ msgstr "품절: 밤에는 여기 점원이 없어요. 직접 채우거나 밤 �
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "품절: 창고에 들어오면 바로 채워요"
 
+msgid "Sold: +%d心付"
+msgstr "팔았어요: +%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "판매: +%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "징검돌"
 
 msgid "Still missing: %s"
 msgstr "아직 부족: %s"
+
+msgid "Still short: %d / %d心付"
+msgstr "아직 부족해요: %d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "아직 부족해요: %d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "해 질 녘 전에 가판대를 채워 두면 요괴가 올 때 가득해요."
@@ -9959,6 +10004,9 @@ msgstr "절의 종"
 
 msgid "The temple gate"
 msgstr "절의 문"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "절은 금 고반을 공양으로 받고 고코로즈케를 돌려줘요. 고반 1닢에 %d닢."
 
 msgid "The thief has gone."
 msgstr "도둑은 이미 사라졌어요."

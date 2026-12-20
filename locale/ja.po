@@ -96,6 +96,9 @@ msgstr "あと経験値%dでレベル%dになります。"
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
 
+msgid "%d more pieces for a night coin."
+msgstr "あと%d個で心付1枚。"
+
 msgid "%d of %d bought"
 msgstr "%d／%d 購入済み"
 
@@ -128,6 +131,9 @@ msgstr "%d袋・%d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "%d個をコピーしました：Vで貼り付け"
+
+msgid "%d pieces → %d心付"
+msgstr "%d個 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "この系統に%dポイント"
@@ -3366,6 +3372,18 @@ msgstr "収穫した物や作った物はここにしまわれます。容量に
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "置いたもの・動かしたもの・しまったものはすべて元に戻ります。"
 
+msgid "Exchange"
+msgstr "両替"
+
+msgid "Exchange 1"
+msgstr "1枚両替"
+
+msgid "Exchange all (%d)"
+msgstr "すべて両替(%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "両替しました:+%d心付"
+
 msgid "Expand"
 msgstr "広げる"
 
@@ -5223,6 +5241,9 @@ msgstr "屋根に飛び乗る。"
 msgid "Junk"
 msgstr "がらくた"
 
+msgid "Junk dealer"
+msgstr "屑屋"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "区画の枠なしで、土地をそのまま見る"
 
@@ -6486,11 +6507,17 @@ msgstr "えさがない？飼料小屋で作るか、珠の農具屋で買いま
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "実りかけの果物はありません。まず果樹園に木を植えましょう。"
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "まだ小判はありません。山の洞窟や宝箱、ときどき釣りで見つかります。"
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "まだ家がありません：市場に建てましょう（建てる、家）。"
 
 msgid "No job"
 msgstr "仕事なし"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "倉に屑はありません。釣りでときどき上がってきます。"
 
 msgid "No longer working here."
 msgstr "もうここでは働いていません。"
@@ -6896,6 +6923,9 @@ msgstr "古い和本"
 
 msgid "Old cedar"
 msgstr "杉の古木"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "古下駄、草履、流木、昆布、破れ傘…どんな屑でも混ぜて%d個で心付1枚。ありふれたものから引き取ります。"
 
 msgid "Old gate"
 msgstr "古い門"
@@ -8508,11 +8538,17 @@ msgstr "夜に妖怪へ40個売る"
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
 
+msgid "Sell all (%d)"
+msgstr "すべて売る(%d)"
+
 msgid "Sell for half"
 msgstr "半額で売る"
 
 msgid "Sell it?"
 msgstr "売りますか？"
+
+msgid "Sell junk"
+msgstr "屑を売る"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "高い品や料理を売りましょう：お客の支払いが数えられます。"
@@ -8892,6 +8928,9 @@ msgstr "売り切れ：夜はここに店員がいません。自分で並べる
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "売り切れ：倉庫に入ったらすぐ補充"
 
+msgid "Sold: +%d心付"
+msgstr "売りました:+%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "売れた：+%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "飛び石"
 
 msgid "Still missing: %s"
 msgstr "まだ足りない：%s"
+
+msgid "Still short: %d / %d心付"
+msgstr "まだ足りません:%d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "まだ足りません:%d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"
@@ -9959,6 +10004,9 @@ msgstr "お寺の鐘"
 
 msgid "The temple gate"
 msgstr "お寺の門"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "お寺は小判をお供えとして受け取り、心付を返してくれます。小判1枚につき%d枚。"
 
 msgid "The thief has gone."
 msgstr "泥棒はもういません。"

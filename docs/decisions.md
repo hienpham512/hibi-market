@@ -13350,3 +13350,19 @@ cave. test_fish_start_trap.
 The owner: "remove the last item from the list, it is really hard to get". The gold koban coins (10) are off the
 mothership's unlock cost; the rest stays (88,888 coins, 666 kokorozuke, wood 300, stone 200, bamboo 100, rope 80,
 iron ore 50). docs/island.md updated.
+
+## D1366 — Gold koban for night coins at the temples; a junk dealer at the market
+The owner: "the koban can be exchanged for night coins at the temples; add a building at the market where the player
+resells junk for night coins, like 30 for 1 — you decide". ExchangeRules (validated requests):
+- trade_koban {n}: the temple window's new Exchange tab (last, so the wishes' tabs keep their places): 30 night coins
+  a koban (a night coin is worth 30 coins: three times a koban's 300-coin price, for something so rare). Needs a
+  temple or shrine in the market.
+- sell_junk {lots}: the Junk dealer (屑屋), a new market service (Build → Services, level 6, 600 coins, the unused
+  beach stall model store_beach_stall_lv2): any 30 pieces of the fishing's junk, mixed, for one night coin, the
+  commonest kinds first. The pearl, the treasure chest and the koban are not junk.
+test_exchange covers both.
+
+## D1367 — The mothership's Unlock says what is short
+The owner: "why is Unlock the mothership not clickable when I have enough materials?". The save had 107 of the 666
+night coins it takes; the button was greyed with no word why. Now a line under it says what is still short (coins,
+night coins or materials), with the amounts.

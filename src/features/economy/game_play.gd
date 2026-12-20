@@ -2625,6 +2625,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				open_temple("", false, String((hit.piece as PlacePiece).get_meta(&"uid", "")))
 		elif svc == "ship_ticket_office":  # (D832: the island's ship)
 			open_ticket_office()
+		elif svc == "junk_dealer":  # (D1366: junk for night coins)
+			open_junk_dealer()
 		elif svc == "town_hall":  # (D712: land deeds)
 			open_town_hall()
 		else:
@@ -10728,6 +10730,7 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
+	w.tabs.append(["koban", tr("Exchange"), _fill_koban_exchange])  # (D1366: last, the wishes' tabs keep their places)
 	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
 	# (D933: the wishes' tabs come after Donations and Release: WISH_TAB_FIRST; a wish link opens the first of them)
 	w.tab = 0 if donations_first or (TempleRules.has_in(game, _temple_at) and it == null) else WISH_TAB_FIRST
@@ -10737,6 +10740,34 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 				w.tab = k + WISH_TAB_FIRST
 		w.highlight = tr(it.display_name)
 	open_window(w)
+
+
+## D1366 (the owner: "the koban can be exchanged for night coins at the temples"): each gold koban for
+## ExchangeRules.KOBAN_KOKORO night coins.
+func _fill_koban_exchange(w: CatalogWindow) -> void:
+	var rate: int = ExchangeRules.KOBAN_KOKORO
+	w.note(tr("The temple takes gold koban coins as an offering and gives night coins back: %d for each koban.") % rate)
+	var have: int = game.count(&"koban")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	row.set_meta(&"no_card", true)
+	row.add_child(_info_amount("koban", "×%d" % have))
+	row.add_child(Icons.amount("kokorozuke", Money.t("→ %d心付") % (have * rate), 24.0, Color("ffd27a")))
+	for take: int in [1, have]:
+		if take <= 0 or (take == have and have == 1 and row.get_child_count() > 2):
+			continue
+		var b: Button = UiStyle.button(tr("Exchange 1") if take == 1 else tr("Exchange all (%d)") % take, 12)
+		UiStyle.kind(b, &"buy")
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"trade_koban", {"n": take})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(Money.t(tr("Exchanged: +%d心付")) % int(r.data.kokoro))
+				_refresh_window())
+		row.add_child(b)
+	w.row(row)
+	if have <= 0:
+		w.note(tr("No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."))
 
 
 ## D1163 (the owner: "shrines and the temple guard the buildings round them; each has a level"): every shrine and
@@ -20949,6 +20980,54 @@ func _return_lost(id: String = "") -> void:
 		_check_new_chapter(String(who))
 	hud.toast(tr("Returned to %s: ♥ +1 each") % ", ".join(names) + Money.t("  +%d銭") % int(r.data.coins)
 		+ (Money.t("  +%d心付") % int(r.data.kokorozuke) if int(r.data.kokorozuke) > 0 else ""))
+
+
+## D1366 (the owner: "a building at the market where the player resells junk for night coins, like 30 for 1"): the
+## junk dealer buys the fishing's junk, any kinds together, ExchangeRules.JUNK_EACH pieces a night coin.
+func open_junk_dealer() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Junk dealer")
+	w.info_for = open_info
+	w.tabs = [["old_geta", tr("Sell junk"), _fill_junk_dealer]]
+	open_window(w)
+
+
+func _fill_junk_dealer(w: CatalogWindow) -> void:
+	var each: int = ExchangeRules.JUNK_EACH
+	w.note(tr("Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first.") % each)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	row.set_meta(&"no_card", true)
+	for id: String in ExchangeRules.JUNK:
+		var n: int = game.count(StringName(id))
+		if n > 0:
+			row.add_child(_info_amount(id, "×%d" % n))
+	if row.get_child_count() == 0:
+		w.note(tr("No junk in the storehouse. Fishing brings some up now and then."))
+		return
+	w.row(row)
+	var have: int = ExchangeRules.junk_count(game)
+	var lots: int = ExchangeRules.junk_lots(game)
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override(&"separation", 12)
+	buttons.set_meta(&"no_card", true)
+	buttons.add_child(Icons.amount("kokorozuke", Money.t(tr("%d pieces → %d心付")) % [have, lots], 24.0, Color("ffd27a")))
+	for take: int in [1, lots]:
+		if take <= 0 or (take == lots and lots == 1 and buttons.get_child_count() > 1):
+			continue
+		var b: Button = UiStyle.button(tr("Sell %d") % (take * each) if take == 1 else tr("Sell all (%d)") % (take * each), 12)
+		UiStyle.kind(b, &"buy")
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"sell_junk", {"lots": take})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(Money.t(tr("Sold: +%d心付")) % int(r.data.kokoro))
+				_refresh_window())
+		buttons.add_child(b)
+	if lots <= 0:
+		w.note(tr("%d more pieces for a night coin.") % (each - have % each))
+	else:
+		w.row(buttons)
 
 
 ## The pharmacy (D258, the owner: "a story point, and the player can deliver goods to it"): Midori-sensei's herbal

@@ -96,6 +96,9 @@ msgstr "Ещё %d опыта до уровня %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Ещё %d опыта до уровня %d: собирайте урожай, делайте товары, обслуживайте покупателей и выполняйте заказы."
 
+msgid "%d more pieces for a night coin."
+msgstr "Ещё %d шт. — и будет кокородзукэ."
+
 msgid "%d of %d bought"
 msgstr "Куплено %d из %d"
 
@@ -128,6 +131,9 @@ msgstr "%d пакетов · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "Скопировано: %d. V — вставить"
+
+msgid "%d pieces → %d心付"
+msgstr "%d шт. → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d очков в этой ветке"
@@ -3366,6 +3372,18 @@ msgstr "Всё, что вы собираете и делаете, хранитс
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "Всё, что вы поставили, передвинули или убрали, вернётся как было."
 
+msgid "Exchange"
+msgstr "Обмен"
+
+msgid "Exchange 1"
+msgstr "Обменять 1"
+
+msgid "Exchange all (%d)"
+msgstr "Обменять все (%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "Обменяно: +%d心付"
+
 msgid "Expand"
 msgstr "Расширить"
 
@@ -5223,6 +5241,9 @@ msgstr "Прыгает на крыши."
 msgid "Junk"
 msgstr "Хлам"
 
+msgid "Junk dealer"
+msgstr "Старьёвщик"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Просто земля, без квадратов участков"
 
@@ -6486,11 +6507,17 @@ msgstr "Нет корма? Сделайте его на кормовой мел�
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Плодов пока нет: сначала посадите деревья в саду."
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "Золотых кобанов пока нет: они попадаются в горных пещерах, в сундуках и иногда на рыбалке."
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "Пока нет домов: постройте дом на рынке (Строить, Дома)."
 
 msgid "No job"
 msgstr "Без работы"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "На складе нет хлама. Рыбалка иногда приносит его."
 
 msgid "No longer working here."
 msgstr "Больше здесь не работает."
@@ -6896,6 +6923,9 @@ msgstr "Старые книги"
 
 msgid "Old cedar"
 msgstr "Старый кедр"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "Старые гэта, сандалии, плавник, водоросли, сломанные зонты… любые %d шт. хлама вперемешку — за одно кокородзукэ. Сначала самое обычное."
 
 msgid "Old gate"
 msgstr "Старые ворота"
@@ -8508,11 +8538,17 @@ msgstr "Продать духам ночью 40 товаров"
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
 
+msgid "Sell all (%d)"
+msgstr "Продать всё (%d)"
+
 msgid "Sell for half"
 msgstr "Продать за полцены"
 
 msgid "Sell it?"
 msgstr "Продать?"
+
+msgid "Sell junk"
+msgstr "Продать хлам"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Продавайте товары и блюда подороже: считается, сколько платят."
@@ -8892,6 +8928,9 @@ msgstr "Распродано: ночью здесь нет продавца: з�
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "Распродано: пополнят, как только на складе появится"
 
+msgid "Sold: +%d心付"
+msgstr "Продано: +%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "Продано: +%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "Камни-ступени"
 
 msgid "Still missing: %s"
 msgstr "Ещё не хватает: %s"
+
+msgid "Still short: %d / %d心付"
+msgstr "Ещё не хватает: %d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "Ещё не хватает: %d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Наполните прилавки до заката, чтобы к приходу духов всё было."
@@ -9959,6 +10004,9 @@ msgstr "Храмовый колокол"
 
 msgid "The temple gate"
 msgstr "Ворота храма"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "Храм принимает золотые кобаны как подношение и отдаёт кокородзукэ: %d за каждый кобан."
 
 msgid "The thief has gone."
 msgstr "Вор уже ушёл."

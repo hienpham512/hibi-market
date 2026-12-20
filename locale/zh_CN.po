@@ -96,6 +96,9 @@ msgstr "还差 %d 经验升到 %d 级。"
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "还差 %d 经验升到等级 %d：收获、制作商品、接待顾客、完成订单都能获得。"
 
+msgid "%d more pieces for a night coin."
+msgstr "再要%d件就能换1枚心付。"
+
 msgid "%d of %d bought"
 msgstr "已买%d/%d"
 
@@ -128,6 +131,9 @@ msgstr "%d 包 · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "已复制 %d 个：按 V 粘贴"
+
+msgid "%d pieces → %d心付"
+msgstr "%d件 → %d心付"
 
 msgid "%d points in this branch"
 msgstr "此分支投入%d点"
@@ -3366,6 +3372,18 @@ msgstr "你收获和制作的东西都存放在这里。没有容量限制。"
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "摆放、移动或收起的东西都会恢复原样。"
 
+msgid "Exchange"
+msgstr "兑换"
+
+msgid "Exchange 1"
+msgstr "兑换1枚"
+
+msgid "Exchange all (%d)"
+msgstr "全部兑换(%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "已兑换:+%d心付"
+
 msgid "Expand"
 msgstr "扩建"
 
@@ -5223,6 +5241,9 @@ msgstr "会跳上屋顶。"
 msgid "Junk"
 msgstr "杂物"
 
+msgid "Junk dealer"
+msgstr "旧货商"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "只看土地本身，不显示地块方框"
 
@@ -6486,11 +6507,17 @@ msgstr "没有饲料？在饲料坊做，或在珠的农场商店买。"
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "没有正在结的果子：先在果园种树吧。"
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "还没有金小判:它们会在山洞、宝箱里出现,钓鱼时偶尔也能钓到。"
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "还没有房屋：在市场里建一座吧（建造，房屋）。"
 
 msgid "No job"
 msgstr "无工作"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "仓库里没有旧货。钓鱼时偶尔会钓上来。"
 
 msgid "No longer working here."
 msgstr "已不在这里工作了。"
@@ -6896,6 +6923,9 @@ msgstr "旧书"
 
 msgid "Old cedar"
 msgstr "老杉树"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "旧木屐、草鞋、浮木、海带、破伞……任意%d件旧货混在一起换1枚心付。先收最常见的。"
 
 msgid "Old gate"
 msgstr "旧门"
@@ -8508,11 +8538,17 @@ msgstr "夜里卖给妖怪40件货"
 msgid "Sell 5 goods to customers"
 msgstr "卖 5 件商品给客人"
 
+msgid "Sell all (%d)"
+msgstr "全部卖出(%d)"
+
 msgid "Sell for half"
 msgstr "半价卖出"
 
 msgid "Sell it?"
 msgstr "要卖掉吗？"
+
+msgid "Sell junk"
+msgstr "卖旧货"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "卖更贵的商品和菜：顾客付的钱都算。"
@@ -8892,6 +8928,9 @@ msgstr "售罄：夜里这里没有店员，自己补货，或雇一名夜班店
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "售罄：仓库一有货就补上"
 
+msgid "Sold: +%d心付"
+msgstr "已卖出:+%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "已售出：+%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "踏脚石"
 
 msgid "Still missing: %s"
 msgstr "还缺：%s"
+
+msgid "Still short: %d / %d心付"
+msgstr "还不够:%d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "还不够:%d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "黄昏前给摊位上满货，妖怪来时货架是满的。"
@@ -9959,6 +10004,9 @@ msgstr "寺院的钟"
 
 msgid "The temple gate"
 msgstr "寺庙山门"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "寺庙收下金小判作为供奉,并回赠心付:每枚小判换%d枚。"
 
 msgid "The thief has gone."
 msgstr "小偷已经走了。"

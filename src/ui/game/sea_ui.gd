@@ -200,6 +200,16 @@ func fill_mothership(w: CatalogWindow) -> void:
 		var b: Button = UiStyle.button(tr("Unlock the mothership"), 13)
 		UiStyle.kind(b, &"buy")
 		b.disabled = not why.is_empty()
+		# (D1367, the owner: "why is Unlock not clickable when I have enough materials?": what is short, said)
+		if why == "not_enough_coins":
+			b.tooltip_text = Money.t(tr("Still short: %d / %d銭")) % [game.coins, int(cost.coins)]
+		elif why == "not_enough_fox":
+			b.tooltip_text = Money.t(tr("Still short: %d / %d心付")) % [game.kokorozuke, int(cost.kokoro)]
+		elif why == "not_enough_materials":
+			b.tooltip_text = tr("Not enough materials yet.")
+		if not b.tooltip_text.is_empty():
+			w.row(Icons.amount("kokorozuke" if why == "not_enough_fox" else ("coin" if why == "not_enough_coins" else "storehouse"),
+				b.tooltip_text, 24.0, Color("ffb38a")))
 		b.pressed.connect(func() -> void:
 			var r: BackendResult = await play.ask(&"unlock_mothership", {})
 			if r.accepted:

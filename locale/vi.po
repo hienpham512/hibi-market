@@ -96,6 +96,9 @@ msgstr "Còn %d kinh nghiệm nữa để lên cấp %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Còn %d kinh nghiệm nữa lên cấp %d: thu hoạch, làm hàng, phục vụ khách và hoàn thành đơn."
 
+msgid "%d more pieces for a night coin."
+msgstr "Thêm %d món nữa để đổi một kokorozuke."
+
 msgid "%d of %d bought"
 msgstr "Đã mua %d/%d"
 
@@ -128,6 +131,9 @@ msgstr "%d gói · %d銭"
 
 msgid "%d pieces copied: V to paste"
 msgstr "Đã sao chép %d món: V để dán"
+
+msgid "%d pieces → %d心付"
+msgstr "%d món → %d心付"
 
 msgid "%d points in this branch"
 msgstr "%d điểm ở nhánh này"
@@ -3366,6 +3372,18 @@ msgstr "Mọi thứ bạn thu hoạch và làm ra đều nằm ở đây. Không
 msgid "Everything you placed, moved or put away goes back as it was."
 msgstr "Mọi thứ bạn đã đặt, di chuyển hay cất đi sẽ trở lại như cũ."
 
+msgid "Exchange"
+msgstr "Đổi"
+
+msgid "Exchange 1"
+msgstr "Đổi 1"
+
+msgid "Exchange all (%d)"
+msgstr "Đổi hết (%d)"
+
+msgid "Exchanged: +%d心付"
+msgstr "Đã đổi: +%d心付"
+
 msgid "Expand"
 msgstr "Mở rộng"
 
@@ -5223,6 +5241,9 @@ msgstr "Nhảy lên mái nhà."
 msgid "Junk"
 msgstr "Đồ bỏ"
 
+msgid "Junk dealer"
+msgstr "Người mua đồ cũ"
+
 msgid "Just the land as it is, without the plots' squares"
 msgstr "Chỉ mặt đất, không có ô của các lô"
 
@@ -6486,11 +6507,17 @@ msgstr "Hết thức ăn? Làm ở cối xay thức ăn, hoặc mua ở cửa h�
 msgid "No fruit on its way: plant trees in the orchard first."
 msgstr "Chưa có quả nào đang ra: hãy trồng cây trong vườn trước."
 
+msgid "No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."
+msgstr "Chưa có đồng koban vàng: chúng có trong hang trên núi, trong rương và đôi khi khi câu cá."
+
 msgid "No homes yet: build one in the market (Build, Homes)."
 msgstr "Chưa có nhà nào: hãy xây một ngôi nhà ở chợ (Xây dựng, Nhà)."
 
 msgid "No job"
 msgstr "Chưa có việc"
+
+msgid "No junk in the storehouse. Fishing brings some up now and then."
+msgstr "Kho không có đồ cũ. Câu cá đôi khi vớt được."
 
 msgid "No longer working here."
 msgstr "Không còn làm việc ở đây."
@@ -6896,6 +6923,9 @@ msgstr "Sách cổ"
 
 msgid "Old cedar"
 msgstr "Cây tuyết tùng già"
+
+msgid "Old clogs, sandals, driftwood, kelp, broken umbrellas… any %d pieces of junk, mixed, for one night coin. The commonest go first."
+msgstr "Guốc cũ, dép rơm, gỗ trôi, rong biển, ô rách… bất kỳ %d món đồ cũ, trộn lẫn, đổi một kokorozuke. Món phổ biến nhất được lấy trước."
 
 msgid "Old gate"
 msgstr "Cổng cũ"
@@ -8508,11 +8538,17 @@ msgstr "Bán 40 món cho yêu quái về đêm"
 msgid "Sell 5 goods to customers"
 msgstr "Bán 5 món cho khách"
 
+msgid "Sell all (%d)"
+msgstr "Bán hết (%d)"
+
 msgid "Sell for half"
 msgstr "Bán nửa giá"
 
 msgid "Sell it?"
 msgstr "Bán món này?"
+
+msgid "Sell junk"
+msgstr "Bán đồ cũ"
 
 msgid "Sell your dearer goods and dishes: what customers pay counts."
 msgstr "Bán hàng và món đắt hơn: số tiền khách trả được tính."
@@ -8892,6 +8928,9 @@ msgstr "Hết hàng: ban đêm ở đây không có người bán: tự xếp h�
 msgid "Sold out: refilled as soon as the storehouse has some"
 msgstr "Hết hàng: sẽ bày lại ngay khi kho có"
 
+msgid "Sold: +%d心付"
+msgstr "Đã bán: +%d心付"
+
 msgid "Sold: +%d銭"
 msgstr "Đã bán: +%d銭"
 
@@ -9113,6 +9152,12 @@ msgstr "Đá bước"
 
 msgid "Still missing: %s"
 msgstr "Còn thiếu: %s"
+
+msgid "Still short: %d / %d心付"
+msgstr "Vẫn còn thiếu: %d / %d心付"
+
+msgid "Still short: %d / %d銭"
+msgstr "Vẫn còn thiếu: %d / %d銭"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Bày đầy sạp trước hoàng hôn, để khi yêu quái tới là có hàng."
@@ -9959,6 +10004,9 @@ msgstr "Chuông chùa"
 
 msgid "The temple gate"
 msgstr "Cổng chùa"
+
+msgid "The temple takes gold koban coins as an offering and gives night coins back: %d for each koban."
+msgstr "Đền nhận đồng koban vàng làm lễ vật và trả lại kokorozuke: %d cho mỗi koban."
 
 msgid "The thief has gone."
 msgstr "Tên trộm đã đi mất rồi."
