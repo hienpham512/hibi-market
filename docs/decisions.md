@@ -12662,3 +12662,14 @@ The owner: "the cat on the ship looks weird; take ref from the cat model we have
 is gone: the bow carries the game's ginger cat itself (assets/models/animals/pet_ginger_cat.glb: its rest pose baked,
 its rig and a stray helper sphere dropped by sea_ships.place_model), 0.62 m tall on a round plinth, facing out to sea,
 a little black pirate cap with a white spot on its head. Same fur, eyes, collar and bell as the pet in the game.
+
+## D1273 — The lodge, the reef pier, the sea cave and the island fields (soft style)
+island_p5.py: island_lodge(_ruin) (a two-storey ryokan: lit shoji on both floors, a veranda, a balcony with a rail and
+chochin, a pent roof and a main roof of round tiles, a noren, a kanban, a stone path, a potted pine of real needles;
+ruined: grey boards, torn shoji, tiles gone, a sagging rail, the sign fallen, creepers, leaves), island_reef_pier(_ruin)
+(planks on roped piles over a bed of staghorn, brain and fan corals and sea grass, a diving platform with a ladder and a
+rope rail with a shell garland, pearl baskets, oysters, a glass float; ruined: rotten planks gone, piles leaning, nets
+tangled, pale corals), island_sea_cave(_closed) (a cliff of smooth natural rocks round the dark mouth, ferns, a rope
+fence, a lantern, a sign, sea glass and shells, a tide pool with a starfish; closed: rocks fallen in the mouth) and
+island_fields(_overgrown) (ridged rows of jointed sugar cane, a roller press, cut cane bundles, a basket of kokuto;
+overgrown: weeds, fallen canes, the press broken). The island's projects show them.

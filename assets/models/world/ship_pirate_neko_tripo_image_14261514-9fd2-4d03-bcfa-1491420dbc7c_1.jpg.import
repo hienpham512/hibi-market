@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8bferwksruvm"
-path="res://.godot/imported/ship_pirate_neko_tripo_image_14261514-9fd2-4d03-bcfa-1491420dbc7c_1.jpg-6f3333f7b07cdd2f047d48f91a99480c.ctex"
+path.s3tc="res://.godot/imported/ship_pirate_neko_tripo_image_14261514-9fd2-4d03-bcfa-1491420dbc7c_1.jpg-6f3333f7b07cdd2f047d48f91a99480c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "12073e5eec3c840166906507bdae1e20"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/world/ship_pirate_neko_tripo_image_14261514-9fd2-4d03-bcfa-1491420dbc7c_1.jpg"
-dest_files=["res://.godot/imported/ship_pirate_neko_tripo_image_14261514-9fd2-4d03-bcfa-1491420dbc7c_1.jpg-6f3333f7b07cdd2f047d48f91a99480c.ctex"]
+dest_files=["res://.godot/imported/ship_pirate_neko_tripo_image_14261514-9fd2-4d03-bcfa-1491420dbc7c_1.jpg-6f3333f7b07cdd2f047d48f91a99480c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

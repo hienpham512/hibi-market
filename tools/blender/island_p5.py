@@ -498,8 +498,434 @@ def island_lantern_shrine_lit():
     return lantern_shrine(2)
 
 
+# --- the lodge, the reef pier, the sea cave, the island fields (D1273, the soft style) --------------------------------
+
+def srock(name, size, loc, mat, rnd, sink=0.25, detail=3):
+    """A natural rock, smoother: more detail and shaded smooth (the soft style), still its own lumpy shape."""
+    o = rp.rock(name, size, loc, mat, rnd, sink=sink, detail=detail)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def walls_of_boards(rnd, x0, x1, y, z0, z1, mats, axis="x", skip=()):
+    u, n = x0, 0
+    while u < x1 - 0.02:
+        wdt = min(rnd.uniform(0.17, 0.24), x1 - u)
+        if n not in skip:
+            if axis == "x":
+                ss.box("Board", (wdt - 0.01, 0.035, z1 - z0), (u + wdt / 2, y, (z0 + z1) / 2), rnd.choice(mats))
+            else:
+                ss.box("Board", (0.035, wdt - 0.01, z1 - z0), (y, u + wdt / 2, (z0 + z1) / 2), rnd.choice(mats))
+        u += wdt
+        n += 1
+
+
+def shoji_door(rnd, x, y, z, w, h, paper, frame, torn=False):
+    """A sliding paper door: a round-edged frame, a grid of bars, paper (torn holes when old)."""
+    ss.box("ShojiPaper", (w, 0.02, h), (x, y, z + h / 2), paper)
+    for i in range(4):
+        ss.box("ShojiBar", (0.025, 0.03, h), (x - w / 2 + w * i / 3, y - 0.012, z + h / 2), frame)
+    for j in range(6):
+        ss.box("ShojiBar", (w, 0.03, 0.025), (x, y - 0.012, z + h * j / 5), frame)
+    if torn:
+        for i in range(3):
+            ss.box("ShojiHole", (rnd.uniform(0.08, 0.16), 0.025, rnd.uniform(0.08, 0.16)), (x + rnd.uniform(-w / 3, w / 3), y - 0.005, z + rnd.uniform(0.3, h - 0.3)),
+                   k.mat("Dark", (0.10, 0.09, 0.08)))
+
+
+def lodge(old):
+    """The island lodge (ryokan): two storeys of dark timber and boards on a stone footing; a veranda (engawa) of round
+    posts and a rail along the front, rows of lit shoji; a balcony upstairs with a rail and hanging lanterns; a pent roof
+    of round tiles between the floors and the main roof above; an entrance with an indigo noren, a blank kanban, a
+    stone path, a potted pine, a bench. Abandoned: greyed boards, torn shoji, tiles gone, the balcony rail sagging, the
+    sign fallen, creepers and leaves."""
+    k.reset()
+    rnd = random.Random(812 if old else 811)
+    board = shades("WoodBoard", WOOD_OLD if old else (0.58, 0.40, 0.26), rnd, 5, 0.05)
+    post = shades("WoodPost", (0.34, 0.25, 0.18) if not old else (0.44, 0.42, 0.38), rnd, 3, 0.04)
+    stones = shades("Stone", STONE, rnd, 5, 0.07)
+    tiles = shades("Tile", TILE, rnd, 4, 0.04)
+    paper = k.mat("Shoji", (1.0, 0.88, 0.62) if not old else (0.72, 0.68, 0.60), glow=not old)
+    W, D, H1, H2 = 6.0, 3.6, 2.2, 2.0
+    for i in range(int((W + D) * 2 / 0.42)):  # the footing, stone by stone
+        t = i / int((W + D) * 2 / 0.42)
+        per = t * 2 * (W + D)
+        if per < W:
+            p = (-W / 2 + per, -D / 2)
+        elif per < W + D:
+            p = (W / 2, -D / 2 + per - W)
+        elif per < 2 * W + D:
+            p = (W / 2 - (per - W - D), D / 2)
+        else:
+            p = (-W / 2, D / 2 - (per - 2 * W - D))
+        ss.box("FootingStone", (0.4, 0.34, rnd.uniform(0.22, 0.3)), (p[0], p[1], 0.13), rnd.choice(stones))
+    ss.box("Floor1", (W, D, 0.1), (0, 0, 0.32), rnd.choice(post))
+    z1 = 0.37
+    for x in (-W / 2, -W / 4, 0, W / 4, W / 2):  # the posts through both floors
+        for y in (-D / 2, D / 2):
+            ss.cyl("Post", 0.08, H1 + H2 + 0.2, (x, y, z1 + (H1 + H2 + 0.2) / 2), rnd.choice(post), verts=14)
+    walls_of_boards(rnd, -W / 2, W / 2, D / 2, z1, z1 + H1, board)
+    walls_of_boards(rnd, -D / 2, D / 2, -W / 2, z1, z1 + H1, board, axis="y")
+    walls_of_boards(rnd, -D / 2, D / 2, W / 2, z1, z1 + H1, board, axis="y", skip=(3, 7) if old else ())
+    for i, x in enumerate((-2.25, -0.75, 1.5, 2.25)):  # the front: shoji doors, the entrance between
+        if abs(x) < 1.0:
+            continue
+        shoji_door(rnd, x, -D / 2, z1, 0.72, 1.8, paper, rnd.choice(post), torn=old)
+    shoji_door(rnd, -1.5, -D / 2, z1, 0.72, 1.8, paper, rnd.choice(post), torn=old)
+    ss.box("Entrance", (1.4, 0.04, 2.0), (0.4, -D / 2, z1 + 1.0), k.mat("Dark", (0.10, 0.09, 0.08)))
+    # the veranda: a deck of planks on short posts, round rail posts and a rail
+    for i in range(14):
+        ss.box("VerandaPlank", (W + 0.4, 0.085, 0.05), (0, -D / 2 - 0.1 - 0.09 * i, 0.4), rnd.choice(board))
+    for x in [-W / 2 - 0.1 + i * (W + 0.2) / 8 for i in range(9)]:
+        ss.cyl("VerandaLeg", 0.06, 0.4, (x, -D / 2 - 1.3, 0.2), rnd.choice(post), verts=12)
+    # the pent roof between the floors: round tiles sloping out over the veranda
+    for i in range(int(W / 0.17) + 1):
+        x = -W / 2 - 0.2 + i * 0.17
+        ss.sweep("PentTile", [(x, -D / 2, z1 + H1 + 0.25), (x, -D / 2 - 0.8, z1 + H1 - 0.05), (x, -D / 2 - 1.45, z1 + H1 - 0.22)], 0.15, 0.09, rnd.choice(tiles))
+    # the upper floor: boards, shoji, a balcony with its rail, lanterns
+    z2 = z1 + H1 + 0.2
+    walls_of_boards(rnd, -W / 2, W / 2, D / 2, z2, z2 + H2, board)
+    for x in (-2.25, -0.75, 0.75, 2.25):
+        shoji_door(rnd, x, -D / 2, z2, 0.72, 1.6, paper, rnd.choice(post), torn=old and x > 0)
+    for i in range(10):
+        ss.box("BalconyPlank", (W, 0.09, 0.05), (0, -D / 2 - 0.08 - 0.095 * i, z2), rnd.choice(board))
+    sag = 0.25 if old else 0.0
+    rail = [(x, -D / 2 - 0.95, z2 + 0.75 - sag * math.sin(math.pi * (x + W / 2) / W)) for x in [-W / 2 + W * i / 12 for i in range(13)]]
+    ss.sweep("BalconyRail", rail, 0.08, 0.08, rnd.choice(post))
+    for p in rail[::2]:
+        ss.cyl("BalconyPost", 0.035, p[2] - z2, (p[0], p[1], (p[2] + z2) / 2), rnd.choice(post), verts=10)
+    for p in rail[1::2]:
+        ss.cyl("BalconyBaluster", 0.022, p[2] - z2, (p[0], p[1], (p[2] + z2) / 2), rnd.choice(post), verts=8)
+    if not old:  # lanterns along the balcony and at the door, a noren, a kanban
+        lp = k.mat("ChochinPaper", (0.98, 0.62, 0.30), glow=True)
+        cap = k.mat("ChochinCap", (0.12, 0.10, 0.09))
+        for x in (-2.4, -0.8, 0.8, 2.4):
+            rp.chochin(rnd, (x, -D / 2 - 1.0, z2 + 1.2), 0.13, 0.32, lp, cap)
+        for x in (-0.35, 1.15):
+            rp.chochin(rnd, (x, -D / 2 - 0.2, z1 + 1.5), 0.16, 0.4, lp, cap)
+        noren = [k.mat("Noren", c) for c in ((0.24, 0.32, 0.52), (0.26, 0.34, 0.55))]
+        for i in range(4):
+            ss.box("Noren", (0.32, 0.015, 0.62), (-0.08 + 0.33 * i, -D / 2 - 0.06, z1 + 1.65), noren[i % 2])
+            ss.box("NorenMark", (0.12, 0.017, 0.12), (-0.08 + 0.33 * i, -D / 2 - 0.07, z1 + 1.55), k.mat("NorenWhite", (0.95, 0.94, 0.9)))
+        ss.box("Kanban", (1.6, 0.09, 0.45), (0.4, -D / 2 - 0.08, z1 + H1 - 0.05), rnd.choice(post))
+        ss.box("KanbanFace", (1.45, 0.095, 0.33), (0.4, -D / 2 - 0.085, z1 + H1 - 0.05), k.mat("KanbanWood", (0.86, 0.72, 0.50), grain=True))
+        rp.bucket(rnd, (2.9, -D / 2 - 1.8, 0.0), 0.22, 0.32, shades("PotWood", (0.40, 0.28, 0.18), rnd, 2, 0.03), k.mat("Hoop", (0.25, 0.22, 0.2)))
+        pine = shades("Pine", (0.24, 0.42, 0.24), rnd, 3, 0.05)
+        ss.sweep("PineTrunk", [(2.9, -D / 2 - 1.8, 0.3), (2.85, -D / 2 - 1.75, 0.7), (2.98, -D / 2 - 1.8, 1.0)], 0.07, 0.07, k.mat("PineBark", (0.36, 0.26, 0.20)))
+        for j in range(5):  # cloud-pruned pads, each a bunch of needles fanning from its twig
+            a = j * 1.3
+            cx, cy, cz = 2.92 + 0.22 * math.cos(a), -D / 2 - 1.8 + 0.22 * math.sin(a), 0.85 + 0.1 * j
+            ss.sweep("PineTwig", [(2.92, -D / 2 - 1.8, cz - 0.05), (cx, cy, cz)], 0.03, 0.03, k.mat("PineBark", (0.36, 0.26, 0.20)))
+            for q in range(26):
+                b2 = rnd.uniform(0, math.tau)
+                r2 = rnd.uniform(0.04, 0.18)
+                nx, ny = cx + math.cos(b2) * r2, cy + math.sin(b2) * r2
+                ss.sweep("PineNeedle", [(cx + math.cos(b2) * r2 * 0.3, cy + math.sin(b2) * r2 * 0.3, cz), (nx, ny, cz + rnd.uniform(0.03, 0.09))], 0.016, 0.016, rnd.choice(pine))
+    else:
+        ss.box("KanbanFallen", (1.6, 0.45, 0.09), (1.8, -D / 2 - 1.7, 0.06), rnd.choice(post), rot=(0, 0, 0.3))
+        vmat = k.mat("Vine", (0.30, 0.38, 0.18))
+        vleaf = shades("VineLeaf", (0.32, 0.50, 0.22), rnd, 3, 0.06)
+        for x in (-2.9, -1.1, 2.6):
+            vine(rnd, (x, -D / 2 - 0.05, 0.35), (x + rnd.uniform(-0.3, 0.3), -D / 2 - 0.05, z2 + 1.0), vmat, vleaf, leaves=14)
+        leaf_litter(rnd, (0.0, -D / 2 - 0.7), 2.2, 0.42, 160, [k.mat("DryLeaf", c) for c in LEAF_BROWN])
+    # the stone path to the door
+    for i in range(6):
+        ss.box("PathStone", (rnd.uniform(0.5, 0.65), rnd.uniform(0.38, 0.48), 0.08), (0.4 + rnd.uniform(-0.1, 0.1), -D / 2 - 1.7 - 0.5 * i, 0.04), rnd.choice(stones))
+    ss.tile_roof_soft(rnd, W, D, 1.4, (0, 0, z2 + H2), tiles, tiles[0], overhang=0.55)
+    if old:
+        for obj in [o for o in bpy.data.objects if o.name.startswith(("RoofTileRow", "PentTile"))]:
+            if rnd.random() < 0.18:
+                bpy.data.objects.remove(obj)
+    return "island_lodge_ruin" if old else "island_lodge"
+
+
+def island_lodge():
+    return lodge(False)
+
+
+def island_lodge_ruin():
+    return lodge(True)
+
+
+def coral(rnd, centre, mats, kind):
+    """One coral: a branching staghorn (round branches forking up), a brain coral (a ribbed dome) or a fan."""
+    x, y, z = centre
+    m = rnd.choice(mats)
+    if kind == 0:
+        for b in range(rnd.randint(4, 7)):
+            a = rnd.uniform(0, math.tau)
+            l = rnd.uniform(0.25, 0.45)
+            tip = (x + math.cos(a) * l * 0.5, y + math.sin(a) * l * 0.5, z + l)
+            ss.sweep("CoralBranch", [(x, y, z), (x + math.cos(a) * l * 0.2, y + math.sin(a) * l * 0.2, z + l * 0.5), tip], 0.06, 0.06, m)
+            for c in range(2):
+                a2 = a + rnd.uniform(-0.9, 0.9)
+                ss.sweep("CoralTwig", [tip, (tip[0] + math.cos(a2) * 0.1, tip[1] + math.sin(a2) * 0.1, tip[2] + 0.14)], 0.04, 0.04, m)
+    elif kind == 1:
+        r = rnd.uniform(0.18, 0.3)
+        soft(k.lathe("BrainCoral", [(0.0, 0.0), (r, 0.0), (r * 1.02, r * 0.3), (r * 0.8, r * 0.7), (0.0, r * 0.85)], (x, y, z), m, verts=20))
+        for q in range(7):  # its winding ridges
+            a = q / 7 * math.pi
+            ss.sweep("CoralRidge", [(x + math.cos(a) * r * 0.85, y + math.sin(a) * r * 0.85, z + r * 0.3), (x, y, z + r * 0.86),
+                                    (x - math.cos(a) * r * 0.85, y - math.sin(a) * r * 0.85, z + r * 0.3)], 0.025, 0.025, m)
+    else:
+        for b in range(5):
+            a = rnd.uniform(-0.6, 0.6)
+            ss.sweep("FanCoral", [(x, y, z), (x + 0.15 * math.sin(a), y, z + 0.3), (x + 0.3 * math.sin(a), y, z + 0.5)], 0.03, 0.03, m)
+        soft(k.lathe("FanWeb", [(0.0, 0.0), (0.25, 0.25), (0.28, 0.45), (0.0, 0.55)], (x, y, z), m, verts=10)).scale = (1.0, 0.08, 1.0)
+
+
+def reef_pier(old):
+    """The reef pier and diving spot: a pier of planks on round piles running out over a coral bed (staghorn, brain and fan
+    corals in pinks, orange and lilac, sea grass, shells), a diving platform with a ladder and a rope rail, pearl
+    baskets of woven bamboo, oyster shells heaped, a float, shell garlands on the rail posts. Abandoned: planks missing,
+    piles leaning, the platform's rail gone, the corals paler, nets tangled."""
+    k.reset()
+    rnd = random.Random(912 if old else 911)
+    board = shades("WoodPlank", WOOD_OLD if old else (0.66, 0.50, 0.33), rnd, 5, 0.06)
+    pile = shades("WoodPile", (0.36, 0.28, 0.21), rnd, 3, 0.04)
+    rope = k.mat("Rope", (0.80, 0.70, 0.48), grain=True)
+    L, Wp, zd = 9.0, 1.6, 0.6
+    for i in range(int(L / 0.2)):  # planks across, one by one (gaps where they rotted, when old)
+        if old and rnd.random() < 0.14:
+            continue
+        ss.box("Plank", (0.18, Wp + rnd.uniform(-0.05, 0.05), 0.06), (i * 0.2, rnd.uniform(-0.02, 0.02), zd), rnd.choice(board), rot=(0, 0, rnd.uniform(-0.02, 0.02)))
+    for sy in (-1, 1):
+        ss.sweep("Stringer", [(0.0, sy * (Wp / 2 - 0.1), zd - 0.08), (L, sy * (Wp / 2 - 0.1), zd - 0.08)], 0.1, 0.12, rnd.choice(pile))
+        for x in [i * 1.5 for i in range(7)]:
+            lean = rnd.uniform(-0.12, 0.12) if old else 0.0
+            ss.cyl("Pile", 0.11, 1.9, (x, sy * (Wp / 2 - 0.05), zd - 0.5), rnd.choice(pile), verts=14, rot=(lean, 0, 0))
+            rp.rope_ring("PileRope", (x, sy * (Wp / 2 - 0.05), 0), 0.13, 0.025, rope, z=zd + 0.2)
+    # the diving platform at the end: wider, a ladder down, a rope rail on posts (gone when old)
+    for i in range(12):
+        ss.box("PlatformPlank", (0.2, 3.0, 0.06), (L + 0.2 + i * 0.2, 0.0, zd + 0.02), rnd.choice(board))
+    for sx in (L + 0.15, L + 2.45):
+        for sy in (-1.45, 1.45):
+            ss.cyl("PlatformPost", 0.07, 1.0 if not old else 0.6, (sx, sy, zd + 0.5), rnd.choice(pile), verts=12)
+    if not old:
+        corners = [(L + 0.15, -1.45), (L + 2.45, -1.45), (L + 2.45, 1.45), (L + 0.15, 1.45)]
+        for a, b in zip(corners, corners[1:]):
+            ss.sweep("RopeRail", [(a[0], a[1], zd + 0.95), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, zd + 0.82), (b[0], b[1], zd + 0.95)], 0.04, 0.04, rope)
+        shells = [k.mat("Shell", c) for c in ((0.97, 0.90, 0.84), (0.96, 0.78, 0.72), (0.92, 0.88, 0.70))]
+        for i in range(12):  # a shell garland on the rope rail
+            ss.stud("ShellBead", (L + 0.3 + 0.18 * i, -1.45, zd + 0.86 - 0.04 * math.sin(math.pi * i / 11)), 0.035, rnd.choice(shells), facing=(math.pi / 2, 0, 0))
+    for i in range(6):  # the ladder down into the water
+        ss.cyl("LadderRung", 0.03, 0.5, (L + 2.6, 0.0, zd - 0.2 * i), rnd.choice(pile), verts=10, rot=(math.pi / 2, 0, 0))
+    for sy in (-1, 1):
+        ss.cyl("LadderSide", 0.04, 1.4, (L + 2.6, sy * 0.25, zd - 0.5), rnd.choice(pile), verts=10)
+    # pearl baskets, oyster shells, a glass float
+    weave = shades("BambooWeave", (0.82, 0.70, 0.44), rnd, 3, 0.05)
+    for j, (x, y) in enumerate(((L + 0.7, 0.9), (L + 1.1, 0.95), (L + 0.9, 0.55))):
+        if old and j == 2:
+            continue
+        soft(k.lathe("PearlBasket", [(0.0, 0.0), (0.2, 0.0), (0.26, 0.12), (0.27, 0.24), (0.0, 0.24)], (x, y, zd + 0.05), rnd.choice(weave), verts=16))
+        for q in range(8):
+            ss.cyl("BasketWeave", 0.265 - 0.01 * q, 0.012, (x, y, zd + 0.07 + 0.024 * q), rnd.choice(weave), verts=16)
+        if not old:
+            for q in range(5):
+                ss.stud("Pearl", (x + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.1, 0.1), zd + 0.3), 0.03, k.mat("Pearl", (0.97, 0.95, 0.92)))
+    oyster = shades("Oyster", (0.68, 0.64, 0.58), rnd, 3, 0.06)
+    for i in range(14):
+        soft(k.lathe("Oyster", [(0.0, 0.0), (0.08, 0.0), (0.09, 0.02), (0.0, 0.035)], (L + 1.9 + rnd.uniform(-0.3, 0.3), -0.8 + rnd.uniform(-0.3, 0.3), zd + 0.06 + 0.02 * (i % 3)),
+                     rnd.choice(oyster), verts=10)).scale = (1.3, 1.0, 1.0)
+    if not old:
+        soft(k.lathe("GlassFloat", [(0.0, 0.0), (0.12, 0.03), (0.15, 0.15), (0.12, 0.27), (0.0, 0.3)], (L + 2.0, 0.9, zd + 0.06), k.mat("FloatGlass", (0.48, 0.74, 0.66)), verts=16))
+    else:
+        net = k.mat("Net", (0.40, 0.44, 0.36))
+        for i in range(10):
+            ss.sweep("TangledNet", [(L + 1.0 + rnd.uniform(-0.6, 0.6), rnd.uniform(-1.2, 1.2), zd + 0.05) for _ in range(4)], 0.025, 0.025, net)
+    # the coral bed under and round the pier's end (below the water level, z < 0)
+    reds = [(0.94, 0.52, 0.56), (0.98, 0.62, 0.40), (0.78, 0.62, 0.86), (0.96, 0.78, 0.52)]
+    cmat = [k.mat("Coral", tuple(c * (0.75 if old else 1.0) + (0.15 if old else 0.0) for c in col)) for col in reds]
+    sand = k.mat("ReefSand", (0.90, 0.84, 0.66))
+    soft(k.lathe("ReefBed", [(0.0, 0.0), (3.4, 0.0), (3.6, 0.15), (0.0, 0.3)], (L + 1.2, 0.0, -0.9), sand, verts=28)).scale = (1.5, 1.0, 1.0)
+    for i in range(44):
+        a, d = rnd.uniform(0, math.tau), rnd.uniform(0.4, 3.6)
+        before = set(bpy.data.objects)
+        coral(rnd, (L + 1.2 + math.cos(a) * d * 1.4, math.sin(a) * d, -0.62), cmat, i % 3)
+        sc = rnd.uniform(1.4, 2.0)  # (bigger corals: scaled from their foot)
+        for o in set(bpy.data.objects) - before:
+            o.scale = (o.scale[0] * sc, o.scale[1] * sc, o.scale[2] * sc)
+            o.location = (L + 1.2 + math.cos(a) * d * 1.4 + (o.location[0] - (L + 1.2 + math.cos(a) * d * 1.4)) * sc,
+                          math.sin(a) * d + (o.location[1] - math.sin(a) * d) * sc, -0.62 + (o.location[2] + 0.62) * sc)
+    grass = shades("SeaGrass", (0.34, 0.56, 0.32), rnd, 3, 0.05)
+    for i in range(40):
+        x, y = L + 1.2 + rnd.uniform(-4.5, 4.5), rnd.uniform(-3.0, 3.0)
+        ss.sweep("SeaGrass", [(x, y, -0.62), (x + rnd.uniform(-0.08, 0.08), y + rnd.uniform(-0.08, 0.08), -0.35), (x + rnd.uniform(-0.15, 0.15), y, -0.15)], 0.03, 0.012, rnd.choice(grass))
+    return "island_reef_pier_ruin" if old else "island_reef_pier"
+
+
+def island_reef_pier():
+    return reef_pier(False)
+
+
+def island_reef_pier_ruin():
+    return reef_pier(True)
+
+
+def sea_cave(old):
+    """The sea cave and the path up to the hilltop forest: a cliff of big natural rocks round a dark arched mouth, moss and
+    ferns on the ledges, a rope fence on round posts, a blank wooden sign, a lantern on a post at the mouth, sea glass
+    and shells glinting at its foot, a little tide pool with a starfish. Closed (before the project): rocks fallen in the
+    mouth, no lantern, the fence down."""
+    k.reset()
+    rnd = random.Random(1012 if old else 1011)
+    stones = shades("CliffRock", (0.56, 0.54, 0.50), rnd, 6, 0.08)
+    moss = k.mat("Moss", (0.40, 0.54, 0.26))
+    dark = k.mat("CaveDark", (0.06, 0.06, 0.07))
+    soft(k.lathe("CaveMouth", [(0.0, 0.0), (1.1, 0.0), (1.15, 0.9), (0.9, 1.6), (0.0, 1.85)], (0, 0.3, 0.0), dark, verts=24)).scale = (1.0, 0.4, 1.0)
+    for i in range(34):  # the cliff: rocks built round the mouth and up behind it
+        a = math.pi * (i % 17) / 16
+        row = i // 17
+        r = 1.6 + 0.9 * row + rnd.uniform(0.0, 0.3)
+        x, z = math.cos(a) * r, math.sin(a) * r * 1.2
+        srock("CliffRock", (rnd.uniform(0.9, 1.5), rnd.uniform(1.0, 1.6), rnd.uniform(0.8, 1.3)), (x, 0.6 + 0.4 * row, max(0.0, z - 0.5)), rnd.choice(stones), rnd, sink=0.1)
+        if rnd.random() < 0.5:
+            rp.moss_on(rnd, (x, 0.6, max(0.0, z - 0.5)), 0.6, 1.0, moss, n=3)
+    for i in range(10):
+        srock("BackRock", (rnd.uniform(1.4, 2.2), 1.8, rnd.uniform(1.2, 2.0)), (rnd.uniform(-2.6, 2.6), 2.0, rnd.uniform(0.4, 2.3)), rnd.choice(stones), rnd, sink=0.1)
+    fern = shades("Fern", (0.36, 0.56, 0.26), rnd, 3, 0.05)
+    for i in range(12):
+        x, z = rnd.uniform(-3.0, 3.0), rnd.uniform(1.5, 3.4)
+        for f in range(5):
+            b = f / 5 * math.tau
+            rod("FernFrond", [(x, 0.2, z), (x + 0.2 * math.cos(b), 0.2 - 0.15, z + 0.2), (x + 0.35 * math.cos(b), -0.1, z + 0.1)], 0.02, rnd.choice(fern))
+    wood = shades("WoodPost", (0.48, 0.34, 0.22), rnd, 3, 0.04)
+    rope = k.mat("Rope", (0.80, 0.70, 0.48), grain=True)
+    posts = [(-2.2, -1.2), (-1.4, -1.6), (1.4, -1.6), (2.2, -1.2)]
+    for j, (x, y) in enumerate(posts):
+        if old and j in (1, 2):
+            ss.cyl("FencePostFallen", 0.05, 0.9, (x, y - 0.3, 0.06), rnd.choice(wood), verts=10, rot=(math.pi / 2, 0, rnd.uniform(-0.5, 0.5)))
+            continue
+        ss.cyl("FencePost", 0.05, 0.9, (x, y, 0.45), rnd.choice(wood), verts=10)
+        soft(k.lathe("PostCap", [(0.0, 0.0), (0.06, 0.0), (0.0, 0.06)], (x, y, 0.9), rnd.choice(wood), verts=10))
+    if not old:
+        for a, b in ((posts[0], posts[1]), (posts[2], posts[3])):
+            ss.sweep("FenceRope", [(a[0], a[1], 0.8), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.68), (b[0], b[1], 0.8)], 0.035, 0.035, rope)
+        ss.cyl("LanternPost", 0.06, 1.8, (1.25, -0.6, 0.9), rnd.choice(wood), verts=12)
+        ss.sweep("LanternArm", [(1.25, -0.6, 1.75), (1.0, -0.6, 1.8), (0.85, -0.6, 1.75)], 0.05, 0.05, rnd.choice(wood))
+        rp.chochin(rnd, (0.85, -0.6, 1.3), 0.13, 0.32, k.mat("ChochinPaper", (0.98, 0.62, 0.30), glow=True), k.mat("ChochinCap", (0.12, 0.10, 0.09)))
+    else:
+        for i in range(10):  # rocks fallen in the mouth
+            srock("FallenRock", (rnd.uniform(0.5, 0.8), 0.6, rnd.uniform(0.4, 0.7)), (rnd.uniform(-0.8, 0.8), 0.1, rnd.uniform(0.0, 0.9)), rnd.choice(stones), rnd, sink=0.2)
+    ss.box("Sign", (0.9, 0.08, 0.45), (-2.0, -1.0, 1.1), rnd.choice(wood), rot=(0, 0, 0.1) if not old else (0, 0.5, 0.1))
+    ss.cyl("SignPost", 0.05, 1.0, (-2.0, -0.95, 0.5), rnd.choice(wood), verts=10)
+    glass = [k.mat("SeaGlass", c) for c in ((0.52, 0.80, 0.70), (0.56, 0.70, 0.88), (0.90, 0.92, 0.84), (0.60, 0.84, 0.56))]
+    shells = [k.mat("Shell", c) for c in ((0.97, 0.90, 0.84), (0.96, 0.78, 0.72))]
+    for i in range(30):
+        x, y = rnd.uniform(-1.6, 1.6), rnd.uniform(-1.5, -0.2)
+        if i % 3:
+            ss.stud("SeaGlass", (x, y, 0.0), rnd.uniform(0.03, 0.05), rnd.choice(glass))
+        else:
+            soft(k.lathe("Shell", [(0.0, 0.0), (0.06, 0.0), (0.05, 0.02), (0.0, 0.04)], (x, y, 0.0), rnd.choice(shells), verts=8)).scale = (1.0, 1.3, 1.0)
+    pool = k.mat("PoolWater", (0.44, 0.70, 0.72))
+    for i in range(9):
+        a = i / 9 * math.tau
+        srock("PoolRim", (0.35, 0.3, 0.22), (2.6 + math.cos(a) * 0.55, -1.0 + math.sin(a) * 0.45, 0.0), rnd.choice(stones), rnd, sink=0.4)
+    ss.cyl("PoolWater", 0.5, 0.02, (2.6, -1.0, 0.04), pool, verts=20).scale = (1.0, 0.85, 1.0)
+    star = k.mat("Starfish", (0.95, 0.56, 0.36))
+    for a in range(5):
+        ang = a / 5 * math.tau
+        ss.sweep("StarArm", [(2.55, -1.0, 0.07), (2.55 + 0.11 * math.cos(ang), -1.0 + 0.11 * math.sin(ang), 0.07)], 0.05, 0.03, star)
+    return "island_sea_cave_closed" if old else "island_sea_cave"
+
+
+def island_sea_cave():
+    return sea_cave(False)
+
+
+def island_sea_cave_closed():
+    return sea_cave(True)
+
+
+def cane(rnd, x, y, h, stalk_mats, leaf_mats, dry=False):
+    """One sugar cane: a jointed stalk (rings at each node, colour varying up it) and long arching leaves from the top
+    third, each its own length and droop."""
+    lean = (rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06))
+    nodes = int(h / 0.22)
+    m = rnd.choice(stalk_mats)
+    pts = [(x + lean[0] * (i / nodes) * h, y + lean[1] * (i / nodes) * h, i * h / nodes) for i in range(nodes + 1)]
+    ss.sweep("CaneStalk", pts, 0.05, 0.05, m)
+    for p in pts[1:-1]:
+        ss.cyl("CaneNode", 0.032, 0.025, p, m, verts=10)
+    for l in range(4 if not dry else 2):
+        p = pts[-1 - l]
+        a = rnd.uniform(0, math.tau)
+        ln = rnd.uniform(0.6, 1.0)
+        droop = rnd.uniform(0.3, 0.6) if not dry else 0.9
+        ss.sweep("CaneLeaf", [p, (p[0] + math.cos(a) * ln * 0.4, p[1] + math.sin(a) * ln * 0.4, p[2] + 0.25),
+                              (p[0] + math.cos(a) * ln * 0.8, p[1] + math.sin(a) * ln * 0.8, p[2] + 0.2 - droop * 0.4),
+                              (p[0] + math.cos(a) * ln, p[1] + math.sin(a) * ln, p[2] - droop * 0.5)], 0.07, 0.012, rnd.choice(leaf_mats))
+
+
+def fields(old):
+    """The island fields: rows of sugar cane on ridged earth (each cane its own height, joints and leaves), a stone-bordered
+    path, a wooden roller press (two rollers, a pole to turn it, a trough), bundles of cut cane, a basket of kokuto
+    lumps. Overgrown (before the project): weeds and a few dried canes fallen over, the press broken."""
+    k.reset()
+    rnd = random.Random(1112 if old else 1111)
+    earth = shades("FieldEarth", (0.48, 0.36, 0.26), rnd, 3, 0.05)
+    stalk = shades("CaneStalk", (0.62, 0.70, 0.36) if not old else (0.70, 0.62, 0.42), rnd, 4, 0.06)
+    leaf = shades("CaneLeaf", (0.40, 0.62, 0.30) if not old else (0.62, 0.58, 0.36), rnd, 4, 0.06)
+    for r in range(5):  # ridged rows of earth
+        y = -2.0 + r * 0.9
+        ss.sweep("Ridge", [(-3.0, y, 0.05), (3.0, y, 0.05)], 0.55, 0.16, rnd.choice(earth))
+        for i in range(14):
+            x = -2.8 + i * 0.42 + rnd.uniform(-0.08, 0.08)
+            if old:
+                if rnd.random() < 0.15:
+                    ss.sweep("FallenCane", [(x, y, 0.1), (x + rnd.uniform(0.6, 1.0), y + rnd.uniform(-0.3, 0.3), 0.08)], 0.05, 0.05, rnd.choice(stalk))
+                continue
+            cane(rnd, x, y, rnd.uniform(1.6, 2.3), stalk, leaf)
+    if old:
+        weed = shades("Weed", (0.42, 0.54, 0.28), rnd, 3, 0.06)
+        for i in range(60):
+            x, y = rnd.uniform(-3.0, 3.0), rnd.uniform(-2.3, 1.9)
+            for b in range(4):
+                a = rnd.uniform(0, math.tau)
+                ss.sweep("Weed", [(x, y, 0.05), (x + 0.12 * math.cos(a), y + 0.12 * math.sin(a), 0.3 + rnd.uniform(0, 0.2))], 0.025, 0.01, rnd.choice(weed))
+    stones = shades("Stone", STONE, rnd, 4, 0.07)
+    for i in range(14):  # the path along the front, edged with stones
+        ss.box("PathStone", (0.42, 0.3, 0.08), (-2.8 + i * 0.44, -2.75, 0.04), rnd.choice(stones), rot=(0, 0, rnd.uniform(-0.1, 0.1)))
+    wood = shades("WoodPress", (0.52, 0.38, 0.24) if not old else (0.55, 0.52, 0.46), rnd, 3, 0.05)
+    px, py = 3.9, -1.0
+    ss.box("PressBase", (1.1, 0.9, 0.2), (px, py, 0.1), rnd.choice(wood))
+    for sx in (-0.42, 0.42):
+        ss.box("PressFrame", (0.12, 0.8, 1.1), (px + sx, py, 0.75), rnd.choice(wood))
+    ss.box("PressTop", (1.1, 0.9, 0.14), (px, py, 1.35), rnd.choice(wood))
+    for j, dy in enumerate((-0.16, 0.16)):
+        if old and j == 1:
+            ss.cyl("PressRollerFallen", 0.14, 0.75, (px + 0.6, py + 0.6, 0.14), rnd.choice(wood), verts=16, rot=(math.pi / 2, 0, 0.4))
+            continue
+        ss.cyl("PressRoller", 0.14, 0.75, (px, py + dy, 0.75), rnd.choice(wood), verts=16, rot=(0, math.pi / 2, 0))
+    if not old:
+        ss.sweep("PressPole", [(px, py, 1.45), (px - 0.2, py - 0.9, 1.5), (px - 0.4, py - 1.9, 1.4)], 0.08, 0.08, rnd.choice(wood))
+        ss.box("PressTrough", (0.9, 0.3, 0.16), (px, py - 0.6, 0.28), rnd.choice(wood))
+        rope = k.mat("Rope", (0.80, 0.70, 0.48), grain=True)
+        for b in range(2):  # bundles of cut cane tied with rope
+            for c in range(9):
+                ss.cyl("CutCane", 0.04, 1.3, (px - 0.8 + b * 0.5, py + 0.9 + rnd.uniform(-0.12, 0.12), 0.05 + 0.08 * (c % 3)), rnd.choice(stalk), verts=10,
+                       rot=(0, math.pi / 2, rnd.uniform(-0.05, 0.05)))
+            rp.rope_ring("CaneTie", (px - 0.8 + b * 0.5, py + 0.9, 0.15), 0.18, 0.02, rope, axis="x", z=0.0)
+        weave = shades("BasketWeave", (0.82, 0.70, 0.44), rnd, 2, 0.05)
+        soft(k.lathe("KokutoBasket", [(0.0, 0.0), (0.18, 0.0), (0.24, 0.1), (0.25, 0.18), (0.0, 0.18)], (px + 0.8, py - 0.4, 0.0), weave[0], verts=16))
+        kok = shades("Kokuto", (0.34, 0.20, 0.12), rnd, 3, 0.05)
+        for q in range(9):
+            rp.rock("Kokuto", (0.09, 0.08, 0.07), (px + 0.8 + rnd.uniform(-0.12, 0.12), py - 0.4 + rnd.uniform(-0.12, 0.12), 0.19), rnd.choice(kok), rnd, sink=0.0, detail=1)
+    return "island_fields_overgrown" if old else "island_fields"
+
+
+def island_fields():
+    return fields(False)
+
+
+def island_fields_overgrown():
+    return fields(True)
+
+
 MODELS = {f.__name__: f for f in (island_onsen, island_onsen_ruin, island_lantern_shrine_ruin, island_lantern_shrine_tower,
-                                   island_lantern_shrine_lit)}
+                                   island_lantern_shrine_lit, island_lodge, island_lodge_ruin, island_reef_pier, island_reef_pier_ruin,
+                                   island_sea_cave, island_sea_cave_closed, island_fields, island_fields_overgrown)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
