@@ -12982,3 +12982,11 @@ forked for the kite, rounded for the gull.
 HANDOFF listed "no 3D preview in the level-10 card" (D1304). Above its words and "Show me", the card now has a small
 3D window of its own (own world, clear background): the worn mothership under her tarp on a round patch of calm water,
 turning slowly and bobbing. Only the card with show_me_text has it; other level-ups stay as they were.
+
+## D1317 — The liner's tourists look like tourists
+HANDOFF (D1255): "no tourists' own look". While the liner is in port, the extra share of the day's crowd it brings
+((crowd − 1) / crowd, from SeaTrade.tourist_crowd) are tourists: each holds an old rangefinder camera in the left hand
+(tools/blender/market_touches.py tourist_camera_a: black leather between silver plates, a ringed lens, a leather wrist
+strap), and standing still, now and then (5–11 s) takes a photo: a quick white flash from the lens. The right hand stays
+free for what they buy. Day customers with hands only. A hat was left out: the cast's heads and hair differ too much to
+seat one without fitting each. Souvenirs as their own good: still not built.

@@ -573,7 +573,46 @@ def gull_a():
                               "le": [(0.0, -0.12), (0.25, -0.16), (0.42, -0.14), (0.97, 0.22)]}, random.Random(1316), 0, False)
 
 
-MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, hawk_a, gull_a)}
+def tourist_camera_a():
+    """The liner's tourists' camera (D1317): an old rangefinder, its body wrapped in pebbled black leather between a
+    brushed silver top and bottom plate; a lens barrel of silver and black rings with a deep blue-violet glass, the
+    viewfinder's two little windows, a shutter button, a winding knob and a rewind crank; a brown leather wrist strap.
+    The lens looks along -Y (the character's front in Godot)."""
+    k.reset()
+    rnd = random.Random(1317)
+    W, D, H = 0.13, 0.042, 0.078
+    leather = k.mat("LeatherCamera", (0.13, 0.12, 0.11))
+    silver = k.mat("MetalSilver", (0.62, 0.62, 0.60))
+    silver_dk = k.mat("MetalSilverDark", (0.42, 0.42, 0.41))
+    black = k.mat("MetalBlack", (0.07, 0.07, 0.07))
+    glass = k.mat("LensGlass", (0.16, 0.18, 0.34))
+    shine = k.mat("Shine", (1, 1, 1))
+    ip.sbox("CameraLeather", (W * 0.99, D, H * 0.7), (0, 0, H * 0.45), leather, r=0.006)
+    ip.sbox("CameraTop", (W, D * 1.02, H * 0.2), (0, 0, H * 0.9), silver, r=0.004)
+    ip.sbox("CameraBottom", (W, D * 1.02, H * 0.1), (0, 0, H * 0.05), silver, r=0.003)
+    # the lens: rings out from the body, each a little smaller
+    y = -D / 2
+    for i, (r, ln, m) in enumerate(((0.026, 0.008, silver), (0.024, 0.012, black), (0.022, 0.004, silver), (0.021, 0.012, silver_dk),
+                                    (0.020, 0.005, black))):
+        ss.cyl("CameraLens", r, ln, (0.012, y - ln / 2, H * 0.46), m, verts=32, rot=(math.pi / 2, 0, 0))
+        y -= ln
+    painted("LensGlass", Vector((0.012, y - 0.0005, H * 0.46)), (0, -1, 0), 0.016, glass, lift=0.0, up="Z")
+    painted("Shine", Vector((0.006, y - 0.0012, H * 0.475)), (0, -1, 0), 0.0025, shine, lift=0.0, up="Z")
+    # the viewfinder's and rangefinder's windows on the top plate's front
+    for x, w in ((-0.045, 0.014), (0.042, 0.011)):
+        ip.sbox("CameraWindow", (w, 0.003, 0.009), (x, -D * 0.52, H * 0.88), glass, r=0.002)
+    ss.cyl("CameraKnob", 0.009, 0.008, (0.042, 0.004, H + 0.003), silver_dk, verts=20)
+    ss.cyl("CameraButton", 0.004, 0.006, (0.022, 0.0, H + 0.002), silver, verts=14)
+    ss.cyl("CameraCrank", 0.008, 0.006, (-0.042, 0.004, H + 0.002), silver_dk, verts=20)
+    ip.sbox("CameraCrankArm", (0.012, 0.003, 0.002), (-0.036, 0.004, H + 0.006), silver, r=0.001)
+    strap = k.mat("ClothLeatherStrap", (0.42, 0.26, 0.15))
+    ip.rod("CameraStrap", [(W / 2, 0, H * 0.75), (W / 2 + 0.012, 0, H * 0.6), (W / 2 + 0.018, 0, H * 0.25), (W / 2 + 0.01, 0, H * 0.02),
+                           (W / 2 - 0.004, 0, H * 0.15)], 0.0035, strap)
+    ss.cyl("CameraLug", 0.003, 0.006, (W / 2 + 0.002, 0, H * 0.75), silver, verts=12, rot=(0, math.pi / 2, 0))
+    return "tourist_camera_a"
+
+
+MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, hawk_a, gull_a, tourist_camera_a)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

@@ -339,6 +339,8 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	c.presence_turned.connect(func(appearing: bool) -> void:
 		if not appearing:
 			_leave_soon(c))
+	if market.game != null and TouristLook.picks(market.game, profile.night, rng.randf()):
+		TouristLook.dress(c)  # (D1317: one of the liner's tourists, a camera in hand)
 	var plan: Array[Dictionary] = []
 	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
 	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
