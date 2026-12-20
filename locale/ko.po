@@ -30,6 +30,9 @@ msgstr "%d (보유 %d)"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d XP"
+
 msgid "%d a day"
 msgstr "하루 %d"
 
@@ -2730,6 +2733,9 @@ msgstr "지금 마을에 있는 손님"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "손님들은 벤치나 지붕 있는 곳에서 먹으려 해요."
 
+msgid "Customers met"
+msgstr "만난 손님"
+
 msgid "Customers met so far"
 msgstr "지금까지 만난 손님"
 
@@ -2840,6 +2846,9 @@ msgstr "낮 손님"
 
 msgid "Day report"
 msgstr "하루 보고서"
+
+msgid "Days"
+msgstr "일수"
 
 msgid "Deck tile"
 msgstr "나무 데크"
@@ -3831,6 +3840,9 @@ msgstr "여우 신사"
 msgid "Foxes"
 msgstr "여우"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "자유 플레이는 계속됩니다: 오늘의 도전, 이정표, 그리고 보름달 밤의 등불 축제."
+
 msgid "Fresh eggs"
 msgstr "신선한 달걀"
 
@@ -4164,6 +4176,9 @@ msgstr "랭크마다 물건이 3% 더 비싸게 팔려요."
 msgid "Goods sell for 8% more."
 msgstr "물건이 8% 더 비싸게 팔려요."
 
+msgid "Goods sold"
+msgstr "판매한 상품"
+
 msgid "Goods stall"
 msgstr "잡화 노점"
 
@@ -4205,6 +4220,9 @@ msgstr "할머니의 농장"
 
 msgid "Grandmother's lantern"
 msgstr "할머니의 등불"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "할머니의 등불이 다시 바다 위를 밝힙니다. 시장도, 농장도, 섬도 당신의 것: 낮에는 사람, 밤에는 요괴, 그리고 앞으로의 모든 계절까지."
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "할머니의 편지, 정성스러운 글씨로:"
@@ -4427,6 +4445,9 @@ msgstr "수확: %d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "수확하다 보면 가끔 판자, 못, 밧줄이 나와요: 업그레이드용으로 두세요."
+
+msgid "Harvests"
+msgstr "수확"
 
 msgid "Has a wish"
 msgstr "부탁이 있어요"
@@ -5183,6 +5204,9 @@ msgstr "반려동물로 키우기"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "모든 가게에 물건을 채워 두세요; 가게가 많을수록 더 팔려요."
+
+msgid "Keep playing"
+msgstr "계속 플레이"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "계속 플레이하세요: 밭에서 키우고 시장에서 팔아요."
@@ -7740,6 +7764,9 @@ msgstr "완료할 수 있어요"
 msgid "Ready to harvest"
 msgstr "수확 가능"
 
+msgid "Received:"
+msgstr "받음:"
+
 msgid "Recipe Book"
 msgstr "레시피 도감"
 
@@ -7943,6 +7970,9 @@ msgstr "보상 꾸러미: 돈, 마음 표시, 재료, 장식; 가끔 고급이�
 
 msgid "Reward packs"
 msgstr "보상 꾸러미"
+
+msgid "Reward:"
+msgstr "보상:"
 
 msgid "Reward: %s"
 msgstr "보상: %s"
@@ -9129,6 +9159,9 @@ msgstr "손님 %d/%d명과 이야기했어요."
 msgid "Talked with %s"
 msgstr "%s와 대화했어요"
 
+msgid "Talks"
+msgstr "대화"
+
 msgid "Talks to trees"
 msgstr "나무와 이야기"
 
@@ -9423,6 +9456,9 @@ msgstr "강아지"
 msgid "The east meadow"
 msgstr "동쪽 초원"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "엔딩 보상: 전, 고코로즈케, 경험치"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "장터 상품: %s (건설 모드에 보관)."
 
@@ -9524,6 +9560,9 @@ msgstr "이 땅은 이제 영원히 당신 거예요. 더 이상 임대료는 �
 
 msgid "The land office"
 msgstr "토지 사무소"
+
+msgid "The lantern shines again"
+msgstr "등불이 다시 빛나다"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "오늘 밤 등불이 참 예쁘네요. 좋은 저녁이에요!"
@@ -9704,6 +9743,9 @@ msgstr "창고가 가득 찼어요. 팔거나 쓰거나 넓혀요."
 
 msgid "The story"
 msgstr "이야기"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "이야기가 끝났어요: 엔딩 보상이 기다려요!"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "그 제자가 찾아온대요. 미도리 선생님은 가장 좋은 차를 주문하고 머리를 두 번이나 매만졌어요."
@@ -11024,6 +11066,9 @@ msgstr "당신 할머니는 마을 최고의 모찌를 만들었어요. 당신�
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "도우미들이 갈대숲에서 찾았다고? 내 행운의 미끼! 친구여, 같이 낚시 가세."
+
+msgid "Your journey"
+msgstr "당신의 여정"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "마을 회관에서 토지 증서가 준비됐어요"

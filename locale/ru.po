@@ -30,6 +30,9 @@ msgstr "%d (у вас %d)"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d опыта"
+
 msgid "%d a day"
 msgstr "%d в день"
 
@@ -2730,6 +2733,9 @@ msgstr "Покупатели в городе сейчас"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "Покупатели ищут скамейку или крытое место, чтобы поесть."
 
+msgid "Customers met"
+msgstr "Встречено покупателей"
+
 msgid "Customers met so far"
 msgstr "Встречено покупателей"
 
@@ -2840,6 +2846,9 @@ msgstr "Дневные гости"
 
 msgid "Day report"
 msgstr "Отчёт за день"
+
+msgid "Days"
+msgstr "Дней"
 
 msgid "Deck tile"
 msgstr "Деревянный настил"
@@ -3831,6 +3840,9 @@ msgstr "Лисье святилище"
 msgid "Foxes"
 msgstr "Лисы"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "Свободная игра продолжается: задания дня, вехи и Праздник фонарей в ночи полнолуния."
+
 msgid "Fresh eggs"
 msgstr "Свежие яйца"
 
@@ -4164,6 +4176,9 @@ msgstr "Товары продаются на 3% дороже за ранг."
 msgid "Goods sell for 8% more."
 msgstr "Товары продаются на 8% дороже."
 
+msgid "Goods sold"
+msgstr "Продано товаров"
+
 msgid "Goods stall"
 msgstr "Лавка товаров"
 
@@ -4205,6 +4220,9 @@ msgstr "Бабушкина ферма"
 
 msgid "Grandmother's lantern"
 msgstr "Фонарь бабушки"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "Бабушкин фонарь снова горит над морем. Рынок, ферма и остров — твои: люди днём, духи ночью, и все времена года впереди."
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "Письмо бабушки, аккуратным почерком:"
@@ -4427,6 +4445,9 @@ msgstr "Собрано: %d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "При сборе иногда находятся доски, гвозди или верёвка: берегите для улучшений."
+
+msgid "Harvests"
+msgstr "Урожаев"
 
 msgid "Has a wish"
 msgstr "Есть просьба"
@@ -5183,6 +5204,9 @@ msgstr "Оставить питомцем"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "Держите все лавки с товаром; больше мест — больше продаж."
+
+msgid "Keep playing"
+msgstr "Играть дальше"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Играйте дальше: выращивайте на ферме, продавайте на рынке."
@@ -7740,6 +7764,9 @@ msgstr "Можно завершить"
 msgid "Ready to harvest"
 msgstr "Готово к сбору"
 
+msgid "Received:"
+msgstr "Получено:"
+
 msgid "Recipe Book"
 msgstr "Книга рецептов"
 
@@ -7943,6 +7970,9 @@ msgstr "Набор: монеты, кокородзукэ, материалы, у
 
 msgid "Reward packs"
 msgstr "Наборы наград"
+
+msgid "Reward:"
+msgstr "Награда:"
 
 msgid "Reward: %s"
 msgstr "Награда: %s"
@@ -9129,6 +9159,9 @@ msgstr "Вы поговорили с %d из %d покупателей."
 msgid "Talked with %s"
 msgstr "Вы поговорили: %s"
 
+msgid "Talks"
+msgstr "Бесед"
+
 msgid "Talks to trees"
 msgstr "Говорит с деревьями"
 
@@ -9423,6 +9456,9 @@ msgstr "Собака"
 msgid "The east meadow"
 msgstr "Восточный луг"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "Награда за финал: монеты, кокородзукэ и опыт"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Приз ярмарки: %s (убран, в режиме стройки)."
 
@@ -9524,6 +9560,9 @@ msgstr "Земля ваша навсегда: аренды больше нет."
 
 msgid "The land office"
 msgstr "Земельная контора"
+
+msgid "The lantern shines again"
+msgstr "Фонарь снова сияет"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "Фонарики сегодня такие красивые. Добрый вечер!"
@@ -9704,6 +9743,9 @@ msgstr "Склад полон: продайте, используйте или �
 
 msgid "The story"
 msgstr "История"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "История завершена: тебя ждёт награда за финал!"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "Ученик приезжает в гости. Мидори-сэнсэй просит ваш лучший чай и дважды поправляет причёску."
@@ -11024,6 +11066,9 @@ msgstr "Ваша бабушка делала лучшие моти в город
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Ваши помощники нашли её в камышах? Моя счастливая блесна! Пойдём рыбачить, друг."
+
+msgid "Your journey"
+msgstr "Твой путь"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Ваша купчая готова в управе"

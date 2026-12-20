@@ -30,6 +30,9 @@ msgstr "%d（所持 %d）"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d XP"
+
 msgid "%d a day"
 msgstr "1日%d"
 
@@ -2730,6 +2733,9 @@ msgstr "今町にいるお客さん"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "お客さんはベンチか屋根のある場所で食べたがります。"
 
+msgid "Customers met"
+msgstr "出会ったお客"
+
 msgid "Customers met so far"
 msgstr "これまでに会ったお客さん"
 
@@ -2840,6 +2846,9 @@ msgstr "昼のお客さま"
 
 msgid "Day report"
 msgstr "一日の報告"
+
+msgid "Days"
+msgstr "日数"
 
 msgid "Deck tile"
 msgstr "板敷き"
@@ -3831,6 +3840,9 @@ msgstr "狐の社"
 msgid "Foxes"
 msgstr "狐"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "自由な遊びは続きます。毎日の挑戦、節目、そして満月の夜の灯籠祭り。"
+
 msgid "Fresh eggs"
 msgstr "産みたて卵"
 
@@ -4164,6 +4176,9 @@ msgstr "ランクごとに品物が3%高く売れます。"
 msgid "Goods sell for 8% more."
 msgstr "品物が8%高く売れます。"
 
+msgid "Goods sold"
+msgstr "売った品"
+
 msgid "Goods stall"
 msgstr "雑貨の屋台"
 
@@ -4205,6 +4220,9 @@ msgstr "おばあちゃんの畑"
 
 msgid "Grandmother's lantern"
 msgstr "おばあさんの灯"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "おばあちゃんの灯籠が、ふたたび海の上に灯りました。市場も、畑も、島も、あなたのもの。昼は人、夜は妖怪、そしてこれからのすべての季節も。"
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "おばあさんの手紙。ていねいな字で："
@@ -4427,6 +4445,9 @@ msgstr "収穫：%d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "収穫するとときどき板や釘や縄が見つかります：改築用にとっておきましょう。"
+
+msgid "Harvests"
+msgstr "収穫"
 
 msgid "Has a wish"
 msgstr "お願いがある"
@@ -5183,6 +5204,9 @@ msgstr "ペットにする"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "すべての店を品切れさせずに。店が多いほど売れます。"
+
+msgid "Keep playing"
+msgstr "遊び続ける"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "遊び続けましょう：畑で育て、市場で売ります。"
@@ -7740,6 +7764,9 @@ msgstr "完成させられます"
 msgid "Ready to harvest"
 msgstr "収穫できる"
 
+msgid "Received:"
+msgstr "受け取り:"
+
 msgid "Recipe Book"
 msgstr "レシピ図鑑"
 
@@ -7943,6 +7970,9 @@ msgstr "ご褒美の包み：銭、心付け、素材、飾り。上等や特上
 
 msgid "Reward packs"
 msgstr "ご褒美の包み"
+
+msgid "Reward:"
+msgstr "ごほうび:"
 
 msgid "Reward: %s"
 msgstr "ごほうび：%s"
@@ -9129,6 +9159,9 @@ msgstr "%d人／%d人のお客さんと話しました。"
 msgid "Talked with %s"
 msgstr "%sと話した"
 
+msgid "Talks"
+msgstr "おしゃべり"
+
 msgid "Talks to trees"
 msgstr "木と話す"
 
@@ -9423,6 +9456,9 @@ msgstr "イヌ"
 msgid "The east meadow"
 msgstr "東の野原"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "結末のごほうび: 銭、心付、経験値"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "市のご褒美：%s（建てる画面にしまってあります）。"
 
@@ -9524,6 +9560,9 @@ msgstr "この土地はもうあなたのものです。地代はもういりま
 
 msgid "The land office"
 msgstr "土地の役所"
+
+msgid "The lantern shines again"
+msgstr "灯籠がふたたび灯る"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "今夜の提灯はきれいだね。こんばんは！"
@@ -9704,6 +9743,9 @@ msgstr "蔵がいっぱいです。売るか使うか、広くしましょう。
 
 msgid "The story"
 msgstr "物語"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "物語はおしまい。結末のごほうびが待っています！"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "その教え子が訪ねてくるそうです。翠先生はいちばんいいお茶を頼み、髪を二度直しました。"
@@ -11024,6 +11066,9 @@ msgstr "あなたのおばあさんは町一番のお餅を作ったのよ。あ
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "葦の中で見つけてくれたのか？わしの幸運の疑似餌！一緒に釣りに行こう、友よ。"
+
+msgid "Your journey"
+msgstr "あなたの歩み"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "町役場で権利書ができました"

@@ -221,6 +221,35 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 	_show_overlay(card, card.closed)
 
 
+## D1309 (the owner: "the end game modal, reward"): the story's end: the journey in numbers and its reward (claimed
+## through the rules, once); closed unclaimed, it waits as the first row of the Chapters card.
+var _ending_open: bool = false
+
+
+func open_ending() -> void:
+	if _ending_open or game == null:
+		return
+	_ending_open = true
+	var card := EndingCard.new()
+	card.journey = MarketRules.journey(game)
+	card.coins = MarketRules.ENDING_COINS
+	card.kokoro = MarketRules.ENDING_KOKORO
+	card.xp = MarketRules.ENDING_XP
+	card.claimed = MarketRules.ending_claimed(game)
+	card.claim_pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"ending_claim", {})
+		if not is_instance_valid(card):
+			return
+		if r.accepted:
+			_sound(&"fanfare")
+			card.show_claimed()
+			_show_goals()
+		else:
+			card.show_refused())
+	card.closed.connect(func() -> void: _ending_open = false)
+	_show_overlay(card, card.closed)
+
+
 ## D1304: to the market, the camera over the mothership at the port, close in (it is drawn once the market is shown).
 func _show_mothership() -> void:
 	if places.current != &"market":
@@ -411,6 +440,10 @@ func _show_goals() -> void:
 	var waiting_packs: Array = _waiting_chapter_packs()
 	if not waiting_packs.is_empty():
 		shown.push_front(_chapter_packs_row(waiting_packs))
+	if game.story_seen.has(-1) and not MarketRules.ending_claimed(game) and MarketRules.story_over(game):
+		shown.push_front({"pack": true, "icon": "lantern", "text": tr("The story is complete: your ending reward waits!"),
+			"have": 1, "target": 1, "done": true, "claim": open_ending, "guide": open_ending, "reward_icon": "coin",
+			"reward_n": MarketRules.ENDING_COINS, "reward_tip": tr("The ending's reward: coins, kokorozuke and XP")})  # (D1309)
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -920,8 +953,10 @@ func _finish_chapter() -> void:
 		_tell_gift(r.data.get("gift", {}))  # (D1022: the new chapter's starting gift)
 		play_intro()
 	elif r.error == &"story_done":  # (D867: only when there is no next chapter; "not ready" (a goal still open) is not the end)
-		game.story_seen.append(-1)  # (the story's end: free play from here)
+		if not game.story_seen.has(-1):
+			game.story_seen.append(-1)  # (the story's end: free play from here)
 		_show_goals()  # (D593: the card says the story is complete)
+		open_ending()  # (D1309: the ending's card, the journey and its reward)
 	else:
 		_finish_refused = game.chapter  # (not asked again for this chapter until a goal is claimed)
 		_show_goals()

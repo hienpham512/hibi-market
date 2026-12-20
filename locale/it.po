@@ -30,6 +30,9 @@ msgstr "%d (ne hai %d)"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d PE"
+
 msgid "%d a day"
 msgstr "%d al giorno"
 
@@ -2730,6 +2733,9 @@ msgstr "Clienti in città ora"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "I clienti cercano una panchina o un posto coperto per mangiare."
 
+msgid "Customers met"
+msgstr "Clienti conosciuti"
+
 msgid "Customers met so far"
 msgstr "Clienti incontrati finora"
 
@@ -2840,6 +2846,9 @@ msgstr "Clienti del giorno"
 
 msgid "Day report"
 msgstr "Resoconto del giorno"
+
+msgid "Days"
+msgstr "Giorni"
 
 msgid "Deck tile"
 msgstr "Pedana in legno"
@@ -3831,6 +3840,9 @@ msgstr "Santuario della volpe"
 msgid "Foxes"
 msgstr "Volpi"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "Il gioco libero continua: le sfide del giorno, i traguardi e la Festa delle Lanterne nelle notti di luna piena."
+
 msgid "Fresh eggs"
 msgstr "Uova fresche"
 
@@ -4164,6 +4176,9 @@ msgstr "I prodotti si vendono il 3% in più per grado."
 msgid "Goods sell for 8% more."
 msgstr "I prodotti si vendono l'8% in più."
 
+msgid "Goods sold"
+msgstr "Merci vendute"
+
 msgid "Goods stall"
 msgstr "Bancarella di prodotti"
 
@@ -4205,6 +4220,9 @@ msgstr "La fattoria della nonna"
 
 msgid "Grandmother's lantern"
 msgstr "La lanterna della nonna"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "La lanterna della nonna brilla di nuovo sul mare. Il mercato, la fattoria e l'isola sono tuoi: umani di giorno, spiriti di notte, e tutte le stagioni ancora da venire."
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "La lettera della nonna, con la sua grafia accurata:"
@@ -4427,6 +4445,9 @@ msgstr "Raccolto: %d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "Raccogliendo a volte trovi assi, chiodi o corda: tienili per i miglioramenti."
+
+msgid "Harvests"
+msgstr "Raccolti"
 
 msgid "Has a wish"
 msgstr "Ha un desiderio"
@@ -5183,6 +5204,9 @@ msgstr "Tienilo"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "Tieni riforniti bancarelle e negozi; più posti, più vendite."
+
+msgid "Keep playing"
+msgstr "Continua a giocare"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Continua a giocare: coltiva alla fattoria, vendi al mercato."
@@ -7740,6 +7764,9 @@ msgstr "Pronto da completare"
 msgid "Ready to harvest"
 msgstr "Pronto da raccogliere"
 
+msgid "Received:"
+msgstr "Ricevuto:"
+
 msgid "Recipe Book"
 msgstr "Libro delle ricette"
 
@@ -7943,6 +7970,9 @@ msgstr "Pacco premio: monete, kokorozuke, materiali, decorazioni; a volte pregia
 
 msgid "Reward packs"
 msgstr "Pacchi premio"
+
+msgid "Reward:"
+msgstr "Ricompensa:"
 
 msgid "Reward: %s"
 msgstr "Ricompensa: %s"
@@ -9129,6 +9159,9 @@ msgstr "Hai parlato con %d clienti su %d."
 msgid "Talked with %s"
 msgstr "Hai parlato con %s"
 
+msgid "Talks"
+msgstr "Chiacchierate"
+
 msgid "Talks to trees"
 msgstr "Parla con gli alberi"
 
@@ -9423,6 +9456,9 @@ msgstr "Il cane"
 msgid "The east meadow"
 msgstr "Il prato a est"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "La ricompensa del finale: monete, kokorozuke e PE"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Il premio della fiera: %s (in deposito, modalità costruzione)."
 
@@ -9524,6 +9560,9 @@ msgstr "Il terreno è tuo per sempre: niente più affitto."
 
 msgid "The land office"
 msgstr "L'ufficio del catasto"
+
+msgid "The lantern shines again"
+msgstr "La lanterna brilla di nuovo"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "Le lanterne sono bellissime stanotte. Buonasera!"
@@ -9704,6 +9743,9 @@ msgstr "Il magazzino è pieno: vendi, usa o ingrandiscilo."
 
 msgid "The story"
 msgstr "La storia"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "La storia è finita: la tua ricompensa finale ti aspetta!"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "L'alunno verrà a trovarla. Midori-sensei chiede il tuo tè migliore e si sistema i capelli due volte."
@@ -11024,6 +11066,9 @@ msgstr "Tua nonna faceva i mochi migliori della città. Hai le sue mani."
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "I tuoi aiutanti l'hanno trovata tra le canne? La mia esca fortunata! Vieni a pescare con me, amico."
+
+msgid "Your journey"
+msgstr "Il tuo viaggio"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Il tuo atto è pronto al municipio"

@@ -290,7 +290,7 @@ func register(backend: LocalBackend) -> void:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done", &"pause_takers"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done", &"pause_takers", &"ending_claim"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"talk_customer", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -2303,6 +2303,52 @@ func _chapter_goals_done() -> bool:
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
 			return false
 	return true
+
+
+## D1309 (the owner: "the end game modal, reward"): the story's end (the last chapter, every goal done) has its own
+## card: the journey in numbers and a reward, once.
+const ENDING_COINS: int = 20000
+const ENDING_KOKORO: int = 200
+const ENDING_XP: int = 2000
+
+
+static func story_over(state: GameState) -> bool:
+	if ResourceLoader.exists("res://data/story/chapter_%d.tres" % (state.chapter + 1)):
+		return false
+	for file: String in ResourceLoader.list_directory("res://data/goals"):
+		var g := load("res://data/goals".path_join(file)) as GoalData
+		if g != null and g.chapter == state.chapter and not state.goals_done.has(String(g.id)):
+			return false
+	return true
+
+
+static func ending_claimed(state: GameState) -> bool:
+	return int(state.lifetime.get("ending", 0)) > 0
+
+
+## The journey in numbers, for the ending card.
+static func journey(game: GameState) -> Dictionary:
+	var lt: Dictionary = game.lifetime
+	return {"days": game_day(game.now()) + 1, "level": game.level, "met": game.met.size(),
+		"sold": int(lt.get("sell", 0)) + int(lt.get("sell_night", 0)), "orders": int(lt.get("order", 0)),
+		"harvest": int(lt.get("harvest", 0)), "fish": int(lt.get("fish", 0)), "talks": int(lt.get("talk", 0)),
+		"thieves": int(lt.get("thief_caught", 0)) + int(lt.get("thief_caught_by_guard", 0))}
+
+
+func _ending_claim(_r: BackendRequest) -> BackendResult:
+	if not story_over(game):
+		return _no(&"not_ready")
+	if ending_claimed(game):
+		return _no(&"already_claimed")
+	game.record(&"ending")
+	game.coins += ENDING_COINS
+	game.fox += ENDING_KOKORO
+	game.earn("story", ENDING_COINS, ENDING_KOKORO)
+	game.add_xp(ENDING_XP)
+	if not game.story_seen.has(-1):
+		game.story_seen.append(-1)
+	game.notify()
+	return BackendResult.accept("", {"coins": ENDING_COINS, "kokoro": ENDING_KOKORO, "xp": ENDING_XP, "journey": journey(game)})
 
 
 func _next_chapter(_r: BackendRequest) -> BackendResult:

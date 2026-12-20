@@ -30,6 +30,9 @@ msgstr "%d（拥有 %d）"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d 经验"
+
 msgid "%d a day"
 msgstr "每天 %d"
 
@@ -2730,6 +2733,9 @@ msgstr "现在镇上的客人"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "顾客会找长椅或有顶的地方吃东西。"
 
+msgid "Customers met"
+msgstr "结识的顾客"
+
 msgid "Customers met so far"
 msgstr "至今遇到的顾客"
 
@@ -2840,6 +2846,9 @@ msgstr "白天的客人"
 
 msgid "Day report"
 msgstr "每日报告"
+
+msgid "Days"
+msgstr "天数"
 
 msgid "Deck tile"
 msgstr "木板地"
@@ -3831,6 +3840,9 @@ msgstr "狐狸神社"
 msgid "Foxes"
 msgstr "狐狸"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "自由游玩继续：每日挑战、里程碑，以及满月之夜的灯笼节。"
+
 msgid "Fresh eggs"
 msgstr "新鲜鸡蛋"
 
@@ -4164,6 +4176,9 @@ msgstr "每级货物售价高3%。"
 msgid "Goods sell for 8% more."
 msgstr "货物售价高8%。"
 
+msgid "Goods sold"
+msgstr "售出的商品"
+
 msgid "Goods stall"
 msgstr "杂货摊"
 
@@ -4205,6 +4220,9 @@ msgstr "奶奶的农田"
 
 msgid "Grandmother's lantern"
 msgstr "奶奶的灯"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "奶奶的灯笼再次照亮了海面。市场、农场和小岛都属于你：白天迎接人类，夜晚迎接妖怪，还有往后的每一个季节。"
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "奶奶的信，字迹工整："
@@ -4427,6 +4445,9 @@ msgstr "收获：%d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "收获时偶尔会找到木板、钉子或绳子：留着升级用。"
+
+msgid "Harvests"
+msgstr "收获"
 
 msgid "Has a wish"
 msgstr "有个愿望"
@@ -5183,6 +5204,9 @@ msgstr "当作宠物"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "让每个摊位和商店都有货；店越多卖得越多。"
+
+msgid "Keep playing"
+msgstr "继续游玩"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "继续玩吧：在农场种植，在市场出售。"
@@ -7740,6 +7764,9 @@ msgstr "可以完成了"
 msgid "Ready to harvest"
 msgstr "可收获"
 
+msgid "Received:"
+msgstr "已获得："
+
 msgid "Recipe Book"
 msgstr "食谱图鉴"
 
@@ -7943,6 +7970,9 @@ msgstr "奖励包：钱、心付、材料、装饰；有时是精品或豪华包
 
 msgid "Reward packs"
 msgstr "奖励包"
+
+msgid "Reward:"
+msgstr "奖励："
 
 msgid "Reward: %s"
 msgstr "奖励：%s"
@@ -9129,6 +9159,9 @@ msgstr "已和%d/%d位顾客聊过。"
 msgid "Talked with %s"
 msgstr "和%s聊过了"
 
+msgid "Talks"
+msgstr "交谈"
+
 msgid "Talks to trees"
 msgstr "和树说话"
 
@@ -9423,6 +9456,9 @@ msgstr "狗狗"
 msgid "The east meadow"
 msgstr "东边草地"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "结局奖励：钱币、心付和经验"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "集市奖品：%s（已存放在建造模式中）。"
 
@@ -9524,6 +9560,9 @@ msgstr "这块地永远是你的了：不用再付租金。"
 
 msgid "The land office"
 msgstr "土地事务所"
+
+msgid "The lantern shines again"
+msgstr "灯笼再次亮起"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "今晚的灯笼真漂亮。晚上好！"
@@ -9704,6 +9743,9 @@ msgstr "仓库满了：卖掉或用掉一些，或者扩建。"
 
 msgid "The story"
 msgstr "故事"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "故事完结了：你的结局奖励在等你！"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "那位学生要来拜访了。翠老师点了你最好的茶，还理了两次头发。"
@@ -11024,6 +11066,9 @@ msgstr "你奶奶做的麻糬是镇上最好的。你有她那双巧手。"
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "你的帮手在芦苇里找到了？我的幸运鱼饵！朋友，跟我去钓鱼吧。"
+
+msgid "Your journey"
+msgstr "你的旅程"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "镇公所的地契已准备好"

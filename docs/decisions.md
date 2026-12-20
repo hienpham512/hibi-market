@@ -12907,3 +12907,12 @@ is too long, half it". The crash: an object cleared (or a find caught) was freed
 the next knock passed the freed node to `_shake(node: Node3D)`, which fails at the call. `_shake` now takes any value
 and checks it first; `_tool_work` stops knocking once the thing is gone. Every mountain object's swings are halved (big
 tree 150, tree 60, rock 80, bush 20, bees 40, cave 200, pond 75) and a forest find takes 4 knocks (was 7).
+
+## D1309 — The story's ending card and its reward
+The owner: "continue for what's left: the end game modal, reward". Before, finishing chapter 18 only switched the
+Chapters card to "the story is complete". Now the end opens its own card (EndingCard): a glowing lantern, "The lantern
+shines again", a few closing words, the journey in numbers (days, town level, customers met, goods sold, orders,
+harvests, fish, talks, thieves caught) and the ending's reward: 20,000 coins, 200 kokorozuke and 2,000 XP, claimed once
+through `ending_claim` (rule 6; the fanfare only after it is accepted, rule 7). Then "Keep playing" (free play: the
+challenges, milestones, the Lantern Festival). Closed unclaimed, it waits as the first row of the Chapters card; a save
+already past the end gets that row too. Tested headless only; not yet seen in a window.

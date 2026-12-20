@@ -30,6 +30,9 @@ msgstr "%d (bạn có %d)"
 msgid "%d / %d"
 msgstr "%d / %d"
 
+msgid "%d XP"
+msgstr "%d XP"
+
 msgid "%d a day"
 msgstr "%d mỗi ngày"
 
@@ -2730,6 +2733,9 @@ msgstr "Khách đang ở thị trấn"
 msgid "Customers look for a bench or a covered place to eat."
 msgstr "Khách tìm ghế dài hoặc chỗ có mái để ăn."
 
+msgid "Customers met"
+msgstr "Khách đã gặp"
+
 msgid "Customers met so far"
 msgstr "Khách đã gặp"
 
@@ -2840,6 +2846,9 @@ msgstr "Khách ban ngày"
 
 msgid "Day report"
 msgstr "Báo cáo ngày"
+
+msgid "Days"
+msgstr "Số ngày"
 
 msgid "Deck tile"
 msgstr "Sàn gỗ"
@@ -3831,6 +3840,9 @@ msgstr "Đền cáo"
 msgid "Foxes"
 msgstr "Cáo"
 
+msgid "Free play goes on: the day's challenges, the milestones and the Lantern Festival on full moon nights."
+msgstr "Chơi tự do vẫn tiếp tục: thử thách trong ngày, các cột mốc và Lễ hội Đèn lồng vào đêm trăng tròn."
+
 msgid "Fresh eggs"
 msgstr "Trứng tươi"
 
@@ -4164,6 +4176,9 @@ msgstr "Mỗi bậc hàng bán đắt hơn 3%."
 msgid "Goods sell for 8% more."
 msgstr "Hàng bán đắt hơn 8%."
 
+msgid "Goods sold"
+msgstr "Hàng đã bán"
+
 msgid "Goods stall"
 msgstr "Sạp hàng hóa"
 
@@ -4205,6 +4220,9 @@ msgstr "Trang trại của bà"
 
 msgid "Grandmother's lantern"
 msgstr "Ngọn đèn của bà"
+
+msgid "Grandmother's lantern burns over the sea once more. The market, the farm and the island are yours: humans by day, spirits by night, and every season still to come."
+msgstr "Chiếc đèn lồng của bà lại sáng trên biển. Chợ, nông trại và hòn đảo là của bạn: con người ban ngày, linh hồn ban đêm, và mọi mùa còn ở phía trước."
 
 msgid "Grandmother's letter, in her careful hand:"
 msgstr "Lá thư của bà, nét chữ cẩn thận:"
@@ -4427,6 +4445,9 @@ msgstr "Thu hoạch: %d"
 
 msgid "Harvesting now and then turns up planks, nails or rope: keep them for upgrades."
 msgstr "Thu hoạch đôi khi tìm được ván, đinh hoặc dây: giữ lại để nâng cấp."
+
+msgid "Harvests"
+msgstr "Lần thu hoạch"
 
 msgid "Has a wish"
 msgstr "Có một mong muốn"
@@ -5183,6 +5204,9 @@ msgstr "Nuôi làm thú cưng"
 
 msgid "Keep every stall and store stocked; more places, more sales."
 msgstr "Giữ mọi quầy và cửa hàng có hàng; càng nhiều nơi càng bán nhiều."
+
+msgid "Keep playing"
+msgstr "Tiếp tục chơi"
 
 msgid "Keep playing: grow at the farm, sell at the market."
 msgstr "Cứ chơi tiếp: trồng ở nông trại, bán ở chợ."
@@ -7740,6 +7764,9 @@ msgstr "Sẵn sàng hoàn thành"
 msgid "Ready to harvest"
 msgstr "Sẵn sàng thu hoạch"
 
+msgid "Received:"
+msgstr "Đã nhận:"
+
 msgid "Recipe Book"
 msgstr "Sổ công thức"
 
@@ -7943,6 +7970,9 @@ msgstr "Gói thưởng: tiền, kokorozuke, vật liệu, đồ trang trí; đô
 
 msgid "Reward packs"
 msgstr "Gói thưởng"
+
+msgid "Reward:"
+msgstr "Phần thưởng:"
 
 msgid "Reward: %s"
 msgstr "Phần thưởng: %s"
@@ -9129,6 +9159,9 @@ msgstr "Đã trò chuyện với %d/%d khách."
 msgid "Talked with %s"
 msgstr "Đã trò chuyện với %s"
 
+msgid "Talks"
+msgstr "Lần trò chuyện"
+
 msgid "Talks to trees"
 msgstr "Nói chuyện với cây"
 
@@ -9423,6 +9456,9 @@ msgstr "Chó"
 msgid "The east meadow"
 msgstr "Đồng cỏ phía đông"
 
+msgid "The ending's reward: coins, kokorozuke and XP"
+msgstr "Phần thưởng kết thúc: tiền, kokorozuke và XP"
+
 msgid "The fair's prize: %s (stored in build mode)."
 msgstr "Quà hội chợ: %s (đã cất trong chế độ xây)."
 
@@ -9524,6 +9560,9 @@ msgstr "Mảnh đất giờ là của bạn mãi mãi: không còn tiền thuê.
 
 msgid "The land office"
 msgstr "Văn phòng đất đai"
+
+msgid "The lantern shines again"
+msgstr "Đèn lồng lại sáng"
 
 msgid "The lanterns are so pretty tonight. Good evening!"
 msgstr "Đèn lồng tối nay đẹp quá. Chào buổi tối!"
@@ -9704,6 +9743,9 @@ msgstr "Kho đầy rồi: bán, dùng bớt hoặc mở rộng."
 
 msgid "The story"
 msgstr "Câu chuyện"
+
+msgid "The story is complete: your ending reward waits!"
+msgstr "Câu chuyện đã kết thúc: phần thưởng đang chờ bạn!"
 
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "Người học trò sắp đến thăm. Cô Midori gọi loại trà ngon nhất của bạn và chỉnh tóc hai lần."
@@ -11024,6 +11066,9 @@ msgstr "Bà của cháu làm mochi ngon nhất thị trấn. Cháu có đôi tay
 
 msgid "Your helpers found it in the reeds? My lucky lure! Come fishing with me, friend."
 msgstr "Người phụ của bạn tìm thấy nó trong bụi lau? Mồi câu may mắn của tôi! Đi câu với tôi nhé, bạn."
+
+msgid "Your journey"
+msgstr "Hành trình của bạn"
 
 msgid "Your land deed is ready at the town hall"
 msgstr "Giấy tờ đất của bạn đã sẵn sàng ở tòa thị chính"
