@@ -5,6 +5,9 @@ extends CanvasLayer
 ## you hire with what each does (polish-04 #36). Got it, its ✕, a click beside it or a key closes it.
 
 signal closed
+
+const CLOSE_AFTER: float = 5.0
+var _x: Button
 ## D583: "Hire one now" pressed (the game opens the staff window to hire).
 signal hire_pressed
 ## D608: "Open the skill tree" pressed.
@@ -39,7 +42,10 @@ func _ready() -> void:
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override(&"separation", 6)
 	card.add_child(col)
-	col.add_child(Icons.close_row(_close))  # (11 Dec: every pop-up has its ✕)
+	var xrow: HBoxContainer = Icons.close_row(_close)  # (11 Dec: every pop-up has its ✕)
+	col.add_child(xrow)
+	_x = xrow.get_node("Close") as Button
+	CloseCountdown.lock(_x, CLOSE_AFTER)  # (D1281: the ✕ and Esc work after a 5 s countdown)
 	var star := Control.new()
 	star.custom_minimum_size = Vector2(64, 64)
 	col.add_child(star)
@@ -168,7 +174,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
-		_close()
+		if CloseCountdown.open(_x):  # (D1281: not before its countdown)
+			_close()
 
 
 func _close() -> void:

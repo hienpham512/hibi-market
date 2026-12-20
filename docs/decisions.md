@@ -12735,3 +12735,11 @@ The owner: "after Hide tips on the last one, the question mark button doesn't wo
 guides_seen "coach_off", and the coach then hid everything, including the guide a ? press starts (chapters 1–2 point
 their steps out through the coach). Now Hide tips stops only the tips that come by themselves (and the guide on screen);
 a ? pressed afterwards is still guided step by step.
+
+## D1281 — Close countdowns on the level-up card (5 s) and the picked reward pack (3 s)
+The owner: "a countdown on the level-up modal: after it the player can click ✕ or press Esc to close; the reward card
+after it is selected can be closed by Esc too, with about 3 s; the level-up modal 5 s". CloseCountdown (a child of a ✕
+button) holds the ✕ shut and dimmed for its seconds, the seconds left written on it, then opens it; the card's Esc
+waits for it too. LevelUpCard: 5 s from when it opens (its Open the skill tree / Hire one now buttons still work at
+once). PackPick: after a card is picked and the packs have turned, its ✕ and Esc after 3 s (before a pick the ✕
+closes at once: nothing claimed, D997). Test test_close_countdown.

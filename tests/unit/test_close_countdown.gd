@@ -1,0 +1,29 @@
+extends "res://tests/test_case.gd"
+## D1281: a ✕ held shut for its countdown, the seconds shown, then open.
+
+func test_close_waits_for_its_countdown() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var b := Button.new()
+	tree.root.add_child(b)
+	var c: CloseCountdown = CloseCountdown.lock(b, 5.0)
+	await tree.process_frame
+	assert_true(b.disabled and not CloseCountdown.open(b), "shut at first")
+	assert_eq((b.get_node("Seconds") as Label).text, "5", "5 seconds shown")
+	c._process(2.2)
+	assert_eq((b.get_node("Seconds") as Label).text, "3", "counting down")
+	c._process(3.0)
+	assert_true(not b.disabled and CloseCountdown.open(b), "open once it is over")
+	assert_true(CloseCountdown.open(Button.new()), "a ✕ with no countdown is open")
+	b.queue_free()
+
+
+func test_level_up_card_counts_five_seconds() -> void:
+	var tree := Engine.get_main_loop() as SceneTree
+	var card := LevelUpCard.new()
+	card.level = 4
+	tree.root.add_child(card)
+	await tree.process_frame
+	var x: Button = card._x
+	assert_true(x != null and not CloseCountdown.open(x), "the level-up card's ✕ waits")
+	assert_eq((x.get_node("CloseCountdown") as CloseCountdown).left > 4.0, true, "about 5 seconds")
+	card.queue_free()

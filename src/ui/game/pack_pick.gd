@@ -291,6 +291,7 @@ func _pick(slot: int) -> void:
 	if is_inside_tree():
 		_close_row.visible = true
 		_x.visible = true
+		CloseCountdown.lock(_x, 3.0)  # (D1281: after the pick, the ✕ and Esc work after 3 s)
 
 
 ## A card turned over (its width to nothing, the other side up, back to its width).
@@ -465,7 +466,7 @@ func _sound(id: StringName) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _x.visible:
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _x.visible and CloseCountdown.open(_x):
 		get_viewport().set_input_as_handled()
 		close()
 
