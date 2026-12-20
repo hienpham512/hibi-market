@@ -12870,3 +12870,10 @@ every milestone's % (✓ when a stage waits); the land office shows Market lando
 on its waters tab. The 100% bonuses now work: farm waters, helpers' fishing rest ×0.9; market waters, the liner's
 tourists ×1.1; mountain cleared, one tool use in ten spared. Steam: no GodotSteam wiring exists in the project yet; the
 100% records milestone_<id> for when it does.
+
+## D1303 — The Lantern Festival, and the shrine calming the giants
+polish-05 §1 (projects 5 and 8): with the Lantern Shrine's stone tower rebuilt, one giant night in four stays quiet;
+with the flame relit, strong giant nights are a fifth as likely, and every full-moon night is the Lantern Festival: no
+giant to feed or fend off, the giants "come in peace", and a reward once that night (3,000 coins, 30 kokorozuke, the
+market's mood +10 through its "festival" source). The forecast says "Lantern Festival tonight". No festival scene yet
+(lanterns rising, giants strolling): the art list has it; the rules and the reward are tested.

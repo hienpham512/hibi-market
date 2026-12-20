@@ -467,3 +467,26 @@ func test_no_giant_on_the_night_the_level_came() -> void:
 			break
 	assert_true(later > today, "giants come on a later night (%d)" % later)
 	_teardown()
+
+
+func test_lantern_festival_on_full_moons_once_relit() -> void:
+	# D1303: the flame relit (Lantern Shrine stage 2): a full-moon night is the Lantern Festival, no giant, its reward
+	# once; strong nights rare
+	_setup()
+	var day: int = MarketRules.game_day(game.now())
+	while not MarketRules.full_moon(day):
+		day += 1
+	clock.time = MarketRules.day_start(day) + 23 * 60
+	assert_false(GiantRules.lantern_festival_on(game, day), "not before the flame is relit")
+	IslandRules._i(game)["restored"] = ["lantern_tower", "lantern_flame"]
+	assert_true(GiantRules.lantern_festival_on(game, day), "a full moon, the flame relit")
+	var plan: Dictionary = GiantRules.plan_for(game, day)
+	assert_true(bool(plan.get("festival", false)) and String(plan.giant).is_empty(), "the festival: no giant to face")
+	game.giant_night = plan
+	clock.time = int(plan.from) + 5
+	var coins: int = game.coins
+	assert_true(backend.submit(BackendRequest.new(&"festival_claim", {})).accepted, "its reward")
+	assert_eq(game.coins, coins + GiantRules.FESTIVAL_COINS, "the coins")
+	assert_eq(backend.submit(BackendRequest.new(&"festival_claim", {})).error, &"already_claimed", "once a night")
+	assert_false(GiantRules.lantern_festival_on(game, day + 1), "not the next night")
+	_teardown()

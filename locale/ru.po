@@ -5379,6 +5379,9 @@ msgstr "Язык"
 msgid "Lantern Ferryman"
 msgstr "Фонарный перевозчик"
 
+msgid "Lantern Festival tonight"
+msgstr "Сегодня ночью праздник фонарей"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "Святилище фонаря, этап 1: каменная башня"
 
@@ -9314,6 +9317,9 @@ msgstr "Праздник Великого фонаря"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Великий фонарь снова горит над озером. Спасибо. Теперь это ваш город."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "Праздник фонарей! Под полной луной духи-великаны приходят с миром."
 
 msgid "The Lantern Shrine"
 msgstr "Святилище фонаря"

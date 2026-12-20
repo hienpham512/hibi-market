@@ -5379,6 +5379,9 @@ msgstr "Idioma"
 msgid "Lantern Ferryman"
 msgstr "Barquero del farol"
 
+msgid "Lantern Festival tonight"
+msgstr "Festival de los farolillos esta noche"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "Santuario del Farol, fase 1: la torre de piedra"
 
@@ -9314,6 +9317,9 @@ msgstr "El Gran Festival de los Farolillos"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "El Gran Farolillo vuelve a brillar sobre el lago. Gracias. Ahora este es tu pueblo."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "¡El festival de los farolillos! Bajo la luna llena, los espíritus gigantes vienen en paz."
 
 msgid "The Lantern Shrine"
 msgstr "El Santuario del Farol"

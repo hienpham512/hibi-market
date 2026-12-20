@@ -5379,6 +5379,9 @@ msgstr "Lingua"
 msgid "Lantern Ferryman"
 msgstr "Traghettatore della lanterna"
 
+msgid "Lantern Festival tonight"
+msgstr "Stanotte la Festa delle lanterne"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "Santuario della Lanterna, fase 1: la torre di pietra"
 
@@ -9314,6 +9317,9 @@ msgstr "La Festa della Grande Lanterna"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "La Grande Lanterna brilla di nuovo sul lago. Grazie. Ora questa è la tua città."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "La Festa delle lanterne! Sotto la luna piena gli spiriti giganti arrivano in pace."
 
 msgid "The Lantern Shrine"
 msgstr "Il Santuario della Lanterna"

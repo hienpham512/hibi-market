@@ -5379,6 +5379,9 @@ msgstr "言語"
 msgid "Lantern Ferryman"
 msgstr "提灯の渡し守"
 
+msgid "Lantern Festival tonight"
+msgstr "今夜は灯籠祭り"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "灯籠社　第一段：石の塔"
 
@@ -9314,6 +9317,9 @@ msgstr "大灯籠祭り"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはもう君の町だ。"
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "灯籠祭り！満月の下、大きな妖怪たちが穏やかにやって来ます。"
 
 msgid "The Lantern Shrine"
 msgstr "灯籠社"

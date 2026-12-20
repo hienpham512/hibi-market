@@ -5379,6 +5379,9 @@ msgstr "언어"
 msgid "Lantern Ferryman"
 msgstr "등불 뱃사공"
 
+msgid "Lantern Festival tonight"
+msgstr "오늘 밤 등롱 축제"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "등롱 신사 1단계: 돌탑"
 
@@ -9314,6 +9317,9 @@ msgstr "대등롱 축제"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "큰 등불이 다시 호수 위에서 타오르는구나. 고맙다. 이제 여긴 너의 마을이야."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "등롱 축제! 보름달 아래 거대한 요괴들이 평화롭게 찾아와요."
 
 msgid "The Lantern Shrine"
 msgstr "등롱 신사"

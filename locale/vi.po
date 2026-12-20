@@ -5379,6 +5379,9 @@ msgstr "Ngôn ngữ"
 msgid "Lantern Ferryman"
 msgstr "Người lái đò đèn lồng"
 
+msgid "Lantern Festival tonight"
+msgstr "Đêm nay có Lễ hội đèn lồng"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "Đền Đèn Lồng, giai đoạn 1: tháp đá"
 
@@ -9314,6 +9317,9 @@ msgstr "Đại lễ hội Đèn lồng"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Đại Đèn Lồng lại cháy sáng trên hồ. Cảm ơn cháu. Giờ đây là thị trấn của cháu."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "Lễ hội đèn lồng! Dưới trăng tròn, các linh hồn khổng lồ đến trong hòa bình."
 
 msgid "The Lantern Shrine"
 msgstr "Đền Đèn Lồng"

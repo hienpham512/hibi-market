@@ -5379,6 +5379,9 @@ msgstr "Sprache"
 msgid "Lantern Ferryman"
 msgstr "Laternenfährmann"
 
+msgid "Lantern Festival tonight"
+msgstr "Heute Nacht Laternenfest"
+
 msgid "Lantern Shrine, stage 1: the stone tower"
 msgstr "Laternenschrein, Stufe 1: der Steinturm"
 
@@ -9314,6 +9317,9 @@ msgstr "Das Große Laternenfest"
 
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt deine Stadt."
+
+msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
+msgstr "Das Laternenfest! Unter dem Vollmond kommen die Riesengeister in Frieden."
 
 msgid "The Lantern Shrine"
 msgstr "Der Laternenschrein"

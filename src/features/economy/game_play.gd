@@ -19713,6 +19713,8 @@ func _forecast_card(day: int, i: int, now: int) -> Control:
 			extras.append(tr("Special: %s ×2") % tr(special.display_name))
 	if Extras.is_fair(day):
 		extras.append(tr("Fair day"))
+	if GiantRules.lantern_festival_on(game, day):  # (D1303)
+		extras.append(tr("Lantern Festival tonight"))
 	var liner: String = _forecast_liner(start)  # (polish-05 §4, D1299: the ships in the forecast)
 	if not liner.is_empty():
 		extras.append(liner)

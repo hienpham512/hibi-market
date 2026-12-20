@@ -100,6 +100,15 @@ func _step() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
 		_busy = false
 		return
+	if bool(plan.get("festival", false)):  # (D1303: the Lantern Festival: no giant to face; its reward once)
+		if GiantRules.festival_now(game) and not bool(plan.get("festival_claimed", false)) and not _busy:
+			_busy = true
+			var fr: BackendResult = await Backend.submit(BackendRequest.new(&"festival_claim", {}))
+			_busy = false
+			if fr.accepted and play != null and play.hud != null:
+				play.hud.toast(tr("The Lantern Festival! Under the full moon the giant spirits come in peace.") + "  " \
+					+ Money.t("+%d銭  +%d心付") % [int(fr.data.coins), int(fr.data.kokoro)], Color("ffb347"))
+		return
 	var g: GiantData = GiantRules.giant_of(String(plan.giant))
 	if g == null:
 		return

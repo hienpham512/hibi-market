@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up"]:
+			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -159,15 +159,58 @@ static func plan_for(state: GameState, day: int) -> Dictionary:
 	# moons…), so most nights fell back to Daidarabotchi. Now a week of WEEK nights: each giant the town can have (the
 	# sea open for Umibōzu) once, in an order of the town's own, the rest quiet nights; the same giant comes back only
 	# a week later.
+	# polish-05 §1, D1303 (the island's Lantern Shrine): relit (stage 2), a full-moon night is the Lantern Festival: the
+	# giants come in peace, no visit to feed or fend off, a festival reward instead
+	if lantern_festival_on(state, day):
+		return {"day": day, "giant": "", "from": from, "to": to, "strength": 0, "festival": true}
 	var order: Array[GiantData] = week_order(state)
 	var slot: int = posmod(day, WEEK)
 	var chosen: GiantData = order[slot] if slot < order.size() else null
+	# (D1303: the stone tower rebuilt (stage 1): calm nights more common, one giant night in four stays quiet)
+	if chosen != null and IslandRules.restored(state, "lantern_tower") and rng.randf() < CALM_TOWER:
+		chosen = null
 	if chosen == null:  # (a quiet night: no giant; the plan says so, so the night isn't asked again)
 		return {"day": day, "giant": "", "from": from, "to": to, "strength": 0}
 	var w: Vector3 = cfg.giant_strength_weights
+	if IslandRules.restored(state, "lantern_flame"):  # (D1303: strong giant nights become rare)
+		w.z *= STRONG_AFTER_FLAME
 	var s_roll: float = rng.randf() * (w.x + w.y + w.z)
 	var strength: int = 0 if s_roll < w.x else (1 if s_roll < w.x + w.y else 2)
 	return {"day": day, "giant": String(chosen.id), "from": from, "to": to, "strength": strength}
+
+
+## D1303: the Lantern Shrine's effects on the giants' nights.
+const CALM_TOWER: float = 0.25
+const STRONG_AFTER_FLAME: float = 0.2
+## The Lantern Festival's reward, once each festival night: coins, kokorozuke, the market's mood (+10, "festival").
+const FESTIVAL_COINS: int = 3000
+const FESTIVAL_KOKORO: int = 30
+
+
+## Whether this game day's night is the Lantern Festival: the flame relit and a full moon.
+static func lantern_festival_on(state: GameState, day: int) -> bool:
+	return IslandRules.restored(state, "lantern_flame") and MarketRules.full_moon(day)
+
+
+## The festival is on now: tonight's plan says so and its night has begun.
+static func festival_now(state: GameState) -> bool:
+	var plan: Dictionary = tonight(state)
+	return bool(plan.get("festival", false)) and state.now() >= int(plan.get("from", 0))
+
+
+func _festival_claim(_r: BackendRequest) -> BackendResult:
+	var plan: Dictionary = tonight(game)
+	if not festival_now(game):
+		return BackendResult.refuse("", &"not_ready")
+	if bool(plan.get("festival_claimed", false)):
+		return BackendResult.refuse("", &"already_claimed")
+	game.giant_night["festival_claimed"] = true
+	game.coins += FESTIVAL_COINS
+	game.kokorozuke += FESTIVAL_KOKORO
+	game.earn("festival", FESTIVAL_COINS, FESTIVAL_KOKORO)
+	game.record(&"festival")  # (the mood: +10)
+	game.notify()
+	return BackendResult.accept("", {"coins": FESTIVAL_COINS, "kokoro": FESTIVAL_KOKORO})
 
 
 func _giant_plan(_r: BackendRequest) -> BackendResult:
