@@ -338,7 +338,7 @@ const FOCUS_ZOOM: float = 0.3
 
 func _look(from_notice: bool = false) -> void:
 	if from_notice and play != null:
-		play.close_all_modals()  # (D1188: from its notice: nothing in front of it)
+		play.close_all_modals(true)  # (D1188: from its notice: nothing in front of it; D1284: every card)
 	var m := _market()
 	if giant != null and is_instance_valid(giant) and m != null and play.places.current == &"market":
 		m.camera.target_position = Vector3(giant.global_position.x, m.camera.target_position.y, giant.global_position.z)

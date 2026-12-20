@@ -12755,3 +12755,10 @@ The owner: "reduce level up to 3 s as well". LevelUpCard.CLOSE_AFTER 5 → 3 s, 
   the game day each level came (lifetime level_day_<n>, +1); GiantRules.plan_for gives no giant on or before the day
   the giants' level (3) was reached, so the next night is the first. Older saves (no day kept) are unchanged. Test
   test_giants.test_no_giant_on_the_night_the_level_came.
+
+## D1284 — The thief's and the giant's red notice close every card in front
+The owner: "clicking the red notice of the giant and the thief, all modals need to close, even the level-up and the
+reward card". GamePlay.close_all_modals(everything) also closes the cards D1188 kept (the level-up card, reward packs
+and the pack picker, milestone and day-report cards, through their own close so the next queued card still follows)
+and answers No to any trade/reward card on screen; the title and the farmhouse inside stay. The thief's and the
+giant's notices call it with everything.

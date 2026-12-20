@@ -8927,7 +8927,11 @@ const _KEEP_OPEN: Array[String] = ["pack_card.gd", "pack_pick.gd", "level_up_car
 	"title_overlay.gd", "farmhouse_interior.gd"]
 
 
-func close_all_modals() -> void:
+## D1284 (the owner: "clicking the thief's or the giant's red notice closes every modal, even the level-up and the
+## reward card"): `everything` closes the cards kept open otherwise too (the level-up card, reward packs, the pack
+## picker, milestones, the day's report: each through its own close, so the cards queued after it still follow; a
+## trade card answers No). The title, the farmhouse inside and a pack picker before its pick (nothing claimed) stay.
+func close_all_modals(everything: bool = false) -> void:
 	close_window()
 	if hud != null:
 		hud.close_popups()
@@ -8935,12 +8939,21 @@ func close_all_modals() -> void:
 		if not is_instance_valid(n) or n.is_queued_for_deletion() or n == hud:
 			continue
 		var sc: Script = n.get_script()
-		if sc != null and _KEEP_OPEN.has(String(sc.resource_path).get_file()):
+		var file: String = String(sc.resource_path).get_file() if sc != null else ""
+		if _KEEP_OPEN.has(file) and (not everything or file in ["title_overlay.gd", "farmhouse_interior.gd"]):
 			continue
 		if n.has_method(&"close"):
 			n.call(&"close")
+		elif n.has_method(&"_close"):
+			n.call(&"_close")
+		elif n.has_method(&"_answer"):
+			n.call(&"_answer", false)
 		else:
 			n.queue_free()
+	if everything:  # (the reward cards are on their own layer, not in the modal group)
+		for c: Node in get_children():
+			if c is TradeCard and not c.is_queued_for_deletion():
+				(c as TradeCard)._answer(false)
 
 
 func close_window() -> void:
