@@ -9657,6 +9657,9 @@ msgstr "田边锁着的地也能点击购买。"
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "有了旅馆，客人就能留宿了。然后，就是那团大火。"
 
+msgid "The market celebrates: %s"
+msgstr "市场庆典：%s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市集结束了：还在等的订单取消了（他们会再来）。"
 

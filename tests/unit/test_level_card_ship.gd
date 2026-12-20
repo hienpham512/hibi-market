@@ -24,3 +24,15 @@ func test_other_levels_have_no_ship_window() -> void:
 	(Engine.get_main_loop() as SceneTree).root.add_child(card)
 	assert_eq(card.find_children("*", "SubViewport", true, false).size(), 0, "no 3D window without the ship")
 	card.queue_free()
+
+
+func test_the_level_seven_card_tells_of_the_lantern_festival() -> void:  # (D1328)
+	var card := LevelUpCard.new()
+	card.level = 7
+	var t: Dictionary = MarketTouches.of("goldfish")
+	card.news.append([String(t.icon), "The market celebrates: " + String(t.name), String(t.text)])
+	(Engine.get_main_loop() as SceneTree).root.add_child(card)
+	var texts: Array = card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_true(texts.has("The market celebrates: Little lantern festival"), "its title on the card")
+	assert_true(texts.any(func(s: String) -> bool: return s.contains("kites") and s.contains("goldfish lanterns")), "kites by day, lanterns by night")
+	card.queue_free()

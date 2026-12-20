@@ -9657,6 +9657,9 @@ msgstr "畑の横の閉じた区画もクリックして買えます。"
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "宿ができれば、お客さんが泊まっていける。それから、大きな火よ。"
 
+msgid "The market celebrates: %s"
+msgstr "市場のお祝い：%s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "市が終わりました。待っていた注文は取り消しです（また来てくれます）。"
 

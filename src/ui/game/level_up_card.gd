@@ -23,6 +23,9 @@ var unlocked: Array = []  # [icon id, name]
 var staff: Array = []
 ## D1304: words and a "Show me" button over the unlocks ("" none): the level-10 card's mothership.
 var show_me_text: String = ""
+## D1328 (the owner: "the level up to 7 should tell the player about the lantern festival"): what the market gains at
+## this level, over the unlocks: [[line icon, title, words]].
+var news: Array = []
 
 
 func _ready() -> void:
@@ -143,6 +146,9 @@ func _ready() -> void:
 			hire_pressed.emit()
 			_close())
 		col.add_child(go)
+		col.add_child(HSeparator.new())
+	for item: Array in news:  # (D1328)
+		col.add_child(_news_row(item))
 		col.add_child(HSeparator.new())
 	if not show_me_text.is_empty():  # (D1304)
 		col.add_child(_ship_preview())  # (D1316: the worn mothership turning slowly in the card)
@@ -274,3 +280,42 @@ func _fit_scroll(scroll: ScrollContainer) -> void:
 	var room: float = get_viewport().get_visible_rect().size.y - 300.0  # (D622: the star, title and Got it stay on screen)
 	var want: Vector2 = inner.get_combined_minimum_size()
 	scroll.custom_minimum_size = Vector2(want.x, minf(want.y, maxf(160.0, room)))
+
+
+## D1328: a piece of the market's news: its icon, a gold title and its words, in a warm framed row.
+func _news_row(n: Array) -> Control:
+	var box := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(1.0, 0.72, 0.35, 0.10)
+	sb.border_color = Color(1.0, 0.82, 0.48, 0.55)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 8
+	box.add_theme_stylebox_override(&"panel", sb)
+	box.custom_minimum_size = Vector2(360, 0)
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 12)
+	box.add_child(row)
+	var pic := TextureRect.new()
+	pic.texture = Icons.line_texture(String(n[0]))
+	pic.custom_minimum_size = Vector2(34, 34)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	pic.modulate = Color("ffd27a")
+	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(pic)
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override(&"separation", 2)
+	row.add_child(col)
+	var title: Label = UiStyle.label(String(n[1]), 12, Color("ffd27a"))
+	col.add_child(title)
+	var words: Label = UiStyle.label(String(n[2]), 10, UiStyle.TEXT)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.custom_minimum_size = Vector2(290, 0)
+	col.add_child(words)
+	return box

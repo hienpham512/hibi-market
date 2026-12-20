@@ -9657,6 +9657,9 @@ msgstr "Las parcelas bloqueadas junto a tu campo también se compran con un clic
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "La posada dejará que nuestros visitantes pasen la noche. Luego, la gran llama."
 
+msgid "The market celebrates: %s"
+msgstr "El mercado lo celebra: %s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "El mercado cerró: los pedidos en espera se dejan (volverán)."
 

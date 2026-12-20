@@ -9657,6 +9657,9 @@ msgstr "Die gesperrten Beete neben deinem Feld kann man auch anklicken und kaufe
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "In der Herberge können unsere Gäste übernachten. Dann die große Flamme."
 
+msgid "The market celebrates: %s"
+msgstr "Der Markt feiert: %s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Der Markt ist vorbei: Wartende Aufträge entfallen (sie kommen wieder)."
 

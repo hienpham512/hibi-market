@@ -187,6 +187,9 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 		await get_tree().create_timer(0.2).timeout
 		open_skill_tree())  # (D1217, the owner: "remove the reopening of the level-up card": D1021 undone)
 	card.staff = staff_unlocked_at(lv)
+	if lv == MarketTouches.GOLDFISH_LEVEL:  # (D1328: the little lantern festival, told on the card)
+		var t: Dictionary = MarketTouches.of("goldfish")
+		card.news.append([String(t.icon), tr("The market celebrates: %s") % tr(String(t.name)), tr(String(t.text))])
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
 		# (D1127, the owner: "Hire now opened the guards' tab": the tab most of them belong to, not the first one's)

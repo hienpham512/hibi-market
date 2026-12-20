@@ -9657,6 +9657,9 @@ msgstr "Các ô bị khóa cạnh ruộng cũng có thể nhấn để mua."
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "Nhà trọ sẽ cho khách ở lại qua đêm. Rồi đến ngọn lửa lớn."
 
+msgid "The market celebrates: %s"
+msgstr "Khu chợ mừng lễ: %s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Chợ đã đóng: các đơn đang chờ được bỏ (họ sẽ quay lại)."
 

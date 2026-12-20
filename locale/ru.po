@@ -9657,6 +9657,9 @@ msgstr "Закрытые грядки рядом с полем тоже можн
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "В гостинице гости смогут заночевать. А потом — великое пламя."
 
+msgid "The market celebrates: %s"
+msgstr "Рынок празднует: %s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "Рынок закрыт: ожидающие заказы отменены (они придут снова)."
 

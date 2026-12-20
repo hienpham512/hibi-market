@@ -9657,6 +9657,9 @@ msgstr "밭 옆의 잠긴 구획도 클릭해서 살 수 있어요."
 msgid "The lodge will let our visitors stay the night. Then, the great flame."
 msgstr "숙소가 생기면 손님들이 하룻밤 묵을 수 있어요. 그다음엔 큰 불꽃이에요."
 
+msgid "The market celebrates: %s"
+msgstr "시장의 축제: %s"
+
 msgid "The market ended: orders still waiting are let go (they will come again)."
 msgstr "장이 끝났어요. 기다리던 주문은 취소돼요(다시 올 거예요)."
 
