@@ -635,7 +635,7 @@ func _seed_town() -> void:
 ## the town hall, and more of the old town's life along the streets and round the plaza: lanterns, red tea benches,
 ## planters and flower pots, banners, wind chimes, a stone basin, a jizo, trees. Each goes to the nearest free spot
 ## (never on what the player built); what doesn't fit is left out.
-const TOWN_EXTRAS: int = 11
+const TOWN_EXTRAS: int = 12
 ## Polish-03 #3: the town's bridges, at the canal's crossings (where it narrows: tools/data/market_town.py BRIDGE_PINS).
 const TOWN_BRIDGES: Array = [["arched_bridge", Vector2i(40, 16)], ["stone_bridge", Vector2i(42, 53)], ["stone_bridge", Vector2i(10, 44)]]
 
@@ -665,8 +665,8 @@ func _seed_extras() -> void:
 		_remove_default_decor()
 	if game.town_extras < 10:  # (D985: the town hall off the main street's first tiles; D1096 again, to its left)
 		_town_hall_off_paths()
-	if game.town_extras < 11:  # (D1241: the pharmacy away from the town hall)
-		_pharmacy_away()
+	if game.town_extras < 12:  # (D1324: the pharmacy by the school)
+		_pharmacy_by_school()
 
 
 ## D985 (the owner: "the town hall still stands on the tiles: put it aside"): the hall was seeded beside the main
@@ -735,8 +735,81 @@ func _town_hall_off_paths() -> void:
 ## pharmacy was seeded beside the hall, facing it, and Midori-sensei stands out from its door: inside the hall. It moves
 ## (its uid kept) to the nearest place to PHARMACY_AT at least PHARMACY_CLEAR cells from the hall that the grid takes
 ## (its front on a path), on the player's own land first; none found: it stays.
-const PHARMACY_AT := Vector2i(31, 37)
 const PHARMACY_CLEAR: int = 12
+## D1324 (the owner: "move the pharmacy somewhere else", by the school): beside the terakoya school's south-west corner,
+## its door on the school lane (a dirt tile or two laid to it when needed), in every save and in a new game.
+const PHARMACY_AT := Vector2i(29, 50)
+const PHARMACY_PATH_MOST: int = 4
+
+
+func _pharmacy_by_school() -> void:
+	var ph: String = ""
+	for p: Variant in game.market_pieces:
+		if String(p.id) == "pharmacy":
+			ph = String(p.uid)
+	if ph.is_empty() or not grid.pieces.has(ph):
+		return
+	var e: Dictionary = grid.pieces[ph]
+	var d: BuildPieceData = e.data
+	var owned_before: Array = grid.owned
+	grid.town_seeding = true
+	var spot: Array = []
+	for lands: Array in [owned_before, MarketGrid.PLOTS.keys()]:  # (the player's own land first)
+		grid.owned = lands
+		spot = _spot_with_path(d, PHARMACY_AT, 6, ph)
+		if not spot.is_empty():
+			break
+	if not spot.is_empty():
+		var at: Vector2i = spot[0]
+		var t: int = int(spot[1])
+		grid.remove(ph)
+		grid.add(ph, d, at, t, false)
+		for q: Variant in game.market_pieces:
+			if String(q.uid) == ph:
+				q["x"] = at.x
+				q["z"] = at.y
+				q["turn"] = t
+		_lay_town_path(spot[2], ph)
+	grid.town_seeding = false
+	grid.owned = owned_before
+
+
+## The nearest place to `near` (within `radius`) where a building fits, its door on a path or a short dirt path
+## (at most PHARMACY_PATH_MOST tiles) laid to it: [at, turn, route]; [] none.
+func _spot_with_path(d: BuildPieceData, near: Vector2i, radius: int, ignore_uid: String = "") -> Array:
+	for dist: int in radius + 1:
+		for dy: int in range(-dist, dist + 1):
+			for dx: int in range(-dist, dist + 1):
+				if maxi(absi(dx), absi(dy)) != dist:
+					continue
+				var at: Vector2i = near + Vector2i(dx, dy)
+				var best: Array = []  # (the turn needing the fewest path tiles here)
+				for t: int in 4:
+					var bad: bool = false
+					for c: Vector2i in grid.cells_of(d, at, t):
+						bad = bad or TUTORIAL_SPOT.has_point(c)
+					if bad:
+						continue
+					var why: StringName = grid.check(d, at, t, ignore_uid)
+					if why == &"":
+						return [at, t, [] as Array[Vector2i]]
+					if why == &"no_path":
+						var route: Array[Vector2i] = grid.route_to_road(d, at, t, PHARMACY_PATH_MOST, ignore_uid)
+						if not route.is_empty() and (best.is_empty() or route.size() < (best[2] as Array).size()):
+							best = [at, t, route]
+				if not best.is_empty():
+					return best
+	return []
+
+
+## The town's own dirt path tiles (laid for `for_uid`, as a placed building's: D605).
+func _lay_town_path(route: Array, for_uid: String) -> void:
+	var path_d: BuildPieceData = MarketGrid.piece_data(&"dirt_path")
+	for c: Variant in route:
+		var uid := "s%d" % game.next_uid
+		game.next_uid += 1
+		game.market_pieces.append({"uid": uid, "id": "dirt_path", "x": int(c.x), "z": int(c.y), "turn": 0, "bp": false, "paid": 0, "laid_for": for_uid})
+		grid.add(uid, path_d, c, 0, false)
 
 
 func _pharmacy_away() -> void:
@@ -908,7 +981,14 @@ func _seed_extras_1() -> void:
 	var owned_before: Array = grid.owned
 	grid.owned = MarketGrid.PLOTS.keys()
 	_seed_near("school", Vector2i(30, 45), 3)  # (the open ground by the dirt lane, its front on the lane)
-	_seed_near("pharmacy", PHARMACY_AT, 6)  # (D1241: away from the town hall, past the guard post)
+	var ph_spot: Array = _spot_with_path(MarketGrid.piece_data(&"pharmacy"), PHARMACY_AT, 6)  # (D1324: by the school)
+	if not ph_spot.is_empty():
+		_seed_put("pharmacy", ph_spot[0], int(ph_spot[1]))
+		var ph_uid: String = ""
+		for q: Variant in game.market_pieces:
+			if String(q.id) == "pharmacy":
+				ph_uid = String(q.uid)
+		_lay_town_path(ph_spot[2], ph_uid)
 	# (D777: no default decorations)
 	grid.owned = owned_before
 
