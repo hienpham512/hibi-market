@@ -50,6 +50,7 @@ func _ready() -> void:
 	_sea = ColorRect.new()
 	_sea.color = Color(0.16, 0.32, 0.46)
 	_sea.custom_minimum_size = Vector2(520, 90)
+	_sea.clip_contents = true
 	col.add_child(_sea)
 	_ship = TextureRect.new()
 	_ship.texture = Icons.best("ship")
@@ -97,7 +98,8 @@ func _show_event() -> void:
 			for i: int in int(voyage.get("hooks", 5)):
 				var h: Button = UiStyle.button(tr("Cut"), 12)
 				h.icon = Icons.best("rope")
-				h.expand_icon = false
+				h.add_theme_constant_override(&"icon_max_width", 32)
+				h.custom_minimum_size = Vector2(96, 48)
 				h.pressed.connect(func() -> void:
 					h.disabled = true
 					h.text = tr("Cut!")
@@ -134,6 +136,7 @@ func _pirates_done(toll: bool) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	if _sea != null and _ship != null:
+		_ship.size = Vector2(48, 48)
 		_ship.position = Vector2(lerpf(4.0, _sea.size.x - 52.0, clampf(_t / _secs, 0.0, 1.0)), 21.0 + 4.0 * sin(_t * 2.0))
 	if _pirate_t >= 0.0:
 		_pirate_t -= delta

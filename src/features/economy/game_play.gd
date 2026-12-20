@@ -10296,7 +10296,7 @@ func open_ticket_office() -> void:
 	w.title = tr("Ship ticket office")
 	# (polish-05 §5, D1258: the mothership, the tickets and the crew; the old charter gone)
 	w.tabs = [["ship", tr("Mothership"), sea_ui.fill_mothership], ["star", tr("Ticket office"), sea_ui.fill_office],
-		["staff", tr("Crew"), sea_ui.fill_crew]]
+		["person", tr("Crew"), sea_ui.fill_crew]]
 	if IslandRules.ship(game):  # (D839: its own tab, so the ship's button stays at the top of the first)
 		w.tabs.append(["sea_glass", tr("Sea glass exchange"), _fill_sea_glass_exchange])
 	open_window(w)

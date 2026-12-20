@@ -272,13 +272,13 @@ func fill_crew(w: CatalogWindow) -> void:
 		for k: Variant in wage[1]:
 			wage_words += " + " + Icons.name_of(String(k)) + " ×%d" % int(wage[1][k])
 		if Voyages.crew_hired(game, role):
-			w.card("staff", roles[role], tr("Hired") + "  ·  " + wage_words, false, func() -> void: pass, UiStyle.GOOD)
+			w.card("person", roles[role], tr("Hired") + "  ·  " + wage_words, false, func() -> void: pass, UiStyle.GOOD)
 			continue
 		var parts: Array[String] = []
 		for k: Variant in spec.hire:
 			parts.append(Money.t("%d銭") % int(spec.hire[k]) if String(k) == "coins" else Icons.name_of(String(k)) + " ×%d" % int(spec.hire[k]))
 		var can: bool = (role == "captain" or Voyages.crew_hired(game, "captain")) and game.coins >= int(spec.hire.get("coins", 0))
-		w.card("staff", roles[role], "  ·  ".join(parts) + "  ·  " + wage_words, can, func() -> void:
+		w.card("person", roles[role], "  ·  ".join(parts) + "  ·  " + wage_words, can, func() -> void:
 			var r: BackendResult = await play.ask(&"hire_crew", {"role": r_id})
 			if r.accepted:
 				play._sound(&"chime")
