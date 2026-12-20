@@ -300,6 +300,11 @@ func sail(to_island: bool) -> void:
 	if not r.accepted:
 		_sailing = false
 		return
+	# (D1266: from the market, the mothership is seen leaving the harbour first; skipped after the first voyage)
+	var ship: Node3D = play._island_ship if is_instance_valid(play._island_ship) else null
+	var motion: ShipMotion = ship.get_node_or_null("ShipMotion") as ShipMotion if ship != null else null
+	if motion != null and to_island and ship.is_visible_in_tree() and int(game.sea.get("trips", 0)) <= 1:
+		await motion.sail_out()
 	var card := VoyageCard.new()
 	card.play = play
 	card.voyage = r.data
@@ -309,6 +314,8 @@ func sail(to_island: bool) -> void:
 	_sailing = false
 	if int(got.get("income", 0)) > 0:
 		play.hud.toast(Money.t(tr("The passengers' island spending: +%d銭")) % int(got.income))
+	if motion != null and is_instance_valid(motion):
+		motion.moored()
 	var target: StringName = &"island" if to_island else &"market"
 	play.places.switch_to(target)
 	if to_island and not bool(game.sea.get("told_island", false)):

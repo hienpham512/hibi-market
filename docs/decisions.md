@@ -12612,3 +12612,23 @@ Mountain cleared (areas complete), counted from the D819 totals when asked. Stag
 GameState.milestones (a JSON reload's floats read as stages: the bug the test caught). Test test_milestone_stages.
 Not built: the Milestones tab of the collection book, the % bars in the Town overview and land office, the gold ✓
 marker, the bonuses' effects (fishermen faster, more tourists, tools last longer) and the Steam hook itself.
+
+## D1265 — Grandmother's mothership in the realistic style (21 Dec 2026)
+The owner (morning): "for the art to generate, you try to generate first and show me the preview; detailed, respect
+the realistic like the crops, trees". tools/blender/sea_ships.py: ship_mothership (planked hull of single strakes with
+seams, nail heads and a vermilion sheer strake; a planked deck; lattice bulwarks; a board-walled stern house with shoji,
+an indigo noren and a tiled roof; chochin on cords along the rails; rice bales, barrels, crates, coiled ropes, a bucket,
+rope fenders; a shimenawa with paper shide; a sail of single cloth panels, seams, indigo bands and a bolt rope) and
+ship_mothership_worn (sun-greyed strakes, flaking vermilion, barnacles and weed, moss in the seams and on the roof,
+the yard lowered and the sail furled and lashed, a patched indigo tarp roped over the waist, a torn lantern, a slack
+line). tools/blender/preview_lit.py renders a lit preview (EEVEE). The owner approved the look ("ok look good").
+
+## D1266 — The mothership moves: moored, repaired, sailing out
+The owner: "don't forget the animation". ShipMotion (src/features/sea/ship_motion.gd), a child of the ship's model:
+each frame on screen it bobs, rolls and pitches on the swell; each chochin (its body and caps) swings from its cord
+(a pivot per lantern); the sail breathes from a pivot at its yard. The market shows the worn mothership at the ticket
+office's water from level 10 with the port repaired, the repaired one once unlocked: on that change the sail drops from
+its yard and fills (unfurl, 2.4 s) with a fanfare. Going to the island from the market, the first voyage shows the ship
+gliding out of the harbour (3 s) before the voyage card; it is moored again on arrival. Its ~700 static parts are
+merged (MeshMerge), the lanterns and sail kept apart. Test test_ship_motion. Window check (not yet: the owner is up):
+the motion in the market.

@@ -10477,7 +10477,8 @@ func _island_finish(p: IslandBase, id: String) -> void:
 
 ## D838: the chartered island ship moored off the ticket office: a big Edo cargo ship (sengoku-bune) on the nearest
 ## open water (the sea or the lake), side on to the office; gone when there is no office or no charter.
-const ISLAND_SHIP_MODEL: String = "res://assets/models/world/ship_sengoku_a.glb"
+const ISLAND_SHIP_MODEL: String = "res://assets/models/world/ship_mothership.glb"  # (polish-05, D1265: Grandmother's mothership)
+const ISLAND_SHIP_WORN: String = "res://assets/models/world/ship_mothership_worn.glb"  # (waiting under its tarp, D1266)
 const ISLAND_SHIP_SCALE: float = 0.5  # (beside the town's buildings, not a giant)
 const ISLAND_SHIP_ROOM: float = 6.5   # (open water all round it, metres)
 var _island_ship: Node3D
@@ -10490,7 +10491,10 @@ func _sync_island_ship() -> void:
 		return
 	var office: Node3D = null
 	var office_uid: String = ""
-	if IslandRules.ship(game):
+	# (D1266: from level 10 with the port repaired the worn mothership waits there; unlocked, the repaired one)
+	var show_it: bool = IslandRules.ship(game) or (game.level >= Voyages.OPEN_LEVEL and SeaTrade.port_ready(game))
+	var model: String = ISLAND_SHIP_MODEL if Voyages.mothership(game) else ISLAND_SHIP_WORN
+	if show_it:
 		for uid: Variant in market.world.grid.pieces:
 			var e: Dictionary = market.world.grid.pieces[uid]
 			var d: BuildPieceData = e.data
@@ -10504,9 +10508,11 @@ func _sync_island_ship() -> void:
 		_island_ship = null
 		_island_ship_office = ""
 		return
-	if _island_ship != null and is_instance_valid(_island_ship) and _island_ship_office == office_uid:
-		_island_ship.position.y = LookDev.WATER_LEVEL - 0.15 + 0.05 * sin(Time.get_ticks_msec() / 1400.0)  # (rocking gently)
-		return
+	if _island_ship != null and is_instance_valid(_island_ship) and _island_ship_office == office_uid \
+			and String(_island_ship.get_meta(&"model", "")) == model:
+		return  # (its ShipMotion rocks it, D1266)
+	var repaired_now: bool = _island_ship != null and is_instance_valid(_island_ship) and model == ISLAND_SHIP_MODEL \
+		and String(_island_ship.get_meta(&"model", "")) == ISLAND_SHIP_WORN
 	if _island_ship != null and is_instance_valid(_island_ship):
 		_island_ship.queue_free()
 	var at := Vector3.INF
@@ -10526,19 +10532,27 @@ func _sync_island_ship() -> void:
 				break
 		if at != Vector3.INF:
 			break
-	if at == Vector3.INF or not ResourceLoader.exists(ISLAND_SHIP_MODEL):
+	if at == Vector3.INF or not ResourceLoader.exists(model):
 		return
-	var ship: Node3D = (load(ISLAND_SHIP_MODEL) as PackedScene).instantiate()
+	var ship: Node3D = (load(model) as PackedScene).instantiate()
+	ship.set_meta(&"model", model)
 	ship.name = "IslandShip"
 	ship.scale = Vector3.ONE * ISLAND_SHIP_SCALE
 	ship.position = Vector3(at.x, LookDev.WATER_LEVEL - 0.15, at.z)
 	var to_office := Vector3(from.x - at.x, 0, from.z - at.z)
 	ship.rotation.y = atan2(to_office.x, to_office.z) + PI / 2.0  # (side on to the office: moored)
-	ship.set_meta(&"tooltip", tr("The island's ship"))
+	ship.set_meta(&"tooltip", tr("Mothership"))
 	market.add_child(ship)
 	ToonMaterials.apply(ship)
+	var motion := ShipMotion.new()  # (D1266: bobbing, lanterns swinging, the sail breathing)
+	motion.name = "ShipMotion"
+	ship.add_child(motion)
+	MeshMerge.merge(ship)  # (its ~700 static parts into one mesh a material; the swinging lanterns and the sail stay apart)
 	_island_ship = ship
 	_island_ship_office = office_uid
+	if repaired_now:  # (the repair's moment: the sail drops from its yard and fills)
+		motion.unfurl()
+		_sound(&"fanfare")
 
 
 ## D832: the island's places' signs and a notice when a restoration is done.
