@@ -12724,3 +12724,8 @@ at about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes, then 2½–4½ h for the 
 decorator): 3→4 34 / 33 / 42 min; level 5 at 2.0 / 2.0 / 2.5 h; level 8 at 4.9 / 5.2 / 6.7 h; level 10 at 8.4 / 9.2 /
 11.4 h; the port at 7–9 h, the mothership at 15–19 h. This is faster than polish-05 §12.3 for levels 8–10 (12–15 h,
 25–35 h): the owner's newer word wins; the long goals stay in the mothership's cost and the island's projects.
+
+## D1279 — Every level's XP halved
+The owner: "still too long, reduce it by half". GameState.LEVEL_XP halved (level 2 210 XP, 3→4 890, 9→10 6,810).
+Bot (farm): 9, 14, 16, 20, 27, 28, 38, 46, 57 minutes for levels 1→2 … 9→10, then 66–98 min; level 5 at 1.0 h, level 8
+at 2.5 h, level 10 at 4.2 h; the port at 3.8 h, the mothership at 11.2 h (its 88,888 coins are now the long wait).
