@@ -20715,7 +20715,12 @@ func _shore_seat(market: MarketBase, near: Vector2, taken: Array[Vector2] = [], 
 		var seat: Array = _shore_seat_pass(market, near, strict, taken, part)
 		if not seat.is_empty():
 			return seat
-	return _shore_seat_pass(market, near, 0, [], part) if not taken.is_empty() else []
+	# (a sliver of water too small to fish from its own shore: beside it, still apart from the others; then anywhere)
+	for fallback: Array in [[[] as Array[Vector2], part], [taken, ""], [[] as Array[Vector2], ""]]:
+		var seat2: Array = _shore_seat_pass(market, near, 0, fallback[0], String(fallback[1]))
+		if not seat2.is_empty():
+			return seat2
+	return []
 
 
 ## D1209: is this shore point free for Tetsu (`strict` 2: nothing on its cell; 1: no object; 0: any)? (D1242: owned or not)
@@ -20735,7 +20740,7 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int, taken: Arr
 	var best_d: float = INF
 	# (D1209: further, to reach the player's own land; D1210, the owner: "not on locked land at river 0_0": as far as
 	# it takes along the water, his own land the nearest to his part)
-	for r: int in range(0, 200 if strict > 0 else 34, 2):
+	for r: int in range(0, 200 if strict > 0 or not part.is_empty() else 34, 2):  # (D1242: his own part may lie far out)
 		for k: int in maxi(1, r * 3):
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
 			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)

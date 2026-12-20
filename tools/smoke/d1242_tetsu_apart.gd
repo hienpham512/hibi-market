@@ -11,7 +11,6 @@ func _initialize() -> void:
 
 func _process(_d: float) -> bool:
 	frame += 1
-	if frame % 100 == 0: print("TETSU tick ", frame, " ", current_scene)
 	pl = current_scene
 	if pl == null or not ("places" in pl) or not pl.loaded:
 		frame = 0
@@ -36,6 +35,10 @@ func _process(_d: float) -> bool:
 		for i in seats.size():
 			for j in range(i + 1, seats.size()):
 				least = minf(least, (seats[i] as Vector2).distance_to(seats[j]))
+		for id in pl.play.game.water_plots:
+			if not String(id).begins_with("farm_") and not pl.play._tetsu.has(String(id)):
+				var wp: Dictionary = load("res://src/features/economy/market_rules.gd").water_plots(mk.terrain)
+				print("TETSU no fisherman at ", id, " mapped=", wp.has(String(id)), " info=", wp.get(String(id), {}))
 		print("TETSU owned_parts=%d fishermen=%d closest=%.1f m (apart %.1f)" % [owned, seats.size(), least, pl.play.TETSU_APART])
 		quit()
 	return false
