@@ -32,6 +32,9 @@ KINDS = [
     (("Straw", "Mino", "Cushion", "Rope"), ("fibre", 80.0, 0.25, 0.5, 0.95)),
     (("Moss", "Fern", "Frond", "Lotus", "Petal"), ("veins", 60.0, 0.2, 0.3, 0.6)),
     (("Canopy", "Streamer", "Noren", "Shide"), ("weave", 120.0, 0.12, 0.2, 0.85)),
+    (("Washi", "Paper", "Kite", "Goldfish", "Fringe", "Bow"), ("fibre", 140.0, 0.10, 0.25, 0.9)),  # (D1312: lantern and kite paper)
+    (("Feather", "Covert", "Primary", "Secondary", "Down"), ("fibre", 220.0, 0.16, 0.2, 0.75)),
+    (("Bamboo", "Hoop", "Spar", "Batten", "Float"), ("grain", 40.0, 0.2, 0.35, 0.6)),
 ]
 DEFAULT = ("speckle", 80.0, 0.15, 0.25, 0.6)
 
@@ -124,6 +127,11 @@ def surface(mat):
     nt.links.new(fine_out, b.inputs["Height"])
     nt.links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
     bsdf.inputs["Roughness"].default_value = rough
+    if "__glow" in mat.name and "Emission Color" in bsdf.inputs:  # (D1312: paper lit from within: it glows, its fibres show)
+        nt.links.new(mix.outputs[2], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = 0.55
+        if "Transmission Weight" in bsdf.inputs:
+            bsdf.inputs["Transmission Weight"].default_value = 0.15
     if "Sheen Weight" in bsdf.inputs and pattern in ("weave", "fibre", "paper"):
         bsdf.inputs["Sheen Weight"].default_value = 0.4
     if "Subsurface Weight" in bsdf.inputs and pattern in ("pores", "speckle") and rough < 0.6:

@@ -1,19 +1,24 @@
-"""D1311 art (the owner, 21 Dec: "you generate"): the market touches' pieces in the soft realistic style of the milestone
-decorations: every part soft-edged and shaded smooth, real parts (bamboo ribs, paper, cords), colours varied.
-- sky_lantern_a       a paper sky lantern (kongming): ribbed washi body narrowing to its open foot, a bamboo hoop and
-                      cross wires holding a little fuel cake, its flame
-- goldfish_lantern_a  a kingyo-chochin: a ribbed red-paper goldfish, white belly, black-ringed eyes, a split fan tail
-                      (its own part, "Tail"), dorsal and side fins, a cord loop on its back
-- river_lantern_a     a toro-nagashi: a wooden float, a frame of thin battens, washi walls, a candle glow inside
-- kite_a              an Edo-dako: a bamboo cross frame, a painted paper sheet (red with a pale crest), a bridle, a tail
-                      of paper bows
-- hawk_a              a gliding hawk: a body, a hooked beak, wide fingered wings, a fanned tail; brown with pale bars
-- gull_a              a gliding gull: white, grey wings with black tips, a yellow beak
+"""D1311–D1313 art: the market touches' pieces, built from what the real ones are made of (the owner, 21 Dec: "looks AI
+generated, make it realistic and cute"): washi paper that is a little crumpled, its fibres and seams showing, lit from
+within; bamboo with nodes and thread bindings; painted designs with brushed edges; birds of single feathers in layers.
+Cute by big painted eyes, round heads, warm colours; no part a plain primitive, every repeated piece its own size and
+shade.
+- sky_lantern_a       a sky lantern: four washi sheets glued at overlapping seams, a domed top, a bamboo hoop bound
+                      with thread, cross wires, a wax-paper fuel cake and its flame; brighter near the flame
+- goldfish_lantern_a  a kingyo-chochin (as made in Yanai): a ribbed paper body painted red over a white belly with a
+                      brushed edge, big painted eyes, a little mouth; tail ("Tail", swung by the game), dorsal and side
+                      fins of cut paper strips
+- river_lantern_a     a toro-nagashi: a float of three boards on battens, a frame, crumpled washi walls with a painted
+                      lotus, a candle
+- kite_a              an Edo-dako: a bowed washi sheet over bamboo spars, a brushed sun crest and ink bands, a bridle,
+                      tails of paper bows
+- hawk_a              a black kite (tobi): a round head, layered coverts, secondaries, six fingered primaries, a
+                      forked tail; brown, each feather its own shade, a pale patch under the hand
+- gull_a              a black-tailed gull: white, a grey mantle, black wingtips with white spots, a yellow beak with a
+                      red tip
 
   blender -b --factory-startup --python tools/blender/market_touches.py -- [names]   # nothing: all
-  RENDER_TO=<dir> ... renders <dir>/touch_<name>.png instead of exporting
-
-Writes assets/models/world/<name>.glb (metres; flying pieces centred on their origin, the river lantern's base at z 0).
+  RENDER_TO=<dir> [YAW= PITCH=] ... renders <dir>/touch_<name>.png instead of exporting
 """
 import math
 import os
@@ -22,27 +27,147 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy  # noqa: E402
+import bmesh  # noqa: E402
+from mathutils import Vector  # noqa: E402
 import market_kit as k  # noqa: E402
+import real_props as rp  # noqa: E402
 import sea_ships as ss  # noqa: E402
 import island_p5 as ip  # noqa: E402
 
 OUT = os.path.abspath("assets/models/world")
 
 
-def shades(name, base, rnd, n=4, a=0.06):
-    return ip.shades(name, base, rnd, n, a)
+def jit(c, rnd, a=0.05):
+    return rp.jit(c, rnd, a)
 
 
-def ribbed(name, radii, z0, z1, loc, mat, ribs=12, verts=20, dent=0.035):
-    """A ribbed paper body turned round Z: `radii(t)` its radius from 0 (bottom) to 1, a bamboo rib every 1/ribs (the
-    paper dips a little between them)."""
-    prof = []
-    n = ribs * 2
+def crumple(obj, strength=0.006, size=0.05, seed=0):
+    """Washi is never perfectly smooth: a soft noise pushed into the surface (applied on export)."""
+    tex = bpy.data.textures.new("Crumple%d" % seed, type="CLOUDS")
+    tex.noise_scale = size
+    tex.noise_depth = 2
+    m = obj.modifiers.new("Crumple", "DISPLACE")
+    m.texture = tex
+    m.strength = strength
+    m.mid_level = 0.5
+    return obj
+
+
+def turned(name, prof, mats, pick=None, verts=32, loc=(0, 0, 0)):
+    """A turned surface (radius, z) with a material per face: `pick(angle, z)` -> index into `mats`."""
+    mesh = bpy.data.meshes.new(name)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    for m in mats:
+        mesh.materials.append(m)
+    bm = bmesh.new()
+    rings = [[bm.verts.new((r * math.cos(math.tau * i / verts), r * math.sin(math.tau * i / verts), z)) for i in range(verts)] for r, z in prof]
+    for a, b in zip(rings, rings[1:]):
+        for i in range(verts):
+            f = bm.faces.new([a[i], a[(i + 1) % verts], b[(i + 1) % verts], b[i]])
+            if pick:
+                c = f.calc_center_median()
+                f.material_index = pick(math.atan2(c.y, c.x), c.z)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+    for p in mesh.polygons:
+        p.use_smooth = True
+    obj.location = loc
+    return obj
+
+
+def painted(name, at, normal, r, mat, lift=0.002, squash=1.0, verts=24, wobble=0.0, rnd=None, spin=0.0, up=None):
+    """A painted mark on a surface: a thin disc lying on it (its edge a little brushed when `wobble`)."""
+    n = Vector(normal).normalized()
+    mesh = bpy.data.meshes.new(name)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    mesh.materials.append(mat)
+    bm = bmesh.new()
+    centre = bm.verts.new((0.0, 0.0, 0.0))
+    vs = []
+    for i in range(verts):  # (a fan round its centre: clean triangles, its face up +Z)
+        a = math.tau * i / verts
+        rr = r * (1.0 + (rnd.uniform(-wobble, wobble) if rnd else 0.0))
+        x, y = rr * math.cos(a), rr * math.sin(a) * squash
+        vs.append(bm.verts.new((x * math.cos(spin) - y * math.sin(spin), x * math.sin(spin) + y * math.cos(spin), 0.0)))
+    for i in range(verts):
+        bm.faces.new([centre, vs[i], vs[(i + 1) % verts]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.z < 0:
+            f.normal_flip()
+    bm.to_mesh(mesh)
+    bm.free()
+    for poly in mesh.polygons:
+        poly.use_smooth = False
+    obj.location = Vector(at) + n * lift
+    obj.rotation_mode = "QUATERNION"
+    if up == "Z":  # (on an upright wall: the mark's own up is the world's up)
+        from mathutils import Matrix
+        zz = n
+        yy = (Vector((0, 0, 1)) - n * n.z).normalized()
+        xx = yy.cross(zz)
+        obj.rotation_quaternion = Matrix((xx, yy, zz)).transposed().to_quaternion()
+    else:
+        obj.rotation_quaternion = n.to_track_quat("Z", "Y")
+    return obj
+
+
+def conform(obj, y_of, lift):
+    """Lays a painted mark onto a bowed sheet: each point moved to the sheet's surface (its y from its x), `lift` in
+    front."""
+    bpy.context.view_layer.update()
+    mw = obj.matrix_world.copy()
+    inv = mw.inverted()
+    for v in obj.data.vertices:
+        w = mw @ v.co
+        w.y = y_of(w.x) - lift
+        v.co = inv @ w
+    return obj
+
+
+def strip(name, root, tip, w, mat, curl=0.0, side=Vector((1, 0, 0)), n=5):
+    """A cut paper strip (or a feather blade) from root to tip, `w` wide, tapering, curling down by `curl`; a raised
+    middle line (a feather's shaft, a strip's fold)."""
+    root, tip = Vector(root), Vector(tip)
+    side = Vector(side).normalized()
+    rings = []
     for i in range(n + 1):
         t = i / n
-        r = radii(t) * (1.0 if i % 2 == 0 else 1.0 - dent)
-        prof.append((max(r, 0.0), z0 + (z1 - z0) * t))
-    return ip.soft(k.lathe(name, prof, loc, mat, verts=verts))
+        c = root.lerp(tip, t) + Vector((0, 0, -curl * t * t))
+        hw = w * (1.0 - 0.55 * t) * 0.5
+        rings.append([tuple(c - side * hw), tuple(c + Vector((0, 0, 0.0025))), tuple(c + side * hw)])
+    return ss.loft(name, rings, [mat], solid=0.002)
+
+
+def join(objs, name, origin=None):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.join()
+    o = bpy.context.active_object
+    o.name = name
+    if origin is not None:
+        bpy.context.scene.cursor.location = origin
+        bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
+    return o
+
+
+def bamboo_ring(name, r, z, mat, rnd, binds=4, thread=None):
+    """A bamboo hoop with its nodes, bound to the paper with thread at `binds` points."""
+    ip.rod(name, [(r * math.cos(a / 32 * math.tau), r * math.sin(a / 32 * math.tau), z) for a in range(33)], 0.007, mat)
+    for i in range(5):  # (the culm's nodes, a little thicker)
+        a = rnd.uniform(0, math.tau)
+        ss.cyl(name + "Node", 0.0095, 0.008, (r * math.cos(a), r * math.sin(a), z), mat, verts=12, rot=(math.pi / 2, 0, a))
+    if thread:
+        for i in range(binds):
+            a = i / binds * math.tau + 0.4
+            for j in range(3):
+                ip.rod("ThreadBind", [(r * math.cos(a) * 0.99, r * math.sin(a) * 0.99, z - 0.012 + j * 0.009),
+                                      (r * math.cos(a) * 1.02, r * math.sin(a) * 1.02, z - 0.008 + j * 0.009)], 0.0025, thread)
 
 
 # --- the sky lantern ------------------------------------------------------------------------------------------------
@@ -50,30 +175,33 @@ def ribbed(name, radii, z0, z1, loc, mat, ribs=12, verts=20, dent=0.035):
 def sky_lantern_a():
     k.reset()
     rnd = random.Random(1311)
-    paper = k.mat("WashiPaperGlow", (1.0, 0.80, 0.52), glow=True)
-    H, R = 0.9, 0.36
+    H, R = 0.95, 0.34
+    bands = [k.mat("WashiSkyPaper%d" % i, (1.0, 0.64 + 0.04 * i, 0.30 + 0.06 * i), glow=True) for i in range(6)]  # (brighter, hotter near the flame)
 
-    def r(t):  # (round shoulders, narrowing to an open foot)
-        return R * (0.62 + 0.38 * math.sin(math.pi * min(1.0, 0.25 + t * 0.85))) * (1.0 - 0.15 * (1 - t) ** 3)
-    ribbed("SkyLanternPaper", r, -H / 2, H / 2, (0, 0, 0), paper, ribs=6, verts=24, dent=0.02)
-    ss.cyl("SkyLanternTop", R * 0.6, 0.03, (0, 0, H / 2), paper, verts=24)
-    bamboo = k.mat("BambooHoop", (0.72, 0.62, 0.38))
-    pts = [(r(0) * math.cos(a / 16 * math.tau), r(0) * math.sin(a / 16 * math.tau), -H / 2) for a in range(17)]
-    ip.rod("Hoop", pts, 0.008, bamboo)
-    wire = k.mat("WireCord", (0.32, 0.28, 0.24))
-    for a in (0.0, math.pi / 2):
-        ip.rod("CrossWire", [(-math.cos(a) * r(0), -math.sin(a) * r(0), -H / 2), (math.cos(a) * r(0), math.sin(a) * r(0), -H / 2)], 0.004, wire)
-    ip.sbox("FuelCake", (0.07, 0.07, 0.04), (0, 0, -H / 2 + 0.01), k.mat("WaxCake", (0.88, 0.80, 0.62)), r=0.012)
-    flame = k.mat("FlameGlow", (1.0, 0.72, 0.28), glow=True)
-    ip.soft(k.lathe("Flame", [(0.0, 0.0), (0.03, 0.02), (0.025, 0.06), (0.0, 0.11)], (0, 0, -H / 2 + 0.03), flame, verts=10))
-    for i in range(8):  # (the bamboo ribs inside, showing through as faint lines)
-        a = i / 8 * math.tau + 0.2
-        ip.rod("RibShadow", [(r(t) * 1.003 * math.cos(a), r(t) * 1.003 * math.sin(a), -H / 2 + H * t) for t in [j / 10 for j in range(11)]],
-               0.0025, k.mat("RibPaper", (0.95, 0.70, 0.42), glow=True))
-    for i in range(3):  # (the paper's seams, a darker line between sheets)
-        a = i / 3 * math.tau + rnd.uniform(-0.1, 0.1)
-        ip.rod("PaperSeam", [(r(t) * 1.004 * math.cos(a), r(t) * 1.004 * math.sin(a), -H / 2 + H * t) for t in [j / 8 for j in range(9)]],
-               0.003, k.mat("SeamPaper", (0.90, 0.64, 0.36), glow=True))
+    def r(t):  # (a tall soft bag: full shoulders, gently narrowing to the open hoop)
+        return R * (0.78 + 0.22 * math.sin(math.pi * min(1.0, 0.15 + 0.9 * t))) * (1.0 - 0.12 * (1 - t) ** 2)
+    prof = [(r(i / 28), -H / 2 + H * i / 28) for i in range(29)]
+    prof += [(r(1.0) * math.cos(math.pi / 2 * j / 6), H / 2 + 0.12 * math.sin(math.pi / 2 * j / 6)) for j in range(1, 7)]
+    body = turned("WashiSkyBody", prof, [bands[3]], verts=40)
+    crumple(body, 0.008, 0.06, 1)
+    seam = k.mat("WashiSeam", (0.98, 0.78, 0.50), glow=True)
+    for i in range(4):  # (four sheets glued edge over edge: a slightly raised, darker seam where they overlap)
+        a = i / 4 * math.tau + 0.3
+        pts = [(r(t) * 1.006 * math.cos(a), r(t) * 1.006 * math.sin(a), -H / 2 + H * t) for t in [j / 12 for j in range(13)]]
+        pts += [(r(1.0) * 1.006 * math.cos(math.pi / 2 * j / 4) * math.cos(a), r(1.0) * 1.006 * math.cos(math.pi / 2 * j / 4) * math.sin(a),
+                 H / 2 + 0.12 * math.sin(math.pi / 2 * j / 4)) for j in range(1, 4)]
+        ip.rod("WashiSeamGlue", pts, 0.004, seam)
+    bamboo = k.mat("BambooHoop", (0.76, 0.66, 0.42))
+    thread = k.mat("ThreadCotton", (0.90, 0.86, 0.78))
+    bamboo_ring("BambooHoop", r(0) + 0.004, -H / 2, bamboo, rnd, 4, thread)
+    wire = k.mat("WireIron", (0.30, 0.28, 0.26))
+    for a in (0.3, 0.3 + math.pi / 2):
+        ip.rod("WireIron", [(-math.cos(a) * r(0), -math.sin(a) * r(0), -H / 2), (0, 0, -H / 2 - 0.025), (math.cos(a) * r(0), math.sin(a) * r(0), -H / 2)], 0.0025, wire)
+    wax = k.mat("PaperWax", (0.90, 0.80, 0.58))
+    for j in range(3):  # (the fuel cake: wax-soaked paper folded in layers)
+        ip.sbox("PaperWaxFold", (0.08 - j * 0.008, 0.08 - j * 0.01, 0.014), (0, 0, -H / 2 - 0.03 + j * 0.013), wax, r=0.005, rot=(0, 0, j * 0.3))
+    ip.soft(k.lathe("Flame", [(0.0, 0.0), (0.035, 0.02), (0.03, 0.06), (0.012, 0.11), (0.0, 0.14)], (0, 0, -H / 2), k.mat("FlameGlow", (1.0, 0.74, 0.30), glow=True), verts=14))
+    ip.soft(k.lathe("FlameCore", [(0.0, 0.0), (0.016, 0.012), (0.012, 0.04), (0.0, 0.07)], (0, 0, -H / 2 + 0.005), k.mat("FlameCoreGlow", (1.0, 0.94, 0.70), glow=True), verts=10))
     return "sky_lantern_a"
 
 
@@ -82,88 +210,72 @@ def sky_lantern_a():
 def goldfish_lantern_a():
     k.reset()
     rnd = random.Random(1312)
-    red = k.mat("GoldfishPaperRed", (0.95, 0.33, 0.20), glow=True)
-    red_deep = k.mat("GoldfishFinRed", (0.90, 0.26, 0.16), glow=True)
-    white = k.mat("GoldfishPaperWhite", (1.0, 0.94, 0.86), glow=True)
-    ray = k.mat("FinRay", (0.74, 0.18, 0.10), glow=True)
-    L, R = 0.74, 0.25
+    reds = [k.mat("GoldfishPaperRed", jit((0.92, 0.24, 0.16), rnd, 0.03), glow=True) for _ in range(3)]
+    white = k.mat("GoldfishPaperWhite", (1.0, 0.95, 0.88), glow=True)
+    L, R = 0.72, 0.27
 
-    def r(t):  # (an egg: a full round head at t 0, tapering to a narrow tail root at t 1)
-        return R * (math.sin(math.pi * (0.04 + 0.9 * t)) ** 0.7) * (1.08 - 0.5 * t ** 2)
-    body = ribbed("GoldfishBody", r, -L / 2, L / 2, (0, 0, 0), red, ribs=8, verts=24, dent=0.025)
-    body.rotation_euler = (-math.pi / 2, 0, 0)  # (t 0, the head, to -Y: the front)
-    body.scale = (0.9, 1.0, 1.0)
-    # the white belly: an under-shell, a little bigger than the body there
-    belly = ip.soft(k.lathe("GoldfishBelly", [(0.0, -L * 0.36), (r(0.12) * 0.75, -L * 0.3), (r(0.35) * 0.82, -L * 0.1),
-                                              (r(0.6) * 0.75, L * 0.1), (0.0, L * 0.24)], (0, 0, -0.085), white, verts=20))
-    belly.rotation_euler = (-math.pi / 2, 0, 0)
-    belly.scale = (0.85, 0.5, 1.0)
-    # its bulging eyes on the head's sides, looking ahead: a white dome, a black pupil, a glint
-    for sd in (-1, 1):
-        x, y, z = sd * R * 0.56, -L * 0.3, 0.07
-        e = ip.soft(k.lathe("EyeWhite", [(0.0, 0.0), (0.07, 0.0), (0.065, 0.03), (0.035, 0.055), (0.0, 0.062)], (x, y, z), white, verts=18))
-        e.rotation_euler = (0, sd * math.radians(70), sd * math.radians(-25))
-        p = ip.soft(k.lathe("EyePupil", [(0.0, 0.0), (0.045, 0.0), (0.04, 0.02), (0.0, 0.03)], (x + sd * 0.05, y - 0.02, z + 0.005),
-                            k.mat("EyeInk", (0.06, 0.04, 0.04)), verts=16))
-        p.rotation_euler = (0, sd * math.radians(70), sd * math.radians(-25))
-        ss.stud("EyeGlint", (x + sd * 0.072, y - 0.035, z + 0.03), 0.011, k.mat("Glint", (1.0, 1.0, 1.0)), facing=(0, sd * math.pi / 2, 0))
-    # a small round mouth, lips a deeper red
-    ip.soft(k.lathe("Mouth", [(0.0, 0.0), (0.035, 0.0), (0.03, 0.015), (0.015, 0.02), (0.0, 0.012)], (0, -L / 2 - 0.0, -0.03), red_deep, verts=14)).rotation_euler = (math.pi / 2, 0, 0)
-    # the dorsal fin: an arched sheet along the back, rays fanning back
-    dorsal = []
-    for j in range(9):
-        t = j / 8
-        y = -0.12 + 0.3 * t
-        top = 0.13 * math.sin(math.pi * min(1.0, t * 1.15)) + 0.01
-        dorsal.append([(0, y, r(0.3 + 0.4 * t) * 0.98), (0, y + 0.05 * t, r(0.3 + 0.4 * t) + top)])
-    ss.loft("DorsalFin", dorsal, [red_deep], solid=0.008)
-    for j in range(5):
-        t = (j + 0.5) / 5
-        y = -0.12 + 0.3 * t
-        ip.rod("DorsalRay", [(0, y, r(0.3 + 0.4 * t) * 0.99), (0.0, y + 0.05 * t, r(0.3 + 0.4 * t) + 0.13 * math.sin(math.pi * min(1.0, t * 1.15)))], 0.0035, ray)
-    # side fins, small paddles behind the eyes
-    for sd in (-1, 1):
-        ss.loft("SideFin", [[(sd * R * 0.82, -0.08 + 0.035 * j, -0.08), (sd * (R * 0.82 + 0.1 - 0.012 * j), -0.03 + 0.045 * j, -0.15 - 0.012 * j)] for j in range(5)],
-                [red_deep], solid=0.006)
-    # the tail: its own part (the game swings it): two wide lobes flowing back and out in a soft V, wavy edged,
-    # with fine rays lying on them
-    tail_parts = []
-    root = L / 2 - 0.03
-    for sd in (-1, 1):
-        rings = []
-        for j in range(9):
-            t = j / 8
-            ang = sd * (0.15 + 0.95 * t)  # (fanning out round the root)
-            reach = 0.32 + 0.05 * math.sin(t * math.pi * 3)  # (a wavy trailing edge)
-            rings.append([(math.sin(ang) * 0.03, root, 0.0),
-                          (math.sin(ang) * reach * 0.75, root + math.cos(ang * 0.6) * reach, -0.04 - 0.12 * t + 0.04 * math.sin(t * math.pi))])
-        tail_parts.append(ss.loft("TailLobe", rings, [red_deep], solid=0.006))
-        for j in range(6):
-            t = (j + 0.5) / 6
-            ang = sd * (0.15 + 0.95 * t)
-            reach = 0.3
-            tail_parts.append(ip.rod("TailRay", [(math.sin(ang) * 0.03, root, 0.004),
-                                                 (math.sin(ang) * reach * 0.75, root + math.cos(ang * 0.6) * reach, -0.036 - 0.12 * t + 0.04 * math.sin(t * math.pi))], 0.003, ray))
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in tail_parts:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = tail_parts[0]
-    bpy.ops.object.join()
-    tail = bpy.context.active_object
-    tail.name = "Tail"
-    bpy.context.scene.cursor.location = (0, root, 0)
-    bpy.ops.object.origin_set(type="ORIGIN_CURSOR")
-    # the bamboo ribs showing through the paper as fine darker rings; the hanging cord on its back
-    for i in range(1, 8):
-        t = i / 8
+    def r(t):  # (round and plump: a full head at t 0, a gentle taper to the tail root)
+        t = min(max(t, 0.0), 1.0)
+        return R * (math.sin(math.pi * (0.03 + 0.94 * t)) ** 0.62) * (1.05 - 0.42 * t ** 2.2)
+    prof = [(r(i / 30) * (1.0 if i % 4 else 0.985), -L / 2 + L * i / 30) for i in range(31)]  # (the bamboo ribs press in)
+
+    def paint(a, z):  # (red over the back and sides, a white belly; the brush's edge wanders)
+        up = -math.sin(a)  # (the turned shape is laid on its side: its -Y side ends up on top)
+        edge = -0.2 + 0.08 * math.sin(z * 31.0 + 1.3) + 0.04 * math.sin(z * 77.0)
+        return int((z * 97) % 3) if up > edge else 3
+    body = turned("GoldfishBody", prof, reds + [white], pick=paint, verts=40)
+    body.rotation_euler = (math.pi / 2, 0, 0)  # (the turned axis to -Y: z -> -y ... the head (low z) to the back? fixed below)
+    body.rotation_euler = (-math.pi / 2, 0, 0)
+    body.scale = (0.92, 1.0, 1.0)
+    crumple(body, 0.004, 0.05, 2)
+    rib = k.mat("GoldfishRibShadow", (0.90, 0.60, 0.52), glow=True)
+
+    def on_body(t, ang):  # (a point on the surface and its normal; ang 0 = +X side, pi/2 = top; t 0 the head at -Y)
         y = -L / 2 + L * t
-        rr = r(t) * 1.004
-        ip.rod("BambooRib", [(rr * 0.9 * math.cos(a / 24 * math.tau), y, rr * math.sin(a / 24 * math.tau)) for a in range(25)],
-               0.0035, k.mat("RibShadow", (0.80, 0.24, 0.14), glow=True))
-    rope = k.mat("CordRope", (0.30, 0.22, 0.16))
-    top = r(0.3) + 0.005
-    ip.rod("CordLoop", [(0, -0.12, top), (0, -0.1, top + 0.1), (0, -0.02, top + 0.12), (0, 0.0, top)], 0.005, rope)
-    rnd.random()
+        rr = r(t)
+        dr = (r(t + 0.01) - r(t - 0.01)) / (0.02 * L)
+        return Vector((rr * 0.92 * math.cos(ang), y, rr * math.sin(ang))), Vector((math.cos(ang), -dr, math.sin(ang))).normalized()
+    for i in range(2, 30, 4):  # (the ribs showing through as fine lines)
+        t = i / 30
+        ip.rod("GoldfishRib", [on_body(t, a / 32 * math.tau)[0] * 1.003 for a in range(33)], 0.0015, rib)
+    ink = k.mat("GoldfishInk", (0.07, 0.05, 0.05))
+    shine = k.mat("GoldfishShine", (1.0, 1.0, 1.0))
+    for sd in (-1, 1):  # (big painted eyes: a white ring round a black pupil, two glints; a blush; the cute part)
+        p, n = on_body(0.17, math.pi / 2 - sd * 0.95)
+        painted("GoldfishEyeWhite", p, n, 0.085, white, lift=0.004, rnd=rnd, wobble=0.03)
+        painted("GoldfishEyePupil", p, n, 0.058, ink, lift=0.006, rnd=rnd, wobble=0.02)
+        painted("GoldfishEyeGlint", p + Vector((0, -0.02, 0.026)), n, 0.017, shine, lift=0.008)
+        painted("GoldfishEyeGlint", p + Vector((0, 0.012, -0.016)), n, 0.008, shine, lift=0.008)
+        q, m = on_body(0.3, math.pi / 2 - sd * 1.45)
+        painted("GoldfishPaperBlush", q, m, 0.038, k.mat("GoldfishPaperBlush", (0.98, 0.58, 0.50), glow=True), lift=0.004, squash=0.7)
+    p, n = on_body(0.0, -0.2)
+    painted("GoldfishMouth", Vector((0, -L / 2 + 0.006, -0.03)), Vector((0, -1, 0.0)), 0.026, k.mat("GoldfishMouthRed", (0.70, 0.12, 0.10)), lift=0.004, squash=0.6)
+    fin_reds = [k.mat("FringeRed", jit((0.90, 0.22, 0.15), rnd, 0.04), glow=True) for _ in range(3)]
+    fin_white = k.mat("FringeWhite", (1.0, 0.93, 0.85), glow=True)
+    for i in range(9):  # (the dorsal fin: a fan of cut strips standing on the back)
+        t = 0.3 + 0.04 * i
+        p, n = on_body(t, math.pi / 2)
+        ln = 0.09 + 0.07 * math.sin(math.pi * (i + 0.5) / 9) + rnd.uniform(-0.01, 0.01)
+        strip("FringeDorsal", p - Vector((0, 0, 0.01)), p + Vector((0, 0.06 + 0.005 * i, ln)), 0.03, rnd.choice(fin_reds), curl=-0.01, side=Vector((0, 1, 0)))
+    for sd in (-1, 1):  # (side fins: small fans of strips)
+        p, n = on_body(0.33, math.pi / 2 - sd * 2.0)
+        for i in range(5):
+            strip("FringeSide", p, p + Vector((sd * (0.05 + 0.01 * i), 0.03 + 0.025 * i, -0.06 - 0.01 * i)), 0.026, rnd.choice(fin_reds), curl=0.01, side=Vector((0, 1, 0)))
+    # the tail: a wide fan of cut strips, each its own length and droop, a few white among the red
+    root = Vector((0, L / 2 - 0.035, 0.0))
+    parts = []
+    for i in range(22):
+        f = i / 21
+        spread = (f - 0.5) * 2.2
+        ln = 0.26 + 0.1 * math.sin(math.pi * abs(spread) / 1.1) + rnd.uniform(-0.03, 0.03)
+        tip = root + Vector((math.sin(spread) * ln * 0.9, math.cos(spread * 0.7) * ln, -0.05 - 0.06 * abs(spread) + rnd.uniform(-0.02, 0.02)))
+        m = fin_white if i in (4, 17) else rnd.choice(fin_reds)
+        parts.append(strip("FringeTail", root + Vector((0.01 * (1 if spread > 0 else -1), 0, 0)), tip, 0.045, m, curl=0.03 + rnd.uniform(0, 0.03),
+                           side=Vector((math.cos(spread), -math.sin(spread) * 0.5, 0))))
+    join(parts, "Tail", tuple(root))
+    rope = k.mat("CordRope", (0.36, 0.26, 0.18))
+    p, n = on_body(0.35, math.pi / 2)
+    ip.rod("CordLoop", [p + Vector((0, -0.05, -0.005)), p + Vector((0, -0.04, 0.1)), p + Vector((0, 0.04, 0.1)), p + Vector((0, 0.05, -0.005))], 0.004, rope)
     return "goldfish_lantern_a"
 
 
@@ -172,44 +284,46 @@ def goldfish_lantern_a():
 def river_lantern_a():
     k.reset()
     rnd = random.Random(1313)
-    wood = shades("WoodFloat", (0.52, 0.38, 0.24), rnd, 3, 0.05)
-    for i in range(3):  # (the float: three boards side by side, a little apart in height and shade)
-        ip.sbox("FloatPlank", (0.44, 0.145, 0.05 + 0.006 * i), (0, -0.145 + 0.145 * i, 0.025 + 0.003 * i), wood[i % 3], r=0.012)
+    woods = [k.mat("WoodFloat", jit((0.55, 0.40, 0.26), rnd, 0.05), grain=True) for _ in range(3)]
+    for i in range(3):
+        ip.sbox("WoodFloatPlank", (0.44 + rnd.uniform(-0.01, 0.01), 0.145, 0.05 + 0.006 * i), (rnd.uniform(-0.006, 0.006), -0.145 + 0.145 * i, 0.025 + 0.003 * i),
+                woods[i], r=0.012)
     for sd in (-1, 1):
-        ip.sbox("FloatBatten", (0.04, 0.44, 0.03), (sd * 0.16, 0, 0.06), wood[(sd + 1) // 2], r=0.008)
-    paper = k.mat("WashiWallGlow", (1.0, 0.88, 0.66), glow=True)
+        ip.sbox("WoodFloatBatten", (0.04, 0.44, 0.03), (sd * 0.16, 0, 0.06), woods[(sd + 1) // 2], r=0.008)
     H, W = 0.34, 0.30
-    for sd in (-1, 1):
-        ip.sbox("WashiWall", (W, 0.008, H), (0, sd * W / 2, 0.07 + H / 2), paper, r=0.003)
-        ip.sbox("WashiWall", (0.008, W, H), (sd * W / 2, 0, 0.07 + H / 2), paper, r=0.003)
-    batten = k.mat("WoodBatten", (0.36, 0.24, 0.15))
-    for x in (-1, 1):
-        for y in (-1, 1):
-            ip.sbox("Batten", (0.02, 0.02, H + 0.02), (x * W / 2, y * W / 2, 0.07 + H / 2), batten, r=0.005)
-    for z in (0.07, 0.07 + H):
-        for sd in (-1, 1):
-            ip.sbox("Batten", (W + 0.02, 0.02, 0.02), (0, sd * W / 2, z), batten, r=0.005)
-            ip.sbox("Batten", (0.02, W + 0.02, 0.02), (sd * W / 2, 0, z), batten, r=0.005)
-    # a lotus painted on each wall: five pink petals and a gold heart, two green leaves under it
-    petal = k.mat("LotusPetal", (0.94, 0.58, 0.66))
-    leafm = k.mat("LotusLeaf", (0.40, 0.58, 0.34))
+    paper = k.mat("WashiWallGlow", (1.0, 0.88, 0.66), glow=True)
     for wall in range(4):
         ang = wall * math.pi / 2
-        cx, cy = math.sin(ang) * (W / 2 + 0.006), -math.cos(ang) * (W / 2 + 0.006)
-        for j, tilt in enumerate((-0.9, -0.45, 0.0, 0.45, 0.9)):
-            h = 0.1 if j == 2 else (0.085 if abs(tilt) < 0.6 else 0.065)
-            o = ip.soft(k.lathe("LotusPetalPaint", [(0.0, 0.0), (0.022, h * 0.3), (0.018, h * 0.75), (0.0, h)], (0, 0, 0), petal, verts=10))
-            o.scale = (1.0, 0.12, 1.0)
-            o.rotation_euler = (0, tilt, ang)
-            o.location = (cx + math.cos(ang) * math.sin(tilt) * 0.0, cy, 0.2)
-            o.location = (cx, cy, 0.2)
-        ss.stud("LotusHeart", (cx, cy, 0.205), 0.016, k.mat("LotusGold", (0.95, 0.76, 0.30)), facing=(math.pi / 2, 0, ang))
+        c = Vector((math.sin(ang) * W / 2, -math.cos(ang) * W / 2, 0.07 + H / 2))
+        across = Vector((math.cos(ang), math.sin(ang), 0))
+        rings = [[tuple(c + across * (W / 2 * (2 * i / 6 - 1)) + Vector((0, 0, H / 2 * (2 * j / 6 - 1)))) for j in range(7)] for i in range(7)]
+        crumple(ss.loft("WashiWall", rings, [paper], solid=0.002), 0.004, 0.04, 10 + wall)
+    batten = k.mat("WoodBatten", (0.36, 0.24, 0.15), grain=True)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            ip.sbox("WoodBatten", (0.02, 0.02, H + 0.02), (x * W / 2, y * W / 2, 0.07 + H / 2), batten, r=0.005)
+    for z in (0.07, 0.07 + H):
         for sd in (-1, 1):
-            o = ip.soft(k.lathe("LotusLeafPaint", [(0.0, 0.0), (0.03, 0.02), (0.022, 0.06), (0.0, 0.075)], (0, 0, 0), leafm, verts=10))
-            o.scale = (1.0, 0.12, 1.0)
-            o.rotation_euler = (0, sd * 1.35, ang)
-            o.location = (cx, cy, 0.18)
-    ss.cyl("Candle", 0.025, 0.08, (0, 0, 0.11), k.mat("WaxCandle", (0.96, 0.93, 0.86)), verts=12)
+            ip.sbox("WoodBatten", (W + 0.02, 0.02, 0.02), (0, sd * W / 2, z), batten, r=0.005)
+            ip.sbox("WoodBatten", (0.02, W + 0.02, 0.02), (sd * W / 2, 0, z), batten, r=0.005)
+    petals = [k.mat("LotusPetal", jit((0.95, 0.60, 0.68), rnd, 0.04)) for _ in range(3)]
+    leaf = k.mat("LotusLeaf", (0.42, 0.60, 0.36))
+    gold = k.mat("LotusGold", (0.96, 0.78, 0.32))
+    for wall in range(4):  # (a lotus brushed on each wall: petals each their own tilt and length, a gold heart, two leaves)
+        ang = wall * math.pi / 2
+        n = Vector((math.sin(ang), -math.cos(ang), 0))
+        across = Vector((math.cos(ang), math.sin(ang), 0))
+        c = n * (W / 2) + Vector((0, 0, 0.2))
+        for j, tilt in enumerate((-1.0, -0.5, 0.0, 0.5, 1.0)):
+            ln = (0.07 if j == 2 else 0.06 if abs(tilt) < 0.7 else 0.045) + rnd.uniform(-0.005, 0.005)
+            at = c + across * math.sin(tilt) * ln * 0.5 + Vector((0, 0, math.cos(tilt) * ln * 0.5))
+            painted("LotusPetal", at, n, ln * 0.5, rnd.choice(petals), lift=0.004 + 0.0008 * (2 - abs(j - 2)), squash=0.42, rnd=rnd, wobble=0.04,
+                    spin=math.pi / 2 - tilt * (1 if wall % 2 == 0 else 1), up="Z")
+        painted("LotusGold", c + Vector((0, 0, -0.012)), n, 0.013, gold, lift=0.008, up="Z")
+        for sd in (-1, 1):
+            painted("LotusLeaf", c + across * sd * 0.05 + Vector((0, 0, -0.035)), n, 0.035, leaf, lift=0.004, squash=0.45, rnd=rnd, wobble=0.05,
+                    spin=sd * 0.35, up="Z")
+    ss.cyl("WaxCandle", 0.025, 0.08, (0, 0, 0.11), k.mat("WaxCandle", (0.96, 0.93, 0.86)), verts=12)
     ip.soft(k.lathe("Flame", [(0.0, 0.0), (0.02, 0.015), (0.015, 0.04), (0.0, 0.07)], (0, 0, 0.15), k.mat("FlameGlow", (1.0, 0.70, 0.28), glow=True), verts=10))
     return "river_lantern_a"
 
@@ -220,96 +334,134 @@ def kite_a():
     k.reset()
     rnd = random.Random(1314)
     W, H = 1.2, 1.5
-    red = k.mat("KitePaperRed", (0.82, 0.22, 0.16))
-    pale = k.mat("KitePaperCream", (0.97, 0.92, 0.80))
+    red = k.mat("KitePaperRed", (0.84, 0.24, 0.17))
+    cream = k.mat("KitePaperCream", (0.97, 0.92, 0.80))
     ink = k.mat("KiteInk", (0.14, 0.10, 0.09))
-    ip.sbox("KiteSheet", (W, 0.012, H), (0, 0, 0), red, r=0.004)
-    ip.sbox("KiteBorder", (W + 0.04, 0.008, H + 0.04), (0, 0.004, 0), pale, r=0.004)
-    ss.cyl("KiteCrest", 0.38, 0.014, (0, -0.006, 0.08), pale, verts=40, rot=(math.pi / 2, 0, 0))
-    ss.cyl("KiteSun", 0.2, 0.016, (0, -0.01, 0.08), k.mat("KiteSunRed", (0.86, 0.20, 0.14)), verts=36, rot=(math.pi / 2, 0, 0))
-    pts = [(0.3 * math.cos(a / 32 * math.tau), -0.016, 0.08 + 0.3 * math.sin(a / 32 * math.tau)) for a in range(33)]
-    ip.rod("CrestRing", pts, 0.01, ink)
-    for i in range(12):  # (the sun's rays, brushed)
-        a = i / 12 * math.tau
-        ip.rod("SunRay", [(0.23 * math.cos(a), -0.016, 0.08 + 0.23 * math.sin(a)), (0.27 * math.cos(a), -0.016, 0.08 + 0.27 * math.sin(a))], 0.012,
-               k.mat("KiteSunRed", (0.86, 0.20, 0.14)))
-    for z in (-0.5, -0.58):  # (two ink bands across its foot)
-        ip.sbox("InkBand", (W - 0.1, 0.006, 0.035), (0, -0.01, z), ink, r=0.004)
-    bamboo = k.mat("BambooFrame", (0.74, 0.64, 0.40))
-    for x in (-W / 2 + 0.03, W / 2 - 0.03, 0.0):
-        ip.rod("BambooSpar", [(x, 0.012, -H / 2), (x, 0.012, H / 2)], 0.008, bamboo)
-    for z in (-H / 2 + 0.05, H / 2 - 0.05, 0.1):
-        ip.rod("BambooSpar", [(-W / 2, 0.012, z), (W / 2, 0.012, z)], 0.008, bamboo)
+
+    def bow(x):
+        return 0.08 * (1 - (2 * x / W) ** 2)
+    rings = [[(-W / 2 + W * i / 12, bow(-W / 2 + W * i / 12), -H / 2 + H * j / 14) for j in range(15)] for i in range(13)]
+    crumple(ss.loft("KitePaperRed", rings, [red], solid=0.003), 0.005, 0.08, 20)
+
+    def front(x, z, lift=0.004):
+        return Vector((x, bow(x) - lift, z))
+    conform(painted("KitePaperCreamDisc", front(0, 0.1, 0.005), (0, -1, 0), 0.36, cream, rnd=rnd, wobble=0.03, verts=48), bow, 0.004)
+    conform(painted("KiteSun", front(0, 0.1, 0.008), (0, -1, 0), 0.2, k.mat("KiteSunRed", (0.86, 0.18, 0.12)), rnd=rnd, wobble=0.02, verts=40), bow, 0.012)
+    for i in range(16):  # (an ink ring brushed in short strokes, each its own weight)
+        a0, a1 = i / 16 * math.tau, (i + 0.8) / 16 * math.tau
+        ip.rod("KiteInkStroke", [front(0.3 * math.cos(a0 + (a1 - a0) * s / 3), 0.1 + 0.3 * math.sin(a0 + (a1 - a0) * s / 3), 0.01) for s in range(4)],
+               0.011 + rnd.uniform(-0.003, 0.003), ink)
+    for z, w in ((-0.52, 0.02), (-0.6, 0.012)):
+        ip.rod("KiteInkBand", [front(-W / 2 + 0.06 + (W - 0.12) * s / 8, z + rnd.uniform(-0.004, 0.004), 0.006) for s in range(9)], w, ink)
+    bamboo = k.mat("BambooSpar", (0.74, 0.64, 0.40))
+    for x in (-W / 2 + 0.02, -W / 4, 0.0, W / 4, W / 2 - 0.02):  # (spars behind the paper)
+        ip.rod("BambooSpar", [(x, bow(x) + 0.012, -H / 2), (x, bow(x) + 0.012, H / 2)], 0.007, bamboo)
+    for z in (-H / 2 + 0.04, 0.1, H / 2 - 0.04):
+        ip.rod("BambooSpar", [(-W / 2 + W * s / 8, bow(-W / 2 + W * s / 8) + 0.016, z) for s in range(9)], 0.007, bamboo)
     cord = k.mat("CordLine", (0.88, 0.86, 0.80))
-    for x, z in ((-W / 2, H / 2), (W / 2, H / 2), (-W / 2, -H / 2), (W / 2, -H / 2)):  # (the bridle meeting in front)
-        ip.rod("Bridle", [(x * 0.95, -0.01, z * 0.95), (0, -0.45, -0.1)], 0.003, cord)
-    bows = [k.mat("BowPaper", c) for c in ((0.97, 0.92, 0.80), (0.98, 0.80, 0.30), (0.30, 0.50, 0.70))]
-    for i in range(6):  # (its tail: a cord with paper bows)
-        z = -H / 2 - 0.12 - 0.22 * i
-        x = 0.06 * math.sin(i * 1.3)
-        ip.rod("TailCord", [(x, 0, z + 0.22), (x, 0, z)], 0.003, cord)
-        for sd in (-1, 1):
-            ip.sbox("Bow", (0.09, 0.008, 0.05), (x + sd * 0.05, 0, z), bows[i % 3], r=0.004, rot=(0, sd * 0.3, 0))
-    rnd.random()
+    for x, z in ((-W / 2, H / 2), (W / 2, H / 2), (-W / 2, -H / 2), (W / 2, -H / 2), (0, 0.1)):
+        ip.rod("CordBridle", [front(x * 0.95, z * 0.95, 0.0), (0, -0.5, -0.05)], 0.0028, cord)
+    bows = [k.mat("BowPaper", c) for c in ((0.97, 0.92, 0.80), (0.98, 0.78, 0.28), (0.30, 0.50, 0.72), (0.84, 0.24, 0.17))]
+    for side in (-1, 1):  # (two tails of paper bows from the lower corners, each its own)
+        x0, z = side * (W / 2 - 0.08), -H / 2
+        for i in range(7):
+            ln = 0.16 + rnd.uniform(-0.02, 0.03)
+            x1 = x0 + 0.03 * math.sin(i * 1.7 + side)
+            ip.rod("CordTail", [(x0, 0.01, z), (x1, 0.01, z - ln)], 0.0025, cord)
+            ip.sbox("BowPaper", (0.11 + rnd.uniform(-0.02, 0.02), 0.006, 0.05), (x1, 0.01, z - ln), rnd.choice(bows), r=0.004, rot=(0, rnd.uniform(-0.4, 0.4), 0))
+            x0, z = x1, z - ln
     return "kite_a"
 
 
 # --- birds ----------------------------------------------------------------------------------------------------------
 
-def bird(name, span, body_col, wing_col, tip_col, belly_col, beak_col, hook, bars=None):
+def bird(name, span, cols, rnd, fingers, forked):
+    """A gliding bird of real parts: a round head (cute), a body, layered feathers on each wing (coverts over
+    secondaries, primaries spread at the hand), a tail fan; each feather its own length and shade."""
     k.reset()
-    body = k.mat(name + "BodyFeathers", body_col)
-    belly = k.mat(name + "BellyFeathers", belly_col)
-    wing = k.mat(name + "WingFeathers", wing_col)
-    tip = k.mat(name + "TipFeathers", tip_col)
-    L = span * 0.42
-    b = ip.soft(k.lathe(name + "Body", [(0.0, -L / 2), (L * 0.1, -L * 0.42), (L * 0.17, -L * 0.15), (L * 0.15, L * 0.15), (L * 0.07, L * 0.42), (0.0, L / 2)],
-                        (0, 0, 0), body, verts=16))
-    b.rotation_euler = (math.pi / 2, 0, 0)
-    bl = ip.soft(k.lathe(name + "Belly", [(0.0, -L * 0.35), (L * 0.14, -L * 0.12), (L * 0.12, L * 0.2), (0.0, L * 0.32)], (0, 0, -L * 0.04), belly, verts=14))
-    bl.rotation_euler = (math.pi / 2, 0, 0)
-    bl.scale = (0.95, 1.0, 0.8)
-    head = ip.soft(k.lathe(name + "Head", [(0.0, -L * 0.1), (L * 0.1, -L * 0.06), (L * 0.11, L * 0.03), (0.0, L * 0.1)], (0, -L * 0.48, L * 0.05), body, verts=14))
-    beak = k.mat(name + "Beak", beak_col)
-    ip.rod(name + "Beak", [(0, -L * 0.56, L * 0.06), (0, -L * 0.66, L * 0.04), (0, -L * 0.68, L * 0.0 - (0.02 * span if hook else 0.0))], 0.012 * span, beak)
+    L = span * 0.4
+    b = ip.soft(k.lathe("Feather" + name + "Body", [(0.0, -L * 0.42), (L * 0.13, -L * 0.34), (L * 0.17, -L * 0.1), (L * 0.15, L * 0.15),
+                                                   (L * 0.09, L * 0.36), (0.0, L * 0.45)], (0, 0, 0), k.mat("Feather" + name + "Body", cols["body"]), verts=20))
+    b.rotation_euler = (-math.pi / 2, 0, 0)
+    b.scale = (1.0, 1.0, 0.85)
+    bl = ip.soft(k.lathe("Feather" + name + "Belly", [(0.0, -L * 0.3), (L * 0.15, -L * 0.12), (L * 0.13, L * 0.2), (0.0, L * 0.32)], (0, 0, -L * 0.035),
+                         k.mat("Feather" + name + "Belly", cols["belly"]), verts=18))
+    bl.rotation_euler = (-math.pi / 2, 0, 0)
+    bl.scale = (0.96, 1.0, 0.7)
+    hr = L * 0.17  # (a round head, a little big: the cute part)
+    hc = Vector((0, -L * 0.46, L * 0.06))
+    ip.soft(k.lathe("Feather" + name + "Head", [(0.0, -hr), (hr * 0.7, -hr * 0.75), (hr, -hr * 0.1), (hr * 0.9, hr * 0.45), (hr * 0.5, hr * 0.85), (0.0, hr)],
+                    tuple(hc), k.mat("Feather" + name + "Head", cols["head"]), verts=20))
+    beak = k.mat(name + "Beak", cols["beak"])
+    bk = ip.soft(k.lathe(name + "Beak", [(0.0, 0.0), (hr * 0.3, 0.0), (hr * 0.22, hr * 0.5), (hr * 0.1, hr * 0.9), (0.0, hr * 1.0)], (0, hc.y - hr * 0.82, hc.z - hr * 0.08), beak, verts=12))
+    bk.rotation_euler = (math.pi / 2 + 0.15, 0, 0)
+    tipm = k.mat(name + "BeakTip", cols["beak_tip"])
+    if cols.get("hook"):
+        ip.rod(name + "BeakTip", [(0, hc.y - hr * 1.65, hc.z - hr * 0.2), (0, hc.y - hr * 1.78, hc.z - hr * 0.42)], hr * 0.08, tipm)
+    else:
+        ss.stud(name + "BeakTip", (0, hc.y - hr * 1.55, hc.z - hr * 0.3), hr * 0.1, tipm, facing=(math.pi / 2, 0, 0))
+    eye = k.mat(name + "EyeGloss", (0.05, 0.04, 0.04))
+    ring = k.mat(name + "EyeRing", cols["eye_ring"])
     for sd in (-1, 1):
-        ss.stud(name + "Eye", (sd * L * 0.085, -L * 0.53, L * 0.08), 0.008 * span, k.mat("EyeInk", (0.05, 0.04, 0.04)), facing=(0, sd * math.pi / 2, 0))
-    # the wings: a soft sheet out to each side (a gentle dihedral), then the long primaries as separate feathers
+        n = Vector((sd * 0.85, -0.38, 0.3)).normalized()
+        c = hc + n * hr * 0.97
+        painted(name + "EyeRing", c, n, hr * 0.3, ring, lift=0.001)
+        painted(name + "EyeGloss", c, n, hr * 0.21, eye, lift=0.003)
+        painted(name + "EyeShine", c + Vector((0, -hr * 0.06, hr * 0.07)), n, hr * 0.06, k.mat("Shine", (1, 1, 1)), lift=0.005)
+    half = span / 2
     for sd in (-1, 1):
-        rings = []
-        for j in range(7):
-            t = j / 6
-            x = sd * (L * 0.12 + span * 0.42 * t)
-            chord = L * (0.36 - 0.18 * t)
-            z = 0.06 * span * t ** 1.5
-            rings.append([(x, -L * 0.18 - 0.02 * t * span, z), (x, -L * 0.18 + chord, z - 0.01 * span)])
-        ss.loft(name + "Wing", rings, [wing], solid=0.01 * span)
-        for f in range(5):
-            a = f / 4
-            x0 = sd * span * 0.44
-            ip.rod(name + "Primary", [(x0, -L * 0.15 + a * L * 0.14, 0.06 * span), (x0 + sd * span * (0.08 - 0.02 * a), -L * 0.14 + a * L * 0.2, 0.065 * span)],
-                   0.012 * span, tip)
-        if bars:
-            for j in range(3):
-                t = 0.3 + 0.2 * j
-                ip.rod(name + "WingBar", [(sd * (L * 0.12 + span * 0.42 * t), -L * 0.16, 0.06 * span * t ** 1.5 + 0.004),
-                                          (sd * (L * 0.12 + span * 0.42 * t), -L * 0.16 + L * (0.36 - 0.18 * t) * 0.8, 0.06 * span * t ** 1.5 - 0.002)],
-                       0.006 * span, k.mat(name + "BarFeathers", bars))
-    # the tail fan
-    for f in range(5):
-        a = (f - 2) / 2
-        ip.rod(name + "TailFeather", [(0, L * 0.4, 0), (a * L * 0.14, L * 0.72, 0.01)], 0.022 * span, tip if not bars else wing)
-    head.name = name + "Head"
+        side = Vector((sd, 0, 0))
+
+        def edge(x):  # (the wing's leading edge: out from the shoulder, swept back a little, a gentle dihedral)
+            return Vector((sd * x, -L * 0.12 + 0.12 * x * x / half, 0.05 * span * (x / half) ** 1.4))
+        for i in range(11):  # (secondaries, back from the arm)
+            x = L * 0.12 + (half * 0.5 - L * 0.12) * i / 10
+            ln = L * (0.42 - 0.08 * i / 10) * rnd.uniform(0.94, 1.06)
+            r0 = edge(x)
+            strip("Secondary" + name, r0, r0 + Vector((sd * 0.01, ln, -0.01)), span * 0.06, k.mat("Secondary" + name, jit(cols["secondary"], rnd, 0.04)), curl=0.006, side=side)
+        for i in range(fingers):  # (primaries at the hand, spread like fingers)
+            f = i / max(1, fingers - 1)
+            r0 = edge(half * (0.5 + 0.08 * f))
+            ang = -0.15 + 1.0 * f + 0.4
+            ln = half * (0.38 + 0.12 * f) * rnd.uniform(0.95, 1.05)
+            d = Vector((sd * math.sin(ang), math.cos(ang) * 0.8, 0.0))
+            strip("Primary" + name, r0, r0 + d * ln + Vector((0, 0, 0.02 * f)), span * 0.055, k.mat("Primary" + name, jit(cols["primary"], rnd, 0.04)), curl=0.012,
+                  side=Vector((math.cos(ang), -sd * math.sin(ang), 0)))
+            if cols.get("tips"):  # (the gull's white spot near each black tip)
+                painted("Feather" + name + "Spot", r0 + d * ln * 0.82 + Vector((0, 0, 0.02 * f + 0.004)), (0, 0, 1), span * 0.011,
+                        k.mat("Feather" + name + "Spot", (0.97, 0.97, 0.96)), lift=0.002)
+        for row in range(2):  # (coverts over the arm, two rows, shorter, overlapping)
+            for i in range(9):
+                x = L * 0.1 + (half * 0.55) * i / 8
+                ln = L * (0.2 - 0.05 * row) * rnd.uniform(0.9, 1.1)
+                r0 = edge(x) + Vector((0, -0.005 + row * L * 0.05, 0.008 + 0.004 * row))
+                strip("Covert" + name, r0, r0 + Vector((0, ln, -0.004)), span * 0.065, k.mat("Covert" + name, jit(cols["covert"], rnd, 0.05)), curl=0.003, side=side)
+        if cols.get("bars"):  # (the kite's pale patch under the hand)
+            painted("Feather" + name + "Window", edge(half * 0.55) + Vector((0, L * 0.12, -0.012)), (0, 0, -1), span * 0.04,
+                    k.mat("Feather" + name + "Window", cols["bars"]), lift=0.002, squash=0.6)
+    for i in range(10):  # (the tail fan)
+        f = (i / 9) * 2 - 1
+        ln = L * (0.5 + (0.08 * abs(f) if forked else -0.06 * abs(f))) * rnd.uniform(0.96, 1.04)
+        root = Vector((0, L * 0.36, 0.005))
+        strip("Feather" + name + "Tail", root, root + Vector((f * ln * 0.38, ln, 0.0)), span * 0.06, k.mat("Feather" + name + "Tail", jit(cols["tail"], rnd, 0.04)),
+              curl=0.004, side=Vector((1, -f * 0.3, 0)))
+    for sd in (-1, 1):  # (feet tucked under)
+        ip.rod(name + "Foot", [(sd * L * 0.06, L * 0.12, -L * 0.1), (sd * L * 0.06, L * 0.24, -L * 0.11)], L * 0.018, k.mat(name + "Foot", cols["foot"]))
     return name.lower() + "_a"
 
 
 def hawk_a():
-    return bird("Hawk", 1.3, (0.46, 0.32, 0.20), (0.42, 0.30, 0.20), (0.22, 0.16, 0.12), (0.86, 0.78, 0.62), (0.90, 0.76, 0.30), True,
-                bars=(0.30, 0.20, 0.14))
+    return bird("Hawk", 1.4, {"body": (0.45, 0.31, 0.20), "belly": (0.62, 0.47, 0.32), "head": (0.52, 0.38, 0.26), "beak": (0.25, 0.22, 0.2),
+                              "beak_tip": (0.12, 0.1, 0.1), "hook": True, "eye_ring": (0.92, 0.80, 0.36), "secondary": (0.36, 0.25, 0.17),
+                              "primary": (0.22, 0.16, 0.12), "covert": (0.50, 0.36, 0.23), "tail": (0.40, 0.29, 0.20), "foot": (0.85, 0.74, 0.32),
+                              "bars": (0.86, 0.80, 0.68)}, random.Random(1315), 6, True)
 
 
 def gull_a():
-    return bird("Gull", 1.0, (0.97, 0.97, 0.96), (0.72, 0.75, 0.78), (0.12, 0.12, 0.13), (0.99, 0.99, 0.98), (0.96, 0.80, 0.22), False)
+    return bird("Gull", 1.05, {"body": (0.97, 0.97, 0.96), "belly": (0.99, 0.99, 0.98), "head": (0.98, 0.98, 0.97), "beak": (0.96, 0.80, 0.24),
+                               "beak_tip": (0.82, 0.18, 0.14), "eye_ring": (0.86, 0.24, 0.20), "secondary": (0.70, 0.73, 0.77),
+                               "primary": (0.14, 0.14, 0.15), "tips": True, "covert": (0.74, 0.77, 0.80), "tail": (0.97, 0.97, 0.96),
+                               "foot": (0.94, 0.80, 0.30)}, random.Random(1316), 8, False)
 
 
 MODELS = {f.__name__: f for f in (sky_lantern_a, goldfish_lantern_a, river_lantern_a, kite_a, hawk_a, gull_a)}

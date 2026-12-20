@@ -12948,3 +12948,14 @@ boards, battens, washi walls with a painted lotus, a candle), an Edo kite (bambo
 bridle, a tail of bows), a gliding hawk and a gull. The festival's lanterns and the market touches now use them in
 place of the code shapes; birds glide and bank round their circle. The first goldfish (a ball with sticks) and the
 river lantern's ink mark were redrawn after the first preview.
+
+## D1313 — The touches' models redrawn from the real things, realistic and cute
+The owner: "looks AI generated, make it realistic and cute". tools/blender/market_touches.py rebuilt: washi a little
+crumpled with its fibres showing and glowing from within (icon_render: paper, feather and bamboo surfaces; "__glow"
+materials emit), the sky lantern's four sheets glued at raised seams, a bamboo hoop with nodes and thread bindings, a
+wax-paper fuel cake; the goldfish lantern as made in Yanai: a ribbed body painted red over a white belly with a wandering
+brush edge, big painted eyes with glints and a blush (the cute part), fins and tail of cut paper strips each its own
+length; the river lantern's crumpled walls with a lotus painted flat on each; the kite's sheet bowed over its spars with
+a brushed sun crest laid onto the curve; the hawk and gull built of single feathers (two rows of coverts, secondaries,
+fingered primaries, a tail fan) each its own length and shade, round heads with eye rings. Painted marks are fans of
+clean triangles (the first try rendered black).
