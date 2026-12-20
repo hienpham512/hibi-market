@@ -5718,6 +5718,9 @@ msgstr "Lotus"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Laut, herzlich, schenkt jedem einen Daikon dazu."
 
+msgid "Lovely"
+msgstr "Wunderschön"
+
 msgid "Loves water"
 msgstr "Liebt Wasser"
 

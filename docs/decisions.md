@@ -13073,3 +13073,10 @@ The owner: "the level up to 7 should tell the player about the lantern festival"
 (LevelUpCard.news: icon, gold title, words, in a warm framed box over the unlocks); at level 7 it reads "The market
 celebrates: Little lantern festival" with the touch's own words (kites by day, goldfish lanterns by night). The
 market's "New for the market" toast still comes the first time the player is at the market after it.
+
+## D1329 — The other market touches are told on a card
+The owner, after D1328: "what about the others". Chapter 12's touch (festival flags and river lanterns), chapter 13's
+(hawks and fireflies) and the mothership's (gulls and fireworks) were only a line in the notifications. Now each is
+also told once on a card (NeedCard: the touch's icon, "The market celebrates: <name>", its words, one "Lovely" button),
+the first time the player is at the market after it opens (with the notification as before). Level 7's stays on its
+level card (D1328). A touch already told in a save is not told again.

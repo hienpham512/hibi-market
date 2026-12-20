@@ -5718,6 +5718,9 @@ msgstr "Loto"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Rumorosa e calorosa, regala a tutti un daikon in più."
 
+msgid "Lovely"
+msgstr "Bellissimo"
+
 msgid "Loves water"
 msgstr "Ama l'acqua"
 

@@ -5718,6 +5718,9 @@ msgstr "Лотос"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Громкая, тёплая, всем дарит лишний дайкон."
 
+msgid "Lovely"
+msgstr "Чудесно"
+
 msgid "Loves water"
 msgstr "Любит воду"
 

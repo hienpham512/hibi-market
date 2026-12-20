@@ -5718,6 +5718,9 @@ msgstr "ハス"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "声が大きく温かい、みんなに大根をおまけ。"
 
+msgid "Lovely"
+msgstr "すてき"
+
 msgid "Loves water"
 msgstr "水が好き"
 

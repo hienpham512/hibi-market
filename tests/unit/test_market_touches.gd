@@ -91,3 +91,20 @@ func test_level_seven_kites_by_day_lanterns_by_night() -> void:
 	assert_true(kinds.has("fish"), "by night: goldfish lanterns floating")
 	assert_false(kinds.has("kite"), "no kites by night")
 	host.free()
+
+
+## D1329: the other touches are told on a card: its title, words and one "Lovely" button that closes it.
+func test_a_touch_card_tells_and_closes() -> void:
+	var t: Dictionary = MarketTouches.of("mountain")
+	var card := NeedCard.new()
+	card.icon_id = String(t.icon)
+	card.title_text = "The market celebrates: " + String(t.name)
+	card.body = String(t.text)
+	card.later_words = "Lovely"
+	Engine.get_main_loop().root.add_child(card)
+	var texts: Array = card.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+	assert_true(texts.has("The market celebrates: Hawks and fireflies"), "its title")
+	var buttons: Array = card.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.text == "Lovely")
+	assert_eq(buttons.size(), 1, "one Lovely button")
+	assert_false(card.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text == "Not now"), "no Not now")
+	card.free()

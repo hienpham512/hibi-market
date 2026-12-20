@@ -5718,6 +5718,9 @@ msgstr "Hoa sen"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "Ồn ào, ấm áp, tặng ai cũng thêm một củ cải."
 
+msgid "Lovely"
+msgstr "Thật đẹp"
+
 msgid "Loves water"
 msgstr "Yêu nước"
 

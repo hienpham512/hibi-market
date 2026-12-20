@@ -6781,7 +6781,21 @@ func _touches_tick() -> void:
 				var t: Dictionary = MarketTouches.of(id)
 				_sound(&"chime")
 				notify("touch", tr("New for the market: %s") % tr(String(t.name)) + "\n" + tr(String(t.text)), null, "", String(t.icon))
+				if id != "goldfish":  # (D1329: the others told on a card too, as level 7's on its level card, D1328)
+					_touch_card(t)
 			return
+
+
+## D1329 (the owner, after D1328: "what about the others"): chapter 12's flags and river lanterns, the mountain's hawks
+## and fireflies, the mothership's gulls and fireworks: each told once on a card when the player is first at the market
+## after it opens.
+func _touch_card(t: Dictionary) -> void:
+	var card := NeedCard.new()
+	card.icon_id = String(t.icon)
+	card.title_text = tr("The market celebrates: %s") % tr(String(t.name))
+	card.body = tr(String(t.text))
+	card.later_words = tr("Lovely")
+	_show_overlay(card, card.closed)
 
 
 func _mood_watch() -> void:

@@ -5718,6 +5718,9 @@ msgstr "莲花"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "嗓门大又热情，给每个人多送一根萝卜。"
 
+msgid "Lovely"
+msgstr "真美"
+
 msgid "Loves water"
 msgstr "爱水"
 

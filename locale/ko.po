@@ -5718,6 +5718,9 @@ msgstr "연꽃"
 msgid "Loud, warm, gives everyone an extra daikon."
 msgstr "목소리 크고 다정해서 모두에게 무를 덤으로."
 
+msgid "Lovely"
+msgstr "멋져요"
+
 msgid "Loves water"
 msgstr "물을 좋아해"
 
