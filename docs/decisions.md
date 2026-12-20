@@ -12784,3 +12784,14 @@ reaches the world because the press redrew or closed the card it was on.
 The owner: "during the reward card's countdown, Esc on the level-up card opened the Settings menu". The level-up card
 and the pack picker take Esc even while their countdown runs, and Places opens its menu on Esc only when no pop-up is on
 screen (the pack card's first 0.6 s too).
+
+## D1289 — The previous window comes back when any pop-up over it closes
+The owner (a picture of Customers in town now): "closing the talk opened from this should open this again; make sure
+the previous modal reopens for every modal closed".
+- Talks (CustomerChat) opened from a window (Customers in town, the customers lists, the Customer Book, a profile) no
+  longer close it: ModalGate sets it aside under the talk and brings it back when the talk closes.
+- Windows opened from a window's button (a profile, the staff, the storehouse, orders, books, Your places, from guides
+  and stores) keep it as their parent (_open_from) instead of closing it: closing them shows it again.
+- open_window keeps any window already open (on screen or set aside) under a new one with another title, wherever the
+  click came from (D426 needed a click inside it): closing the new one always returns to it. The same window opened
+  again still replaces itself; travelling to another place still closes windows.

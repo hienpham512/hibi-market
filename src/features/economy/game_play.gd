@@ -3227,7 +3227,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			var rc: Button = w.card(String(page.icon), tr(String(page.name)) if met else "？",
 				(tr("Collected") if n > 0 else "%d/3" % st.count(true)) if met else tr("Not met yet"), met,
 				func() -> void:
-					close_window()
+					pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 					open_chat(cid), Color(0.45, 0.16, 0.1))
 			rc.tooltip_text = ("✓ " if st[0] else "○ ") + tr("Talked") + "\n" + ("✓ " if st[1] else "○ ") + tr("Request delivered") \
 				+ "\n" + ("✓ " if st[2] else "○ ") + tr("Hearts filled")
@@ -8802,7 +8802,7 @@ func _store_staff(w: CatalogWindow) -> void:
 	b.icon = Icons.line_texture("person")
 	b.custom_minimum_size = Vector2(200, 40)
 	b.pressed.connect(func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_staff())
 	var row := HBoxContainer.new()
 	row.add_child(b)
@@ -8873,8 +8873,10 @@ func open_window(w: CatalogWindow) -> void:
 	if from != null and is_instance_valid(from) and not from.is_queued_for_deletion() and from == _window:
 		parent = from
 		hud.closers.erase(parent.get_meta(&"closer"))
-	elif _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
-			and _window.title != w.title and _from_inside(_window):
+	elif _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() \
+			and (_window.visible or _window.has_meta(&"modal_aside")) and _window.title != w.title:
+		# (D1289, the owner: "make sure the previous modal reopens for every modal closed": any window opened over another
+		# keeps it underneath, wherever the click came from; was only a click inside it, D426)
 		parent = _window
 		hud.closers.erase(parent.get_meta(&"closer"))  # (the pop-ups close: not the window it is opened from)
 	hud.close_popups()
@@ -15200,7 +15202,7 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 			return travel.call(&"market")
 		"storehouse":
 			return func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_storehouse()
 		"orders":
 			return first.call({"kind": "orders", "item": ""})
@@ -15404,7 +15406,7 @@ func _task_go_list(t: Dictionary) -> Array:
 				places.switch_to(&"forest")])
 			if String(t.kind) == "gather":  # (D1102: a gatherer's finds count too)
 				goes.append([tr("Hire a gathering helper"), "basket", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff(2)])
 		"hire_seller":  # (D756, the owner: "this should open the shop, its Staff section")
 			var staff_at: BuildingSlot = null
@@ -15425,7 +15427,7 @@ func _task_go_list(t: Dictionary) -> Array:
 					open_store(market, at_slot, 1)])
 			else:
 				goes.append([tr("Staff"), "person", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff()])
 		"atmosphere", "decorate":
 			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
@@ -15438,15 +15440,15 @@ func _task_go_list(t: Dictionary) -> Array:
 					_go_store(4, "")])
 		"orders", "export", "import":
 			goes.append([tr("Orders"), "orders", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_orders(ORDERS_BOARD if String(t.kind) != "orders" else ORDERS_TAKEN)])
 			if String(t.kind) == "orders":  # (D986: an order keeper fills them for you: Staff, Farm helpers)
 				goes.append([tr("Hire an order keeper"), "person", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff(2)])
 		"requests":
 			goes.append([tr("Neighbours' wishes"), "heart", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_orders(ORDERS_NEIGHBOURS)])
 		"feed", "care", "plots":
 			goes.append([tr("Go to the farm"), "farm", func() -> void:
@@ -15565,13 +15567,13 @@ func _task_go_list(t: Dictionary) -> Array:
 				_go_island_place(working if not working.is_empty() else nxt)])
 		"hire_job":  # (D903: Staff, the farm helpers' side)
 			goes.append([tr("Staff"), "person", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_staff(0)])
 		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
 			var st_tab: int = int(item) if item.is_valid_int() else 0
 			var st_night: bool = String(t.kind) == "staff_night"
 			goes.append([tr("Staff"), "person", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_staff(st_tab, st_night)])
 	return goes
 
@@ -19052,7 +19054,7 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 		else:
 			var talk: Button = UiStyle.button(tr("Talk"), 11)
 			talk.pressed.connect(func() -> void:
-				close_window()
+				pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 				var c := market.present_ids.get(StringName(who)) as Node3D
 				if c != null and is_instance_valid(c):
 					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
@@ -19060,7 +19062,7 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 			row.add_child(talk)
 		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
 		prof.pressed.connect(func() -> void:
-			close_window()
+			_open_from = _window  # (D1289: back to this window when the next one closes)
 			open_npc_card(who))
 		row.add_child(prof)
 		w.row(row)
@@ -19124,7 +19126,7 @@ func _fill_customers_met(w: CatalogWindow, met: bool) -> void:
 			var talk: Button = UiStyle.button(tr("Talk"), 11)
 			UiStyle.kind(talk, &"primary")
 			talk.pressed.connect(func() -> void:
-				close_window()
+				pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 				var c := market.present_ids.get(pr.id) as Node3D
 				if c != null and is_instance_valid(c):
 					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
@@ -19132,7 +19134,7 @@ func _fill_customers_met(w: CatalogWindow, met: bool) -> void:
 			row.add_child(talk)
 		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
 		prof.pressed.connect(func() -> void:
-			close_window()
+			_open_from = _window  # (D1289: back to this window when the next one closes)
 			open_npc_card(who))
 		row.add_child(prof)
 		w.row(row)
@@ -19298,7 +19300,7 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 	talk.icon = Icons.line_texture("talk")
 	talk.add_theme_constant_override(&"icon_max_width", 18)
 	talk.pressed.connect(func() -> void:
-		close_window()
+		pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 		open_chat(who))
 	w.row(talk)
 	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
@@ -19739,7 +19741,7 @@ func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var face: String = "res://assets/textures/portraits/%s.png" % (String(pr.character.id) if pr != null else who)
 		var card: Button = w.card(face if ResourceLoader.exists(face) else "person", tr(pr.character.display_name) if pr != null else who, sub, true,
 			func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_npc_card(id))
 		_hearts_on_card(card, int(game.hearts.get(who, 0)))
 
@@ -21785,7 +21787,7 @@ func _town_citizens(w: CatalogWindow) -> void:
 	_town_line(w, "kitsunebi", tr("Spirits served at night today"), str(night))
 	_town_line(w, "heart", tr("Customers met so far"), str(game.met.size()))
 	_town_go(w, tr("Open the Customer Book"), func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_books())
 
 
@@ -21822,7 +21824,7 @@ func _town_market(w: CatalogWindow) -> void:
 	_town_line(w, "lantern", tr("Atmosphere"), str(game.atmosphere))
 	_town_line(w, "coin", tr("Earned today"), Money.t("%d銭") % DayRecord.total(game.today.get("income", {})))
 	_town_go(w, tr("My stalls and stores"), func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_my_places())
 
 
