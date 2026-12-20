@@ -373,6 +373,7 @@ func add_xp(amount: int) -> void:
 	while xp >= xp_for(level) and level < LevelTrack.MAX_LEVEL:  # (D820: the cap at 30)
 		xp -= xp_for(level)
 		level += 1
+		lifetime["level_day_%d" % level] = MarketRules.game_day(now()) + 1  # (D1283: the game day each level came, +1)
 		levelled_up.emit(level)
 		happened.emit(&"level", level)
 	while level >= LevelTrack.MAX_LEVEL and xp >= LevelTrack.GIFT_XP:  # (D820: past the cap, XP turns into gifts)

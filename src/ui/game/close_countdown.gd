@@ -4,6 +4,8 @@ extends Node
 ## reward card after the pick too, closed by Esc, with about 3 s; the level-up card 5 s"): a ✕ held shut for a few
 ## seconds, the seconds left shown on it, the ✕ (and the card's Esc) working once they are over. Added as a child of
 ## the ✕ button: `CloseCountdown.lock(button, seconds)`; `CloseCountdown.open(button)` says whether it may close now.
+## D1283 (the owner: "the countdown is for Esc only: clicking ✕ can close any time"): the ✕ always works; the seconds
+## shown small under it, and only Esc waits for them.
 
 var button: Button
 var left: float = 0.0
@@ -28,15 +30,16 @@ static func open(b: Button) -> bool:
 
 
 func _ready() -> void:
-	button.disabled = true
-	button.modulate.a = 0.55
 	_label = Label.new()
 	_label.name = "Seconds"
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_label.offset_top = 2.0
+	_label.offset_bottom = 18.0
+	_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_font_size_override(&"font_size", 15)
+	_label.add_theme_font_size_override(&"font_size", 10)
 	_label.add_theme_color_override(&"font_color", Color("fff3d6"))
 	_label.add_theme_constant_override(&"outline_size", 6)
 	_label.add_theme_color_override(&"font_outline_color", Color(0.10, 0.08, 0.16))
@@ -51,8 +54,6 @@ func _process(delta: float) -> void:
 	left -= delta
 	if left <= 0.0:
 		left = 0.0
-		button.disabled = false
-		button.modulate.a = 1.0
 		_label.queue_free()
 		set_process(false)
 		return
@@ -60,4 +61,4 @@ func _process(delta: float) -> void:
 
 
 func _show() -> void:
-	_label.text = str(ceili(left))
+	_label.text = "Esc %d" % ceili(left)

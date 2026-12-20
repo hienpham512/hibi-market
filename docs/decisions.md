@@ -12746,3 +12746,12 @@ closes at once: nothing claimed, D997). Test test_close_countdown.
 
 ## D1282 — The level-up card's countdown is 3 s too
 The owner: "reduce level up to 3 s as well". LevelUpCard.CLOSE_AFTER 5 → 3 s, the same as the picked reward pack.
+
+## D1283 — The ✕ closes any time (only Esc waits); no giant on the night the giants' level comes
+- The owner: "the countdown is for Esc to close only; clicking ✕ can still close any time". CloseCountdown no longer
+  disables or dims the ✕: it shows "Esc 3… 2… 1" small under it, and only the card's Esc waits for it (the level-up
+  card and the picked reward pack).
+- The owner: "the first night of the level, don't let the giant out: wait till the next night". GameState.add_xp keeps
+  the game day each level came (lifetime level_day_<n>, +1); GiantRules.plan_for gives no giant on or before the day
+  the giants' level (3) was reached, so the next night is the first. Older saves (no day kept) are unchanged. Test
+  test_giants.test_no_giant_on_the_night_the_level_came.

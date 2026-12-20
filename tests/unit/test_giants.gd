@@ -447,3 +447,23 @@ func test_giants_eat_crops_and_fruit() -> void:
 		for f: String in g.favourites:
 			assert_true(g.liked.has(f), "%s's favourite %s is liked" % [k, f])
 	_teardown()
+
+
+func test_no_giant_on_the_night_the_level_came() -> void:
+	# D1283: the first night of the giants' level is quiet; the next night they may come
+	_setup()
+	var cfg: EventsConfig = ThiefRules.config()
+	var today: int = MarketRules.game_day(game.now())
+	game.level = cfg.giant_level - 1
+	game.xp = 0
+	game.add_xp(GameState.xp_for(game.level))
+	assert_eq(game.level, cfg.giant_level, "the giants' level reached")
+	assert_true(GiantRules.plan_for(game, today).is_empty(), "no giant tonight")
+	assert_eq(_ask(&"giant_plan").error, &"not_ready", "the rules agree")
+	var later: int = -1
+	for d: int in range(today + 1, today + 15):
+		if not GiantRules.plan_for(game, d).is_empty():
+			later = d
+			break
+	assert_true(later > today, "giants come on a later night (%d)" % later)
+	_teardown()

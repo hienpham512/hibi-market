@@ -139,6 +139,11 @@ static func week_order(state: GameState) -> Array[GiantData]:
 ## night keeps it): {day, giant, from, to, strength}; {} none (no giant at all).
 static func plan_for(state: GameState, day: int) -> Dictionary:
 	var cfg: EventsConfig = ThiefRules.config()
+	# (D1283, the owner: "the first night of the level, don't let the giant out: wait till the next night"): no giant on
+	# the game day the giants' level was reached; the next night is the first
+	var reached: int = int(state.lifetime.get("level_day_%d" % cfg.giant_level, 0)) - 1
+	if reached >= 0 and day <= reached:
+		return {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giant:%d:%s" % [day, state.town_name])
 	var start: int = MarketRules.day_start(day)

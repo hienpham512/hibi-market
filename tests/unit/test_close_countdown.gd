@@ -7,12 +7,12 @@ func test_close_waits_for_its_countdown() -> void:
 	tree.root.add_child(b)
 	var c: CloseCountdown = CloseCountdown.lock(b, 5.0)
 	await tree.process_frame
-	assert_true(b.disabled and not CloseCountdown.open(b), "shut at first")
-	assert_eq((b.get_node("Seconds") as Label).text, "5", "5 seconds shown")
+	assert_true(not b.disabled and not CloseCountdown.open(b), "the ✕ clicks any time; Esc waits (D1283)")
+	assert_eq((b.get_node("Seconds") as Label).text, "Esc 5", "5 seconds shown")
 	c._process(2.2)
-	assert_eq((b.get_node("Seconds") as Label).text, "3", "counting down")
+	assert_eq((b.get_node("Seconds") as Label).text, "Esc 3", "counting down")
 	c._process(3.0)
-	assert_true(not b.disabled and CloseCountdown.open(b), "open once it is over")
+	assert_true(CloseCountdown.open(b), "Esc too once it is over")
 	assert_true(CloseCountdown.open(Button.new()), "a ✕ with no countdown is open")
 	b.queue_free()
 
