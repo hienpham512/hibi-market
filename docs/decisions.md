@@ -13306,3 +13306,10 @@ again every second, about 8 s of work per tick: the market at 1–25 fps and the
 A failed search is now remembered per water and tried again only when the market's pieces or the fishermen change
 (_seat_key). The market's check is 3 ms now; the market runs at 60 fps. The waters without a seat show no Tetsu,
 as before.
+D1360, more (the owner: "it is stuck here for at least 10 s", the loading screen's end): the first search was the
+cost, not only its repeats: rings out to 200 m, three to six passes, 5–8 s for each of four parts (lake_3_1, sea_5_3,
+sea_6_2, sea_6_3), 26 s on the owner's save. A seat for his own part lies within 2 m of its water, so after the old
+rings near its middle (up to 20 m) only the part's own bounds are looked through, every metre (_seat_try): all 20
+parts in about 0.4 s, and lake_3_1 and sea_6_2 now get their fisherman. A failed search waits for the market's
+pieces to change (not the fishermen: adding them retried it). The loading screen now goes 5–7 s after "Lighting the
+lanterns" (was 25 s); what is left is the market grid (1 s) and the first frames.

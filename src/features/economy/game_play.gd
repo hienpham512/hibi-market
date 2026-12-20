@@ -21004,6 +21004,9 @@ func _show_tetsu(market: MarketBase) -> void:
 			var key: String = _seat_key(market)
 			if String(_tetsu_no_seat.get(part, "")) == key:
 				continue
+			if not _has_shore(market, parts[part].rect):  # (open sea, no land within reach: nothing to search)
+				_tetsu_no_seat[part] = key
+				continue
 			var seat: Array = _shore_seat(market, parts[part].centre, taken, part)
 			if not seat.is_empty():
 				taken.append(Vector2((seat[0] as Vector3).x, (seat[0] as Vector3).z))
@@ -21023,8 +21026,24 @@ var _tetsu_no_seat: Dictionary = {}
 
 func _seat_key(market: MarketBase) -> String:
 	var grid: MarketGrid = market.world.grid if market.world != null else null
-	return "%d|%d|%d|%d" % [grid.object_at.size() if grid != null else 0, grid.ground_at.size() if grid != null else 0,
-		grid.half_cells.size() if grid != null else 0, _tetsu.size()]
+	return "%d|%d|%d" % [grid.object_at.size() if grid != null else 0, grid.ground_at.size() if grid != null else 0,
+		grid.half_cells.size() if grid != null else 0]
+
+
+## D1360: is there any land beside this water part (its cells' bounds and 6 m around, every 2 m)? A part out at sea has
+## none: the seat search (about 10 s there) is skipped.
+func _has_shore(market: MarketBase, rect: Rect2) -> bool:
+	var r: Rect2 = rect.grow(6.0)
+	var water: float = LookDev.WATER_LEVEL
+	var x: float = r.position.x
+	while x <= r.end.x:
+		var z: float = r.position.y
+		while z <= r.end.y:
+			if market.walk_height(x, z) >= water + 0.12:
+				return true
+			z += 2.0
+		x += 2.0
+	return false
 
 
 func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3, at_sea: bool = false) -> Dictionary:
@@ -21580,6 +21599,30 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int, taken: Arr
 	var best_d: float = INF
 	# (D1209: further, to reach the player's own land; D1210, the owner: "not on locked land at river 0_0": as far as
 	# it takes along the water, his own land the nearest to his part)
+	# (D1360: a seat for his own part lies within two metres of its water, so only its cells' bounds are looked
+	# through, every metre, the nearest to `near` kept: the rings out to 200 m took 1.5–2 s a pass, 26 s on a big market)
+	var own: Dictionary = MarketRules.water_plots(market.terrain).get(part, {}) if market.terrain != null and not part.is_empty() else {}
+	if not own.is_empty():
+		for r: int in range(0, 20, 2):  # (near its middle first, as before: most parts' seat is found here at once)
+			for k: int in maxi(1, r * 3):
+				var a: float = TAU * float(k) / float(maxi(1, r * 3))
+				var near_try: Array = _seat_try(market, near + Vector2(cos(a), sin(a)) * float(r), strict, taken, part)
+				if not near_try.is_empty():
+					return near_try
+		var box: Rect2 = (own.rect as Rect2).grow(2.5)
+		var x: float = box.position.x
+		while x <= box.end.x:
+			var z: float = box.position.y
+			while z <= box.end.y:
+				var at: Array = _seat_try(market, Vector2(x, z), strict, taken, part)
+				if not at.is_empty():
+					var dist2: float = Vector2(x, z).distance_to(near)
+					if dist2 < best_d:
+						best_d = dist2
+						best = at
+				z += 1.0
+			x += 1.0
+		return best
 	for r: int in range(0, 200 if strict > 0 or not part.is_empty() else 34, 2):  # (D1242: his own part may lie far out)
 		for k: int in maxi(1, r * 3):
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
@@ -21601,6 +21644,22 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int, taken: Arr
 		if not best.is_empty():
 			return best
 	return best
+
+
+## D1360: Tetsu's seat at `p` ([place, facing]) if it is free shore with his part's water (any, "" ) within two metres.
+func _seat_try(market: MarketBase, p: Vector2, strict: int, taken: Array[Vector2], part: String) -> Array:
+	var water: float = LookDev.WATER_LEVEL
+	var h: float = market.walk_height(p.x, p.y)
+	if h < water + 0.12 or not _seat_free(market, p, strict) \
+			or taken.any(func(t: Vector2) -> bool: return t.distance_to(p) < TETSU_APART):
+		return []
+	for d: int in 8:
+		var b: float = TAU * float(d) / 8.0
+		var q: Vector2 = p + Vector2(cos(b), sin(b)) * 2.0
+		if market.walk_height(q.x, q.y) < water - 0.35 and (part.is_empty() or market.terrain == null
+				or MarketRules.water_plot_at(market.terrain, q.x, q.y) == part):
+			return [Vector3(p.x, h, p.y), Vector3(cos(b), 0, sin(b))]
+	return []
 
 
 func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
