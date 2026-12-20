@@ -1,0 +1,3805 @@
+{
+  "chapter": 10,
+  "chapters": {
+    "1": 0,
+    "2": 1740,
+    "3": 3480,
+    "4": 5220,
+    "5": 7080,
+    "6": 8880,
+    "7": 10620,
+    "8": 12420,
+    "9": 14220,
+    "10": 16620
+  },
+  "coins": 63485,
+  "forced": [
+    "c1_rice (plant_rice) at 0h27",
+    "c1_mochi (make_mochi) at 0h27",
+    "c2_stock (stock) at 0h56",
+    "c3_home (build_home) at 0h56",
+    "c3_decor (place_decor) at 1h25",
+    "c4_plant_tea (plant_tea_leaves) at 1h54",
+    "c4_rush_tea (rush_field) at 1h54",
+    "c4_harvest_tea (grow_tea_leaves) at 1h54",
+    "c4_green_tea (make_green_tea) at 1h54",
+    "c4_rush_make (rush_make) at 1h54",
+    "c4_sakura (plant_sakura_tree) at 1h54",
+    "c4_craft (made_at_craft_table) at 1h54",
+    "c5_lanterns (place_lantern) at 2h25",
+    "c5_persimmon (plant_bamboo_grove) at 2h25",
+    "c5_feed (feed) at 2h25",
+    "c6_orders (order) at 2h55",
+    "c6_yuzu (plant_yuzu_tree) at 2h55",
+    "c7_attractions (build_attraction) at 3h24",
+    "c7_residents (residents) at 3h24",
+    "c7_trees (plant_tree) at 3h24",
+    "c7_mikan (plant_mikan) at 3h24",
+    "c7_orders (order) at 3h24",
+    "ch8_chestnut (plant_chestnut_tree) at 3h54",
+    "ch8_feed (feed) at 3h54",
+    "ch8_helpers (helpers_day) at 3h55",
+    "ch9_peach (plant_peach_tree) at 4h24",
+    "ch9_level (level) at 4h24",
+    "ch9_night (helpers_night) at 4h25",
+    "ch10_fisher (fishers) at 5h04",
+    "ch10_fish (fish) at 5h04",
+    "ch10_market_water (market_water) at 5h04",
+    "ch10_bridge (bridges) at 5h04",
+    "ch10_bamboo (plant_bamboo_grove) at 5h04",
+    "ch10_gather (gather) at 5h04",
+    "ch10_bridge (bridges) at 5h31",
+    "ch10_bridge (bridges) at 5h58",
+    "ch10_bridge (bridges) at 6h25",
+    "ch10_bridge (bridges) at 6h52",
+    "ch10_bridge (bridges) at 7h19",
+    "ch10_bridge (bridges) at 7h46",
+    "ch10_bridge (bridges) at 8h13",
+    "ch10_bridge (bridges) at 8h40",
+    "ch10_bridge (bridges) at 9h07",
+    "ch10_bridge (bridges) at 9h34",
+    "ch10_bridge (bridges) at 10h01",
+    "ch10_bridge (bridges) at 10h28",
+    "ch10_bridge (bridges) at 10h55",
+    "ch10_bridge (bridges) at 11h22",
+    "ch10_bridge (bridges) at 11h49",
+    "ch10_bridge (bridges) at 12h16",
+    "ch10_bridge (bridges) at 12h43",
+    "ch10_bridge (bridges) at 13h10",
+    "ch10_bridge (bridges) at 13h37",
+    "ch10_bridge (bridges) at 14h04",
+    "ch10_bridge (bridges) at 14h31",
+    "ch10_bridge (bridges) at 14h58",
+    "ch10_bridge (bridges) at 15h25",
+    "ch10_bridge (bridges) at 15h52",
+    "ch10_bridge (bridges) at 16h19",
+    "ch10_bridge (bridges) at 16h46",
+    "ch10_bridge (bridges) at 17h13",
+    "ch10_bridge (bridges) at 17h40",
+    "ch10_bridge (bridges) at 18h07",
+    "ch10_bridge (bridges) at 18h34",
+    "ch10_bridge (bridges) at 19h01",
+    "ch10_bridge (bridges) at 19h28",
+    "ch10_bridge (bridges) at 19h55",
+    "ch10_bridge (bridges) at 20h22",
+    "ch10_bridge (bridges) at 20h49",
+    "ch10_bridge (bridges) at 21h16",
+    "ch10_bridge (bridges) at 21h43",
+    "ch10_bridge (bridges) at 22h10",
+    "ch10_bridge (bridges) at 22h37",
+    "ch10_bridge (bridges) at 23h04",
+    "ch10_bridge (bridges) at 23h31",
+    "ch10_bridge (bridges) at 23h58",
+    "ch10_bridge (bridges) at 24h25",
+    "ch10_bridge (bridges) at 24h52",
+    "ch10_bridge (bridges) at 25h19",
+    "ch10_bridge (bridges) at 25h46",
+    "ch10_bridge (bridges) at 26h13",
+    "ch10_bridge (bridges) at 26h40",
+    "ch10_bridge (bridges) at 27h07",
+    "ch10_bridge (bridges) at 27h34",
+    "ch10_bridge (bridges) at 28h01",
+    "ch10_bridge (bridges) at 28h28",
+    "ch10_bridge (bridges) at 28h55",
+    "ch10_bridge (bridges) at 29h22",
+    "ch10_bridge (bridges) at 29h49",
+    "ch10_bridge (bridges) at 30h16",
+    "ch10_bridge (bridges) at 30h43",
+    "ch10_bridge (bridges) at 31h10",
+    "ch10_bridge (bridges) at 31h37",
+    "ch10_bridge (bridges) at 32h04",
+    "ch10_bridge (bridges) at 32h31",
+    "ch10_bridge (bridges) at 32h58",
+    "ch10_bridge (bridges) at 33h25",
+    "ch10_bridge (bridges) at 33h52",
+    "ch10_bridge (bridges) at 34h19",
+    "ch10_bridge (bridges) at 34h46",
+    "ch10_bridge (bridges) at 35h13",
+    "ch10_bridge (bridges) at 35h40",
+    "ch10_bridge (bridges) at 36h07",
+    "ch10_bridge (bridges) at 36h34",
+    "ch10_bridge (bridges) at 37h01",
+    "ch10_bridge (bridges) at 37h28",
+    "ch10_bridge (bridges) at 37h55",
+    "ch10_bridge (bridges) at 38h22",
+    "ch10_bridge (bridges) at 38h49",
+    "ch10_bridge (bridges) at 39h16",
+    "ch10_bridge (bridges) at 39h43",
+    "ch10_bridge (bridges) at 40h10",
+    "ch10_bridge (bridges) at 40h37",
+    "ch10_bridge (bridges) at 41h04",
+    "ch10_bridge (bridges) at 41h31",
+    "ch10_bridge (bridges) at 41h58",
+    "ch10_bridge (bridges) at 42h25",
+    "ch10_bridge (bridges) at 42h52",
+    "ch10_bridge (bridges) at 43h19",
+    "ch10_bridge (bridges) at 43h46",
+    "ch10_bridge (bridges) at 44h13",
+    "ch10_bridge (bridges) at 44h40",
+    "ch10_bridge (bridges) at 45h07",
+    "ch10_bridge (bridges) at 45h34",
+    "ch10_bridge (bridges) at 46h01",
+    "ch10_bridge (bridges) at 46h28",
+    "ch10_bridge (bridges) at 46h55",
+    "ch10_bridge (bridges) at 47h22",
+    "ch10_bridge (bridges) at 47h49",
+    "ch10_bridge (bridges) at 48h16",
+    "ch10_bridge (bridges) at 48h43",
+    "ch10_bridge (bridges) at 49h10",
+    "ch10_bridge (bridges) at 49h37",
+    "ch10_bridge (bridges) at 50h04",
+    "ch10_bridge (bridges) at 50h31",
+    "ch10_bridge (bridges) at 50h58",
+    "ch10_bridge (bridges) at 51h25",
+    "ch10_bridge (bridges) at 51h52",
+    "ch10_bridge (bridges) at 52h19",
+    "ch10_bridge (bridges) at 52h46",
+    "ch10_bridge (bridges) at 53h13",
+    "ch10_bridge (bridges) at 53h40",
+    "ch10_bridge (bridges) at 54h07",
+    "ch10_bridge (bridges) at 54h34",
+    "ch10_bridge (bridges) at 55h01",
+    "ch10_bridge (bridges) at 55h28",
+    "ch10_bridge (bridges) at 55h55",
+    "ch10_bridge (bridges) at 56h22",
+    "ch10_bridge (bridges) at 56h49",
+    "ch10_bridge (bridges) at 57h16",
+    "ch10_bridge (bridges) at 57h43",
+    "ch10_bridge (bridges) at 58h10",
+    "ch10_bridge (bridges) at 58h37",
+    "ch10_bridge (bridges) at 59h04",
+    "ch10_bridge (bridges) at 59h31",
+    "ch10_bridge (bridges) at 59h58",
+    "ch10_bridge (bridges) at 60h25",
+    "ch10_bridge (bridges) at 60h52",
+    "ch10_bridge (bridges) at 61h19",
+    "ch10_bridge (bridges) at 61h46",
+    "ch10_bridge (bridges) at 62h13",
+    "ch10_bridge (bridges) at 62h40",
+    "ch10_bridge (bridges) at 63h07",
+    "ch10_bridge (bridges) at 63h34",
+    "ch10_bridge (bridges) at 64h01",
+    "ch10_bridge (bridges) at 64h28",
+    "ch10_bridge (bridges) at 64h55",
+    "ch10_bridge (bridges) at 65h22",
+    "ch10_bridge (bridges) at 65h49",
+    "ch10_bridge (bridges) at 66h16",
+    "ch10_bridge (bridges) at 66h43",
+    "ch10_bridge (bridges) at 67h10",
+    "ch10_bridge (bridges) at 67h37",
+    "ch10_bridge (bridges) at 68h04",
+    "ch10_bridge (bridges) at 68h31",
+    "ch10_bridge (bridges) at 68h58",
+    "ch10_bridge (bridges) at 69h25",
+    "ch10_bridge (bridges) at 69h52",
+    "ch10_bridge (bridges) at 70h19",
+    "ch10_bridge (bridges) at 70h46",
+    "ch10_bridge (bridges) at 71h13",
+    "ch10_bridge (bridges) at 71h40",
+    "ch10_bridge (bridges) at 72h07",
+    "ch10_bridge (bridges) at 72h34",
+    "ch10_bridge (bridges) at 73h01",
+    "ch10_bridge (bridges) at 73h28",
+    "ch10_bridge (bridges) at 73h55",
+    "ch10_bridge (bridges) at 74h22",
+    "ch10_bridge (bridges) at 74h49",
+    "ch10_bridge (bridges) at 75h16",
+    "ch10_bridge (bridges) at 75h43",
+    "ch10_bridge (bridges) at 76h10",
+    "ch10_bridge (bridges) at 76h37",
+    "ch10_bridge (bridges) at 77h04",
+    "ch10_bridge (bridges) at 77h31",
+    "ch10_bridge (bridges) at 77h58",
+    "ch10_bridge (bridges) at 78h25",
+    "ch10_bridge (bridges) at 78h52",
+    "ch10_bridge (bridges) at 79h19",
+    "ch10_bridge (bridges) at 79h46",
+    "ch10_bridge (bridges) at 80h13",
+    "ch10_bridge (bridges) at 80h40",
+    "ch10_bridge (bridges) at 81h07",
+    "ch10_bridge (bridges) at 81h34",
+    "ch10_bridge (bridges) at 82h01",
+    "ch10_bridge (bridges) at 82h28",
+    "ch10_bridge (bridges) at 82h55",
+    "ch10_bridge (bridges) at 83h22",
+    "ch10_bridge (bridges) at 83h49",
+    "ch10_bridge (bridges) at 84h16",
+    "ch10_bridge (bridges) at 84h43",
+    "ch10_bridge (bridges) at 85h10",
+    "ch10_bridge (bridges) at 85h37",
+    "ch10_bridge (bridges) at 86h04",
+    "ch10_bridge (bridges) at 86h31",
+    "ch10_bridge (bridges) at 86h58",
+    "ch10_bridge (bridges) at 87h25",
+    "ch10_bridge (bridges) at 87h52",
+    "ch10_bridge (bridges) at 88h19",
+    "ch10_bridge (bridges) at 88h46",
+    "ch10_bridge (bridges) at 89h13",
+    "ch10_bridge (bridges) at 89h40",
+    "ch10_bridge (bridges) at 90h07",
+    "ch10_bridge (bridges) at 90h34",
+    "ch10_bridge (bridges) at 91h01",
+    "ch10_bridge (bridges) at 91h28",
+    "ch10_bridge (bridges) at 91h55",
+    "ch10_bridge (bridges) at 92h22",
+    "ch10_bridge (bridges) at 92h49",
+    "ch10_bridge (bridges) at 93h16",
+    "ch10_bridge (bridges) at 93h43",
+    "ch10_bridge (bridges) at 94h10",
+    "ch10_bridge (bridges) at 94h37",
+    "ch10_bridge (bridges) at 95h04",
+    "ch10_bridge (bridges) at 95h31",
+    "ch10_bridge (bridges) at 95h58",
+    "ch10_bridge (bridges) at 96h25",
+    "ch10_bridge (bridges) at 96h52",
+    "ch10_bridge (bridges) at 97h19",
+    "ch10_bridge (bridges) at 97h46",
+    "ch10_bridge (bridges) at 98h13",
+    "ch10_bridge (bridges) at 98h40",
+    "ch10_bridge (bridges) at 99h07",
+    "ch10_bridge (bridges) at 99h34",
+    "ch10_bridge (bridges) at 100h01",
+    "ch10_bridge (bridges) at 100h28",
+    "ch10_bridge (bridges) at 100h55",
+    "ch10_bridge (bridges) at 101h22",
+    "ch10_bridge (bridges) at 101h49",
+    "ch10_bridge (bridges) at 102h16",
+    "ch10_bridge (bridges) at 102h43",
+    "ch10_bridge (bridges) at 103h10",
+    "ch10_bridge (bridges) at 103h37",
+    "ch10_bridge (bridges) at 104h04",
+    "ch10_bridge (bridges) at 104h31",
+    "ch10_bridge (bridges) at 104h58",
+    "ch10_bridge (bridges) at 105h25",
+    "ch10_bridge (bridges) at 105h52",
+    "ch10_bridge (bridges) at 106h19",
+    "ch10_bridge (bridges) at 106h46",
+    "ch10_bridge (bridges) at 107h13",
+    "ch10_bridge (bridges) at 107h40",
+    "ch10_bridge (bridges) at 108h07",
+    "ch10_bridge (bridges) at 108h34",
+    "ch10_bridge (bridges) at 109h01",
+    "ch10_bridge (bridges) at 109h28",
+    "ch10_bridge (bridges) at 109h55"
+  ],
+  "friend": {},
+  "idle_runs": [],
+  "idle_steps": 2,
+  "income": {
+    "crates": 32,
+    "exports": 112607,
+    "goals": 9670,
+    "import_shop": 75705,
+    "sales": 5413285,
+    "tickets": 487140,
+    "tips": 0,
+    "voyages": 440808
+  },
+  "island": [
+    "port_beach",
+    "keeper_house",
+    "fields",
+    "onsen",
+    "lantern_tower",
+    "reef_pier"
+  ],
+  "kokoro": 2691,
+  "level": 20,
+  "level_state": {
+    "1": {
+      "coins": 1000,
+      "fox": 0,
+      "t": 0
+    },
+    "2": {
+      "coins": 729,
+      "fox": 6,
+      "income": {
+        "crates": 32,
+        "goals": 50,
+        "sales": 1099,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 540,
+        "land": 732,
+        "seeds": 180
+      },
+      "t": 980
+    },
+    "3": {
+      "coins": 3245,
+      "fox": 16,
+      "income": {
+        "crates": 32,
+        "goals": 240,
+        "sales": 5779,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 990,
+        "land": 2216,
+        "seeds": 600
+      },
+      "t": 2960
+    },
+    "4": {
+      "coins": 6086,
+      "fox": 43,
+      "income": {
+        "crates": 32,
+        "goals": 660,
+        "sales": 13819,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 2350,
+        "decorations": 1635,
+        "land": 3280,
+        "seeds": 2160
+      },
+      "t": 6060
+    },
+    "5": {
+      "coins": 9833,
+      "fox": 116,
+      "income": {
+        "crates": 32,
+        "goals": 1850,
+        "sales": 37097,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 5080,
+        "decorations": 15726,
+        "land": 4780,
+        "seeds": 3960,
+        "upgrades": 600
+      },
+      "t": 9860
+    },
+    "6": {
+      "coins": 11305,
+      "fox": 337,
+      "income": {
+        "crates": 32,
+        "goals": 7220,
+        "sales": 96869,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 6650,
+        "decorations": 73166,
+        "hiring": 1300,
+        "land": 4780,
+        "seeds": 7320,
+        "upgrades": 600
+      },
+      "t": 16520
+    },
+    "7": {
+      "coins": 7125,
+      "fox": 514,
+      "income": {
+        "crates": 32,
+        "goals": 9670,
+        "sales": 142597,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 9980,
+        "decorations": 118414,
+        "hiring": 1300,
+        "land": 4780,
+        "seeds": 11100,
+        "upgrades": 600
+      },
+      "t": 24000
+    },
+    "8": {
+      "coins": 13722,
+      "fox": 665,
+      "income": {
+        "crates": 32,
+        "goals": 9670,
+        "sales": 251045,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 9980,
+        "decorations": 210425,
+        "hiring": 1300,
+        "land": 4780,
+        "seeds": 20940,
+        "upgrades": 600
+      },
+      "t": 38260
+    },
+    "9": {
+      "coins": 23671,
+      "fox": 884,
+      "income": {
+        "crates": 32,
+        "goals": 9670,
+        "sales": 436299,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 11240,
+        "decorations": 363970,
+        "hiring": 1300,
+        "land": 9280,
+        "seeds": 36940,
+        "upgrades": 600
+      },
+      "t": 56900
+    },
+    "10": {
+      "coins": 176191,
+      "fox": 1348,
+      "income": {
+        "crates": 32,
+        "exports": 4354,
+        "goals": 9670,
+        "import_shop": 5635,
+        "sales": 786547,
+        "tips": 0
+      },
+      "spending": {
+        "buildings": 13480,
+        "decorations": 519308,
+        "hiring": 1300,
+        "import_payback": 5330,
+        "land": 19280,
+        "port": 3000,
+        "seeds": 63369,
+        "upgrades": 5980
+      },
+      "t": 81120
+    },
+    "11": {
+      "coins": 48189,
+      "fox": 1174,
+      "income": {
+        "crates": 32,
+        "exports": 18734,
+        "goals": 9670,
+        "import_shop": 11907,
+        "sales": 1172487,
+        "tickets": 2760,
+        "tips": 0,
+        "voyages": 1344
+      },
+      "spending": {
+        "buildings": 13480,
+        "crew": 5000,
+        "decorations": 926246,
+        "hiring": 1300,
+        "import_payback": 11343,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "seeds": 90638,
+        "upgrades": 9940,
+        "wages": 630
+      },
+      "t": 106700
+    },
+    "12": {
+      "coins": 35712,
+      "fox": 1223,
+      "income": {
+        "crates": 32,
+        "exports": 33619,
+        "goals": 9670,
+        "import_shop": 17304,
+        "sales": 1570499,
+        "tickets": 52800,
+        "tips": 0,
+        "voyages": 34656
+      },
+      "spending": {
+        "buildings": 13480,
+        "crew": 5000,
+        "decorations": 1342672,
+        "hiring": 1300,
+        "import_payback": 17582,
+        "island": 51000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 1728,
+        "seeds": 118208,
+        "upgrades": 9940,
+        "wages": 11790
+      },
+      "t": 133600
+    },
+    "13": {
+      "coins": 41848,
+      "fox": 1593,
+      "income": {
+        "crates": 32,
+        "exports": 48809,
+        "goals": 9670,
+        "import_shop": 23968,
+        "sales": 2044067,
+        "tickets": 104820,
+        "tips": 0,
+        "voyages": 68496
+      },
+      "spending": {
+        "buildings": 14440,
+        "crew": 5000,
+        "decorations": 1836359,
+        "hiring": 1300,
+        "import_payback": 23478,
+        "island": 81000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 3604,
+        "seeds": 147545,
+        "upgrades": 11360,
+        "wages": 23760
+      },
+      "t": 161080
+    },
+    "14": {
+      "coins": 54605,
+      "fox": 543,
+      "income": {
+        "crates": 32,
+        "exports": 60961,
+        "goals": 9670,
+        "import_shop": 29477,
+        "sales": 2517748,
+        "tickets": 158220,
+        "tips": 0,
+        "voyages": 114144
+      },
+      "spending": {
+        "buildings": 14440,
+        "crew": 5000,
+        "decorations": 2282106,
+        "hiring": 1300,
+        "import_payback": 30525,
+        "island": 144000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 22434,
+        "seeds": 177954,
+        "upgrades": 11360,
+        "wages": 36360
+      },
+      "t": 189580
+    },
+    "15": {
+      "coins": 63133,
+      "fox": 372,
+      "income": {
+        "crates": 32,
+        "exports": 67037,
+        "goals": 9670,
+        "import_shop": 38304,
+        "sales": 2917293,
+        "tickets": 207720,
+        "tips": 0,
+        "voyages": 163752
+      },
+      "spending": {
+        "buildings": 15340,
+        "crew": 5000,
+        "decorations": 2650908,
+        "hiring": 1300,
+        "import_payback": 36909,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 209741,
+        "upgrades": 11660,
+        "wages": 49590
+      },
+      "t": 219180
+    },
+    "16": {
+      "coins": 62753,
+      "fox": 865,
+      "income": {
+        "crates": 32,
+        "exports": 73113,
+        "goals": 9670,
+        "import_shop": 46088,
+        "sales": 3370323,
+        "tickets": 262860,
+        "tips": 0,
+        "voyages": 218472
+      },
+      "spending": {
+        "buildings": 15340,
+        "crew": 5000,
+        "decorations": 3174744,
+        "hiring": 1300,
+        "import_payback": 43689,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 243025,
+        "upgrades": 11660,
+        "wages": 62820
+      },
+      "t": 249580
+    },
+    "17": {
+      "coins": 62936,
+      "fox": 1271,
+      "income": {
+        "crates": 32,
+        "exports": 82227,
+        "goals": 9670,
+        "import_shop": 51646,
+        "sales": 3832156,
+        "tickets": 314520,
+        "tips": 0,
+        "voyages": 269376
+      },
+      "spending": {
+        "buildings": 16000,
+        "crew": 5000,
+        "decorations": 3694617,
+        "hiring": 1300,
+        "import_payback": 51711,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 278866,
+        "upgrades": 11660,
+        "wages": 77310
+      },
+      "t": 282600
+    },
+    "18": {
+      "coins": 63799,
+      "fox": 1693,
+      "income": {
+        "crates": 32,
+        "exports": 97417,
+        "goals": 9670,
+        "import_shop": 57974,
+        "sales": 4300112,
+        "tickets": 369000,
+        "tips": 0,
+        "voyages": 323592
+      },
+      "spending": {
+        "buildings": 16000,
+        "crew": 5000,
+        "decorations": 4230427,
+        "hiring": 1300,
+        "import_payback": 59951,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 317003,
+        "upgrades": 11660,
+        "wages": 92430
+      },
+      "t": 318200
+    },
+    "19": {
+      "coins": 63380,
+      "fox": 2123,
+      "income": {
+        "crates": 32,
+        "exports": 103493,
+        "goals": 9670,
+        "import_shop": 65485,
+        "sales": 4822097,
+        "tickets": 423780,
+        "tips": 0,
+        "voyages": 377808
+      },
+      "spending": {
+        "buildings": 16540,
+        "crew": 5000,
+        "decorations": 4811996,
+        "hiring": 1300,
+        "import_payback": 67967,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 356115,
+        "upgrades": 11660,
+        "wages": 108180
+      },
+      "t": 353760
+    },
+    "20": {
+      "coins": 62715,
+      "fox": 2625,
+      "income": {
+        "crates": 32,
+        "exports": 109569,
+        "goals": 9670,
+        "import_shop": 73136,
+        "sales": 5351505,
+        "tickets": 480420,
+        "tips": 0,
+        "voyages": 434400
+      },
+      "spending": {
+        "buildings": 16540,
+        "crew": 5000,
+        "decorations": 5402528,
+        "hiring": 1300,
+        "import_payback": 77066,
+        "island": 222000,
+        "land": 19280,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 28059,
+        "seeds": 397136,
+        "upgrades": 11660,
+        "wages": 124560
+      },
+      "t": 391500
+    }
+  },
+  "levels": {
+    "1": 0,
+    "2": 980,
+    "3": 2960,
+    "4": 6060,
+    "5": 9860,
+    "6": 16520,
+    "7": 24000,
+    "8": 38260,
+    "9": 56900,
+    "10": 81120,
+    "11": 106700,
+    "12": 133600,
+    "13": 161080,
+    "14": 189580,
+    "15": 219180,
+    "16": 249580,
+    "17": 282600,
+    "18": 318200,
+    "19": 353760,
+    "20": 391500
+  },
+  "log": [
+    "unlocked shop_sweets_store at 0h01 (level 1)",
+    "unlocked shop_vegetable_store at 0h02 (level 1)",
+    "unlocked land_16 at 0h09 (level 1)",
+    "unlocked land_17 at 0h11 (level 1)",
+    "unlocked land_18 at 0h12 (level 1)",
+    "unlocked land_19 at 0h15 (level 1)",
+    "level 2 at 0h16 (coins 729, kokoro 6, chapter 1)",
+    "unlocked farm_chicken_coop at 0h17 (level 2)",
+    "unlocked shop_goods_store at 0h18 (level 2)",
+    "unlocked land_20 at 0h23 (level 2)",
+    "unlocked land_21 at 0h25 (level 2)",
+    "unlocked land_22 at 0h28 (level 2)",
+    "chapter 2 at 0h29 (level 2)",
+    "unlocked land_23 at 0h30 (level 2)",
+    "level 3 at 0h49 (coins 3245, kokoro 16, chapter 2)",
+    "unlocked farm_duck_house at 0h50 (level 3)",
+    "unlocked farm_pickle_house at 0h51 (level 3)",
+    "unlocked land_24 at 0h52 (level 3)",
+    "unlocked land_25 at 0h53 (level 3)",
+    "chapter 3 at 0h58 (level 3)",
+    "chapter 4 at 1h27 (level 3)",
+    "unlocked shop_tea_store at 1h28 (level 3)",
+    "level 4 at 1h41 (coins 6086, kokoro 43, chapter 4)",
+    "unlocked water_river at 1h42 (level 4)",
+    "unlocked farm_fish_pond at 1h43 (level 4)",
+    "unlocked farm_feed_mill at 1h44 (level 4)",
+    "unlocked farm_rabbit_hutch at 1h45 (level 4)",
+    "unlocked farm_bee_hives at 1h46 (level 4)",
+    "unlocked farm_cow_barn at 1h47 (level 4)",
+    "unlocked farm_honey_press at 1h48 (level 4)",
+    "unlocked farm_jam_kitchen at 1h49 (level 4)",
+    "chapter 5 at 1h58 (level 4)",
+    "chapter 6 at 2h28 (level 4)",
+    "level 5 at 2h44 (coins 9833, kokoro 116, chapter 6)",
+    "unlocked farm_charcoal_kiln at 2h45 (level 5)",
+    "unlocked farm_goat_shed at 2h46 (level 5)",
+    "unlocked farm_candle_workshop at 2h47 (level 5)",
+    "chapter 7 at 2h57 (level 5)",
+    "chapter 8 at 3h27 (level 5)",
+    "unlocked helper_f01_hiro at 3h28 (level 5)",
+    "chapter 9 at 3h57 (level 5)",
+    "unlocked helper_h01_broom at 3h58 (level 5)",
+    "level 6 at 4h35 (coins 11305, kokoro 337, chapter 9)",
+    "unlocked farm_dye_house at 4h36 (level 6)",
+    "unlocked farm_sheep_fold at 4h37 (level 6)",
+    "chapter 10 at 4h37 (level 6)",
+    "unlocked farm_soap_workshop at 4h38 (level 6)",
+    "unlocked farm_loom at 4h39 (level 6)",
+    "unlocked shop_bugs at 4h40 (level 6)",
+    "level 7 at 6h40 (coins 7125, kokoro 514, chapter 10)",
+    "level 8 at 10h37 (coins 13722, kokoro 665, chapter 10)",
+    "unlocked water_lake at 10h38 (level 8)",
+    "unlocked mountain at 10h38 (level 8)",
+    "unlocked shop_charm_shop at 10h39 (level 8)",
+    "level 9 at 15h48 (coins 23671, kokoro 884, chapter 10)",
+    "unlocked water_sea at 15h49 (level 9)",
+    "unlocked farm_smokehouse at 15h50 (level 9)",
+    "unlocked port at 16h19 (level 9)",
+    "unlocked shop_imported_goods at 16h20 (level 9)",
+    "unlocked first_export at 18h31 (level 9)",
+    "level 10 at 22h32 (coins 176191, kokoro 1348, chapter 10)",
+    "unlocked mothership at 29h17 (level 10)",
+    "unlocked island_visit at 29h17 (level 10)",
+    "level 11 at 29h38 (coins 48189, kokoro 1174, chapter 10)",
+    "unlocked project_port_beach at 31h43 (level 11)",
+    "unlocked project_keeper_house at 32h45 (level 11)",
+    "unlocked project_fields at 36h18 (level 11)",
+    "level 12 at 37h06 (coins 35712, kokoro 1223, chapter 10)",
+    "unlocked shop_dango_cafe at 37h07 (level 12)",
+    "level 13 at 44h44 (coins 41848, kokoro 1593, chapter 10)",
+    "unlocked project_onsen at 48h06 (level 13)",
+    "level 14 at 52h39 (coins 54605, kokoro 543, chapter 10)",
+    "unlocked shop_fans_kites at 52h40 (level 14)",
+    "unlocked project_lantern_tower at 54h39 (level 14)",
+    "unlocked project_reef_pier at 57h42 (level 14)",
+    "level 15 at 60h53 (coins 63133, kokoro 372, chapter 10)",
+    "level 16 at 69h19 (coins 62753, kokoro 865, chapter 10)",
+    "unlocked shop_fishmonger at 69h20 (level 16)",
+    "level 17 at 78h30 (coins 62936, kokoro 1271, chapter 10)",
+    "level 18 at 88h23 (coins 63799, kokoro 1693, chapter 10)",
+    "unlocked shop_flowers at 88h24 (level 18)",
+    "level 19 at 98h16 (coins 63380, kokoro 2123, chapter 10)",
+    "level 20 at 108h45 (coins 62715, kokoro 2625, chapter 10)",
+    "unlocked shop_fortune at 108h46 (level 20)"
+  ],
+  "loops": {
+    "crop": [
+      32920,
+      7536380
+    ],
+    "export_crate": [
+      38,
+      0
+    ],
+    "import_request": [
+      148,
+      0
+    ],
+    "order": [
+      1,
+      0
+    ],
+    "sale": [
+      19521,
+      0
+    ]
+  },
+  "lots": {
+    "bot_lot_0": "sweets_store",
+    "bot_lot_1": "vegetable_store",
+    "bot_lot_10": "flowers",
+    "bot_lot_11": "fortune",
+    "bot_lot_2": "goods_store",
+    "bot_lot_3": "tea_store",
+    "bot_lot_4": "bugs",
+    "bot_lot_5": "charm_shop",
+    "bot_lot_6": "imported_goods",
+    "bot_lot_7": "dango_cafe",
+    "bot_lot_8": "fans_kites",
+    "bot_lot_9": "fishmonger"
+  },
+  "materials": {
+    "iron_ore": 1,
+    "koban": 4,
+    "rope": 1231,
+    "stone": 127,
+    "wood": 2521
+  },
+  "mood": [
+    [
+      600,
+      0
+    ],
+    [
+      1200,
+      0
+    ],
+    [
+      1800,
+      0
+    ],
+    [
+      2400,
+      0
+    ],
+    [
+      3000,
+      0
+    ],
+    [
+      3600,
+      0
+    ],
+    [
+      4200,
+      0
+    ],
+    [
+      4800,
+      0
+    ],
+    [
+      5400,
+      0
+    ],
+    [
+      6000,
+      0
+    ],
+    [
+      6600,
+      0
+    ],
+    [
+      7200,
+      0
+    ],
+    [
+      7800,
+      0
+    ],
+    [
+      8400,
+      0
+    ],
+    [
+      9000,
+      0
+    ],
+    [
+      9600,
+      0
+    ],
+    [
+      10200,
+      0
+    ],
+    [
+      10800,
+      0
+    ],
+    [
+      11400,
+      0
+    ],
+    [
+      12000,
+      0
+    ],
+    [
+      12600,
+      0
+    ],
+    [
+      13200,
+      0
+    ],
+    [
+      13800,
+      0
+    ],
+    [
+      14400,
+      0
+    ],
+    [
+      15000,
+      0
+    ],
+    [
+      15600,
+      0
+    ],
+    [
+      16200,
+      0
+    ],
+    [
+      16800,
+      0
+    ],
+    [
+      17400,
+      0
+    ],
+    [
+      18000,
+      0
+    ],
+    [
+      18600,
+      0
+    ],
+    [
+      19200,
+      0
+    ],
+    [
+      19800,
+      0
+    ],
+    [
+      20400,
+      0
+    ],
+    [
+      21000,
+      0
+    ],
+    [
+      21600,
+      0
+    ],
+    [
+      22200,
+      0
+    ],
+    [
+      22800,
+      0
+    ],
+    [
+      23400,
+      0
+    ],
+    [
+      24000,
+      0
+    ],
+    [
+      24600,
+      0
+    ],
+    [
+      25200,
+      0
+    ],
+    [
+      25800,
+      0
+    ],
+    [
+      26400,
+      0
+    ],
+    [
+      27000,
+      0
+    ],
+    [
+      27600,
+      0
+    ],
+    [
+      28200,
+      0
+    ],
+    [
+      28800,
+      0
+    ],
+    [
+      29400,
+      0
+    ],
+    [
+      30000,
+      0
+    ],
+    [
+      30600,
+      0
+    ],
+    [
+      31200,
+      0
+    ],
+    [
+      31800,
+      0
+    ],
+    [
+      32400,
+      0
+    ],
+    [
+      33000,
+      0
+    ],
+    [
+      33600,
+      0
+    ],
+    [
+      34200,
+      0
+    ],
+    [
+      34800,
+      0
+    ],
+    [
+      35400,
+      0
+    ],
+    [
+      36000,
+      0
+    ],
+    [
+      36600,
+      0
+    ],
+    [
+      37200,
+      0
+    ],
+    [
+      37800,
+      0
+    ],
+    [
+      38400,
+      0
+    ],
+    [
+      39000,
+      0
+    ],
+    [
+      39600,
+      0
+    ],
+    [
+      40200,
+      0
+    ],
+    [
+      40800,
+      0
+    ],
+    [
+      41400,
+      0
+    ],
+    [
+      42000,
+      0
+    ],
+    [
+      42600,
+      0
+    ],
+    [
+      43200,
+      0
+    ],
+    [
+      43800,
+      0
+    ],
+    [
+      44400,
+      0
+    ],
+    [
+      45000,
+      0
+    ],
+    [
+      45600,
+      0
+    ],
+    [
+      46200,
+      0
+    ],
+    [
+      46800,
+      0
+    ],
+    [
+      47400,
+      0
+    ],
+    [
+      48000,
+      0
+    ],
+    [
+      48600,
+      0
+    ],
+    [
+      49200,
+      0
+    ],
+    [
+      49800,
+      0
+    ],
+    [
+      50400,
+      0
+    ],
+    [
+      51000,
+      0
+    ],
+    [
+      51600,
+      0
+    ],
+    [
+      52200,
+      0
+    ],
+    [
+      52800,
+      0
+    ],
+    [
+      53400,
+      0
+    ],
+    [
+      54000,
+      0
+    ],
+    [
+      54600,
+      0
+    ],
+    [
+      55200,
+      0
+    ],
+    [
+      55800,
+      0
+    ],
+    [
+      56400,
+      0
+    ],
+    [
+      57000,
+      0
+    ],
+    [
+      57600,
+      0
+    ],
+    [
+      58200,
+      0
+    ],
+    [
+      58800,
+      0
+    ],
+    [
+      59400,
+      0
+    ],
+    [
+      60000,
+      0
+    ],
+    [
+      60600,
+      -1
+    ],
+    [
+      61200,
+      -1
+    ],
+    [
+      61800,
+      -5
+    ],
+    [
+      62400,
+      0
+    ],
+    [
+      63000,
+      0
+    ],
+    [
+      63600,
+      2
+    ],
+    [
+      64200,
+      0
+    ],
+    [
+      64800,
+      0
+    ],
+    [
+      65400,
+      0
+    ],
+    [
+      66000,
+      -3
+    ],
+    [
+      66600,
+      -9
+    ],
+    [
+      67200,
+      -4
+    ],
+    [
+      67800,
+      -5
+    ],
+    [
+      68400,
+      0
+    ],
+    [
+      69000,
+      -2
+    ],
+    [
+      69600,
+      -3
+    ],
+    [
+      70200,
+      -2
+    ],
+    [
+      70800,
+      -3
+    ],
+    [
+      71400,
+      -4
+    ],
+    [
+      72000,
+      3
+    ],
+    [
+      72600,
+      0
+    ],
+    [
+      73200,
+      -4
+    ],
+    [
+      73800,
+      -5
+    ],
+    [
+      74400,
+      -6
+    ],
+    [
+      75000,
+      -7
+    ],
+    [
+      75600,
+      -9
+    ],
+    [
+      76200,
+      -10
+    ],
+    [
+      76800,
+      -11
+    ],
+    [
+      77400,
+      -12
+    ],
+    [
+      78000,
+      -13
+    ],
+    [
+      78600,
+      -14
+    ],
+    [
+      79200,
+      -15
+    ],
+    [
+      79800,
+      -22
+    ],
+    [
+      80400,
+      -17
+    ],
+    [
+      81000,
+      -13
+    ],
+    [
+      81600,
+      -8
+    ],
+    [
+      82200,
+      -9
+    ],
+    [
+      82800,
+      -4
+    ],
+    [
+      83400,
+      -5
+    ],
+    [
+      84000,
+      -7
+    ],
+    [
+      84600,
+      -8
+    ],
+    [
+      85200,
+      -15
+    ],
+    [
+      85800,
+      -16
+    ],
+    [
+      86400,
+      -11
+    ],
+    [
+      87000,
+      -12
+    ],
+    [
+      87600,
+      -13
+    ],
+    [
+      88200,
+      -14
+    ],
+    [
+      88800,
+      -21
+    ],
+    [
+      89400,
+      -10
+    ],
+    [
+      90000,
+      -5
+    ],
+    [
+      90600,
+      -6
+    ],
+    [
+      91200,
+      0
+    ],
+    [
+      91800,
+      -2
+    ],
+    [
+      92400,
+      -1
+    ],
+    [
+      93000,
+      0
+    ],
+    [
+      93600,
+      -5
+    ],
+    [
+      94200,
+      -6
+    ],
+    [
+      94800,
+      -1
+    ],
+    [
+      95400,
+      -2
+    ],
+    [
+      96000,
+      -9
+    ],
+    [
+      96600,
+      -10
+    ],
+    [
+      97200,
+      -11
+    ],
+    [
+      97800,
+      -12
+    ],
+    [
+      98400,
+      -1
+    ],
+    [
+      99000,
+      0
+    ],
+    [
+      99600,
+      1
+    ],
+    [
+      100200,
+      -3
+    ],
+    [
+      100800,
+      -1
+    ],
+    [
+      101400,
+      0
+    ],
+    [
+      102000,
+      -6
+    ],
+    [
+      102600,
+      0
+    ],
+    [
+      103200,
+      -8
+    ],
+    [
+      103800,
+      0
+    ],
+    [
+      104400,
+      -6
+    ],
+    [
+      105000,
+      -1
+    ],
+    [
+      105600,
+      -7
+    ],
+    [
+      106200,
+      -8
+    ],
+    [
+      106800,
+      0
+    ],
+    [
+      107400,
+      0
+    ],
+    [
+      108000,
+      0
+    ],
+    [
+      108600,
+      -6
+    ],
+    [
+      109200,
+      -7
+    ],
+    [
+      109800,
+      -5
+    ],
+    [
+      110400,
+      -6
+    ],
+    [
+      111000,
+      -1
+    ],
+    [
+      111600,
+      -5
+    ],
+    [
+      112200,
+      -6
+    ],
+    [
+      112800,
+      -7
+    ],
+    [
+      113400,
+      -8
+    ],
+    [
+      114000,
+      -9
+    ],
+    [
+      114600,
+      -12
+    ],
+    [
+      115200,
+      -7
+    ],
+    [
+      115800,
+      -3
+    ],
+    [
+      116400,
+      0
+    ],
+    [
+      117000,
+      -7
+    ],
+    [
+      117600,
+      -8
+    ],
+    [
+      118200,
+      -7
+    ],
+    [
+      118800,
+      -2
+    ],
+    [
+      119400,
+      -4
+    ],
+    [
+      120000,
+      -7
+    ],
+    [
+      120600,
+      -8
+    ],
+    [
+      121200,
+      -9
+    ],
+    [
+      121800,
+      -7
+    ],
+    [
+      122400,
+      -8
+    ],
+    [
+      123000,
+      -11
+    ],
+    [
+      123600,
+      -6
+    ],
+    [
+      124200,
+      -2
+    ],
+    [
+      124800,
+      0
+    ],
+    [
+      125400,
+      0
+    ],
+    [
+      126000,
+      -10
+    ],
+    [
+      126600,
+      -5
+    ],
+    [
+      127200,
+      -12
+    ],
+    [
+      127800,
+      -7
+    ],
+    [
+      128400,
+      -14
+    ],
+    [
+      129000,
+      -14
+    ],
+    [
+      129600,
+      -15
+    ],
+    [
+      130200,
+      -10
+    ],
+    [
+      130800,
+      -11
+    ],
+    [
+      131400,
+      -8
+    ],
+    [
+      132000,
+      -9
+    ],
+    [
+      132600,
+      -10
+    ],
+    [
+      133200,
+      -5
+    ],
+    [
+      133800,
+      0
+    ],
+    [
+      134400,
+      -7
+    ],
+    [
+      135000,
+      -8
+    ],
+    [
+      135600,
+      -4
+    ],
+    [
+      136200,
+      -5
+    ],
+    [
+      136800,
+      -6
+    ],
+    [
+      137400,
+      -9
+    ],
+    [
+      138000,
+      -10
+    ],
+    [
+      138600,
+      -11
+    ],
+    [
+      139200,
+      -12
+    ],
+    [
+      139800,
+      -10
+    ],
+    [
+      140400,
+      -13
+    ],
+    [
+      141000,
+      -14
+    ],
+    [
+      141600,
+      -4
+    ],
+    [
+      142200,
+      0
+    ],
+    [
+      142800,
+      3
+    ],
+    [
+      143400,
+      -4
+    ],
+    [
+      144000,
+      -2
+    ],
+    [
+      144600,
+      0
+    ],
+    [
+      145200,
+      0
+    ],
+    [
+      145800,
+      -5
+    ],
+    [
+      146400,
+      -6
+    ],
+    [
+      147000,
+      -4
+    ],
+    [
+      147600,
+      -11
+    ],
+    [
+      148200,
+      -6
+    ],
+    [
+      148800,
+      -3
+    ],
+    [
+      149400,
+      -4
+    ],
+    [
+      150000,
+      0
+    ],
+    [
+      150600,
+      0
+    ],
+    [
+      151200,
+      0
+    ],
+    [
+      151800,
+      0
+    ],
+    [
+      152400,
+      -3
+    ],
+    [
+      153000,
+      -5
+    ],
+    [
+      153600,
+      -12
+    ],
+    [
+      154200,
+      -7
+    ],
+    [
+      154800,
+      -10
+    ],
+    [
+      155400,
+      -17
+    ],
+    [
+      156000,
+      -18
+    ],
+    [
+      156600,
+      -19
+    ],
+    [
+      157200,
+      -17
+    ],
+    [
+      157800,
+      -20
+    ],
+    [
+      158400,
+      -12
+    ],
+    [
+      159000,
+      -6
+    ],
+    [
+      159600,
+      -1
+    ],
+    [
+      160200,
+      -7
+    ],
+    [
+      160800,
+      -8
+    ],
+    [
+      161400,
+      -10
+    ],
+    [
+      162000,
+      -12
+    ],
+    [
+      162600,
+      -13
+    ],
+    [
+      163200,
+      -16
+    ],
+    [
+      163800,
+      -17
+    ],
+    [
+      164400,
+      -18
+    ],
+    [
+      165000,
+      -19
+    ],
+    [
+      165600,
+      -20
+    ],
+    [
+      166200,
+      -23
+    ],
+    [
+      166800,
+      -24
+    ],
+    [
+      167400,
+      -19
+    ],
+    [
+      168000,
+      -14
+    ],
+    [
+      168600,
+      -9
+    ],
+    [
+      169200,
+      -12
+    ],
+    [
+      169800,
+      -13
+    ],
+    [
+      170400,
+      -14
+    ],
+    [
+      171000,
+      -15
+    ],
+    [
+      171600,
+      -22
+    ],
+    [
+      172200,
+      -25
+    ],
+    [
+      172800,
+      -26
+    ],
+    [
+      173400,
+      -21
+    ],
+    [
+      174000,
+      -22
+    ],
+    [
+      174600,
+      -31
+    ],
+    [
+      175200,
+      -32
+    ],
+    [
+      175800,
+      -27
+    ],
+    [
+      176400,
+      -22
+    ],
+    [
+      177000,
+      -14
+    ],
+    [
+      177600,
+      -8
+    ],
+    [
+      178200,
+      -9
+    ],
+    [
+      178800,
+      -1
+    ],
+    [
+      179400,
+      0
+    ],
+    [
+      180000,
+      -6
+    ],
+    [
+      180600,
+      -9
+    ],
+    [
+      181200,
+      -4
+    ],
+    [
+      181800,
+      -2
+    ],
+    [
+      182400,
+      -9
+    ],
+    [
+      183000,
+      -1
+    ],
+    [
+      183600,
+      -5
+    ],
+    [
+      184200,
+      0
+    ],
+    [
+      184800,
+      0
+    ],
+    [
+      185400,
+      -5
+    ],
+    [
+      186000,
+      -6
+    ],
+    [
+      186600,
+      -9
+    ],
+    [
+      187200,
+      -10
+    ],
+    [
+      187800,
+      -11
+    ],
+    [
+      188400,
+      -12
+    ],
+    [
+      189000,
+      -15
+    ],
+    [
+      189600,
+      -16
+    ],
+    [
+      190200,
+      -18
+    ],
+    [
+      190800,
+      -20
+    ],
+    [
+      191400,
+      -21
+    ],
+    [
+      192000,
+      -24
+    ],
+    [
+      192600,
+      -25
+    ],
+    [
+      193200,
+      -20
+    ],
+    [
+      193800,
+      -23
+    ],
+    [
+      194400,
+      -18
+    ],
+    [
+      195000,
+      -23
+    ],
+    [
+      195600,
+      -30
+    ],
+    [
+      196200,
+      -32
+    ],
+    [
+      196800,
+      -33
+    ],
+    [
+      197400,
+      -36
+    ],
+    [
+      198000,
+      -44
+    ],
+    [
+      198600,
+      -51
+    ],
+    [
+      199200,
+      -52
+    ],
+    [
+      199800,
+      -53
+    ],
+    [
+      200400,
+      -54
+    ],
+    [
+      201000,
+      -58
+    ],
+    [
+      201600,
+      -58
+    ],
+    [
+      202200,
+      -51
+    ],
+    [
+      202800,
+      -46
+    ],
+    [
+      203400,
+      -46
+    ],
+    [
+      204000,
+      -54
+    ],
+    [
+      204600,
+      -56
+    ],
+    [
+      205200,
+      -81
+    ],
+    [
+      205800,
+      -85
+    ],
+    [
+      206400,
+      -86
+    ],
+    [
+      207000,
+      -87
+    ],
+    [
+      207600,
+      -88
+    ],
+    [
+      208200,
+      -89
+    ],
+    [
+      208800,
+      -90
+    ],
+    [
+      209400,
+      -91
+    ],
+    [
+      210000,
+      -92
+    ],
+    [
+      210600,
+      -78
+    ],
+    [
+      211200,
+      -73
+    ],
+    [
+      211800,
+      -68
+    ],
+    [
+      212400,
+      -69
+    ],
+    [
+      213000,
+      -70
+    ],
+    [
+      213600,
+      -62
+    ],
+    [
+      214200,
+      -60
+    ],
+    [
+      214800,
+      -61
+    ],
+    [
+      215400,
+      -64
+    ],
+    [
+      216000,
+      -59
+    ],
+    [
+      216600,
+      -60
+    ],
+    [
+      217200,
+      -61
+    ],
+    [
+      217800,
+      -62
+    ],
+    [
+      218400,
+      -63
+    ],
+    [
+      219000,
+      -55
+    ],
+    [
+      219600,
+      -50
+    ],
+    [
+      220200,
+      -45
+    ],
+    [
+      220800,
+      -42
+    ],
+    [
+      221400,
+      -43
+    ],
+    [
+      222000,
+      -42
+    ],
+    [
+      222600,
+      -40
+    ],
+    [
+      223200,
+      -35
+    ],
+    [
+      223800,
+      -38
+    ],
+    [
+      224400,
+      -33
+    ],
+    [
+      225000,
+      -35
+    ],
+    [
+      225600,
+      -36
+    ],
+    [
+      226200,
+      -37
+    ],
+    [
+      226800,
+      -37
+    ],
+    [
+      227400,
+      -38
+    ],
+    [
+      228000,
+      -35
+    ],
+    [
+      228600,
+      -30
+    ],
+    [
+      229200,
+      -25
+    ],
+    [
+      229800,
+      -22
+    ],
+    [
+      230400,
+      -29
+    ],
+    [
+      231000,
+      -25
+    ],
+    [
+      231600,
+      -26
+    ],
+    [
+      232200,
+      -35
+    ],
+    [
+      232800,
+      -36
+    ],
+    [
+      233400,
+      -37
+    ],
+    [
+      234000,
+      -39
+    ],
+    [
+      234600,
+      -40
+    ],
+    [
+      235200,
+      -37
+    ],
+    [
+      235800,
+      -38
+    ],
+    [
+      236400,
+      -34
+    ],
+    [
+      237000,
+      -29
+    ],
+    [
+      237600,
+      -24
+    ],
+    [
+      238200,
+      -22
+    ],
+    [
+      238800,
+      -33
+    ],
+    [
+      239400,
+      -35
+    ],
+    [
+      240000,
+      -36
+    ],
+    [
+      240600,
+      -37
+    ],
+    [
+      241200,
+      -44
+    ],
+    [
+      241800,
+      -50
+    ],
+    [
+      242400,
+      -52
+    ],
+    [
+      243000,
+      -53
+    ],
+    [
+      243600,
+      -54
+    ],
+    [
+      244200,
+      -57
+    ],
+    [
+      244800,
+      -55
+    ],
+    [
+      245400,
+      -49
+    ],
+    [
+      246000,
+      -44
+    ],
+    [
+      246600,
+      -53
+    ],
+    [
+      247200,
+      -61
+    ],
+    [
+      247800,
+      -63
+    ],
+    [
+      248400,
+      -73
+    ],
+    [
+      249000,
+      -83
+    ],
+    [
+      249600,
+      -78
+    ],
+    [
+      250200,
+      -79
+    ],
+    [
+      250800,
+      -80
+    ],
+    [
+      251400,
+      -81
+    ],
+    [
+      252000,
+      -82
+    ],
+    [
+      252600,
+      -83
+    ],
+    [
+      253200,
+      -84
+    ],
+    [
+      253800,
+      -74
+    ],
+    [
+      254400,
+      -69
+    ],
+    [
+      255000,
+      -70
+    ],
+    [
+      255600,
+      -71
+    ],
+    [
+      256200,
+      -72
+    ],
+    [
+      256800,
+      -73
+    ],
+    [
+      257400,
+      -74
+    ],
+    [
+      258000,
+      -85
+    ],
+    [
+      258600,
+      -86
+    ],
+    [
+      259200,
+      -84
+    ],
+    [
+      259800,
+      -87
+    ],
+    [
+      260400,
+      -82
+    ],
+    [
+      261000,
+      -83
+    ],
+    [
+      261600,
+      -84
+    ],
+    [
+      262200,
+      -80
+    ],
+    [
+      262800,
+      -75
+    ],
+    [
+      263400,
+      -70
+    ],
+    [
+      264000,
+      -65
+    ],
+    [
+      264600,
+      -72
+    ],
+    [
+      265200,
+      -73
+    ],
+    [
+      265800,
+      -74
+    ],
+    [
+      266400,
+      -75
+    ],
+    [
+      267000,
+      -76
+    ],
+    [
+      267600,
+      -77
+    ],
+    [
+      268200,
+      -79
+    ],
+    [
+      268800,
+      -80
+    ],
+    [
+      269400,
+      -81
+    ],
+    [
+      270000,
+      -82
+    ],
+    [
+      270600,
+      -83
+    ],
+    [
+      271200,
+      -66
+    ],
+    [
+      271800,
+      -61
+    ],
+    [
+      272400,
+      -56
+    ],
+    [
+      273000,
+      -53
+    ],
+    [
+      273600,
+      -54
+    ],
+    [
+      274200,
+      -56
+    ],
+    [
+      274800,
+      -51
+    ],
+    [
+      275400,
+      -57
+    ],
+    [
+      276000,
+      -60
+    ],
+    [
+      276600,
+      -52
+    ],
+    [
+      277200,
+      -60
+    ],
+    [
+      277800,
+      -55
+    ],
+    [
+      278400,
+      -61
+    ],
+    [
+      279000,
+      -58
+    ],
+    [
+      279600,
+      -57
+    ],
+    [
+      280200,
+      -56
+    ],
+    [
+      280800,
+      -64
+    ],
+    [
+      281400,
+      -65
+    ],
+    [
+      282000,
+      -66
+    ],
+    [
+      282600,
+      -61
+    ],
+    [
+      283200,
+      -62
+    ],
+    [
+      283800,
+      -63
+    ],
+    [
+      284400,
+      -70
+    ],
+    [
+      285000,
+      -71
+    ],
+    [
+      285600,
+      -72
+    ],
+    [
+      286200,
+      -73
+    ],
+    [
+      286800,
+      -74
+    ],
+    [
+      287400,
+      -75
+    ],
+    [
+      288000,
+      -73
+    ],
+    [
+      288600,
+      -67
+    ],
+    [
+      289200,
+      -62
+    ],
+    [
+      289800,
+      -63
+    ],
+    [
+      290400,
+      -64
+    ],
+    [
+      291000,
+      -64
+    ],
+    [
+      291600,
+      -65
+    ],
+    [
+      292200,
+      -60
+    ],
+    [
+      292800,
+      -64
+    ],
+    [
+      293400,
+      -62
+    ],
+    [
+      294000,
+      -64
+    ],
+    [
+      294600,
+      -65
+    ],
+    [
+      295200,
+      -60
+    ],
+    [
+      295800,
+      -61
+    ],
+    [
+      296400,
+      -62
+    ],
+    [
+      297000,
+      -54
+    ],
+    [
+      297600,
+      -46
+    ],
+    [
+      298200,
+      -41
+    ],
+    [
+      298800,
+      -38
+    ],
+    [
+      299400,
+      -45
+    ],
+    [
+      300000,
+      -62
+    ],
+    [
+      300600,
+      -87
+    ],
+    [
+      301200,
+      -100
+    ],
+    [
+      301800,
+      -95
+    ],
+    [
+      302400,
+      -99
+    ],
+    [
+      303000,
+      -99
+    ],
+    [
+      303600,
+      -100
+    ],
+    [
+      304200,
+      -98
+    ],
+    [
+      304800,
+      -99
+    ],
+    [
+      305400,
+      -90
+    ],
+    [
+      306000,
+      -86
+    ],
+    [
+      306600,
+      -81
+    ],
+    [
+      307200,
+      -82
+    ],
+    [
+      307800,
+      -83
+    ],
+    [
+      308400,
+      -83
+    ],
+    [
+      309000,
+      -84
+    ],
+    [
+      309600,
+      -79
+    ],
+    [
+      310200,
+      -80
+    ],
+    [
+      310800,
+      -81
+    ],
+    [
+      311400,
+      -83
+    ],
+    [
+      312000,
+      -84
+    ],
+    [
+      312600,
+      -85
+    ],
+    [
+      313200,
+      -86
+    ],
+    [
+      313800,
+      -87
+    ],
+    [
+      314400,
+      -78
+    ],
+    [
+      315000,
+      -73
+    ],
+    [
+      315600,
+      -74
+    ],
+    [
+      316200,
+      -75
+    ],
+    [
+      316800,
+      -73
+    ],
+    [
+      317400,
+      -74
+    ],
+    [
+      318000,
+      -75
+    ],
+    [
+      318600,
+      -70
+    ],
+    [
+      319200,
+      -71
+    ],
+    [
+      319800,
+      -70
+    ],
+    [
+      320400,
+      -72
+    ],
+    [
+      321000,
+      -67
+    ],
+    [
+      321600,
+      -74
+    ],
+    [
+      322200,
+      -75
+    ],
+    [
+      322800,
+      -62
+    ],
+    [
+      323400,
+      -57
+    ],
+    [
+      324000,
+      -49
+    ],
+    [
+      324600,
+      -52
+    ],
+    [
+      325200,
+      -47
+    ],
+    [
+      325800,
+      -44
+    ],
+    [
+      326400,
+      -51
+    ],
+    [
+      327000,
+      -54
+    ],
+    [
+      327600,
+      -68
+    ],
+    [
+      328200,
+      -69
+    ],
+    [
+      328800,
+      -70
+    ],
+    [
+      329400,
+      -65
+    ],
+    [
+      330000,
+      -72
+    ],
+    [
+      330600,
+      -73
+    ],
+    [
+      331200,
+      -59
+    ],
+    [
+      331800,
+      -56
+    ],
+    [
+      332400,
+      -60
+    ],
+    [
+      333000,
+      -60
+    ],
+    [
+      333600,
+      -60
+    ],
+    [
+      334200,
+      -64
+    ],
+    [
+      334800,
+      -65
+    ],
+    [
+      335400,
+      -66
+    ],
+    [
+      336000,
+      -67
+    ],
+    [
+      336600,
+      -68
+    ],
+    [
+      337200,
+      -70
+    ],
+    [
+      337800,
+      -71
+    ],
+    [
+      338400,
+      -72
+    ],
+    [
+      339000,
+      -73
+    ],
+    [
+      339600,
+      -74
+    ],
+    [
+      340200,
+      -70
+    ],
+    [
+      340800,
+      -65
+    ],
+    [
+      341400,
+      -59
+    ],
+    [
+      342000,
+      -68
+    ],
+    [
+      342600,
+      -60
+    ],
+    [
+      343200,
+      -69
+    ],
+    [
+      343800,
+      -90
+    ],
+    [
+      344400,
+      -85
+    ],
+    [
+      345000,
+      -86
+    ],
+    [
+      345600,
+      -93
+    ],
+    [
+      346200,
+      -96
+    ],
+    [
+      346800,
+      -91
+    ],
+    [
+      347400,
+      -92
+    ],
+    [
+      348000,
+      -93
+    ],
+    [
+      348600,
+      -86
+    ],
+    [
+      349200,
+      -79
+    ],
+    [
+      349800,
+      -74
+    ],
+    [
+      350400,
+      -69
+    ],
+    [
+      351000,
+      -61
+    ],
+    [
+      351600,
+      -69
+    ],
+    [
+      352200,
+      -92
+    ],
+    [
+      352800,
+      -90
+    ],
+    [
+      353400,
+      -98
+    ],
+    [
+      354000,
+      -99
+    ],
+    [
+      354600,
+      -100
+    ],
+    [
+      355200,
+      -100
+    ],
+    [
+      355800,
+      -95
+    ],
+    [
+      356400,
+      -99
+    ],
+    [
+      357000,
+      -99
+    ],
+    [
+      357600,
+      -88
+    ],
+    [
+      358200,
+      -83
+    ],
+    [
+      358800,
+      -78
+    ],
+    [
+      359400,
+      -79
+    ],
+    [
+      360000,
+      -77
+    ],
+    [
+      360600,
+      -74
+    ],
+    [
+      361200,
+      -75
+    ],
+    [
+      361800,
+      -76
+    ],
+    [
+      362400,
+      -71
+    ],
+    [
+      363000,
+      -72
+    ],
+    [
+      363600,
+      -75
+    ],
+    [
+      364200,
+      -76
+    ],
+    [
+      364800,
+      -83
+    ],
+    [
+      365400,
+      -78
+    ],
+    [
+      366000,
+      -70
+    ],
+    [
+      366600,
+      -65
+    ],
+    [
+      367200,
+      -60
+    ],
+    [
+      367800,
+      -66
+    ],
+    [
+      368400,
+      -67
+    ],
+    [
+      369000,
+      -69
+    ],
+    [
+      369600,
+      -70
+    ],
+    [
+      370200,
+      -71
+    ],
+    [
+      370800,
+      -72
+    ],
+    [
+      371400,
+      -73
+    ],
+    [
+      372000,
+      -76
+    ],
+    [
+      372600,
+      -77
+    ],
+    [
+      373200,
+      -78
+    ],
+    [
+      373800,
+      -79
+    ],
+    [
+      374400,
+      -74
+    ],
+    [
+      375000,
+      -66
+    ],
+    [
+      375600,
+      -58
+    ],
+    [
+      376200,
+      -61
+    ],
+    [
+      376800,
+      -66
+    ],
+    [
+      377400,
+      -59
+    ],
+    [
+      378000,
+      -86
+    ],
+    [
+      378600,
+      -95
+    ],
+    [
+      379200,
+      -90
+    ],
+    [
+      379800,
+      -91
+    ],
+    [
+      380400,
+      -92
+    ],
+    [
+      381000,
+      -93
+    ],
+    [
+      381600,
+      -100
+    ],
+    [
+      382200,
+      -95
+    ],
+    [
+      382800,
+      -96
+    ],
+    [
+      383400,
+      -92
+    ],
+    [
+      384000,
+      -88
+    ],
+    [
+      384600,
+      -87
+    ],
+    [
+      385200,
+      -88
+    ],
+    [
+      385800,
+      -83
+    ],
+    [
+      386400,
+      -91
+    ],
+    [
+      387000,
+      -100
+    ],
+    [
+      387600,
+      -99
+    ],
+    [
+      388200,
+      -99
+    ],
+    [
+      388800,
+      -99
+    ],
+    [
+      389400,
+      -100
+    ],
+    [
+      390000,
+      -99
+    ],
+    [
+      390600,
+      -100
+    ],
+    [
+      391200,
+      -98
+    ],
+    [
+      391800,
+      -92
+    ],
+    [
+      392400,
+      -84
+    ],
+    [
+      393000,
+      -79
+    ],
+    [
+      393600,
+      -80
+    ],
+    [
+      394200,
+      -75
+    ],
+    [
+      394800,
+      -71
+    ],
+    [
+      395400,
+      -82
+    ],
+    [
+      396000,
+      -82
+    ]
+  ],
+  "mood_log": [
+    [
+      1800395860,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395820,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395660,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395500,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395440,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395340,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395300,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395280,
+      3.0,
+      "An import request delivered in time"
+    ],
+    [
+      1800395240,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395180,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395140,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395100,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395080,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395060,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395040,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395020,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800395000,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800394980,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800394960,
+      -1.0,
+      "A customer left without being served"
+    ],
+    [
+      1800394940,
+      -1.0,
+      "A customer left without being served"
+    ]
+  ],
+  "played": 396000,
+  "refused": {
+    "fill_order:missing_ingredients": 59394,
+    "island_restore:not_enough_materials": 3978,
+    "repair_port:not_enough_materials": 30,
+    "unlock_mothership:not_enough_materials": 405,
+    "upgrade:not_enough_materials": 158
+  },
+  "sell_fail": {
+    "no_stock": 276,
+    "sold_out": 932
+  },
+  "spending": {
+    "buildings": 18040,
+    "crew": 5000,
+    "decorations": 5472398,
+    "hiring": 1300,
+    "import_payback": 77666,
+    "island": 222000,
+    "land": 19280,
+    "mothership": 88888,
+    "port": 3000,
+    "rush": 28059,
+    "seeds": 402391,
+    "upgrades": 11660,
+    "wages": 127080
+  },
+  "stock": {
+    "bot_lot_0": {},
+    "bot_lot_1": {
+      "strawberry": 6
+    },
+    "bot_lot_10": {},
+    "bot_lot_11": {},
+    "bot_lot_2": {},
+    "bot_lot_3": {},
+    "bot_lot_4": {},
+    "bot_lot_5": {},
+    "bot_lot_6": {},
+    "bot_lot_7": {},
+    "bot_lot_8": {},
+    "bot_lot_9": {}
+  },
+  "storehouse": {
+    "bamboo": 2,
+    "dyed_cloth": 10,
+    "iron_ore": 1,
+    "koban": 4,
+    "land_deed": 157,
+    "nail": 2084,
+    "plank": 1843,
+    "rope": 1231,
+    "stone": 127,
+    "wood": 2521
+  },
+  "style": "farm",
+  "unlocks": {
+    "farm_bee_hives": 6360,
+    "farm_candle_workshop": 10020,
+    "farm_charcoal_kiln": 9900,
+    "farm_chicken_coop": 1020,
+    "farm_cow_barn": 6420,
+    "farm_duck_house": 3000,
+    "farm_dye_house": 16560,
+    "farm_feed_mill": 6240,
+    "farm_fish_pond": 6180,
+    "farm_goat_shed": 9960,
+    "farm_honey_press": 6480,
+    "farm_jam_kitchen": 6540,
+    "farm_loom": 16740,
+    "farm_pickle_house": 3060,
+    "farm_rabbit_hutch": 6300,
+    "farm_sheep_fold": 16620,
+    "farm_smokehouse": 57000,
+    "farm_soap_workshop": 16680,
+    "first_export": 66660,
+    "helper_f01_hiro": 12480,
+    "helper_h01_broom": 14280,
+    "island_visit": 105420,
+    "land_16": 540,
+    "land_17": 660,
+    "land_18": 720,
+    "land_19": 900,
+    "land_20": 1380,
+    "land_21": 1500,
+    "land_22": 1680,
+    "land_23": 1800,
+    "land_24": 3120,
+    "land_25": 3180,
+    "mothership": 105420,
+    "mountain": 38280,
+    "port": 58740,
+    "project_fields": 130680,
+    "project_keeper_house": 117900,
+    "project_lantern_tower": 196740,
+    "project_onsen": 173160,
+    "project_port_beach": 114180,
+    "project_reef_pier": 207720,
+    "shop_bugs": 16800,
+    "shop_charm_shop": 38340,
+    "shop_dango_cafe": 133620,
+    "shop_fans_kites": 189600,
+    "shop_fishmonger": 249600,
+    "shop_flowers": 318240,
+    "shop_fortune": 391560,
+    "shop_goods_store": 1080,
+    "shop_imported_goods": 58800,
+    "shop_sweets_store": 60,
+    "shop_tea_store": 5280,
+    "shop_vegetable_store": 120,
+    "water_lake": 38280,
+    "water_river": 6120,
+    "water_sea": 56940
+  },
+  "xp_by": {
+    "build_farm": 360,
+    "buy_land": 150,
+    "claim_goal": 1390,
+    "deliver_import_request": 2155,
+    "fill_crate": 1672,
+    "fill_order": 5,
+    "harvest": 572321,
+    "island_finish": 3255,
+    "next_chapter": 225,
+    "open_water": 90,
+    "repair_port": 120,
+    "sell": 95436,
+    "till": 32780,
+    "unlock_mothership": 500,
+    "upgrade": 250
+  }
+}
