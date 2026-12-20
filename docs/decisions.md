@@ -12729,3 +12729,9 @@ decorator): 3→4 34 / 33 / 42 min; level 5 at 2.0 / 2.0 / 2.5 h; level 8 at 4.9
 The owner: "still too long, reduce it by half". GameState.LEVEL_XP halved (level 2 210 XP, 3→4 890, 9→10 6,810).
 Bot (farm): 9, 14, 16, 20, 27, 28, 38, 46, 57 minutes for levels 1→2 … 9→10, then 66–98 min; level 5 at 1.0 h, level 8
 at 2.5 h, level 10 at 4.2 h; the port at 3.8 h, the mothership at 11.2 h (its 88,888 coins are now the long wait).
+
+## D1280 — "Hide tips" no longer turns off the ? button
+The owner: "after Hide tips on the last one, the question mark button doesn't work any more". Hide tips set
+guides_seen "coach_off", and the coach then hid everything, including the guide a ? press starts (chapters 1–2 point
+their steps out through the coach). Now Hide tips stops only the tips that come by themselves (and the guide on screen);
+a ? pressed afterwards is still guided step by step.
