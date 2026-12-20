@@ -4779,6 +4779,9 @@ msgstr "Miel"
 msgid "Honey boards"
 msgstr "Tablas color miel"
 
+msgid "Honey gift jar"
+msgstr "Tarro de miel de regalo"
+
 msgid "Honey press"
 msgstr "Prensa de miel"
 
@@ -5882,6 +5885,9 @@ msgstr "Trucha masu"
 
 msgid "Matcha"
 msgstr "Matcha"
+
+msgid "Matcha gift tin"
+msgstr "Lata de regalo de matcha"
 
 msgid "Matcha latte"
 msgstr "Matcha latte"
@@ -8411,6 +8417,9 @@ msgstr "Vende: %s"
 
 msgid "Senbei"
 msgstr "Senbei"
+
+msgid "Senbei gift box"
+msgstr "Caja de regalo de senbei"
 
 msgid "Serow"
 msgstr "Serau"
@@ -10985,6 +10994,9 @@ msgstr "Sí"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "Las recompensas de los desafíos de ayer que no recogiste son tuyas: en el almacén."
+
+msgid "Yokan in furoshiki"
+msgstr "Yokan en furoshiki"
 
 msgid "Yomogi herbs"
 msgstr "Hierbas yomogi"

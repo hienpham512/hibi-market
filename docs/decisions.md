@@ -12990,3 +12990,11 @@ HANDOFF (D1255): "no tourists' own look". While the liner is in port, the extra 
 strap), and standing still, now and then (5–11 s) takes a photo: a quick white flash from the lens. The right hand stays
 free for what they buy. Day customers with hands only. A hat was left out: the cast's heads and hair differ too much to
 seat one without fitting each. Souvenirs as their own good: still not built.
+
+## D1318 — Souvenirs for the liner's tourists
+polish-05 §4: "tourists want souvenirs: crafted items and farm goods packed as gifts (craft table)". Four gift packs
+from level 9 at the craft table (180 s), sold at the goods store, about a third over their inputs' worth (economy.md):
+a matcha gift tin, a senbei gift box, a honey gift jar, yokan in furoshiki. ItemData.souvenir marks them (content, no
+code per good). Tourists (D1317) go first to a shop with a souvenir on its shelf (70%) and take souvenirs first at the
+counter. Pictures in tools/blender/new_goods.py (rendered lit), hand-drawn line icons; names in 10 languages. The CJK
+font subset was not rerun (the game was open): some of the new names' characters may show as boxes until it is.

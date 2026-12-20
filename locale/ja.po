@@ -4779,6 +4779,9 @@ msgstr "はちみつ"
 msgid "Honey boards"
 msgstr "はちみつ色の板"
 
+msgid "Honey gift jar"
+msgstr "はちみつの贈答瓶"
+
 msgid "Honey press"
 msgstr "はちみつ絞り"
 
@@ -5882,6 +5885,9 @@ msgstr "ヤマメ"
 
 msgid "Matcha"
 msgstr "抹茶"
+
+msgid "Matcha gift tin"
+msgstr "抹茶の贈答缶"
 
 msgid "Matcha latte"
 msgstr "抹茶ラテ"
@@ -8411,6 +8417,9 @@ msgstr "売り物：%s"
 
 msgid "Senbei"
 msgstr "せんべい"
+
+msgid "Senbei gift box"
+msgstr "せんべいの詰め合わせ"
 
 msgid "Serow"
 msgstr "カモシカ"
@@ -10985,6 +10994,9 @@ msgstr "はい"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "昨日の挑戦で受け取っていなかったご褒美を受け取りました：蔵にあります。"
+
+msgid "Yokan in furoshiki"
+msgstr "風呂敷包みの羊羹"
 
 msgid "Yomogi herbs"
 msgstr "よもぎ"

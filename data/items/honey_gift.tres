@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"honey_gift"
+display_name = "Honey gift jar"
+kind = 1
+price = 340
+colour = Color(0.88, 0.58, 0.18, 1)
+unlock_level = 9
+xp = 8
+store = &"goods"
+souvenir = true

@@ -6689,6 +6689,8 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		var dish: String = String((p.visitors.walking[c] as Dictionary).get("meal_item", "")) \
 				if p.visitors != null and p.visitors.walking.has(c) else ""
 		picks = PriorityRules.sale_first(game, picks)  # (D757: what is on sale, first)
+		if c != null and bool(c.get_meta(&"tourist", false)):
+			picks = TouristLook.souvenirs_first(game, picks)  # (D1318: a tourist takes a souvenir first)
 		if not dish.is_empty() and picks.has(dish):  # (D536: the dish a diner was seen eating is the one they pay for)
 			picks.erase(dish)
 			picks.push_front(dish)

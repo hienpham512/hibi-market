@@ -31,6 +31,28 @@ static func picks(game: GameState, night: bool, roll: float) -> bool:
 	return not night and roll < share(game)
 
 
+## D1318: whether `item` is a souvenir (a gift pack tourists look for).
+static func is_souvenir(game: GameState, item: String) -> bool:
+	var it: ItemData = game.items.get(StringName(item)) as ItemData if game != null else null
+	return it != null and it.souvenir
+
+
+## D1318: what a tourist picks at a counter: the souvenirs first, the rest as they were.
+static func souvenirs_first(game: GameState, picks: Array) -> Array:
+	var gifts: Array = picks.filter(func(k: Variant) -> bool: return is_souvenir(game, String(k)))
+	var rest: Array = picks.filter(func(k: Variant) -> bool: return not is_souvenir(game, String(k)))
+	return gifts + rest
+
+
+## D1318: whether a shop's shelf has a souvenir on it now.
+static func shelf_has_souvenir(game: GameState, store: String) -> bool:
+	var shelf: Dictionary = game.stock.get(store, {}) if game != null else {}
+	for k: Variant in shelf:
+		if int(shelf[k]) > 0 and is_souvenir(game, String(k)):
+			return true
+	return false
+
+
 ## Dresses `c` as a tourist; null when it has no hands to hold the camera.
 static func dress(c: MarketCharacter) -> TouristLook:
 	var scene := load(CAMERA) as PackedScene

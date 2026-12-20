@@ -4779,6 +4779,9 @@ msgstr "Мёд"
 msgid "Honey boards"
 msgstr "Медовые доски"
 
+msgid "Honey gift jar"
+msgstr "Подарочная баночка мёда"
+
 msgid "Honey press"
 msgstr "Медовый пресс"
 
@@ -5882,6 +5885,9 @@ msgstr "Сима"
 
 msgid "Matcha"
 msgstr "Матча"
+
+msgid "Matcha gift tin"
+msgstr "Подарочная банка матчи"
 
 msgid "Matcha latte"
 msgstr "Матча-латте"
@@ -8411,6 +8417,9 @@ msgstr "Продаёт: %s"
 
 msgid "Senbei"
 msgstr "Сэнбэй"
+
+msgid "Senbei gift box"
+msgstr "Подарочная коробка сэмбэй"
 
 msgid "Serow"
 msgstr "Серау"
@@ -10985,6 +10994,9 @@ msgstr "Да"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "Несобранные награды вчерашних испытаний теперь ваши: на складе."
+
+msgid "Yokan in furoshiki"
+msgstr "Ёкан в фуросики"
 
 msgid "Yomogi herbs"
 msgstr "Трава ёмоги"

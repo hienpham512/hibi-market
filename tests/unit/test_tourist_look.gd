@@ -62,3 +62,26 @@ func test_a_tourist_holds_the_camera_in_the_left_hand() -> void:
 	look.snap()
 	assert_true(look._flash != null and look._flash.visible, "a photo: the flash")
 	c.queue_free()
+
+
+func test_souvenirs_are_gift_packs_from_the_craft_table() -> void:
+	var ids: Array = ["matcha_gift", "senbei_gift", "honey_gift", "yokan_gift"]
+	for id: String in ids:
+		var it: ItemData = game.items.get(StringName(id)) as ItemData
+		assert_true(it != null and it.souvenir, "%s is a souvenir" % id)
+		assert_eq(String(it.store), "goods", "%s sells at the goods store" % id)
+		var r := load("res://data/recipes/craft_%s.tres" % id) as RecipeData
+		assert_true(r != null and String(r.workshop) == "craft_table" and String(r.output) == id, "%s made at the craft table" % id)
+		var cost: int = 0
+		for k: Variant in r.inputs:
+			cost += (game.items[StringName(k)] as ItemData).price * int(r.inputs[k])
+		assert_true(it.price > cost, "%s is worth more than what goes in (%d > %d)" % [id, it.price, cost])
+	assert_false(TouristLook.is_souvenir(game, "honey"), "plain honey is not a souvenir")
+
+
+func test_a_tourist_takes_a_souvenir_first() -> void:
+	assert_eq(TouristLook.souvenirs_first(game, ["soap", "honey_gift", "candle"]), ["honey_gift", "soap", "candle"], "the gift first")
+	game.stock["goods_store"] = {"soap": 3, "honey_gift": 0}
+	assert_false(TouristLook.shelf_has_souvenir(game, "goods_store"), "none left on the shelf")
+	game.stock["goods_store"]["honey_gift"] = 2
+	assert_true(TouristLook.shelf_has_souvenir(game, "goods_store"), "a gift on the shelf")

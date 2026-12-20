@@ -298,7 +298,96 @@ def reef_fish():
     return "reef_fish"
 
 
-GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish)}
+def matcha_gift():
+    """D1318, a souvenir: a tall matcha tin wrapped in a band of green washi with a cream label and a red seal, its
+    lid of brushed tin; beside it a bamboo scoop (chashaku) and a little heap of bright green powder."""
+    k.reset()
+    rnd = random.Random(1318)
+    tin = k.mat("MetalTin", (0.70, 0.70, 0.66))
+    ss.cyl("TinBody", 0.085, 0.22, (0, 0, 0.11), tin, verts=40)
+    ss.cyl("PaperBand", 0.087, 0.16, (0, 0, 0.11), k.mat("PaperMatcha", (0.36, 0.52, 0.30)), verts=40)
+    ip.sbox("PaperLabel", (0.07, 0.008, 0.11), (0, -0.085, 0.11), k.mat("PaperLabel", (0.96, 0.93, 0.84)), r=0.002)
+    ss.cyl("Seal", 0.012, 0.004, (0.0, -0.09, 0.07), k.mat("PaperSeal", (0.78, 0.18, 0.14)), verts=16, rot=(math.pi / 2, 0, 0))
+    for i in range(3):  # (brushed lines of the label's writing, left blank as strokes)
+        ip.sbox("PaperInk", (0.006, 0.004, 0.05 - 0.01 * i), (-0.018 + 0.018 * i, -0.09, 0.13), k.mat("PaperInk", (0.18, 0.16, 0.15)), r=0.0015)
+    ss.cyl("TinLid", 0.089, 0.03, (0, 0, 0.235), tin, verts=40)
+    ss.cyl("TinLidTop", 0.08, 0.004, (0, 0, 0.251), k.mat("MetalTinLight", (0.80, 0.80, 0.76)), verts=40)
+    powder = k.mat("Grain", (0.46, 0.68, 0.24))
+    bumpy("Grain", 0.06, (0.17, -0.07, 0.0), powder, rnd, sc=(1.0, 0.9, 0.32), amp=0.06)
+    scoop = k.mat("Bamboo", (0.82, 0.70, 0.46))
+    ip.rod("Bamboo", [(0.08, -0.16, 0.006), (0.16, -0.12, 0.012), (0.24, -0.08, 0.016)], 0.007, scoop)
+    ss.stud("Bamboo", (0.08, -0.16, 0.008), 0.012, scoop)
+    return "matcha_gift"
+
+
+def senbei_gift():
+    """D1318, a souvenir: a pale paulownia box (kiribako) with its lid set aside, rows of round grilled rice crackers
+    inside, each its own brown, tilted in its row; a red and white cord round the box."""
+    k.reset()
+    rnd = random.Random(1319)
+    wood = k.mat("WoodKiri", (0.88, 0.78, 0.62))
+    W, D, H = 0.36, 0.26, 0.07
+    ip.sbox("WoodBox", (W, D, 0.012), (0, 0, 0.006), wood, r=0.003)
+    for sd in (-1, 1):
+        ip.sbox("WoodBox", (W, 0.012, H), (0, sd * (D / 2 - 0.006), H / 2), wood, r=0.003)
+        ip.sbox("WoodBox", (0.012, D, H), (sd * (W / 2 - 0.006), 0, H / 2), wood, r=0.003)
+    crack = mats("Grain", (0.78, 0.56, 0.30), rnd, 4, 0.07)
+    for i in range(4):
+        for j in range(3):
+            x, y = -W / 2 + 0.05 + i * 0.087, -D / 2 + 0.05 + j * 0.08
+            tilt = rnd.uniform(-0.25, 0.25)
+            o = ss.cyl("Senbei", 0.038, 0.01, (x, y, H - 0.016), rnd.choice(crack), verts=28, rot=(tilt * 0.3, 0.55, 0))
+    lid = ip.sbox("WoodLid", (W + 0.01, D + 0.01, 0.016), (0.0, D / 2 + 0.07, 0.07), wood, r=0.004, rot=(1.1, 0, 0.0))
+    cord_r = k.mat("Cord", (0.80, 0.18, 0.16))
+    cord_w = k.mat("CordWhite", (0.96, 0.94, 0.90))
+    for n, c in enumerate((cord_r, cord_w)):  # (the red and white cord round the box's middle, as it was tied)
+        ip.rod("Cord", [(-W / 2 - 0.004, -D / 2 - 0.004 - 0.0, 0.03 + 0.008 * n), (W / 2 + 0.004, -D / 2 - 0.004, 0.03 + 0.008 * n)], 0.0035, c)
+    return "senbei_gift"
+
+
+def honey_gift():
+    """D1318, a souvenir: a round glass jar of amber honey, its lid covered with a square of checked cloth tied with
+    twine and a little paper tag; a wooden honey dipper laid beside it."""
+    k.reset()
+    rnd = random.Random(1320)
+    glass = k.mat("Glass", (0.90, 0.58, 0.16))
+    honey = k.mat("Honey", (0.86, 0.54, 0.14))
+    k.lathe("Honey", [(0.0, 0.004), (0.085, 0.006), (0.095, 0.05), (0.093, 0.15), (0.08, 0.17), (0.0, 0.17)], (0, 0, 0), honey, verts=36)
+    ip.soft(k.lathe("Glass", [(0.0, 0.0), (0.092, 0.002), (0.1, 0.05), (0.098, 0.16), (0.082, 0.18), (0.08, 0.2), (0.0, 0.2)], (0, 0, 0), glass, verts=36))
+    cloth = k.mat("ClothCheck", (0.86, 0.30, 0.26))
+    o = ip.soft(k.lathe("ClothCap", [(0.0, 0.222), (0.075, 0.218), (0.088, 0.2), (0.095, 0.17), (0.1, 0.15)], (0, 0, 0), cloth, verts=10))
+    o.rotation_euler = (0, 0, 0.2)
+    ip.rod("Rope", [(0.09 * math.cos(a), 0.09 * math.sin(a), 0.185) for a in [i / 16 * math.tau for i in range(17)]], 0.004, k.mat("Rope", (0.80, 0.68, 0.46)))
+    ip.rod("Rope", [(0.06, -0.06, 0.19), (0.07, -0.08, 0.15), (0.075, -0.085, 0.12)], 0.003, k.mat("Rope", (0.80, 0.68, 0.46)))
+    ip.sbox("PaperTag", (0.04, 0.004, 0.028), (0.08, -0.09, 0.105), k.mat("PaperTag", (0.95, 0.92, 0.82)), r=0.002, rot=(0, 0, -0.7))
+    dip = k.mat("WoodDipper", (0.66, 0.48, 0.30))
+    ip.rod("WoodDipper", [(0.08, -0.18, 0.012), (0.24, -0.12, 0.012)], 0.007, dip)
+    for i in range(5):
+        ss.cyl("WoodDipper", 0.02 - 0.002 * abs(i - 2), 0.008, (0.07 - 0.012 * i * 0.94, -0.184 - 0.012 * i * 0.35, 0.02), dip, verts=20, rot=(0, math.pi / 2, -0.36))
+    return "honey_gift"
+
+
+def yokan_gift():
+    """D1318, a souvenir: a long block of sweet potato yokan in its bamboo-leaf wrap, two slices cut on a paper, and a
+    bundle wrapped in indigo furoshiki with white wave dots, knotted on top."""
+    k.reset()
+    rnd = random.Random(1321)
+    yokan = k.mat("Grain", (0.88, 0.64, 0.24))
+    leaf = k.mat("Leaf", (0.40, 0.48, 0.26))
+    ip.sbox("Leaf", (0.24, 0.12, 0.01), (0.0, -0.14, 0.005), leaf, r=0.003, rot=(0, 0, 0.1))
+    ip.sbox("Grain", (0.18, 0.06, 0.05), (-0.02, -0.14, 0.035), yokan, r=0.006, rot=(0, 0, 0.1))
+    for i in range(2):
+        ip.sbox("Grain", (0.025, 0.06, 0.05), (0.12 + 0.04 * i, -0.12 + 0.005 * i, 0.03 - 0.008 * i), yokan, r=0.005, rot=(0.35 * i, 0, 0.1))
+    ip.sbox("PaperKaishi", (0.18, 0.14, 0.003), (0.13, -0.11, 0.002), k.mat("PaperKaishi", (0.97, 0.95, 0.9)), r=0.002, rot=(0, 0, -0.2))
+    cloth = k.mat("ClothIndigo", (0.18, 0.24, 0.42))
+    ip.sbox("ClothBundle", (0.22, 0.17, 0.1), (-0.02, 0.1, 0.05), cloth, r=0.03)
+    for sd in (-1, 1):  # (the cloth's two corners knotted on top, their ears laid out flat and soft)
+        ear = ip.sbox("ClothEar", (0.09, 0.05, 0.016), (-0.02 + sd * 0.05, 0.1, 0.11), cloth, r=0.008, rot=(0, -sd * 0.35, sd * 0.4))
+    ss.stud("ClothKnot", (-0.02, 0.1, 0.105), 0.026, cloth)
+    return "yokan_gift"
+
+
+GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish, matcha_gift, senbei_gift, honey_gift, yokan_gift)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

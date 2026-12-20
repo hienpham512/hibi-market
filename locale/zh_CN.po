@@ -4779,6 +4779,9 @@ msgstr "蜂蜜"
 msgid "Honey boards"
 msgstr "蜜色木板"
 
+msgid "Honey gift jar"
+msgstr "蜂蜜礼品罐"
+
 msgid "Honey press"
 msgstr "蜂蜜压榨坊"
 
@@ -5882,6 +5885,9 @@ msgstr "山女鳟"
 
 msgid "Matcha"
 msgstr "抹茶"
+
+msgid "Matcha gift tin"
+msgstr "抹茶礼品罐"
 
 msgid "Matcha latte"
 msgstr "抹茶拿铁"
@@ -8411,6 +8417,9 @@ msgstr "出售：%s"
 
 msgid "Senbei"
 msgstr "仙贝"
+
+msgid "Senbei gift box"
+msgstr "仙贝礼盒"
 
 msgid "Serow"
 msgstr "羚羊"
@@ -10985,6 +10994,9 @@ msgstr "是"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "昨天没领取的挑战奖励已归你：在仓库里。"
+
+msgid "Yokan in furoshiki"
+msgstr "包袱布装羊羹"
 
 msgid "Yomogi herbs"
 msgstr "艾草"

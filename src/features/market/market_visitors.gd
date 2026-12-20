@@ -339,7 +339,8 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	c.presence_turned.connect(func(appearing: bool) -> void:
 		if not appearing:
 			_leave_soon(c))
-	if market.game != null and TouristLook.picks(market.game, profile.night, rng.randf()):
+	var tourist: bool = market.game != null and TouristLook.picks(market.game, profile.night, rng.randf())
+	if tourist:
 		TouristLook.dress(c)  # (D1317: one of the liner's tourists, a camera in hand)
 	var plan: Array[Dictionary] = []
 	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
@@ -349,6 +350,10 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	var wet: bool = _wet() and not String(profile.id).contains("karakasa")
 	var own_umbrella: bool = wet and rng.randf() < RAIN_OWN_UMBRELLA
 	var first: BuildingSlot = to if to != null else _choose_store()
+	if to == null and tourist and rng.randf() < SOUVENIR_FIRST:  # (D1318: tourists look for souvenirs first)
+		var gifts: BuildingSlot = _souvenir_store()
+		if gifts != null:
+			first = gifts
 	if to == null and wet and not own_umbrella and rng.randf() < RAIN_BUY_UMBRELLA:
 		var shop: BuildingSlot = _umbrella_shop()
 		if shop != null:
@@ -468,6 +473,15 @@ func _choose_store() -> BuildingSlot:
 
 
 const UMBRELLA_RAIN_DRAW: float = 3.0
+## D1318: how often a tourist goes first to a shop with souvenirs on its shelf (when there is one).
+const SOUVENIR_FIRST: float = 0.7
+
+
+## A shop selling the player's goods with a souvenir on its shelf and room in its line (null: none).
+func _souvenir_store() -> BuildingSlot:
+	var found: Array[BuildingSlot] = market.layout.buildings.filter(func(b: BuildingSlot) -> bool:
+		return b.in_menu and line_length(String(b.id)) < max_queue(String(b.id)) and TouristLook.shelf_has_souvenir(market.game, String(b.id)))
+	return found[rng.randi() % found.size()] if not found.is_empty() else null
 
 
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.

@@ -45,7 +45,7 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - Not seen in a window yet: everything since the morning was tested headless only (owner at the Mac). To check when
   windowed runs are allowed: markers on the Challenges button, the Milestones tab, Show me at level 10, the talk →
   window return, night guards patrolling.
-- Liner: tourists carry a camera and take photos (D1317); no souvenir goods yet. Level-10 card: the worn mothership turns in it (D1316; not yet seen in a window).
+- Liner: tourists carry a camera and take photos (D1317) and look for souvenirs, four gift packs from the craft table (D1318). Level-10 card: the worn mothership turns in it (D1316; not yet seen in a window).
 - Lantern Festival: scene added (D1310); market touches and their models D1311–D1315 (headless only, not seen in a window).
 - Island: the scene shows the old models at the old spots for the new projects (art list); no island build
   mode/storehouse. Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).

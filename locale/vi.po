@@ -4779,6 +4779,9 @@ msgstr "Mật ong"
 msgid "Honey boards"
 msgstr "Ván màu mật ong"
 
+msgid "Honey gift jar"
+msgstr "Hũ mật ong làm quà"
+
 msgid "Honey press"
 msgstr "Máy ép mật ong"
 
@@ -5882,6 +5885,9 @@ msgstr "Cá hồi masu"
 
 msgid "Matcha"
 msgstr "Matcha"
+
+msgid "Matcha gift tin"
+msgstr "Hộp quà matcha"
 
 msgid "Matcha latte"
 msgstr "Matcha latte"
@@ -8411,6 +8417,9 @@ msgstr "Bán: %s"
 
 msgid "Senbei"
 msgstr "Bánh gạo senbei"
+
+msgid "Senbei gift box"
+msgstr "Hộp quà bánh senbei"
 
 msgid "Serow"
 msgstr "Sơn dương"
@@ -10985,6 +10994,9 @@ msgstr "Có"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "Phần thưởng thử thách hôm qua bạn chưa nhận đã là của bạn: trong kho."
+
+msgid "Yokan in furoshiki"
+msgstr "Yokan gói khăn furoshiki"
 
 msgid "Yomogi herbs"
 msgstr "Ngải cứu"

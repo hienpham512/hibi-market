@@ -4779,6 +4779,9 @@ msgstr "꿀"
 msgid "Honey boards"
 msgstr "꿀빛 판자"
 
+msgid "Honey gift jar"
+msgstr "꿀 선물 단지"
+
 msgid "Honey press"
 msgstr "꿀 압착장"
 
@@ -5882,6 +5885,9 @@ msgstr "산천어"
 
 msgid "Matcha"
 msgstr "말차"
+
+msgid "Matcha gift tin"
+msgstr "말차 선물 캔"
 
 msgid "Matcha latte"
 msgstr "말차 라테"
@@ -8411,6 +8417,9 @@ msgstr "판매: %s"
 
 msgid "Senbei"
 msgstr "센베이"
+
+msgid "Senbei gift box"
+msgstr "센베이 선물 상자"
 
 msgid "Serow"
 msgstr "산양"
@@ -10985,6 +10994,9 @@ msgstr "예"
 
 msgid "Yesterday's challenge rewards you hadn't collected are yours: in the storehouse."
 msgstr "어제 받지 않은 도전 보상을 받았어요: 창고에 있어요."
+
+msgid "Yokan in furoshiki"
+msgstr "보자기에 싼 양갱"
 
 msgid "Yomogi herbs"
 msgstr "쑥"
