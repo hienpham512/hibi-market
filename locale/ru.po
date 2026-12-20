@@ -138,9 +138,6 @@ msgstr "%d редких семян в руке."
 msgid "%d ready"
 msgstr "готово: %d"
 
-msgid "%d rewards to collect"
-msgstr "Наград к получению: %d"
-
 msgid "%d sea glass"
 msgstr "Морское стекло: %d"
 
@@ -503,6 +500,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d семян: %s"
+
+msgid "+%d XP"
+msgstr "+%d опыта"
 
 msgid "+%d building materials"
 msgstr "+%d стройматериалов"
@@ -3357,6 +3357,9 @@ msgstr "Расширить"
 msgid "Expand to %d animals"
 msgstr "Расширить до %d животных"
 
+msgid "Experience when its reward is claimed"
+msgstr "Опыт при получении награды"
+
 msgid "Export"
 msgstr "Вывоз"
 
@@ -5073,6 +5076,9 @@ msgstr "Оно вырастет и будет плодоносить снова 
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "Холодно: покупатели едят быстро и уходят раньше, если не сидят в тепле или под крышей."
 
+msgid "It is hiding under the trees: clear them first."
+msgstr "Он прячется под деревьями: сначала расчистите их."
+
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "Жарко: покупатели ищут тень и места у воды."
 
@@ -5102,6 +5108,9 @@ msgstr "Убежал в пещеру."
 
 msgid "It ran off and hid! After it."
 msgstr "Убежал и спрятался! За ним."
+
+msgid "It ran off for its cave! After it."
+msgstr "Он бежит к своей пещере! За ним."
 
 msgid "It ran off into the undergrowth."
 msgstr "Убежал в заросли."

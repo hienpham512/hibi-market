@@ -1317,6 +1317,11 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
 	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	line.add_child(count)
+	if int(e.get("xp", 0)) > 0:  # (D1352: the experience it gives when claimed)
+		var xp_tag: Label = UiStyle.label(tr("+%d XP") % int(e.xp), 8, Color("ffd27a") if not bool(e.get("claimed", false)) else UiStyle.MUTED)
+		xp_tag.tooltip_text = tr("Experience when its reward is claimed")
+		xp_tag.mouse_filter = Control.MOUSE_FILTER_PASS
+		line.add_child(xp_tag)
 	if e.has("reward_icon"):  # (D696: what it gives, a clear picture at the right: lit and clicked to claim when done)
 		row.add_child(_reward_button(e))
 	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)

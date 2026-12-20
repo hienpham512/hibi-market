@@ -138,9 +138,6 @@ msgstr "희귀 씨앗 %d개를 손에 들었습니다."
 msgid "%d ready"
 msgstr "%d개 완성"
 
-msgid "%d rewards to collect"
-msgstr "받을 보상 %d개"
-
 msgid "%d sea glass"
 msgstr "바다 유리 %d개"
 
@@ -503,6 +500,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %s 씨앗"
+
+msgid "+%d XP"
+msgstr "+%d 경험치"
 
 msgid "+%d building materials"
 msgstr "건축 재료 +%d"
@@ -3357,6 +3357,9 @@ msgstr "넓히기"
 msgid "Expand to %d animals"
 msgstr "%d마리까지 넓히기"
 
+msgid "Experience when its reward is claimed"
+msgstr "보상을 받을 때 얻는 경험치"
+
 msgid "Export"
 msgstr "수출"
 
@@ -5073,6 +5076,9 @@ msgstr "자라면 몇 번이고 열매를 맺습니다: 클릭해 따세요."
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "추워요: 지붕 있거나 따뜻한 곳에 앉지 못하면 손님들은 빨리 먹고 일찍 떠나요."
 
+msgid "It is hiding under the trees: clear them first."
+msgstr "나무 아래에 숨어 있어요. 먼저 나무를 치우세요."
+
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "더워요: 손님들은 그늘과 물가 자리를 원해요."
 
@@ -5102,6 +5108,9 @@ msgstr "동굴로 도망쳤어요."
 
 msgid "It ran off and hid! After it."
 msgstr "도망가서 숨었어요! 쫓아가요."
+
+msgid "It ran off for its cave! After it."
+msgstr "굴로 도망쳤어요! 쫓아가요."
 
 msgid "It ran off into the undergrowth."
 msgstr "덤불 속으로 도망쳤어요."

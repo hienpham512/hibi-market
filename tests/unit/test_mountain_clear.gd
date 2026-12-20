@@ -19,7 +19,7 @@ func _setup() -> void:
 	game.fox = 100
 	backend = LocalBackend.new()
 	MarketRules.new(game).register(backend)
-	for tool: String in ["tool_saw", "tool_pickaxe", "tool_sickle", "tool_shovel", "net"]:
+	for tool: String in ["tool_saw", "tool_pickaxe", "tool_sickle", "tool_shovel", "net", "tool_trap"]:
 		game.farm_items[tool] = 999
 
 
@@ -60,6 +60,12 @@ func test_swings_and_clearing() -> void:
 	game.farm_items.erase(String(MountainClear.KINDS[String(o.kind)].tool))
 	assert_eq(_ask(&"mountain_swing", {"area": a, "index": 0, "swings": 5}).error, &"needs_tool", "its tool first")
 	game.farm_items[String(MountainClear.KINDS[String(o.kind)].tool)] = 999
+	var tool0: String = String(MountainClear.KINDS[String(o.kind)].tool)
+	game.tool_save_carry = 0.0
+	var uses0: int = MarketRules.tool_uses(game, tool0)
+	var one: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 1, "swings": 1})
+	assert_true(one.accepted and int(one.data.hits) == 1, "one swing")
+	assert_eq(MarketRules.tool_uses(game, tool0), uses0 - 1, "D1349: one swing, one use of its tool")
 	var r: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 0, "swings": 9999})
 	assert_true(r.accepted and int(r.data.hits) <= 7, "the player's pace is kept: 9999 swings at once count as 7 at most")
 	assert_eq(MountainClear.swings_of(a, 0), maxi(1, ceili(float(MountainClear.KINDS[String(o.kind)].swings) / 10.0)), "D1343: a tenth of its swings, a click each")

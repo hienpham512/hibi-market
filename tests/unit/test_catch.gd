@@ -43,8 +43,11 @@ func test_chase_catch_keep_and_sell() -> void:
 	var caught: int = 0
 	var fled: int = 0
 	var escaped: int = 0
+	var find0: ForestFindData = MarketRules.forest_find(game, spot)
 	for k: int in 200:
-		clock.time += 30000
+		clock.time += 1  # (D1346: clicks while it runs)
+		while MarketRules.gather_left(game, spot) > 0:
+			clock.time += MarketRules.gather_left(game, spot) + 1
 		var r: BackendResult = _ask(&"chase", {"spot": spot})
 		assert_true(r.accepted, "a try (%s)" % r.error)
 		if r.data.has("caught"):
@@ -53,10 +56,24 @@ func test_chase_catch_keep_and_sell() -> void:
 			escaped += 1
 		else:
 			fled += 1
-			assert_eq(int(game.chases[spot]), int(r.data.tries), "it hid: the tries counted")
-	assert_true(caught > 30 and fled > 30 and escaped > 3, "caught %d, ran %d, got away %d" % [caught, fled, escaped])
+			assert_eq(int(game.chases[spot].n), int(r.data.tries), "it runs: the tries counted")
+	assert_true(caught > 30 and fled > 30 and escaped == 0, "caught %d, ran %d, got away %d (only by its cave)" % [caught, fled, escaped])
 	assert_eq(MarketRules.tool_uses(game, "tool_trap"), uses - 200, "D1176: every try used the trap once")
-	assert_false(CatchRules.uses_meter(spot), "D1342: the forest's animals keep their chance, no meter")
+	game.chases.erase(spot)
+	while MarketRules.gather_left(game, spot) > 0:
+		clock.time += MarketRules.gather_left(game, spot) + 1
+	assert_true(_ask(&"chase", {"spot": spot}).data.has("fled"), "a new run")
+	var until: int = CatchRules.run_until(game, spot)
+	assert_eq(until, clock.time + CatchRules.RUN_SECONDS, "D1346: it has its time to reach its cave")
+	assert_eq(_ask(&"chase_lost", {"spot": spot}).error, &"not_ready", "not in its cave before its time")
+	clock.time = until
+	assert_true(_ask(&"chase_lost", {"spot": spot}).data.has("escaped"), "in its cave: gone")
+	assert_true(MarketRules.gather_left(game, spot) > 0, "gone until it comes back")
+	while MarketRules.gather_left(game, spot) > 0:
+		clock.time += MarketRules.gather_left(game, spot) + 1
+	_ask(&"chase", {"spot": spot})
+	clock.time += CatchRules.RUN_SECONDS + 1
+	assert_true(_ask(&"chase", {"spot": spot}).data.has("escaped"), "a try after its time: it was already in")
 	assert_eq(CatchRules.catch_chance(game, 0, true), 0.0, "D1178: an animal is never caught at its first try")
 	assert_true(CatchRules.catch_chance(game, 1, true) < CatchRules.catch_chance(game, 1), "D1178: animals are harder than bugs")
 	assert_eq(game.catches.size(), caught, "each caught one waits for a choice")
@@ -160,47 +177,43 @@ func test_pet_name() -> void:
 	game.free()
 
 
-## D1338: a mountain animal is caught by a meter, no luck: each click (one trap use) adds 100 / (4 + tier) percent; it
-## never gets away; left alone it falls back to 0.
-func test_a_mountain_animal_fills_a_meter() -> void:
+## D1346, D1347: a mountain animal (the serow too, with a trap now) runs and hides, never to a cave: no time, never gone.
+func test_a_mountain_animal_hides_never_gone() -> void:
 	_setup()
 	var layout := load(MountainBase.MOUNTAIN_LAYOUT) as PlaceLayout
 	var spot: String = ""
 	for i: int in layout.pieces.size():
-		if layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.forest_group(i, "mountain") == "animal":
+		if layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.forest_group(i, "mountain") == "serow":
 			spot = "gather:mountain:%d" % i
 			break
-	assert_false(spot.is_empty(), "an animal on the mountain")
-	assert_true(CatchRules.uses_meter(spot), "the mountain's use the meter")
+	assert_false(spot.is_empty(), "a serow on the mountain")
+	assert_true(CatchRules.is_chased(game, spot), "D1347: chased like the others")
+	assert_eq(String(MarketRules.forest_find(game, spot).tool), "tool_trap", "D1347: with a trap, no feed")
 	game.farm_items["tool_trap"] = 400
-	var uses: int = MarketRules.tool_uses(game, "tool_trap")
-	var find: ForestFindData = MarketRules.forest_find(game, spot)
-	var need: int = CatchRules.METER_TRIES + int(find.tier)
+	game.mountain["open"] = [MountainClear.FIRST]
+	var i0: int = int(spot.get_slice(":", 2))
+	var home: int = MountainClear.animal_area(i0, layout.pieces[i0].position)
+	if home != MountainClear.FIRST:
+		assert_eq(_ask(&"chase", {"spot": spot}).error, &"area_uncleared", "D1347: its own area opened first")
+	game.mountain["open"] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+	var per: Dictionary = {}
+	for i: int in layout.pieces.size():
+		if layout.pieces[i].kind == PlacePiece.Kind.GATHER and MarketRules.forest_group(i, "mountain") in ["animal", "serow"]:
+			var ar: int = MountainClear.animal_area(i, layout.pieces[i].position)
+			per[ar] = int(per.get(ar, 0)) + 1
+	for ar: int in 9:
+		assert_true(int(per.get(ar, 0)) in [1, 2], "D1347: area %d has its own 1-2 animals (%d)" % [ar, int(per.get(ar, 0))])
 	var caught: int = 0
-	var clicks: int = 0
-	for round_n: int in 3:
-		for k: int in need:
-			clock.time += 1
-			var r: BackendResult = _ask(&"chase", {"spot": spot})
-			clicks += 1
-			assert_true(r.accepted, "a try (%s)" % r.error)
-			assert_false(r.data.has("escaped"), "D1338: an animal never gets away")
-			if k < need - 1:
-				assert_true(r.data.has("fled"), "it runs and hides (%d of %d)" % [k + 1, need])
-				assert_true(CatchRules.meter(game, spot) > 0.0, "the meter shows")
-			else:
-				assert_true(r.data.has("caught"), "caught at %d tries" % need)
-				caught += 1
-		clock.time += find.respawn_seconds + 10
-		game.gather_wait.clear()
-		game.gathered.clear()
-	assert_eq(MarketRules.tool_uses(game, "tool_trap"), uses - clicks, "D1176: every try used the trap once")
-	_ask(&"chase", {"spot": spot})
-	var one: float = CatchRules.meter(game, spot)
-	clock.time += 10
-	assert_near(CatchRules.meter(game, spot), one - (10 - CatchRules.METER_REST) * CatchRules.METER_FALL, 0.01, "D1338: it falls slowly once left alone")
-	clock.time += 3600
-	assert_eq(CatchRules.meter(game, spot), 0.0, "back to 0")
-	assert_true(_ask(&"chase", {"spot": spot}).data.has("fled"), "left too long: from the start again")
-	assert_eq(game.catches.size(), caught, "each caught one waits for a choice")
+	for k: int in 120:
+		clock.time += 600
+		while MarketRules.gather_left(game, spot) > 0:
+			clock.time += MarketRules.gather_left(game, spot) + 1
+		var r: BackendResult = _ask(&"chase", {"spot": spot})
+		assert_true(r.accepted, "a try (%s)" % r.error)
+		assert_false(r.data.has("escaped"), "it never gets away on the mountain")
+		if r.data.has("caught"):
+			caught += 1
+		else:
+			assert_eq(CatchRules.run_until(game, spot), 0, "no cave time on the mountain")
+	assert_true(caught > 5, "caught %d" % caught)
 	game.free()

@@ -13209,3 +13209,54 @@ The owner: "in the forest the chopping, picking and catching use tools: show the
 left on hover". The hover's tool picture (D511) now has its uses left under it ("×1132"; the food in hand for an
 animal calmed with food), red at 0; a bug's tree shows the net too. The tool's own animation at a click was there
 (_tool_work; the net's swing at a chase).
+
+## D1346 — A chased animal runs non-stop for its cave, through the trees; a cage on it, the net for bugs only
+The owner: "the animal keeps running, non-stop, toward the cave, hiding in the trees, so the player needs to follow it
+to catch it; when it reaches the cave it disappears; catching an animal has no net animation, just the cage on it";
+and "the net animation is only for bugs". The meter (D1338) is gone. An animal's first try starts its run
+(CatchRules.RUN_SECONDS 14 s to its cave); every click on it while it runs is a try (a trap use, a chance), the trap's
+cage coming down on it without stopping it. It runs from tree to tree to a cave about its time's run away, never
+stopping on the way; in the cave it is gone (`chase_lost`, from its arrival, or a try after its time). It never gets
+away by luck any more, only by its cave. In the window: 41 m in 16 s, no stall, gone in the cave.
+On the mountain ("it keeps running to the cave or hiding under the trees not cleared, so the player has to clear the
+tree first") it runs about its own area and hides under an object of its area not yet cleared; cleared, it comes out
+and runs on. No cave time there: it is never lost.
+
+## D1347 — The mountain's animals: each area its own, with a trap, no feed
+The owner: "each area has its own animals, and to catch them needs tools, no feed". The mountain's animal spots are
+1–2 to an area (the two areas with three give one each to the two with none: MountainClear.ANIMAL_HOMES); an
+animal is out, and can be chased, only once its own area is open (D1341's moving into an open area is gone). The serow
+is chased and caught with a trap like the others (was calmed with goat feed); the area's rare animal too (was the net).
+
+## D1348 — The forest: one chop, dig or cut at a time
+The owner: "chopping a tree, the player can't click other trees: they wait until the current one is done". A click on
+another find while the player's own work is under way does nothing.
+
+## D1349 — The mountain: a swing a tool use; held, the tool strikes on until let go; no uses on its hover
+The owner: "each click on the object counts as one tool and shows the tool animation; pressing the mouse, the tool
+animation until the player releases"; chose "keeps chopping" and "one use per swing". The press is a swing; held, a
+stroke every 0.45 s, each a swing and a use of its tool; let go, it stops; its tool used up while held, Iwao's
+buying card. Helpers keep one use for an object. The uses left (D1345) show on the forest's hover only. In the
+window: held 2 s, 5 swings, stopped at the release.
+
+## D1350 — The giant's time-out runs while the player is away from the market
+The owner: "when I am away from the market the giant's time-out should keep running; now it stops". D1307's pause is
+gone (a visit paused before is resumed once); its time up while the player is away, it goes as it would.
+
+## D1351 — The challenges' Claim all row is gone
+The owner, pointing at it: "remove this". Each challenge's reward is claimed on its own row.
+
+## D1352 — A challenge gives experience, shown on its row
+The owner: "doing a challenge gives a lot of XP: show how much in the challenge". Each challenge claimed gives 6% of
+what the player's level needs (in fives, at least 20; 70 XP at level 8), "+70 XP" on its row and in the claim's line.
+
+## D1353 — A pet's wish follows the pet
+The owner: "the needed feed on a pet doesn't follow the pet when it moves". A pet from the wild walks its model inside
+a holder that stays put; its wish picture is on the model now.
+
+## D1354 — The order keeper makes a hungry pen's feed, and its crops
+The owner: "other helpers needn't leave plots or slots for the order keeper: he can rush everything … for animals he
+can rush the animals and their feed, and the crops for the feed". Nothing was kept for him any more (D983); he
+already rushed a plot growing what he needs first, then a factory's batch, then made room. New: a good of a pen whose
+animals are hungry with no feed in the storehouse makes the feed short too, so he makes it (or grows its crops), and
+rushes them when he may.

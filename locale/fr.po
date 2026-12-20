@@ -138,9 +138,6 @@ msgstr "%d graines rares en main."
 msgid "%d ready"
 msgstr "%d prêts"
 
-msgid "%d rewards to collect"
-msgstr "%d récompenses à récupérer"
-
 msgid "%d sea glass"
 msgstr "%d verres de mer"
 
@@ -503,6 +500,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d graines de %s"
+
+msgid "+%d XP"
+msgstr "+%d XP"
 
 msgid "+%d building materials"
 msgstr "+%d matériaux de construction"
@@ -3357,6 +3357,9 @@ msgstr "Agrandir"
 msgid "Expand to %d animals"
 msgstr "Agrandir à %d animaux"
 
+msgid "Experience when its reward is claimed"
+msgstr "Expérience gagnée en réclamant sa récompense"
+
 msgid "Export"
 msgstr "Export"
 
@@ -5073,6 +5076,9 @@ msgstr "Il grandit, puis donne des fruits encore et encore : cliquez pour les cu
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "Il fait froid : les clients mangent vite et partent tôt, sauf à l'abri ou au chaud."
 
+msgid "It is hiding under the trees: clear them first."
+msgstr "Il se cache sous les arbres : dégagez-les d'abord."
+
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "Il fait chaud : les clients veulent de l'ombre et des places au bord de l'eau."
 
@@ -5102,6 +5108,9 @@ msgstr "Il s'est réfugié dans la grotte."
 
 msgid "It ran off and hid! After it."
 msgstr "Il s'est enfui et caché ! Suivez-le."
+
+msgid "It ran off for its cave! After it."
+msgstr "Il file vers sa grotte ! Rattrapez-le."
 
 msgid "It ran off into the undergrowth."
 msgstr "Il a filé dans les sous-bois."

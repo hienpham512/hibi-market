@@ -21,37 +21,18 @@ const ANIMAL_FIRST: float = 0.15
 const ANIMAL_STEP: float = 0.1
 const ANIMAL_MOST: float = 0.6
 const ANIMAL_ESCAPE: float = 0.2
-## D1338 (the owner: "catching an animal: keep clicking it, each click one net; it keeps running and hiding; a
-## percentage bar on it; it stays inside its area's fences; the percentage goes back down slowly to 0 if the player
-## stops"): an animal (not a bug) is caught by a meter, no luck: each try (one use of its tool) adds METER_STEP_BASE /
-## (METER_TRIES + its tier) percent (more with the Gathering skills); 100 catches it; between tries the meter falls
-## METER_FALL percent a second, to 0. It never gets away now: it runs and hides until caught. `chases[spot]` keeps
-## {"p": percent, "t": when}.
-const METER_TRIES: int = 4
-const METER_STEP_BASE: float = 100.0
-const METER_FALL: float = 2.5
-const METER_REST: int = 3  # (it starts falling only this many seconds after the last try: when the player stopped)
+## D1346 (the owner: "the animal keeps running, non-stop, toward the cave, hiding under the trees, so the player has to
+## follow it to catch it; when it reaches the cave it is gone"; on the mountain "the same as the forest"; D1338's meter is
+## gone): an animal's first try starts its run (RUN_SECONDS to reach its cave); every try (one use of its tool) is a
+## chance to catch it; it gets away only by reaching the cave (`chase_lost`, from its arrival, or a try once its time is
+## up). `chases[spot]` keeps {"n": tries, "until": when it reaches the cave}.
+const RUN_SECONDS: int = 14
 
 
-## D1342 (the owner: "in the forest don't show the percentage: it has the rate of catching"): the meter is the
-## mountain's (and the island's); the forest's animals keep their chance a try, and may get away into a cave.
-static func uses_meter(spot: String) -> bool:
-	return MarketRules.gather_place(spot) != "forest"
-
-
-## The animal's meter at `spot` now (0–100), fallen since the last try.
-static func meter(state: GameState, spot: String) -> float:
+## When the animal at `spot` reaches its cave (0: not running).
+static func run_until(state: GameState, spot: String) -> int:
 	var c: Variant = state.chases.get(spot, null)
-	if not c is Dictionary:
-		return 0.0
-	var at: int = int((c as Dictionary).get("t", state.now()))
-	return maxf(0.0, float((c as Dictionary).get("p", 0.0)) - METER_FALL * maxf(0.0, state.now() - at - METER_REST))
-
-
-## What one try adds to the meter for `find`.
-static func meter_step(state: GameState, find: ForestFindData) -> float:
-	var skill: float = MarketRules.skill_bonus(state, "gather_yield")
-	return METER_STEP_BASE / float(METER_TRIES + int(find.tier)) * (1.0 + skill)
+	return int((c as Dictionary).get("until", 0)) if c is Dictionary else 0
 
 
 ## What a caught animal sells for, by its tier (common … mythic). D1182 (the owner: "selling an animal caught in the
@@ -71,7 +52,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"chase", &"keep_catch", &"sell_catch", &"rename_pet", &"release_pet"]:
+	for action: StringName in [&"chase", &"chase_lost", &"keep_catch", &"sell_catch", &"rename_pet", &"release_pet"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -84,7 +65,7 @@ static func _no(reason: StringName) -> BackendResult:
 static func is_chased(_state: GameState, spot: String) -> bool:
 	var place: String = MarketRules.gather_place(spot)
 	# (D1055, the owner: "make catching real: a bug jumps to another tree": the bugs are chased with the net too)
-	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) in ["animal", "critter"]
+	return not place.is_empty() and MarketRules.forest_group(int(spot.get_slice(":", 2)), place) in ["animal", "critter", "serow"]  # (D1347: the serow too, with a trap)
 
 
 ## The chance a try catches it (the `tries` before it, the Gathering skills; D1178: an animal never at its first try).
@@ -101,6 +82,8 @@ func _chase(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if MarketRules.gather_place(spot) == "mountain" and game.level < MarketRules.MOUNTAIN_LEVEL:
 		return _no(&"locked")
+	if MarketRules.gather_place(spot) == "mountain" and not MountainClear.animal_open(game, spot):
+		return _no(&"area_uncleared")  # (D1347: its area opened first)
 	if MarketRules.gather_left(game, spot) > 0:
 		return _no(&"not_ready")
 	var find: ForestFindData = MarketRules.forest_find(game, spot)
@@ -117,12 +100,10 @@ func _chase(r: BackendRequest) -> BackendResult:
 	MarketRules.use_tool(game, String(find.tool))  # (D1176, the owner: "each catch costs a use of the tool": every try)
 	out.data["uses_left"] = MarketRules.tool_uses(game, String(find.tool))
 	var animal: bool = find.group != &"critter"
-	var metered: bool = animal and uses_meter(spot)
-	var filled: float = 0.0
-	if metered:  # (D1338: the meter, no luck: the mountain's animals)
-		filled = minf(100.0, meter(game, spot) + meter_step(game, find))
-		out.data["meter"] = filled
-	if (metered and filled >= 100.0) or (not metered and roll < catch_chance(game, tries, animal)):
+	var until: int = run_until(game, spot)
+	if animal and until > 0 and game.now() >= until:  # (D1346: its time is up: it reached the cave)
+		return _escaped(spot, find, out, rng)
+	if roll < catch_chance(game, tries, animal):
 		var n: int = rng.randi_range(find.amount.x, find.amount.y)
 		game.add_item(find.item, n)
 		var bug: bool = find.group == &"critter"
@@ -137,20 +118,46 @@ func _chase(r: BackendRequest) -> BackendResult:
 			game.record(&"mountain_animal")
 		out.data.merge({"caught": true, "item": String(find.item), "count": n, "tier": int(find.tier), "bug": bug})
 		return out
-	if not metered and tries >= 1 and roll > 1.0 - (ANIMAL_ESCAPE if animal else ESCAPE):  # (D1338: a mountain
-		# animal never gets away; D1342: the forest's still do, into a cave)
-		_gone(spot, find)
-		var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
-		if rng.randf() < 0.5:
-			var item: String = String(left[rng.randi() % left.size()])
-			game.add_item(StringName(item), 1)
-			out.data.merge({"escaped": true, "item": item, "count": 1})
-		else:
-			out.data.merge({"escaped": true, "count": 0})
-		return out
-	game.chases[spot] = {"p": filled, "t": game.now(), "n": tries + 1} if metered else tries + 1  # (it runs and hides: try again)
+	if not animal and tries >= 1 and roll > 1.0 - ESCAPE:  # (a bug may still fly off; an animal only by its cave)
+		return _escaped(spot, find, out, rng)
+	if animal:
+		if until <= 0 and MarketRules.gather_place(spot) != "mountain":
+			until = game.now() + RUN_SECONDS  # (its first try: it starts running for its cave; the mountain's hide instead)
+		game.chases[spot] = {"n": tries + 1, "until": until}
+		out.data["left"] = maxi(0, until - game.now()) if until > 0 else 0
+	else:
+		game.chases[spot] = tries + 1
 	out.data["fled"] = true
 	return out
+
+
+func _escaped(spot: String, find: ForestFindData, out: BackendResult, rng: RandomNumberGenerator) -> BackendResult:
+	_gone(spot, find)
+	var left: Array = LEFT_BEHIND.get(MarketRules.gather_place(spot), ["wood"])
+	if rng.randf() < 0.5:
+		var item: String = String(left[rng.randi() % left.size()])
+		game.add_item(StringName(item), 1)
+		out.data.merge({"escaped": true, "item": item, "count": 1})
+	else:
+		out.data.merge({"escaped": true, "count": 0})
+	return out
+
+
+## D1346: the running animal reached its cave (told by its arrival): gone, once its time is up (a second's grace).
+func _chase_lost(r: BackendRequest) -> BackendResult:
+	var spot := String(r.payload.get("spot", ""))
+	var until: int = run_until(game, spot)
+	if until <= 0:
+		return _no(&"bad_request")
+	if game.now() < until - 1:
+		return _no(&"not_ready")
+	var find: ForestFindData = MarketRules.forest_find(game, spot)
+	if find == null:
+		game.chases.erase(spot)
+		return _no(&"bad_request")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("lost:%s:%d" % [spot, until])
+	return _escaped(spot, find, BackendResult.accept("", {"find": String(find.id)}), rng)
 
 
 ## It is gone from its spot until the spot grows back (sooner with the Gathering skills: more animals come).

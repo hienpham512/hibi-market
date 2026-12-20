@@ -141,6 +141,26 @@ static func spot_open(state: GameState, spot: String) -> bool:
 	return area < 0 or area_done(state, area)
 
 
+## D1347 (the owner: "each area has its own animals"): the mountain's animal spots by area (1–2 each); the areas with
+## three give one to an area with none (the layout's spot number -> the area it lives in).
+const ANIMAL_HOMES: Dictionary = {436: 6, 442: 3}
+
+
+## The area the animal at layout spot `index` (standing at `at`) lives in.
+static func animal_area(index: int, at: Vector3) -> int:
+	return int(ANIMAL_HOMES.get(index, area_at(Vector2(at.x, at.z))))
+
+
+## Whether the mountain animal at `spot` can be seen and caught: its area is open.
+static func animal_open(state: GameState, spot: String) -> bool:
+	var layout: PlaceLayout = load(LAYOUT) as PlaceLayout
+	var i: int = int(spot.get_slice(":", 2))
+	if layout == null or i < 0 or i >= layout.pieces.size():
+		return false
+	var area: int = animal_area(i, layout.pieces[i].position)
+	return area >= 0 and is_open(state, area)
+
+
 static func is_man_made(p: PlacePiece) -> bool:
 	var path: String = p.model.resource_path if p.model != null else ""
 	for word: String in MAN_MADE:
@@ -323,8 +343,17 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		n = mini(n, HELPER_SWINGS)
 	var key: String = "%d:%d" % [area, index]
 	var was_hits: int = int((m.hits as Dictionary).get(key, 0))
-	var now_hits: int = was_hits + n
 	var need: int = need_of(spec)
+	if by.is_empty():  # (D1349, the owner: "each click on the object counts as one tool use": a use a swing, the
+		# swings past its last use not made)
+		n = mini(n, need - was_hits)
+		var made: int = 0
+		while made < n and MarketRules.use_tool(game, tool):
+			made += 1
+		if made == 0:
+			return BackendResult.refuse("", &"needs_tool")
+		n = made
+	var now_hits: int = was_hits + n
 	# D1073 (the owner: "it drops materials while clearing the mountain, but much less than the forest"): bits of its
 	# main good fall as it gives way, at a quarter, half and three quarters (1-2 each), on top of the haul at the end
 	var bits: Dictionary = {}
@@ -342,7 +371,8 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		return BackendResult.accept("", {"hits": now_hits, "need": need, "cleared": false, "bits": bits})
 	(m.hits as Dictionary).erase(key)
 	m.cleared[key] = true
-	MarketRules.use_tool(game, tool)
+	if not by.is_empty():  # (a helper's: one use for the whole object, as before)
+		MarketRules.use_tool(game, tool)
 	var got: Dictionary = {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key + str(game.now()))
@@ -393,8 +423,8 @@ func _mountain_catch(r: BackendRequest) -> BackendResult:
 	var area: int = int(r.payload.get("area", -1))
 	if area < 0 or area >= ANIMALS.size() or not animal_out(game, area):
 		return BackendResult.refuse("", &"not_ready")
-	if not MarketRules.use_tool(game, "net"):
-		return BackendResult.refuse("", &"needs_net")
+	if not MarketRules.use_tool(game, "tool_trap"):  # (D1347, the owner: "to catch it needs tools, no feed": the trap;
+		return BackendResult.refuse("", &"needs_tool_trap")  # the net is the bugs')
 	var animal: String = ANIMALS[area]
 	var good: String = String(ANIMAL_GOODS.get(animal, "hare"))
 	var n: int = 1 + area / 3

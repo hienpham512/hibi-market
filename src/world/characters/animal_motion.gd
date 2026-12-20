@@ -131,10 +131,10 @@ func _process(delta: float) -> void:
 	var far: bool = cam != null and cam.global_position.distance_to(model.global_position) > near
 	if _player != null:  # (off screen or far: its actions wait, costing nothing)
 		_player.speed_scale = 0.0 if (not _seen or far) else _player.speed_scale
-	if not _seen:
+	if not _seen and _run_to == Vector3.INF:
 		return
-	if far:
-		return  # (far: it stands as it is: no part moves)
+	if far and _run_to == Vector3.INF:
+		return  # (far: it stands as it is: no part moves; D1346: but a run goes on, seen or not)
 	_t += delta
 	var moving: bool = false
 	if character != null:
@@ -214,6 +214,31 @@ func run_to(to: Vector3, speed: float) -> void:
 	_fly_t = 0.0
 
 
+var _path: Array[Vector3] = []  # (D1346: the points still to run through, after _run_to)
+
+
+## D1346 (the owner: "it keeps running, non-stop, toward the cave, hiding under the trees"): it runs through `points`
+## one after another at `speed` without stopping; `ran` at the last.
+func run_path(points: Array[Vector3], speed: float) -> void:
+	if points.is_empty():
+		return
+	_path = points.duplicate()
+	run_to(_path.pop_front(), speed)
+
+
+## Stops its run where it is (caught, or gone).
+func stop_run() -> void:
+	_path.clear()
+	if _run_to != Vector3.INF and model != null:
+		_home = model.global_position
+		_target = _home
+	_run_to = Vector3.INF
+
+
+func running() -> bool:
+	return _run_to != Vector3.INF
+
+
 var _fly_from: Vector3
 var _fly_t: float = 0.0
 
@@ -254,6 +279,11 @@ func _face(world_yaw: float, delta: float, rate: float) -> void:
 
 
 func _arrive() -> void:
+	if not _path.is_empty():  # (D1346: on to the next point, no stop)
+		_fly_from = model.global_position
+		_fly_t = 0.0
+		_run_to = _path.pop_front()
+		return
 	_home = _run_to
 	_target = _home
 	_run_to = Vector3.INF

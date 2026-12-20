@@ -138,9 +138,6 @@ msgstr "手上有 %d 颗稀有种子。"
 msgid "%d ready"
 msgstr "%d个已完成"
 
-msgid "%d rewards to collect"
-msgstr "%d 个奖励待领取"
-
 msgid "%d sea glass"
 msgstr "%d块海玻璃"
 
@@ -503,6 +500,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %s种子"
+
+msgid "+%d XP"
+msgstr "+%d 经验"
 
 msgid "+%d building materials"
 msgstr "建材+%d"
@@ -3357,6 +3357,9 @@ msgstr "扩建"
 msgid "Expand to %d animals"
 msgstr "扩建到 %d 只"
 
+msgid "Experience when its reward is claimed"
+msgstr "领取奖励时获得的经验"
+
 msgid "Export"
 msgstr "出口"
 
@@ -5073,6 +5076,9 @@ msgstr "长大后会一次次结果：点击采摘。"
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "天冷：顾客若坐不到有顶或暖和的地方，就会吃得快、走得早。"
 
+msgid "It is hiding under the trees: clear them first."
+msgstr "它躲在树下：先把树清理掉。"
+
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "天热：顾客想要阴凉和水边的座位。"
 
@@ -5102,6 +5108,9 @@ msgstr "它跑进洞里了。"
 
 msgid "It ran off and hid! After it."
 msgstr "它跑开躲起来了！快追。"
+
+msgid "It ran off for its cave! After it."
+msgstr "它朝洞穴跑去了！快追。"
 
 msgid "It ran off into the undergrowth."
 msgstr "它跑进灌木丛里了。"

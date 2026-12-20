@@ -138,9 +138,6 @@ msgstr "珍しい種を %d 個手にしました。"
 msgid "%d ready"
 msgstr "%d個できあがり"
 
-msgid "%d rewards to collect"
-msgstr "受け取れる報酬：%d"
-
 msgid "%d sea glass"
 msgstr "シーグラス%d個"
 
@@ -503,6 +500,9 @@ msgstr "+%d"
 
 msgid "+%d %s seeds"
 msgstr "+%d %sの種"
+
+msgid "+%d XP"
+msgstr "+%d 経験値"
 
 msgid "+%d building materials"
 msgstr "建材+%d"
@@ -3357,6 +3357,9 @@ msgstr "広げる"
 msgid "Expand to %d animals"
 msgstr "%d匹まで広げる"
 
+msgid "Experience when its reward is claimed"
+msgstr "報酬を受け取ると経験値がもらえます"
+
 msgid "Export"
 msgstr "輸出"
 
@@ -5073,6 +5076,9 @@ msgstr "育つと何度も実をつけます：クリックして摘みましょ
 msgid "It is cold: customers eat quickly and leave sooner unless they sit somewhere covered or warm."
 msgstr "寒い：屋根のある所か暖かい所に座れないと、お客さんは急いで食べて早く帰ります。"
 
+msgid "It is hiding under the trees: clear them first."
+msgstr "木の下に隠れている。先に木を片付けよう。"
+
 msgid "It is hot: customers want shade, and seats by the water."
 msgstr "暑い：お客さんは日陰と水辺の席を求めます。"
 
@@ -5102,6 +5108,9 @@ msgstr "洞窟に逃げ込んだ。"
 
 msgid "It ran off and hid! After it."
 msgstr "逃げて隠れた！追いかけよう。"
+
+msgid "It ran off for its cave! After it."
+msgstr "巣穴へ逃げた！追いかけよう。"
 
 msgid "It ran off into the undergrowth."
 msgstr "茂みの中へ逃げていった。"

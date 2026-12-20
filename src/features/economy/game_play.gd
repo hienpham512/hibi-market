@@ -7457,8 +7457,12 @@ func _process(delta: float) -> void:
 					continue
 				var wants: String = (food_now if not food_now.is_empty() else "seed_bag") if MarketRules.pet_feed_left(game, String(pid)) <= 0 \
 					else ("heart" if MarketRules.pet_pat_left(game, String(pid)) <= 0 else "")
-				_marker(pn, wants, 0.9, "", false, true)
-				var pmark: Sprite3D = _labels.get(pn) as Sprite3D
+				# D1353 (the owner: "the needed feed on a pet doesn't follow the pet when it moves"): a pet from the wild
+				# walks its model inside a holder that stays: the picture goes on the model that moves
+				var pm := pn.get_node_or_null("AnimalMotion") as AnimalMotion
+				var on: Node3D = pm.model if pm != null and pm.model != null and is_instance_valid(pm.model) else pn
+				_marker(on, wants, 0.9, "", false, true)
+				var pmark: Sprite3D = _labels.get(on) as Sprite3D
 				if pmark != null and pmark.visible:
 					pmark.pixel_size *= 0.5
 	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
@@ -9495,6 +9499,9 @@ static func gather_key(index: int, place: StringName = &"farm") -> String:
 	return "gather:%d" % index if place == &"farm" else "gather:%s:%d" % [place, index]  # (the farm's old keys stay)
 
 
+var _working: bool = false  # (D1348: the player's own chop, dig or cut under way: one at a time)
+
+
 func _gather(p: PlaceBase, index: int) -> void:
 	var key := gather_key(index, p.place_id)
 	if CatchRules.is_chased(game, key):  # (D512: an animal is chased, not just taken)
@@ -9505,13 +9512,18 @@ func _gather(p: PlaceBase, index: int) -> void:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
 		return
 	var find: ForestFindData = MarketRules.forest_find(game, key) if p.place_id in [&"forest", &"mountain"] else null
+	if find != null and _working:  # (D1348, the owner: "chopping a tree, the player can't click other trees: they wait
+		return                     # until the one being done is done")
+	_working = find != null
 	var r: BackendResult = await ask(&"gather", {"spot": key})  # (polish-02 #31: the rules know what stands there)
 	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
+		_working = false
 		return
 	if find != null:  # (D511: the tool at work on it, then it goes; it grows back on its own time)
 		_tool_hint(p, p.piece_nodes[index], false)
 		await _tool_work(p.piece_nodes[index], _tool_icon(find), PLAYER_KNOCKS)
+		_working = false
 		_vanish(p.piece_nodes[index])
 	if bool(r.data.get("nothing", false)):
 		hud.toast(tr("Nothing this time."))
@@ -9591,6 +9603,9 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	node.add_child(sp)
 	# D1345 (the owner: "in the forest the chopping, picking and catching use tools: show the tool and how many are left
 	# on hover"): its uses left (or the food in hand, for an animal calmed with food) as a badge on its picture, red at 0
+	if p.place_id != &"forest":  # (D1349, the owner: "on the mountain, no need to show how many tools are left")
+		_bob(sp)
+		return
 	var left: int = game.count(find.tool) if game.items.has(find.tool) else MarketRules.tool_uses(game, String(find.tool))
 	var badge := Label3D.new()
 	badge.name = "UsesLeft"
@@ -9607,6 +9622,10 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	var half: float = (sp.texture.get_width() if sp.texture != null else 96) * sp.pixel_size * 0.5
 	badge.position = Vector3(0, -half - 0.12, 0)  # (just under the picture: on it, the two blurred together)
 	sp.add_child(badge)
+	_bob(sp)
+
+
+func _bob(sp: Node3D) -> void:
 	if not UiMotion.is_reduced():  # (a soft bob)
 		var t := sp.create_tween().set_loops()
 		t.tween_property(sp, ^"position:y", sp.position.y + 0.15, 0.5).set_trans(Tween.TRANS_SINE)
@@ -9715,6 +9734,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 			p.float_text(p.to_local(mo0.model.global_position) + Vector3(0, 0.8, 0), "!", Color("ffd27a"))
 		hud.toast(tr("It flew to another tree: click that tree to catch it."))
 		return
+	if node.has_meta(&"hid_under"):  # (D1346: hiding under a mountain tree: that tree is cleared first)
+		hud.toast(tr("It is hiding under the trees: clear them first."))
+		return
 	_chasing[index] = true
 	var r: BackendResult = await ask(&"chase", {"spot": key})
 	if not r.accepted:
@@ -9727,17 +9749,19 @@ func _chase(p: PlaceBase, index: int) -> void:
 	var body: Node3D = mo.model if mo != null else node
 	var bug: bool = find != null and find.group == &"critter"  # (D1061: by what it is, not by its model's parts)
 	var body_at: Vector3 = body.global_position  # (D1176: kept: a caught bug's model may be gone after the swing)
-	if is_instance_valid(body):  # (D1176, D1177: the net swung at a bug or an animal; the try is accepted first)
-		await _net_swing(p, body, r.data.has("caught"), 2.4 if bug else 3.4, bug)
+	if is_instance_valid(body) and bug:  # (D1176, D1177: the net swung at a bug; the try is accepted first)
+		await _net_swing(p, body, r.data.has("caught"), 2.4, true)
+	elif is_instance_valid(body):  # (D1346, the owner: "the net is only for bugs; catching an animal: the cage on it")
+		await _cage_drop(body, r.data.has("caught"))
 	if r.data.has("fled") and not is_instance_valid(body):
 		_chasing.erase(index)
 		return
-	if r.data.has("fled") and not bug and CatchRules.uses_meter(key):  # (D1338: the meter fills; it runs on, and the
-		# next click may come at once; D1342: the mountain's only, the forest's keep their chance)
+	if r.data.has("fled") and not bug:  # (D1346: it runs on, non-stop, for its cave, the next click may come at once)
 		_sound(&"click")
-		CatchMeter.on(body, game, key)
 		_chasing.erase(index)
-		_run_off(p, node, mo, false, false)
+		if mo != null and not mo.running() and not node.has_meta(&"fleeing"):
+			hud.toast(tr("It ran off for its cave! After it."))
+			_flee(p, node, mo, key, int(r.data.get("left", CatchRules.RUN_SECONDS)))
 		return
 	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
@@ -9748,6 +9772,8 @@ func _chase(p: PlaceBase, index: int) -> void:
 		return
 	if r.data.has("escaped"):
 		_sound(&"click")
+		if mo != null:
+			mo.stop_run()
 		var where: String = tr("It flew off over the trees.") if bug else (tr("It ran into the cave.") if p.place_id == &"mountain" else tr("It ran off into the undergrowth."))
 		await _run_off(p, node, mo, bug, true)
 		if node.has_meta(&"bug_host"):
@@ -9768,6 +9794,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if node.has_meta(&"bug_host"):
 		node.remove_meta(&"bug_host")
 	_chasing.erase(index)
+	if mo != null:
+		mo.stop_run()
+	node.remove_meta(&"fleeing")
 	_sound(&"chime")  # (caught: after the rules said yes)
 	var at: Vector3 = p.to_local(body_at) + Vector3(0, 1.2, 0)
 	if bug:
@@ -9779,6 +9808,215 @@ func _chase(p: PlaceBase, index: int) -> void:
 		_fly_from(p, at, String(r.data.item), "storehouse", int(r.data.count))
 	if find != null and not bool(r.data.get("bug", false)):
 		open_catch(find)
+
+
+## D1346 (the owner: "the net is only for bugs; catching an animal has no net, just the cage on it when clicked"): the
+## trap's picture comes down over the running animal and lifts again (shut on it when caught); it never stops it.
+func _cage_drop(body: Node3D, caught: bool) -> void:
+	var sp := Sprite3D.new()
+	sp.texture = Icons.best(_tool_icon_of("tool_trap"))
+	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sp.no_depth_test = true
+	sp.render_priority = 10
+	sp.pixel_size = 0.009
+	var s: float = maxf(body.global_basis.get_scale().y, 0.01)
+	sp.scale = Vector3.ONE / s
+	var top: float = (_top_of(body) + 0.2)
+	sp.position = Vector3(0, top + 1.1 / s, 0)
+	body.add_child(sp)
+	_sound(&"throw")
+	if UiMotion.is_reduced():
+		await get_tree().create_timer(0.3).timeout
+	else:
+		var t := sp.create_tween()
+		t.tween_property(sp, ^"position:y", top * 0.55, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_callback(func() -> void: _sound(&"knock"))
+		if caught:
+			t.tween_property(sp, ^"scale", sp.scale * 1.15, 0.12)
+			t.tween_interval(0.3)
+		else:  # (it slips out: the cage lifts off and fades)
+			t.tween_property(sp, ^"position:y", top + 1.2 / s, 0.25).set_trans(Tween.TRANS_SINE)
+			t.parallel().tween_property(sp, ^"modulate:a", 0.0, 0.25)
+		await t.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
+
+
+func _tool_icon_of(tool: String) -> String:
+	var data: FarmItemData = game.farm_item_types.get(StringName(tool)) as FarmItemData
+	return String(data.icon) if data != null else tool
+
+
+## D1346 (the owner: "the animal keeps running, non-stop, toward the cave, hiding in the trees, so the player has to
+## follow it to catch it; when it reaches the cave it is gone"; on the mountain "it keeps running to the cave or hiding
+## under the trees not cleared, so the player has to clear the tree first"): its run, from tree to tree, until it is in.
+## In the forest it reaches its cave when its time (`left` s) is up and is gone (`chase_lost`); on the mountain it hides
+## under an object of its area not cleared yet, and comes out, running on, when that object is cleared.
+func _flee(p: PlaceBase, node: Node3D, mo: AnimalMotion, key: String, left: int) -> void:
+	node.set_meta(&"fleeing", true)
+	var body: Node3D = mo.model
+	if p.place_id == &"mountain":
+		await _flee_mountain(p, node, mo)
+		if is_instance_valid(node):
+			node.remove_meta(&"fleeing")
+		return
+	var from: Vector3 = body.global_position
+	# (its run lasts its time, at about FLEE_SPEED: a cave about that far, the way winding from tree to tree)
+	var budget: float = FLEE_SPEED * maxf(2.0, float(left) - 0.5)
+	var cave: Vector3 = _cave_for_run(p, from, budget * 0.6)
+	if cave == Vector3.INF:  # (no cave at all: off into the undergrowth)
+		cave = from + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * budget * 0.6
+	var points: Array[Vector3] = _winding(p, from, cave, budget)
+	var length: float = 0.0
+	var last: Vector3 = from
+	for q: Vector3 in points:
+		length += Vector2(q.x - last.x, q.z - last.z).length()
+		last = q
+	_dust(p, p.to_local(from))
+	_trail(body, false, 1.2)
+	mo.run_path(_on_ground(p, points), clampf(length / maxf(1.0, float(left) - 0.5), 2.6, 7.0))
+	var until: int = CatchRules.run_until(game, key)
+	while is_instance_valid(mo) and is_instance_valid(body) and mo.running() and node.has_meta(&"fleeing"):
+		await get_tree().create_timer(0.25).timeout
+	if not is_instance_valid(node) or not node.has_meta(&"fleeing"):
+		return  # (caught on the way)
+	node.remove_meta(&"fleeing")
+	if not is_instance_valid(body) or MarketRules.gather_left(game, key) > 0:
+		return
+	body.visible = false  # (in its cave: out of sight and reach)
+	mo.stop_run()
+	mo.roam = 0.0
+	while game.now() < until - 1:  # (in its cave's mouth early: it slips in on its time)
+		await get_tree().create_timer(0.25).timeout
+		if not is_instance_valid(node) or MarketRules.gather_left(game, key) > 0:
+			return
+	var r: BackendResult = await ask(&"chase_lost", {"spot": key})
+	if not r.accepted or not is_instance_valid(node):
+		return
+	_vanish(node)
+	var where: String = tr("It ran into the cave.")
+	if int(r.data.get("count", 0)) > 0:
+		hud.toast(where + " " + tr("It left something behind."))
+		var at0: Vector3 = p.to_local(body.global_position) + Vector3(0, 1.2, 0) if is_instance_valid(body) else node.position
+		p.float_pop(at0, String(r.data.item), "+1")
+		_fly_from(p, at0, String(r.data.item), "storehouse", 1)
+	else:
+		hud.toast(where + " " + tr("It got away."))
+
+
+## The mountain's run: about its area, from object to object, under one not cleared (hidden there until it is).
+func _flee_mountain(p: PlaceBase, node: Node3D, mo: AnimalMotion) -> void:
+	var mv: MountainView = p.get_node_or_null(^"MountainClear") as MountainView
+	var area: int = MountainClear.area_at(Vector2(node.position.x, node.position.z))
+	if mv == null or area < 0:
+		return
+	var body: Node3D = mo.model
+	while is_instance_valid(mo) and is_instance_valid(body) and is_instance_valid(node) and node.has_meta(&"fleeing"):
+		var from: Vector3 = body.global_position
+		var cover: Array = []  # ([key, where]) its area's objects still standing
+		for o: Dictionary in MountainClear.objects(area):
+			if not MountainClear.is_cleared(game, area, int(o.i)):
+				var k: String = "o:%d:%d" % [area, int(o.i)]
+				var on: Node3D = mv._nodes.get(k) as Node3D
+				if on != null and is_instance_valid(on):
+					cover.append([k, on.global_position, int(o.i)])
+		var points: Array[Vector3] = []
+		var r: Rect2 = MountainClear.area_rect(area).grow(-(AREA_MARGIN + 0.5))
+		for n: int in 2:  # (two dashes about its area first)
+			var x: float = randf_range(r.position.x, r.end.x)
+			var z: float = randf_range(r.position.y, r.end.y)
+			points.append(p.to_global(Vector3(x, 0, z)))
+		var hide: Array = []
+		if not cover.is_empty():
+			cover.sort_custom(func(a: Array, b: Array) -> bool: return (a[1] as Vector3).distance_to(from) > (b[1] as Vector3).distance_to(from))
+			hide = cover[randi() % mini(3, cover.size())]  # (one of the farther: it makes the player follow)
+			points.append(hide[1])
+		_dust(p, p.to_local(from))
+		_trail(body, false, 1.2)
+		mo.run_path(_on_ground(p, points), 4.2)
+		while is_instance_valid(mo) and mo.running() and node.has_meta(&"fleeing"):
+			await get_tree().create_timer(0.25).timeout
+		if not is_instance_valid(node) or not node.has_meta(&"fleeing") or hide.is_empty():
+			return
+		node.set_meta(&"hid_under", hide[0])  # (under it: unseen and out of reach until it is cleared)
+		body.visible = false
+		while is_instance_valid(node) and not MountainClear.is_cleared(game, area, int(hide[2])):
+			await get_tree().create_timer(0.5).timeout
+		if not is_instance_valid(node) or not is_instance_valid(body):
+			return
+		node.remove_meta(&"hid_under")
+		body.visible = true  # (out it comes, off again)
+		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
+
+
+const FLEE_SPEED: float = 4.0
+
+
+## The cave its run ends in: the one whose distance is nearest `want` (so the run is neither a hop nor a marathon).
+func _cave_for_run(p: PlaceBase, from: Vector3, want: float) -> Vector3:
+	var best := Vector3.INF
+	var best_d: float = INF
+	var any: Vector3 = _cave_near(p, from, 1.0e9)
+	if any == Vector3.INF:
+		return any
+	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+		var piece: PlacePiece = p.layout.pieces[i]
+		if piece.model == null or not piece.model.resource_path.ends_with("cave_a.glb") or p.piece_nodes[i] == null:
+			continue
+		var n: Node3D = p.piece_nodes[i]
+		var mouth: Vector3 = n.global_position + n.global_basis.z.normalized() * 1.2
+		var d: float = absf(Vector2(mouth.x - from.x, mouth.z - from.z).length() - want)
+		if d < best_d:
+			best_d = d
+			best = mouth
+	return best if best != Vector3.INF else any
+
+
+## Its way to `to`, about `length` m long: from tree to tree (the nearest few ahead of it, picked a little at random),
+## drifting toward `to`, then straight in.
+func _winding(p: PlaceBase, from: Vector3, to: Vector3, length: float) -> Array[Vector3]:
+	var trees: Array[Vector3] = []
+	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+		var n: Node3D = p.piece_nodes[i]
+		if n != null and n.visible and MarketRules.group_of(p.layout.pieces[i]) == "tree":
+			trees.append(n.global_position)
+	var out: Array[Vector3] = []
+	var used: Array[Vector3] = []
+	var at: Vector3 = from
+	var ran: float = 0.0
+	for step: int in 16:
+		var to_go: float = Vector2(to.x - at.x, to.z - at.z).length()
+		if ran + to_go >= length * 0.9 or trees.is_empty():
+			break
+		var ahead: Array = []  # ([score, tree])
+		for t: Vector3 in trees:
+			var d: float = Vector2(t.x - at.x, t.z - at.z).length()
+			if d < 3.0 or d > 11.0 or used.has(t):
+				continue
+			var closer: float = to_go - Vector2(to.x - t.x, to.z - t.z).length()  # (how much nearer `to` it brings it)
+			ahead.append([closer + randf_range(-3.0, 3.0) - (2.0 if ran + d + to_go < length * 0.7 and closer > 0.0 else 0.0), t])
+		if ahead.is_empty():
+			break
+		ahead.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
+		var pick: Vector3 = ahead[randi() % mini(3, ahead.size())][1]
+		used.append(pick)
+		var side := Vector3(pick.z - at.z, 0, at.x - pick.x).normalized() * 0.9  # (past its trunk, not through it)
+		var q: Vector3 = pick + side
+		ran += Vector2(q.x - at.x, q.z - at.z).length()
+		out.append(q)
+		at = q
+	out.append(to)
+	return out
+
+
+func _on_ground(p: PlaceBase, points: Array[Vector3]) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for q: Vector3 in points:
+		if p.terrain != null:
+			var l: Vector3 = p.to_local(q)
+			q.y = p.to_global(Vector3(l.x, p.terrain.height(l.x, l.z), l.z)).y
+		out.append(q)
+	return out
 
 
 ## D1055 (the owner: "they run, not teleport; into the cave means it got away; a bug jumps to another tree"): the
@@ -9843,26 +10081,23 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 		_dust(p, p.to_local(body.global_position))
 
 
-## D1341 (the owner: "the animal should be inside the fences, not outside"; and its blinking): a mountain animal whose
-## spot is in an area not open yet lives in one that is: a place fixed by its spot's number in an open area (the one
-## its number picks), AREA_MARGIN + 1.5 m from the edges. Its spot's node is moved there (the layout keeps the old place).
-func _mountain_home(p: PlaceBase, node: Node3D, index: int) -> void:
-	var opened: Array = game.mountain.get("open", [MountainClear.FIRST])
-	if opened.is_empty():
-		return
+## D1341, D1347 (the owner: "inside the fences"; "each area has its own animals"): a mountain animal lives in its own
+## area (MountainClear.animal_area: where its spot is, or the area with none it was given), seen only once that area is
+## open. One given another area stands at a place fixed by its spot's number there, AREA_MARGIN + 1.5 m from the edges.
+## Whether it is out (its area open).
+func _mountain_home(p: PlaceBase, node: Node3D, index: int) -> bool:
 	var at: Vector3 = p.layout.pieces[index].position
-	var area: int = MountainClear.area_at(Vector2(at.x, at.z))
-	if area >= 0 and MountainClear.is_open(game, area):
-		if node.has_meta(&"moved_home"):
-			node.position = at
-			node.remove_meta(&"moved_home")
-		return
-	var key: String = "%d/%s" % [index, str(opened)]
+	var area: int = MountainClear.animal_area(index, at)
+	if area < 0 or not MountainClear.is_open(game, area):
+		return false
+	if area == MountainClear.area_at(Vector2(at.x, at.z)):
+		return true
+	var key: String = "%d/%d" % [index, area]
 	if String(node.get_meta(&"moved_home", "")) == key:
-		return
+		return true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("home:%d" % index)
-	var r: Rect2 = MountainClear.area_rect(int(opened[rng.randi() % opened.size()])).grow(-(AREA_MARGIN + 1.5))
+	var r: Rect2 = MountainClear.area_rect(area).grow(-(AREA_MARGIN + 1.5))
 	var x: float = rng.randf_range(r.position.x, r.end.x)
 	var z: float = rng.randf_range(r.position.y, r.end.y)
 	node.position = Vector3(x, p.terrain.height(x, z) if p.terrain != null else at.y, z)
@@ -9877,6 +10112,7 @@ func _mountain_home(p: PlaceBase, node: Node3D, index: int) -> void:
 		elif motion.get_parent() != null:
 			motion.get_parent().remove_child(motion)
 			motion.queue_free()
+	return true
 
 
 ## D1338 (the owner: "it should stay inside the fences of its area, not outside"): `to` kept inside the mountain area
@@ -10038,9 +10274,9 @@ func _dust(p: PlaceBase, at: Vector3) -> void:
 
 ## D1178: the mouth of the cave nearest `from` (global; the layout's caves and the mountain's old one), within 45 m;
 ## INF if none.
-func _cave_near(p: PlaceBase, from: Vector3) -> Vector3:
+func _cave_near(p: PlaceBase, from: Vector3, most: float = 45.0) -> Vector3:
 	var best := Vector3.INF
-	var best_d: float = 45.0
+	var best_d: float = most
 	var mouths: Array[Vector3] = []
 	if p.layout != null:
 		for i: int in p.layout.pieces.size():
@@ -11591,8 +11827,9 @@ func _show_orchard(p: PlaceBase) -> void:
 			if group in ["herb", "forage", "dig"]:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
 			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
-				if p.place_id == &"mountain":
-					_mountain_home(p, node, i)  # (D1341: inside the fences of an open area)
+				if p.place_id == &"mountain" and not _mountain_home(p, node, i):  # (D1347: its area not open: unseen)
+					node.visible = false
+					continue
 				node.visible = grown
 				if not node.has_meta(&"big"):  # (D512, the owner: "too small to see: 3x bigger")
 					node.set_meta(&"big", true)
@@ -12636,6 +12873,11 @@ func _order_work(who: String, farm: FarmBase) -> void:
 						return
 					if (await _staff_ask(&"feed_animal", {"pen": pen, "index": -1}, who)).accepted:
 						return
+					# D1354 (the owner: "for the animals he can rush the animals and their feed, and the crops for the
+					# feed too"): no feed in the storehouse: the feed is made (or its crops grown) like any other good
+					var feed: String = String(MarketRules.ANIMALS[pen].feed)
+					if game.count(StringName(feed)) <= 0:
+						next[feed] = maxi(int(next.get(feed, 0)), 1)
 			var recipe: RecipeData = _recipe_making(String(id), farm)
 			if recipe == null:
 				continue
@@ -13350,6 +13592,15 @@ func keeper_rush_tries() -> Array:
 	# a rush is for; D731's "on its way" kept them from ever being rushed)
 	var ready: Dictionary = _keeper_ready()
 	var on_way: Dictionary = MarketRules.coming(game)  # (a batch already cooking has had its ingredients)
+	for pen0: String in MarketRules.ANIMALS.keys():  # (D1354: a good of a hungry pen with no feed: its feed is short too)
+		if not short.has(String(MarketRules.ANIMALS[pen0].product)):
+			continue
+		var hungry: int = 0
+		for i0: int in MarketRules.pen(game, pen0).size():
+			hungry += 1 if MarketRules.animal_state(game, pen0, i0) == "hungry" else 0
+		var feed0: String = String(MarketRules.ANIMALS[pen0].feed)
+		if hungry > game.count(StringName(feed0)) + int(ready.get(feed0, 0)):
+			short[feed0] = maxi(int(short.get(feed0, 0)), hungry - game.count(StringName(feed0)) - int(ready.get(feed0, 0)))
 	for _depth: int in KEEPER_RUSH_DEPTH:
 		for id: Variant in short.keys():
 			for rc0: RecipeData in game.recipes.values():
@@ -15211,6 +15462,7 @@ func _show_day_orders() -> void:
 			row["reward_n"] = int(task.reward.n)
 			row["reward_tip"] = _reward_words(task.reward)
 			row["claimed"] = bool(task.get("claimed", false))
+			row["xp"] = DailyOrders.task_xp(game)  # (D1352)
 		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
@@ -15271,9 +15523,7 @@ func _show_day_orders() -> void:
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
 	var claimable: int = rows.filter(func(r: Dictionary) -> bool: return r.has("claim") and r.has("reward_icon") and not bool(r.get("pack", false))).size()
-	if claimable >= 2:  # (polish-05 §13, D1301: Claim all for the challenges too, one request)
-		rows.push_front({"icon": "bundle", "text": tr("%d rewards to collect") % claimable, "have": 1, "target": 1, "done": true,
-			"note": true, "action": _claim_day_all, "action_text": tr("Claim all") + " (%d)" % claimable, "marker": StatusMarker.Kind.CLAIM})
+	# (D1351, the owner: "remove this": the challenges' Claim all row (D1301) is gone; each reward is claimed on its row)
 	hud.set_challenge_marker(StatusMarker.most_urgent(marks), urgent_text if StatusMarker.most_urgent(marks) == StatusMarker.Kind.URGENT else "")
 	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s|%d|%s" % [r.text, int(r.have), str(r.has("claim")),
 		str(r.get("claimed", false)), int(r.get("marker", 0)), String(r.get("marker_text", ""))]))
@@ -15342,7 +15592,7 @@ func _claim_day_task(i: int) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward))
+	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward) + "  " + tr("+%d XP") % int(r.data.get("xp", 0)))
 	var rw: Dictionary = r.data.reward
 	var icon: String = _reward_icon(rw)
 	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
@@ -17425,7 +17675,8 @@ func _gatherer_ended(_who: String) -> void:
 	pass
 
 
-var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}
+var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t, strike_t}
+const STRIKE_EVERY: float = 0.45  # (D1349: a held stroke's time: the tool comes down and up)
 ## D1070 (the owner: "the percentage circle keeps appearing and disappearing: it should go only 2 s after no clicking or
 ## holding; when hovering it appears too"; "clicking a tree or a rock shows the clearing animation"):
 const RING_KEEP: float = 2.0
@@ -17457,22 +17708,6 @@ func _mountain_ring_tick() -> void:
 			_ring_until = maxf(_ring_until, now_s + 0.15)
 	if _hold.is_empty() and now_s > _ring_until:
 		mv.hide_progress()
-
-
-## D1089 (the owner: "clearing the mountain should show the same animation as the forest"): a click plays the
-## forest's whole stroke of the tool (_tool_work: three blows, the object shaking); one at a time on an object, the held
-## swings' single strokes between.
-func _mountain_tool_work(mv: MountainView, area: int, index: int) -> void:
-	var node: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
-	if node == null or not is_instance_valid(node) or node.has_meta(&"tool_working"):
-		_tool_strike(mv, area, index)
-		return
-	var o: Dictionary = MountainClear.objects(area)[index]
-	node.set_meta(&"tool_working", true)
-	_strike_at = Time.get_ticks_msec() / 1000.0 + 0.9  # (no single strokes over it)
-	await _tool_work(node, String(MountainClear.KINDS[String(o.kind)].tool))
-	if is_instance_valid(node):
-		node.remove_meta(&"tool_working")
 
 
 ## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.
@@ -17532,14 +17767,16 @@ func _mountain_press(at: Vector2) -> bool:
 	var o: Dictionary = MountainClear.objects(int(mh[1]))[int(mh[2])]
 	if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
 		return false  # (the release explains what it takes)
-	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once
-	# (D1343: holding no longer goes on swinging); quick clicks on the same object add up, none lost
+	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once;
+	# D1349 (the owner: "pressing the mouse, the tool's animation until it is released"): held, a stroke every
+	# STRIKE_EVERY s, each a swing (and a use of the tool); quick clicks on the same object add up, none lost
 	if not _hold.is_empty() and int(_hold.area) == int(mh[1]) and int(_hold.index) == int(mh[2]):
 		_hold.carry = float(_hold.carry) + 1.0
+		_hold.strike_t = 0.0
 	else:
-		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0}
-	_sound(&"knock")
-	_mountain_tool_work(mv, int(mh[1]), int(mh[2]))  # (D1089: the forest's animation)
+		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0, "strike_t": 0.0}
+	_strike_at = -10.0
+	_tool_strike(mv, int(mh[1]), int(mh[2]))
 	_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 	return true
 
@@ -17557,9 +17794,9 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 			if int(game.farm_items.get(tool, 0)) <= 0:
 				_need_tool(tool)  # (D788)
 				return
-			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
-			_sound(&"knock")
-			_mountain_tool_work(mv, area, index)  # (D1089: the forest's animation)
+			_hold = {"area": area, "index": index, "carry": 1.0, "sent_t": 0.0, "strike_t": 0.0}
+			_strike_at = -10.0
+			_tool_strike(mv, area, index)
 			_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 		"chest":
 			var r: BackendResult = await ask(&"mountain_chest", {"area": int(mh[1])})
@@ -17575,6 +17812,9 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 			mv.sync()
 		"animal":
 			var r2: BackendResult = await ask(&"mountain_catch", {"area": int(mh[1])})
+			var an: Node3D = mv._nodes.get("n:%d" % int(mh[1])) as Node3D
+			if r2.accepted and an != null and is_instance_valid(an):  # (D1347: the cage comes down on it, no net)
+				await _cage_drop(an, true)
 			if r2.accepted:
 				_sound(&"chime")
 				hud.toast(tr("Caught! +%d %s") % [int(r2.data.count), Icons.name_of(String(r2.data.item))])
@@ -17593,7 +17833,19 @@ func _mountain_hold_tick(delta: float) -> void:
 	var area: int = int(_hold.area)
 	var index: int = int(_hold.index)
 	var holding: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mv != null
-	# (D1343, the owner: "once a click, not going on": holding adds no swings now; each press is one, _mountain_press)
+	if holding and not _hold_busy:  # (D1349: held: a stroke every STRIKE_EVERY s, as long as its tool lasts)
+		_hold.strike_t = float(_hold.get("strike_t", 0.0)) + delta
+		var tool: String = String(MountainClear.KINDS[String(MountainClear.objects(area)[index].kind)].tool)
+		if float(_hold.strike_t) >= STRIKE_EVERY and MountainClear.hits(game, area, index) + int(_hold.carry) < MountainClear.swings_of(area, index):
+			_hold.strike_t = float(_hold.strike_t) - STRIKE_EVERY
+			if MarketRules.tool_uses(game, tool) > int(_hold.carry):
+				_hold.carry = float(_hold.carry) + 1.0
+				_tool_strike(mv, area, index)
+			elif int(_hold.carry) <= 0:  # (used up while held: the buying card)
+				_hold = {}
+				mv.hide_progress()
+				_need_tool(tool)
+				return
 	_hold.sent_t = float(_hold.sent_t) + delta
 	var need: int = MountainClear.swings_of(area, index)
 	if mv != null:

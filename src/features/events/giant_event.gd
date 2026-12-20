@@ -137,24 +137,27 @@ func _step() -> void:
 	var at_market: bool = market != null and play.places.current == &"market"
 	# D1307 (the owner: "the giant's bar resets when I go to another area and come back; the shrine bell too, and its
 	# place"): the player leaving the market no longer ends the visit (it came back fresh: a full bar, the bells anew,
-	# from the gate). The visit waits, as it is: its meter, what it ate, the bells' rests, where it stands; its time
-	# stops while the player is away (giant_pause / giant_resume), and it goes on when they are back.
+	# from the gate). The visit waits, as it is: its meter, what it ate, the bells' rests, where it stands.
+	# D1350 (the owner: "away from the market, the giant's time-out should keep running; now it stops"): its time goes on
+	# while the player is away (no giant_pause now; a visit paused before is resumed once); its time up while away, it
+	# goes as it would with the player there
+	if giant != null and game.giant.has("paused_at"):
+		_busy = true
+		await Backend.submit(BackendRequest.new(&"giant_resume", {}))
+		_busy = false
 	if giant != null and not at_market:
 		if not _away:
 			_away = true
 			if bar != null and is_instance_valid(bar):
 				bar.set(&"visible", false)  # (its goods bar waits with it)
-			_busy = true
-			await Backend.submit(BackendRequest.new(&"giant_pause", {}))
-			_busy = false
+		if (phase == Phase.WALK or phase == Phase.CENTRE) and not game.giant.is_empty() \
+				and game.now() >= int(game.giant.get("until", 0)):
+			await _time_up()
 		return
 	if giant != null and _away:
 		_away = false
 		if bar != null and is_instance_valid(bar):
 			bar.set(&"visible", true)
-		_busy = true
-		await Backend.submit(BackendRequest.new(&"giant_resume", {}))
-		_busy = false
 		_refresh_bar()
 	if giant == null and game.giant.is_empty() and at_market and market.layout != null \
 			and game.now() >= int(plan.from) and game.now() <= int(plan.to) and not bool(plan.get("came", false)):

@@ -423,6 +423,15 @@ func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
 	return {"kind": "kokoro", "id": "kokorozuke", "n": 8}
 
 
+## D1352 (the owner: "doing a challenge should give a lot of experience, shown on the challenge"): each challenge's
+## experience when its reward is claimed: a share of what the player's level needs (6%), in fives, at least 20.
+const TASK_XP_SHARE: float = 0.06
+
+
+static func task_xp(state: GameState) -> int:
+	return maxi(20, int(round(state.xp_for(state.level) * TASK_XP_SHARE / 5.0)) * 5)
+
+
 func _daily_task_claim(r: BackendRequest) -> BackendResult:
 	var i: int = int(r.payload.get("index", -1))
 	var tasks: Array = game.day_orders.get("tasks", [])
@@ -445,8 +454,10 @@ func _daily_task_claim(r: BackendRequest) -> BackendResult:
 		"decor":
 			game.decor_owned[String(rw.id)] = int(game.decor_owned.get(String(rw.id), 0)) + n
 	t["claimed"] = true
+	var xp: int = task_xp(game)
+	game.add_xp(xp)  # (D1352)
 	game.notify()
-	return BackendResult.accept("", {"reward": rw})
+	return BackendResult.accept("", {"reward": rw, "xp": xp})
 
 
 # --- finished in time, and the pack --------------------------------------------------------------------------------------
