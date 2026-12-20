@@ -1857,8 +1857,8 @@ msgstr "Bei Tag oder bei Nacht: Die Tsukumo-Verkäufer kommen zuerst und arbeite
 msgid "By day, 5 am to 7 pm"
 msgstr "Tagsüber, 5 bis 19 Uhr"
 
-msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
-msgstr "Tagsüber flattern Festfahnen über dem Markt; nachts treiben Laternen den Fluss hinab."
+msgid "By day, festival flags reach across the whole market; by night, lanterns drift down the river."
+msgstr "Tagsüber spannen sich Festfahnen über den ganzen Markt; nachts treiben Laternen den Fluss hinab."
 
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "Tagsüber folgen Möwen dem Mutterschiff; nachts erblüht Feuerwerk über dem Meer."
@@ -1866,8 +1866,8 @@ msgstr "Tagsüber folgen Möwen dem Mutterschiff; nachts erblüht Feuerwerk übe
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Tagsüber kreisen Falken vom Berg über dem Markt; nachts leuchten Glühwürmchen zwischen den Ständen."
 
-msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
-msgstr "Tagsüber fliegen Papierdrachen hoch über dem Markt; nachts schweben leuchtende Goldfischlaternen über den Straßen."
+msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
+msgstr "Tagsüber fliegen Papierdrachen hoch und Festfahnen flattern über dem Markt; nachts schweben leuchtende Goldfischlaternen über den Straßen, und Laternenketten erhellen sie."
 
 msgid "By day: %d/%d"
 msgstr "Tagsüber: %d/%d"
@@ -3524,6 +3524,9 @@ msgstr "Festboot"
 
 msgid "Festival days and shrine decorations"
 msgstr "Festtage und Schrein-Dekorationen"
+
+msgid "Festival decorations at the market (kites, flags, lanterns, birds, fireworks)"
+msgstr "Festschmuck auf dem Markt (Drachen, Fahnen, Laternen, Vögel, Feuerwerk)"
 
 msgid "Festival flags and river lanterns"
 msgstr "Festfahnen und Flusslaternen"

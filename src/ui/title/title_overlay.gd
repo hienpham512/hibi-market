@@ -235,6 +235,8 @@ func _section(i: int, sections: Array) -> void:
 			_into.add_child(CardPicker.button([[tr("Low"), ""], [tr("Medium"), ""], [tr("High"), ""]], GraphicsQuality.current(),
 				func(k: int) -> void: GraphicsQuality.set_level(k as GraphicsQuality.Level, get_viewport()), tr("Graphics")))
 			_check(tr("Reduce motion"), UiMotion.is_reduced(), func(on: bool) -> void: UiMotion.set_reduced(on))
+			_check(tr("Festival decorations at the market (kites, flags, lanterns, birds, fireworks)"), MarketTouches.shown(),
+				func(on: bool) -> void: MarketTouches.set_shown(on))  # (D1332)
 		"Gameplay":
 			_check(tr("Relaxed orders (twice the time)"), OrderRules.relaxed(), func(on: bool) -> void: OrderRules.set_relaxed(on))
 			_check(tr("Show these tips when the weather changes"), WeatherRules.tips_on(), func(on: bool) -> void: WeatherRules.set_tips_on(on))

@@ -86,9 +86,14 @@ func test_level_seven_kites_by_day_lanterns_by_night() -> void:
 	var kinds: Array = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
 	assert_true(kinds.has("kite"), "by day: kites")
 	assert_false(kinds.has("fish"), "no lanterns by day")
+	var prisms: Array = v.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is PrismMesh)
+	assert_true(prisms.size() > 10, "by day: festival flags too (D1332)")
 	v.sync(only, true)
 	kinds = v._movers.map(func(m: Dictionary) -> String: return String(m.kind))
 	assert_true(kinds.has("fish"), "by night: goldfish lanterns floating")
+	await Engine.get_main_loop().process_frame
+	var balls: Array = v.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is SphereMesh)
+	assert_true(balls.size() > 10, "by night: strings of lanterns (D1332)")
 	assert_false(kinds.has("kite"), "no kites by night")
 	host.free()
 
@@ -108,3 +113,17 @@ func test_a_touch_card_tells_and_closes() -> void:
 	assert_eq(buttons.size(), 1, "one Lovely button")
 	assert_false(card.find_children("*", "Button", true, false).any(func(b: Button) -> bool: return b.text == "Not now"), "no Not now")
 	card.free()
+
+
+
+## D1332: the player can turn the touches off (this device's settings).
+func test_the_setting_turns_them_off() -> void:
+	var before: String = MarketTouches.settings_path
+	MarketTouches.settings_path = "user://test_touches_settings.cfg"
+	assert_true(MarketTouches.shown(), "on by default")
+	MarketTouches.set_shown(false)
+	assert_false(MarketTouches.shown(), "off once turned off")
+	MarketTouches.set_shown(true)
+	assert_true(MarketTouches.shown(), "on again")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(MarketTouches.settings_path))
+	MarketTouches.settings_path = before

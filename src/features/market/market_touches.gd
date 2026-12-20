@@ -8,9 +8,9 @@ extends RefCounted
 
 const TOUCHES: Array[Dictionary] = [
 	{"id": "goldfish", "name": "Little lantern festival", "icon": "lantern",
-		"text": "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."},
+		"text": "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."},
 	{"id": "kites", "name": "Festival flags and river lanterns", "icon": "lantern",
-		"text": "By day, festival flags flutter across the market; by night, lanterns drift down the river."},
+		"text": "By day, festival flags reach across the whole market; by night, lanterns drift down the river."},
 	{"id": "mountain", "name": "Hawks and fireflies", "icon": "star",
 		"text": "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."},
 	{"id": "harbour", "name": "Gulls and fireworks", "icon": "star",
@@ -36,6 +36,21 @@ static func is_open(state: GameState, id: String) -> bool:
 
 ## Debug builds: every touch drawn (F8, look only: nothing is recorded or told).
 static var debug_all: bool = false
+
+
+## D1332 (the owner: "this can be removed in the settings for the player"): the touches drawn at the market or not
+## (Settings, Graphics; this device only). Off: nothing drawn; they still open and are told.
+const SETTINGS_SECTION: String = "display"
+const SETTINGS_KEY: String = "market_touches"
+static var settings_path: String = DeviceSettings.DEFAULT_PATH
+
+
+static func shown() -> bool:
+	return bool(DeviceSettings.get_value(settings_path, SETTINGS_SECTION, SETTINGS_KEY, true))
+
+
+static func set_shown(on: bool) -> void:
+	DeviceSettings.set_value(settings_path, SETTINGS_SECTION, SETTINGS_KEY, on)
 
 
 static func open_ids(state: GameState) -> Array[String]:
@@ -81,9 +96,9 @@ func _touch_seen(r: BackendRequest) -> BackendResult:
 ## The touches' words, for the translation files (never called: TOUCHES holds them as data).
 func _words() -> void:
 	tr("Little lantern festival")
-	tr("By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets.")
+	tr("By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them.")
 	tr("Festival flags and river lanterns")
-	tr("By day, festival flags flutter across the market; by night, lanterns drift down the river.")
+	tr("By day, festival flags reach across the whole market; by night, lanterns drift down the river.")
 	tr("Hawks and fireflies")
 	tr("By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls.")
 	tr("Gulls and fireworks")

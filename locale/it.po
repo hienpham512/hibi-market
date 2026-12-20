@@ -1857,8 +1857,8 @@ msgstr "Di giorno o di notte: i venditori tsukumo arrivano per primi e lavorano 
 msgid "By day, 5 am to 7 pm"
 msgstr "Di giorno, dalle 5 alle 19"
 
-msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
-msgstr "Di giorno, bandierine di festa sventolano sul mercato; di notte, lanterne scendono lungo il fiume."
+msgid "By day, festival flags reach across the whole market; by night, lanterns drift down the river."
+msgstr "Di giorno, le bandierine di festa attraversano tutto il mercato; di notte, lanterne scendono lungo il fiume."
 
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "Di giorno, i gabbiani seguono la nave madre; di notte, i fuochi d'artificio sbocciano sul mare."
@@ -1866,8 +1866,8 @@ msgstr "Di giorno, i gabbiani seguono la nave madre; di notte, i fuochi d'artifi
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "Di giorno, falchi della montagna volteggiano sul mercato; di notte, lucciole brillano tra le bancarelle."
 
-msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
-msgstr "Di giorno, aquiloni di carta volano alti sul mercato; di notte, lanterne a pesce rosso luminose fluttuano sopra le strade."
+msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
+msgstr "Di giorno, aquiloni di carta volano alti e bandierine di festa sventolano sul mercato; di notte, lanterne a pesce rosso luminose fluttuano sopra le strade e file di lanterne le illuminano."
 
 msgid "By day: %d/%d"
 msgstr "Di giorno: %d/%d"
@@ -3524,6 +3524,9 @@ msgstr "Barca della festa"
 
 msgid "Festival days and shrine decorations"
 msgstr "Giorni di festa e decorazioni del santuario"
+
+msgid "Festival decorations at the market (kites, flags, lanterns, birds, fireworks)"
+msgstr "Decorazioni di festa al mercato (aquiloni, bandierine, lanterne, uccelli, fuochi d'artificio)"
 
 msgid "Festival flags and river lanterns"
 msgstr "Bandierine di festa e lanterne sul fiume"

@@ -13099,3 +13099,13 @@ The owner: "yep fix them", after the D1330 screenshots.
   emission. Their red paper now glows red-orange (glow_colour (1, 0.3, 0.12), 2.4), the white paper low and warm (0.7).
 - From the market's camera a kite shows its back, which was plain red: the sun crest, ink ring and ink bands are now
   painted on the back too (as seen through washi against the sky), under the spars. kite_a.glb rebuilt.
+
+## D1332 — Level 7's festival: kites and flags by day, goldfish lanterns and lantern strings by night; a setting
+The owner: "what about the festival flags in the day you added before, it looked good; at night we add the lantern
+strings; also this can be removed in the settings for the player". Level 7's "Little lantern festival" now shows by
+day the kites (D1327) and the festival flags again (five lines over the middle); by night the goldfish lanterns and
+six strings of small round chōchin across the streets, red and warm amber in turn, lit (a light every fourth; first
+cream ones with dark caps read as eyes from above: warmer paper, small brown caps). Chapter 12's touch keeps the flags
+by day, now reaching across the whole market (six lines, wider), and the river lanterns by night. Settings, Graphics:
+"Festival decorations at the market (kites, flags, lanterns, birds, fireworks)", on by default, this device only
+(MarketTouches.shown); off, nothing of the touches is drawn (they still open and are told).

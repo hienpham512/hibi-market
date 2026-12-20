@@ -37,16 +37,18 @@ func sync(open: Array[String], night: bool) -> void:
 	_sea_at = Vector3.INF
 	for id: String in open:
 		match id:
-			"goldfish":
+			"goldfish":  # (D1332: kites and festival flags by day; goldfish lanterns and lantern strings by night)
 				if night:
 					_goldfish()
+					_lantern_strings()
 				else:
 					_kites()
-			"kites":
+					_flags(5, 11.0)
+			"kites":  # (chapter 12: the flags reach across the whole market; river lanterns by night)
 				if night:
 					_river_lanterns()
 				else:
-					_flags()
+					_flags(6, 18.0)
 			"mountain":
 				if night:
 					_fireflies()
@@ -162,23 +164,13 @@ func _warm_goldfish(f: Node3D) -> void:
 
 # --- festival flags (by day) ----------------------------------------------------------------------------------------
 
-func _flags() -> void:
+func _flags(lines: int, radius: float) -> void:
 	var colours: Array[Color] = [Color("d94f3d"), Color("f2c14e"), Color("3f7cac"), Color("f4f1e8"), Color("5a9e6f")]
-	for k: int in 5:
+	for k: int in lines:
 		var a: float = _rng.randf() * TAU
-		var from: Vector3 = _centre + Vector3(cos(a) * 11.0, 4.2, sin(a) * 11.0)
-		var to: Vector3 = _centre + Vector3(cos(a + PI * 0.7) * 11.0, 4.2, sin(a + PI * 0.7) * 11.0)
-		var cord := MeshInstance3D.new()
-		var cm := StandardMaterial3D.new()
-		cm.albedo_color = Color(0.3, 0.22, 0.15)
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.015
-		cyl.bottom_radius = 0.015
-		cyl.height = 1.0
-		cyl.material = cm
-		cord.mesh = cyl
-		add_child(cord)
-		_stretch(cord, from, to)
+		var from: Vector3 = _centre + Vector3(cos(a) * radius, 4.2, sin(a) * radius)
+		var to: Vector3 = _centre + Vector3(cos(a + PI * 0.7) * radius, 4.2, sin(a + PI * 0.7) * radius)
+		_cord(from, to)
 		var n: int = int(from.distance_to(to) / 0.7)
 		for i: int in n:
 			var t: float = (i + 0.5) / n
@@ -194,6 +186,71 @@ func _flags() -> void:
 			flag.rotation = Vector3(PI, atan2(to.x - from.x, to.z - from.z) + PI * 0.5, 0)
 			flag.position = p + Vector3(0, -0.22, 0)
 			add_child(flag)
+	_no_shadow(self)
+
+
+## A dark cord stretched from `from` to `to`.
+func _cord(from: Vector3, to: Vector3) -> void:
+	var cord := MeshInstance3D.new()
+	var cm := StandardMaterial3D.new()
+	cm.albedo_color = Color(0.3, 0.22, 0.15)
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.015
+	cyl.bottom_radius = 0.015
+	cyl.height = 1.0
+	cyl.material = cm
+	cord.mesh = cyl
+	add_child(cord)
+	_stretch(cord, from, to)
+
+
+# --- lantern strings (by night) -------------------------------------------------------------------------------------
+
+## D1332 (the owner: "at night we add the lantern strings"): cords across the streets hung with small round paper
+## chōchin, red and cream in turn, lit from inside, a real light every few.
+func _lantern_strings() -> void:
+	var red := _glow(Color(0.9, 0.25, 0.12), Color(1.0, 0.32, 0.12), 1.6)
+	var cream := _glow(Color(1.0, 0.72, 0.4), Color(1.0, 0.58, 0.26), 1.5)  # (warm, never white: from above a white
+	# ball with a dark cap read as an eye)
+	var cap := StandardMaterial3D.new()
+	cap.albedo_color = Color(0.42, 0.24, 0.14)
+	for k: int in 6:
+		var a: float = _rng.randf() * TAU
+		var r: float = _rng.randf_range(7.0, 13.0)
+		var from: Vector3 = _centre + Vector3(cos(a) * r, 4.0, sin(a) * r)
+		var to: Vector3 = _centre + Vector3(cos(a + PI * 0.65) * r, 4.0, sin(a + PI * 0.65) * r)
+		_cord(from, to)
+		var n: int = int(from.distance_to(to) / 1.1)
+		for i: int in n:
+			var t: float = (i + 0.5) / n
+			var p: Vector3 = from.lerp(to, t) + Vector3(0, -sin(t * PI) * 0.7 - 0.38, 0)
+			var body := MeshInstance3D.new()
+			var sm := SphereMesh.new()
+			sm.radius = 0.2
+			sm.height = 0.34
+			sm.radial_segments = 16
+			sm.rings = 8
+			sm.material = red if (i + k) % 2 == 0 else cream
+			body.mesh = sm
+			body.position = p
+			add_child(body)
+			for dy: float in [0.19, -0.19]:  # (its dark top and bottom rims)
+				var rim := MeshInstance3D.new()
+				var cm2 := CylinderMesh.new()
+				cm2.top_radius = 0.05
+				cm2.bottom_radius = 0.05
+				cm2.height = 0.04
+				cm2.material = cap
+				rim.mesh = cm2
+				rim.position = p + Vector3(0, dy, 0)
+				add_child(rim)
+			if i % 4 == 1:
+				var o := OmniLight3D.new()
+				o.light_color = Color(1.0, 0.55, 0.3)
+				o.light_energy = 0.9
+				o.omni_range = 4.5
+				o.position = p
+				add_child(o)
 	_no_shadow(self)
 
 

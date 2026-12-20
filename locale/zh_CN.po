@@ -1857,8 +1857,8 @@ msgstr "白天或夜晚都行：付丧神店员最先解锁，从晚上7点工�
 msgid "By day, 5 am to 7 pm"
 msgstr "白天，早上5点到晚上7点"
 
-msgid "By day, festival flags flutter across the market; by night, lanterns drift down the river."
-msgstr "白天，节日彩旗在市场上飘扬；夜晚，河灯顺流而下。"
+msgid "By day, festival flags reach across the whole market; by night, lanterns drift down the river."
+msgstr "白天，节日彩旗挂满整个市场；夜晚，河灯顺流而下。"
 
 msgid "By day, gulls follow the mothership; by night, fireworks bloom over the sea."
 msgstr "白天，海鸥追随着母船；夜晚，烟花在海面上绽放。"
@@ -1866,8 +1866,8 @@ msgstr "白天，海鸥追随着母船；夜晚，烟花在海面上绽放。"
 msgid "By day, hawks from the mountain circle over the market; by night, fireflies glow among the stalls."
 msgstr "白天，山里的鹰在市场上空盘旋；夜晚，萤火虫在摊位间闪烁。"
 
-msgid "By day, paper kites fly high over the market; by night, glowing goldfish lanterns float over the streets."
-msgstr "白天，纸风筝在市场上空高高飞舞；夜晚，发光的金鱼灯笼在街道上空飘浮。"
+msgid "By day, paper kites fly high and festival flags flutter over the market; by night, glowing goldfish lanterns float over the streets and strings of lanterns light them."
+msgstr "白天，纸风筝高高飞舞，节日彩旗在市场上飘扬；夜晚，发光的金鱼灯笼在街道上空飘浮，一串串灯笼照亮街道。"
 
 msgid "By day: %d/%d"
 msgstr "白天：%d/%d"
@@ -3524,6 +3524,9 @@ msgstr "节日彩船"
 
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
+
+msgid "Festival decorations at the market (kites, flags, lanterns, birds, fireworks)"
+msgstr "市场的节日装饰（风筝、彩旗、灯笼、鸟、烟花）"
 
 msgid "Festival flags and river lanterns"
 msgstr "节日彩旗与河灯"

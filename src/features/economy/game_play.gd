@@ -6769,7 +6769,7 @@ func _touches_tick() -> void:
 		view.market = market
 		market.add_child(view)
 	if view != null:
-		view.sync(open, market.is_night())
+		view.sync(open if MarketTouches.shown() else ([] as Array[String]), market.is_night())  # (D1332: the setting)
 	if _touch_asking or places.current != &"market":
 		return
 	for id: String in open:
