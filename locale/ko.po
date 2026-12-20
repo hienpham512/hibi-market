@@ -4008,6 +4008,9 @@ msgstr "섬으로 가기"
 msgid "Go to the market"
 msgstr "시장으로 가기"
 
+msgid "Go to the mountain"
+msgstr "산으로 가기"
+
 msgid "Goal complete!"
 msgstr "목표 달성!"
 
@@ -5448,6 +5451,9 @@ msgstr "좋아하는 것: %s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "한도 도달: 일꾼이 다른 일을 해요"
 
+msgid "Listen"
+msgstr "듣기"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "들어 봐요. 강변 거리에서 아이들이 웃고 있어요. 정말 오랜만이네요."
 
@@ -6804,6 +6810,9 @@ msgstr "농장의 우리를 열기: 확장 탭에서 돈과 재료로 넓혀요.
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "농장의 우리를 열기: 확장 탭에서 구매: 자리가 있으면 한 마리 더."
 
+msgid "Open the port"
+msgstr "항구 열기"
+
 msgid "Open the river"
 msgstr "강 열기"
 
@@ -7557,6 +7566,9 @@ msgstr "농가에서 할머니의 편지 읽기"
 msgid "Read all"
 msgstr "모두 읽음"
 
+msgid "Read the letter"
+msgstr "편지 읽기"
+
 msgid "Read their story"
 msgstr "이야기 읽기"
 
@@ -7919,6 +7931,9 @@ msgstr "“그 배를 타고 호시미섬으로 가렴. 이사무가 기다릴 �
 
 msgid "Sail to the island"
 msgstr "섬으로 가기"
+
+msgid "Sail to the island first"
+msgstr "먼저 섬으로 가세요"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "섬으로 가기: 시장 항구의 매표소나 지도에서."

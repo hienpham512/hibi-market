@@ -802,9 +802,37 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 			w.close()
 			open_time())
 		buttons.add_child(to_dusk)
+	# polish-05 (D1259): the chapter steps done by listening, and the sea's and island's own windows
+	var gk := String(g.kind)
+	if have < g.target and StoryTalks.talk(gk) != null:
+		var talk_b: Button = UiStyle.button(tr("Read the letter") if gk == "letter" else tr("Listen"), 11)
+		talk_b.icon = Icons.best("scroll" if gk == "letter" else "talk")
+		talk_b.add_theme_constant_override(&"icon_max_width", 24)
+		talk_b.disabled = not StoryTalks.can_hear(game, gk).is_empty()
+		if talk_b.disabled and gk == "meet_keeper":
+			talk_b.tooltip_text = tr("Sail to the island first")
+		talk_b.pressed.connect(func() -> void:
+			w.close()
+			await _scene(tr(g.text), StoryTalks.lines(gk))
+			await ask(&"story_talk", {"talk": gk}))
+		buttons.add_child(talk_b)
+	var sea_go: Dictionary = {"port": [tr("Open the port"), func() -> void: open_port(5)],
+		"export_crate": [tr("Open the port"), func() -> void: open_port(4)],
+		"import_request_done": [tr("Import requests"), func() -> void: sea_ui.open_requests()],
+		"mothership": [tr("Ship ticket office"), open_ticket_office], "ticket_sold": [tr("Ship ticket office"), open_ticket_office]}
+	if have < g.target and sea_go.has(gk):
+		var sb: Button = UiStyle.button(String(sea_go[gk][0]), 11)
+		sb.icon = Icons.best("ship")
+		sb.add_theme_constant_override(&"icon_max_width", 24)
+		var act: Callable = sea_go[gk][1]
+		sb.pressed.connect(func() -> void:
+			w.close()
+			act.call())
+		buttons.add_child(sb)
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
-		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else (tr("Go to the forest") if where == "forest" else tr("Go to the market")), 11)
+		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else (tr("Go to the forest") if where == "forest"
+			else (tr("Go to the mountain") if where == "mountain" else (tr("Go to the island") if where == "island" else tr("Go to the market")))), 11)
 		go.icon = Icons.best(where if where != "forest" else "sapling")
 		go.add_theme_constant_override(&"icon_max_width", 24)
 		go.pressed.connect(func() -> void:

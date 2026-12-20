@@ -17,8 +17,14 @@ static func where(g: GoalData) -> String:
 		return "farm" if kind != "gather" else "forest"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers"] or kind.begins_with("job_"):  # (D903)
 		return ""
-	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore"] or kind.begins_with("island_places:"):  # (D915; D926)
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore", "island_projects", "meet_keeper"] or kind.begins_with("island_places:"):  # (D915; D926)
 		return "island"
+	if kind in ["mountain_visit", "clear_mountain", "got_iron_ore", "mountain_animal"]:  # (polish-05 Chapter 13)
+		return "mountain"
+	if kind in ["letter"]:
+		return "farm"
+	if kind in ["make_rope", "rumour", "mothership", "ticket_sold", "port", "export_crate", "import_request_done", "sea_water", "sea_fishers", "tourist_served"]:
+		return ""  # (polish-05: their own buttons, or anywhere)
 	return "market"
 
 

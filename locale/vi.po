@@ -4008,6 +4008,9 @@ msgstr "Ra đảo"
 msgid "Go to the market"
 msgstr "Đến chợ"
 
+msgid "Go to the mountain"
+msgstr "Lên núi"
+
 msgid "Goal complete!"
 msgstr "Hoàn thành mục tiêu!"
 
@@ -5448,6 +5451,9 @@ msgstr "Thích: %s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "Đã đạt giới hạn: người giúp chuyển sang việc khác"
 
+msgid "Listen"
+msgstr "Lắng nghe"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Nghe kìa: trẻ con cười đùa trên phố ven sông. Lâu lắm rồi."
 
@@ -6804,6 +6810,9 @@ msgstr "Mở chuồng ở trang trại: thẻ Mở rộng làm nó to hơn, bằ
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "Mở chuồng ở trang trại: thẻ Mở rộng, Mua: thêm một con, khi còn chỗ."
 
+msgid "Open the port"
+msgstr "Mở cảng"
+
 msgid "Open the river"
 msgstr "Mở sông"
 
@@ -7557,6 +7566,9 @@ msgstr "Đọc thư của bà trong nhà"
 msgid "Read all"
 msgstr "Đọc tất cả"
 
+msgid "Read the letter"
+msgstr "Đọc thư"
+
 msgid "Read their story"
 msgstr "Đọc câu chuyện"
 
@@ -7919,6 +7931,9 @@ msgstr "“Hãy lái nó đến Hoshimi-jima. Isamu sẽ đợi. Thắp ngọn �
 
 msgid "Sail to the island"
 msgstr "Đi thuyền ra đảo"
+
+msgid "Sail to the island first"
+msgstr "Hãy ra đảo trước"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "Đi thuyền ra đảo: quầy vé ở cảng chợ, hoặc Bản đồ."

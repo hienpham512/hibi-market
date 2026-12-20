@@ -4008,6 +4008,9 @@ msgstr "Плыть на остров"
 msgid "Go to the market"
 msgstr "На рынок"
 
+msgid "Go to the mountain"
+msgstr "На гору"
+
 msgid "Goal complete!"
 msgstr "Цель выполнена!"
 
@@ -5448,6 +5451,9 @@ msgstr "Любит: %s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "Предел достигнут: помощники переходят к остальному"
 
+msgid "Listen"
+msgstr "Послушать"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Слышите? На речной улице смеются дети. Давно такого не было."
 
@@ -6804,6 +6810,9 @@ msgstr "Откройте загон на ферме: вкладка «Расши
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "Откройте загон на ферме: вкладка «Расширить», «Купить»: ещё одно животное, пока есть место."
 
+msgid "Open the port"
+msgstr "Открыть порт"
+
 msgid "Open the river"
 msgstr "Открыть реку"
 
@@ -7557,6 +7566,9 @@ msgstr "Прочитать письмо бабушки в доме"
 msgid "Read all"
 msgstr "Прочитать все"
 
+msgid "Read the letter"
+msgstr "Прочитать письмо"
+
 msgid "Read their story"
 msgstr "Читать историю"
 
@@ -7919,6 +7931,9 @@ msgstr "«Отведи его к Хосими-дзиме. Исаму будет 
 
 msgid "Sail to the island"
 msgstr "Плыть на остров"
+
+msgid "Sail to the island first"
+msgstr "Сначала доплыви до острова"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "Отплывите на остров: касса в порту рынка или Карта."

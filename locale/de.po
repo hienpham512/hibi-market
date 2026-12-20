@@ -4008,6 +4008,9 @@ msgstr "Zur Insel fahren"
 msgid "Go to the market"
 msgstr "Zum Markt gehen"
 
+msgid "Go to the mountain"
+msgstr "Zum Berg"
+
 msgid "Goal complete!"
 msgstr "Ziel erreicht!"
 
@@ -5448,6 +5451,9 @@ msgstr "Mag: %s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "Grenze erreicht: Die Helfer machen mit dem Rest weiter"
 
+msgid "Listen"
+msgstr "Zuhören"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Hör mal: Kinder lachen in der Flussstraße. Das ist lange her."
 
@@ -6804,6 +6810,9 @@ msgstr "Öffne das Gehege auf dem Hof: Der Reiter Ausbau vergrößert es, mit M�
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "Öffne das Gehege auf dem Hof: Reiter Ausbau, Kaufen: ein Tier mehr, solange Platz ist."
 
+msgid "Open the port"
+msgstr "Hafen öffnen"
+
 msgid "Open the river"
 msgstr "Den Fluss öffnen"
 
@@ -7557,6 +7566,9 @@ msgstr "Großmutters Brief im Bauernhaus lesen"
 msgid "Read all"
 msgstr "Alle gelesen"
 
+msgid "Read the letter"
+msgstr "Den Brief lesen"
+
 msgid "Read their story"
 msgstr "Geschichte lesen"
 
@@ -7919,6 +7931,9 @@ msgstr "„Segle mit ihm nach Hoshimi-jima. Isamu wartet. Entzünde die Laterne 
 
 msgid "Sail to the island"
 msgstr "Zur Insel segeln"
+
+msgid "Sail to the island first"
+msgstr "Segle zuerst zur Insel"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "Fahr zur Insel: der Fahrkartenschalter am Hafen oder die Karte."

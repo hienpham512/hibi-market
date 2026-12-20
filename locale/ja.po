@@ -4008,6 +4008,9 @@ msgstr "島へ行く"
 msgid "Go to the market"
 msgstr "市場へ行く"
 
+msgid "Go to the mountain"
+msgstr "山へ行く"
+
 msgid "Goal complete!"
 msgstr "目標達成！"
 
@@ -5448,6 +5451,9 @@ msgstr "好きなもの：%s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "上限に達しました：手伝いは他の仕事に移ります"
 
+msgid "Listen"
+msgstr "話を聞く"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "ほら、川沿いの通りで子どもたちが笑っている。久しぶりだな。"
 
@@ -6804,6 +6810,9 @@ msgstr "農場の囲いを開く：「拡張」タブでお金と材料を使っ
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "農場の囲いを開く：「拡張」タブの「買う」で、空きがあれば動物を1匹追加。"
 
+msgid "Open the port"
+msgstr "港を開く"
+
 msgid "Open the river"
 msgstr "川を開く"
 
@@ -7557,6 +7566,9 @@ msgstr "母屋でおばあさんの手紙を読む"
 msgid "Read all"
 msgstr "すべて既読"
 
+msgid "Read the letter"
+msgstr "手紙を読む"
+
 msgid "Read their story"
 msgstr "物語を読む"
 
@@ -7919,6 +7931,9 @@ msgstr "「船で星見島へ。勇が待っています。わたしの代わり
 
 msgid "Sail to the island"
 msgstr "島へ渡る"
+
+msgid "Sail to the island first"
+msgstr "まず島へ渡ろう"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "島へ渡る：市場の港の切符売り場か、地図から。"

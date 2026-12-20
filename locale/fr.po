@@ -4008,6 +4008,9 @@ msgstr "Aller sur l'île"
 msgid "Go to the market"
 msgstr "Aller au marché"
 
+msgid "Go to the mountain"
+msgstr "Aller à la montagne"
+
 msgid "Goal complete!"
 msgstr "Objectif atteint !"
 
@@ -5448,6 +5451,9 @@ msgstr "Aime : %s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "Limite atteinte : les aides passent au reste"
 
+msgid "Listen"
+msgstr "Écouter"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "Écoutez : des enfants rient dans la rue du fleuve. Cela faisait longtemps."
 
@@ -6804,6 +6810,9 @@ msgstr "Ouvrez l'enclos à la ferme : son onglet Agrandir l'agrandit, avec pièc
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "Ouvrez l'enclos à la ferme : onglet Agrandir, Acheter : un animal de plus, tant qu'il y a de la place."
 
+msgid "Open the port"
+msgstr "Ouvrir le port"
+
 msgid "Open the river"
 msgstr "Ouvrir la rivière"
 
@@ -7557,6 +7566,9 @@ msgstr "Lire la lettre de Grand-mère à la ferme"
 msgid "Read all"
 msgstr "Tout marquer comme lu"
 
+msgid "Read the letter"
+msgstr "Lire la lettre"
+
 msgid "Read their story"
 msgstr "Lire son histoire"
 
@@ -7919,6 +7931,9 @@ msgstr "« Emmène-le jusqu'à Hoshimi-jima. Isamu t'attendra. Allume la lantern
 
 msgid "Sail to the island"
 msgstr "Naviguer vers l'île"
+
+msgid "Sail to the island first"
+msgstr "Navigue d'abord jusqu'à l'île"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "Naviguez vers l'île : le guichet du port du marché, ou la Carte."

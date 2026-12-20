@@ -4008,6 +4008,9 @@ msgstr "去岛上"
 msgid "Go to the market"
 msgstr "前往市场"
 
+msgid "Go to the mountain"
+msgstr "去山里"
+
 msgid "Goal complete!"
 msgstr "目标完成！"
 
@@ -5448,6 +5451,9 @@ msgstr "喜欢：%s"
 msgid "Limit reached: the helpers go on with the rest"
 msgstr "已达上限：帮手转去做其他事"
 
+msgid "Listen"
+msgstr "倾听"
+
 msgid "Listen: children laughing on the river street. It has been a long time."
 msgstr "听，河边街上孩子们在笑。好久没听到了。"
 
@@ -6804,6 +6810,9 @@ msgstr "打开农场的圈舍：扩建页用钱和材料扩大它。"
 msgid "Open the pen on the farm: its Grow tab, Buy: one more animal, while it has room."
 msgstr "打开农场的圈舍：扩建页点“购买”，有空位就再加一只。"
 
+msgid "Open the port"
+msgstr "打开港口"
+
 msgid "Open the river"
 msgstr "开放河流"
 
@@ -7557,6 +7566,9 @@ msgstr "在农舍里读奶奶的信"
 msgid "Read all"
 msgstr "全部已读"
 
+msgid "Read the letter"
+msgstr "读信"
+
 msgid "Read their story"
 msgstr "阅读他们的故事"
 
@@ -7919,6 +7931,9 @@ msgstr "“驾着它去星见岛吧。勇会在那里等你。替我点亮那盏
 
 msgid "Sail to the island"
 msgstr "航向岛屿"
+
+msgid "Sail to the island first"
+msgstr "先乘船去岛上"
 
 msgid "Sail to the island: the ticket office at the market's port, or the Map."
 msgstr "航行到岛上：市场港口的售票处，或地图。"
