@@ -2496,8 +2496,14 @@ msgstr "カカオ"
 msgid "Coconut"
 msgstr "ココナッツ"
 
+msgid "Coconut mochi"
+msgstr "ココナッツ餅"
+
 msgid "Coffee beans"
 msgstr "コーヒー豆"
+
+msgid "Coffee milk"
+msgstr "コーヒー牛乳"
 
 msgid "Coin pouch"
 msgstr "小銭入れ"
@@ -4796,6 +4802,9 @@ msgstr "星見島"
 
 msgid "Hot"
 msgstr "暑い"
+
+msgid "Hot cocoa"
+msgstr "ホットココア"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "温かい麺、汁物、お茶が高く売れます。"
@@ -7317,6 +7326,9 @@ msgstr "松の木"
 msgid "Pineapple"
 msgstr "パイナップル"
 
+msgid "Pineapple jam"
+msgstr "パイナップルジャム"
+
 msgid "Pipe"
 msgstr "キセル"
 
@@ -8688,6 +8700,9 @@ msgstr "鯉の燻製"
 msgid "Smoked eggs"
 msgstr "燻製たまご"
 
+msgid "Smoked parrotfish"
+msgstr "ブダイの燻製"
+
 msgid "Smokehouse"
 msgstr "燻製小屋"
 
@@ -8849,6 +8864,9 @@ msgstr "支出"
 
 msgid "Spent today"
 msgstr "今日の支出"
+
+msgid "Spiced milk tea"
+msgstr "スパイスミルクティー"
 
 msgid "Spices"
 msgstr "香辛料"

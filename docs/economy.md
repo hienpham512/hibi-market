@@ -252,3 +252,13 @@ shop with one on the shelf first (70%) and take it first.
 | Senbei gift box | senbei ×3, wood ×1 | 130 | 175 |
 | Honey gift jar | honey ×2, cloth ×1 | 260 | 340 |
 | Yokan in furoshiki | imo yokan ×2, dyed cloth ×1 | 500 | 640 |
+
+## The sea's and the island's goods in recipes (D1320)
+| Good | Workshop | Inputs | Inputs' worth | Price | Level |
+| --- | --- | --- | --- | --- | --- |
+| Coffee milk | tea roaster | coffee beans, milk | 105 | 165 | 9 |
+| Hot cocoa | tea roaster | cocoa, milk | 110 | 170 | 9 |
+| Spiced milk tea | tea roaster | tea leaves ×2, spices, milk | 125 | 190 | 9 |
+| Coconut mochi | sweets kitchen | coconut, mochi | 55 | 95 | 9 |
+| Pineapple jam | jam kitchen | pineapple ×2, shikwasa | 146 | 230 | 10 |
+| Smoked parrotfish | smokehouse | parrotfish ×2 | 140 | 220 | 10 |

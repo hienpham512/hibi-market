@@ -387,7 +387,100 @@ def yokan_gift():
     return "yokan_gift"
 
 
-GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish, matcha_gift, senbei_gift, honey_gift, yokan_gift)}
+def _cup(name, liquid, rnd, clay=(0.86, 0.80, 0.70), r=0.075, h=0.1):
+    """A hand-thrown cup (a little uneven) full to near its rim."""
+    o = ip.soft(k.lathe("Stone" + name, [(0.0, 0.0), (r * 0.7, 0.0), (r * 0.8, 0.01), (r * 0.95, h * 0.5), (r, h), (r * 0.93, h), (r * 0.88, h * 0.5),
+                                          (r * 0.6, 0.012), (0.0, 0.012)], (0, 0, 0), k.mat("Stone" + name, clay), verts=36))
+    ss.cyl(name + "Liquid", r * 0.93, 0.004, (0, 0, h * 0.9), k.mat(name + "Liquid", liquid), verts=36)
+    return o
+
+
+def coffee_milk():
+    """D1320: coffee milk in an old milk bottle (thick glass, paper cap with a band of string), three roasted beans."""
+    k.reset()
+    rnd = random.Random(1320)
+    ip.soft(k.lathe("CoffeeMilk", [(0.0, 0.0), (0.05, 0.0), (0.055, 0.02), (0.055, 0.12), (0.04, 0.17), (0.034, 0.2), (0.0, 0.2)], (0, 0, 0),
+                    k.mat("CoffeeMilk", (0.72, 0.54, 0.38)), verts=32))
+    ip.soft(k.lathe("Glass", [(0.036, 0.195), (0.04, 0.2), (0.04, 0.215), (0.0, 0.215)], (0, 0, 0), k.mat("Glass", (0.90, 0.92, 0.90)), verts=32))
+    ss.cyl("PaperCap", 0.042, 0.006, (0, 0, 0.218), k.mat("PaperCap", (0.96, 0.92, 0.82)), verts=32)
+    ss.cyl("PaperCapBand", 0.0425, 0.008, (0, 0, 0.21), k.mat("PaperCapBand", (0.36, 0.26, 0.6)), verts=32)
+    for i in range(3):
+        bumpy("Bean", 0.016, (0.09 + 0.03 * i, -0.04 + 0.025 * (i % 2), 0.012), k.mat("Coffee", (0.30, 0.18, 0.10)), rnd, sc=(1.3, 0.9, 0.7), amp=0.04)
+    return "coffee_milk"
+
+
+def hot_cocoa():
+    """D1320: hot cocoa in a round clay cup on a wooden saucer, a curl of cream on top, two cocoa nibs beside."""
+    k.reset()
+    rnd = random.Random(1321)
+    ss.cyl("WoodSaucer", 0.12, 0.014, (0, 0, 0.007), k.mat("WoodSaucer", (0.56, 0.40, 0.26)), verts=36)
+    c = _cup("Cocoa", (0.40, 0.24, 0.16), rnd, clay=(0.92, 0.88, 0.80))
+    c.location.z = 0.014
+    bumpy("Cream", 0.035, (0.0, 0.0, 0.112), k.mat("Cream", (0.98, 0.95, 0.88)), rnd, sc=(1.0, 1.0, 0.45), amp=0.12)
+    for i in range(2):
+        bumpy("Bean", 0.014, (0.14 + 0.02 * i, 0.05 - 0.03 * i, 0.01), k.mat("Cocoa", (0.36, 0.20, 0.14)), rnd, sc=(1.2, 0.9, 0.7), amp=0.05)
+    return "hot_cocoa"
+
+
+def spiced_chai():
+    """D1320: spiced milk tea in a clay cup, a cinnamon quill and a star anise across its top."""
+    k.reset()
+    rnd = random.Random(1322)
+    _cup("Chai", (0.76, 0.58, 0.40), rnd, clay=(0.66, 0.42, 0.30))
+    cin = k.mat("Cinnamon", (0.56, 0.32, 0.18))
+    for d in (-0.006, 0.006):  # (a quill: two curls of bark side by side)
+        ip.rod("Cinnamon", [(-0.1, -0.02 + d, 0.1), (0.06, 0.03 + d, 0.106)], 0.0065, cin)
+    star = k.mat("Anise", (0.42, 0.24, 0.16))
+    for i in range(8):
+        a = math.tau * i / 8
+        ip.rod("Anise", [(0.02, -0.03, 0.095), (0.02 + 0.022 * math.cos(a), -0.03 + 0.022 * math.sin(a), 0.095)], 0.005, star)
+    ss.stud("Anise", (0.02, -0.03, 0.097), 0.007, star)
+    return "spiced_chai"
+
+
+def pineapple_jam():
+    """D1320: a jar of golden pineapple jam with shikwasa peel, a green gingham cap tied with twine, a slice beside."""
+    k.reset()
+    rnd = random.Random(1323)
+    ip.soft(k.lathe("Glass", [(0.0, 0.0), (0.075, 0.002), (0.082, 0.04), (0.08, 0.13), (0.066, 0.15), (0.0, 0.15)], (0, 0, 0),
+                    k.mat("Glass", (0.96, 0.74, 0.20)), verts=32))
+    ip.soft(k.lathe("ClothCap", [(0.0, 0.175), (0.07, 0.17), (0.078, 0.15), (0.084, 0.125)], (0, 0, 0), k.mat("ClothCheck", (0.44, 0.62, 0.36)), verts=12))
+    ip.rod("Rope", [(0.07 * math.cos(a), 0.07 * math.sin(a), 0.143) for a in [i / 16 * math.tau for i in range(17)]], 0.003, k.mat("Rope", (0.80, 0.68, 0.46)))
+    ss.cyl("Fruitlet", 0.05, 0.016, (0.13, -0.06, 0.008), k.mat("Fruitlet", (0.98, 0.82, 0.30)), verts=24)
+    ss.cyl("Peel", 0.054, 0.012, (0.13, -0.06, 0.006), k.mat("Peel", (0.62, 0.48, 0.18)), verts=24)
+    ss.cyl("FruitletCore", 0.012, 0.018, (0.13, -0.06, 0.009), k.mat("FruitletCore", (0.96, 0.90, 0.60)), verts=12)
+    return "pineapple_jam"
+
+
+def coconut_mochi():
+    """D1320: three soft white mochi rolled in coconut flakes on a green leaf."""
+    k.reset()
+    rnd = random.Random(1324)
+    ip.sbox("Leaf", (0.26, 0.14, 0.006), (0, 0, 0.003), k.mat("Leaf", (0.36, 0.54, 0.30)), r=0.003)
+    for i in range(3):  # (the flakes are the coconut's speckled surface, fine as grain)
+        x = -0.08 + 0.08 * i
+        bumpy("Grain", 0.04, (x, 0.0, 0.032), k.mat("GrainCoconut", (0.97, 0.96, 0.92)), rnd, sc=(1.0, 1.0, 0.78), amp=0.06)
+    return "coconut_mochi"
+
+
+def smoked_parrotfish():
+    """D1320: a parrotfish smoked golden brown, on a bamboo skewer, laid on a bamboo leaf."""
+    reef_fish()
+    browns = {"Scale": (0.66, 0.42, 0.20), "ScaleBack": (0.46, 0.28, 0.14), "Fin": (0.52, 0.32, 0.18), "FinRay": (0.36, 0.22, 0.12),
+              "TailBlue": (0.40, 0.24, 0.12), "Beak": (0.74, 0.62, 0.46), "EyeWhite": (0.80, 0.72, 0.56)}
+    for o in list(bpy.data.objects):
+        if o.type != "MESH":
+            continue
+        for slot in o.material_slots:
+            base = slot.material.name.split("__")[0].rstrip("0123456789.") if slot.material else ""
+            if base in browns:
+                slot.material = k.mat(base + "Smoked", browns[base])
+    ip.rod("Bamboo", [(-0.32, 0, 0.1), (0.3, 0, 0.1)], 0.006, k.mat("Bamboo", (0.82, 0.70, 0.46)))
+    ip.sbox("Leaf", (0.5, 0.16, 0.006), (0, 0, 0.003), k.mat("Leaf", (0.40, 0.52, 0.28)), r=0.003)
+    return "smoked_parrotfish"
+
+
+GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish, matcha_gift, senbei_gift, honey_gift, yokan_gift, coffee_milk, hot_cocoa, spiced_chai, pineapple_jam, coconut_mochi, smoked_parrotfish)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

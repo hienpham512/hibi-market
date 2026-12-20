@@ -2496,8 +2496,14 @@ msgstr "카카오"
 msgid "Coconut"
 msgstr "코코넛"
 
+msgid "Coconut mochi"
+msgstr "코코넛 모찌"
+
 msgid "Coffee beans"
 msgstr "커피콩"
+
+msgid "Coffee milk"
+msgstr "커피 우유"
 
 msgid "Coin pouch"
 msgstr "동전 주머니"
@@ -4796,6 +4802,9 @@ msgstr "호시미섬"
 
 msgid "Hot"
 msgstr "더위"
+
+msgid "Hot cocoa"
+msgstr "핫코코아"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "따뜻한 면, 국, 차가 더 비싸게 팔려요."
@@ -7317,6 +7326,9 @@ msgstr "소나무"
 msgid "Pineapple"
 msgstr "파인애플"
 
+msgid "Pineapple jam"
+msgstr "파인애플 잼"
+
 msgid "Pipe"
 msgstr "곰방대"
 
@@ -8688,6 +8700,9 @@ msgstr "잉어 훈제"
 msgid "Smoked eggs"
 msgstr "훈제 달걀"
 
+msgid "Smoked parrotfish"
+msgstr "훈제 비늘돔"
+
 msgid "Smokehouse"
 msgstr "훈제 오두막"
 
@@ -8849,6 +8864,9 @@ msgstr "지출"
 
 msgid "Spent today"
 msgstr "오늘 지출"
+
+msgid "Spiced milk tea"
+msgstr "향신료 밀크티"
 
 msgid "Spices"
 msgstr "향신료"

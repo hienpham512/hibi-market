@@ -49,7 +49,7 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - Lantern Festival: scene added (D1310); market touches and their models D1311–D1315 (headless only, not seen in a window).
 - Island: the scene shows the old models at the old spots for the new projects (art list); build mode with the keeper's house (D1319, not seen in a window); no separate
   storehouse (the shared one serves). Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
-- Partner goods and island crops have their art (D1275–D1276); no recipes use them yet.
+- Partner goods and island crops have their art (D1275–D1276); six recipes use them (D1320).
 
 ### Pacing vs the targets (balance bot, efficient player; a person lands a little later)
 | Milestone | Target | farm | market | decorator |

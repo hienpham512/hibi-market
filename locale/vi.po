@@ -2496,8 +2496,14 @@ msgstr "Ca cao"
 msgid "Coconut"
 msgstr "Dừa"
 
+msgid "Coconut mochi"
+msgstr "Bánh mochi dừa"
+
 msgid "Coffee beans"
 msgstr "Hạt cà phê"
+
+msgid "Coffee milk"
+msgstr "Sữa cà phê"
 
 msgid "Coin pouch"
 msgstr "Túi tiền"
@@ -4796,6 +4802,9 @@ msgstr "Hoshimi-jima"
 
 msgid "Hot"
 msgstr "Nóng"
+
+msgid "Hot cocoa"
+msgstr "Ca cao nóng"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Mì nóng, canh và trà bán được giá hơn."
@@ -7317,6 +7326,9 @@ msgstr "Cây thông"
 msgid "Pineapple"
 msgstr "Dứa"
 
+msgid "Pineapple jam"
+msgstr "Mứt dứa"
+
 msgid "Pipe"
 msgstr "Tẩu thuốc"
 
@@ -8688,6 +8700,9 @@ msgstr "Cá chép hun khói"
 msgid "Smoked eggs"
 msgstr "Trứng hun khói"
 
+msgid "Smoked parrotfish"
+msgstr "Cá vẹt hun khói"
+
 msgid "Smokehouse"
 msgstr "Lò hun khói"
 
@@ -8849,6 +8864,9 @@ msgstr "Chi"
 
 msgid "Spent today"
 msgstr "Chi tiêu hôm nay"
+
+msgid "Spiced milk tea"
+msgstr "Trà sữa gia vị"
 
 msgid "Spices"
 msgstr "Gia vị"

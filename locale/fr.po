@@ -2496,8 +2496,14 @@ msgstr "Cacao"
 msgid "Coconut"
 msgstr "Noix de coco"
 
+msgid "Coconut mochi"
+msgstr "Mochi à la noix de coco"
+
 msgid "Coffee beans"
 msgstr "Grains de café"
+
+msgid "Coffee milk"
+msgstr "Lait au café"
 
 msgid "Coin pouch"
 msgstr "Bourse"
@@ -4796,6 +4802,9 @@ msgstr "Hoshimi-jima"
 
 msgid "Hot"
 msgstr "Chaud"
+
+msgid "Hot cocoa"
+msgstr "Chocolat chaud"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Nouilles chaudes, soupes et thé se vendent plus cher."
@@ -7317,6 +7326,9 @@ msgstr "Pin"
 msgid "Pineapple"
 msgstr "Ananas"
 
+msgid "Pineapple jam"
+msgstr "Confiture d'ananas"
+
 msgid "Pipe"
 msgstr "Pipe"
 
@@ -8688,6 +8700,9 @@ msgstr "Carpe fumée"
 msgid "Smoked eggs"
 msgstr "Œufs fumés"
 
+msgid "Smoked parrotfish"
+msgstr "Poisson-perroquet fumé"
+
 msgid "Smokehouse"
 msgstr "Fumoir"
 
@@ -8849,6 +8864,9 @@ msgstr "Dépenses"
 
 msgid "Spent today"
 msgstr "Dépensé aujourd'hui"
+
+msgid "Spiced milk tea"
+msgstr "Thé au lait épicé"
 
 msgid "Spices"
 msgstr "Épices"

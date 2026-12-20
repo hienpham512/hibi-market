@@ -13007,3 +13007,12 @@ land; the island's own rocks, trees and project places can't be chosen, moved or
 island's own edits (PlaceBase applies them on load like the farm's); sell_decor takes a place ("farm" or "island";
 on the island only what the player set down). The storehouse stays the one shared storehouse: a second one would
 only split the same goods. Tested by rules (test_island_build); not yet seen in a window.
+
+## D1320 — The imports and the island's goods go into recipes
+polish-05 §1: island resources "unlock new recipes on the mainland"; HANDOFF: "no recipes use them yet". Six goods in
+the existing workshops, each ~1.5× its inputs' worth like the others there (economy.md): coffee milk, hot cocoa and
+spiced milk tea (tea roaster, level 9), coconut mochi (sweets kitchen, 9), pineapple jam with shikwasa (jam kitchen,
+10), smoked parrotfish (smokehouse, 10); sold at the tea, sweets and fish stores. Pictures in new_goods.py, line icons,
+names in 10 languages. Island goya, books and the pearls stay as they are (goya in the vegetable store; books and
+pearls sold or asked for as they are). test_economy_check now counts the partners' imports and the island's yields as
+sources.

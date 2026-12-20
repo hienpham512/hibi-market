@@ -2496,8 +2496,14 @@ msgstr "可可"
 msgid "Coconut"
 msgstr "椰子"
 
+msgid "Coconut mochi"
+msgstr "椰子麻糬"
+
 msgid "Coffee beans"
 msgstr "咖啡豆"
+
+msgid "Coffee milk"
+msgstr "咖啡牛奶"
 
 msgid "Coin pouch"
 msgstr "零钱袋"
@@ -4796,6 +4802,9 @@ msgstr "星见岛"
 
 msgid "Hot"
 msgstr "炎热"
+
+msgid "Hot cocoa"
+msgstr "热可可"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "热面、汤和茶卖得更贵。"
@@ -7317,6 +7326,9 @@ msgstr "松树"
 msgid "Pineapple"
 msgstr "菠萝"
 
+msgid "Pineapple jam"
+msgstr "菠萝果酱"
+
 msgid "Pipe"
 msgstr "烟斗"
 
@@ -8688,6 +8700,9 @@ msgstr "烟熏鲤鱼"
 msgid "Smoked eggs"
 msgstr "烟熏蛋"
 
+msgid "Smoked parrotfish"
+msgstr "烟熏鹦嘴鱼"
+
 msgid "Smokehouse"
 msgstr "熏制小屋"
 
@@ -8849,6 +8864,9 @@ msgstr "支出"
 
 msgid "Spent today"
 msgstr "今日支出"
+
+msgid "Spiced milk tea"
+msgstr "香料奶茶"
 
 msgid "Spices"
 msgstr "香料"

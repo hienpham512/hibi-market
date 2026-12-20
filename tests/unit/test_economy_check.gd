@@ -98,6 +98,12 @@ func test_every_ingredient_can_be_got() -> void:
 	for water: Variant in TownServices.CATCH:  # (the fishermen's catch, the sea's)
 		for f: Variant in TownServices.CATCH[water]:
 			sources[String(f)] = true
+	for partner: TradePartnerData in SeaTrade.partners():  # (D1320: the sea partners' imports, bought at the port)
+		for g: String in partner.sells:
+			sources[g] = true
+	for place: IslandPlaceData in IslandRules.places():  # (D1320: what the island's restored places yield)
+		if not place.yield_item.is_empty():
+			sources[place.yield_item] = true
 	var missing: PackedStringArray = []
 	for id: String in _ingredients():
 		if not sources.has(id):

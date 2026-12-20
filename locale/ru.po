@@ -2496,8 +2496,14 @@ msgstr "Какао"
 msgid "Coconut"
 msgstr "Кокос"
 
+msgid "Coconut mochi"
+msgstr "Моти с кокосом"
+
 msgid "Coffee beans"
 msgstr "Кофейные зёрна"
+
+msgid "Coffee milk"
+msgstr "Кофейное молоко"
 
 msgid "Coin pouch"
 msgstr "Кошелёк"
@@ -4796,6 +4802,9 @@ msgstr "Хосими-дзима"
 
 msgid "Hot"
 msgstr "Жара"
+
+msgid "Hot cocoa"
+msgstr "Горячее какао"
 
 msgid "Hot noodles, soups and tea sell for more."
 msgstr "Горячая лапша, супы и чай дороже."
@@ -7317,6 +7326,9 @@ msgstr "Сосна"
 msgid "Pineapple"
 msgstr "Ананас"
 
+msgid "Pineapple jam"
+msgstr "Ананасовый джем"
+
 msgid "Pipe"
 msgstr "Трубка"
 
@@ -8688,6 +8700,9 @@ msgstr "Копчёный карп"
 msgid "Smoked eggs"
 msgstr "Копчёные яйца"
 
+msgid "Smoked parrotfish"
+msgstr "Копчёная рыба-попугай"
+
 msgid "Smokehouse"
 msgstr "Коптильня"
 
@@ -8849,6 +8864,9 @@ msgstr "Расходы"
 
 msgid "Spent today"
 msgstr "Потрачено сегодня"
+
+msgid "Spiced milk tea"
+msgstr "Пряный чай с молоком"
 
 msgid "Spices"
 msgstr "Пряности"
