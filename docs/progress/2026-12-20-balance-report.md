@@ -208,3 +208,11 @@ smoke play over a few nights (on the HANDOFF list).
 ## How to run again
 `tools/playtest/run_bot.sh farm 110` (or market, decorator); the JSON lands in docs/progress/playtest/bot_<style>.json
 (levels, unlocks, ledger, XP by source, loops, idle, forced steps, mood). ~10 s for 110 h.
+
+## Addendum, 21 Dec (after D1279 halving and D1292–D1306)
+The bot's forced steps now stand things up the way the scene would (D1294 build steps count what stands, D1296 sellers,
+bridges/restaurants, market land, beauty), so it walks the whole story again. Farm style, 110 h:
+level 5 1.0 h, level 8 2.6 h, level 10 4.3 h, level 15 10.8 h, level 20 20.2 h; port 3.8 h, mothership 11.5 h;
+chapters: 6 at 2.5 h, 12 at 5.6 h, 15 at 7.0 h, 18 at 40 h; island: port beach 14 h, onsen 31 h, stone tower 37 h,
+reef pier 40 h, lodge 70 h; the flame (Lantern Festival) not reached by 110 h (the lodge's dyed cloth/porcelain).
+Talk XP (D1293) is not in the bot (talks are a scene action).

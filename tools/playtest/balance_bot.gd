@@ -351,6 +351,28 @@ func _orders() -> void:
 			_loop("order", 0)
 
 
+## D1294: buildings the bot can't place (the scene's build mode): stood up in the state until the step counts.
+func _force_built(what: String, target: int) -> void:
+	var kinds: Array = ["shop", "home", "attraction"]
+	for n: int in 20:
+		if game.built_now(what) >= target:
+			return
+		if what == "attraction":
+			game.market_pieces.append({"uid": "bot_a%d" % n, "id": MarketRules.ATTRACTION_PIECES[n % MarketRules.ATTRACTION_PIECES.size()],
+				"x": 0, "z": 0, "turn": 0, "bp": false, "paid": 0})
+			continue
+		if game.town_types.has(StringName(what)):
+			game.lots["bot_%s_%d" % [what, n]] = what
+			continue
+		if kinds.has(what):
+			for t: Variant in game.town_types:
+				if int((game.town_types[t] as TownBuildingData).kind) == kinds.find(what):
+					game.lots["bot_%s_%d" % [what, n]] = String(t)
+					break
+			continue
+		game.farm_built[what] = true
+
+
 # --- goals and chapters ---------------------------------------------------------------------------------------------
 
 func _goals() -> void:
@@ -374,6 +396,18 @@ func _goals() -> void:
 			game.lifetime[String(g.kind)] = maxi(int(game.lifetime.get(String(g.kind), 0)), g.target)
 			if g.state:
 				_force_state(g)
+			if g.kind in [&"bridges", &"restaurants"]:  # (counted from the placements' record: one placed the scene's way)
+				for d: BuildPieceData in MarketGrid.all_pieces():
+					if (d.bridge if g.kind == &"bridges" else d.category == BuildPieceData.Category.RESTAURANT):
+						game.lifetime["place_" + String(d.id)] = int(game.lifetime.get("place_" + String(d.id), 0)) + g.target
+						break
+			if g.kind == &"sellers":  # (D1296: a seller hired, the staff window's way)
+				for d: StaffData in game.staff_types.values():
+					if d.role == StaffData.Role.SELLER and not game.staff.has(String(d.id)):
+						game.staff[String(d.id)] = {"job": "", "level": 1, "xp": 0}
+						break
+			if String(g.kind).begins_with("build_"):  # (D1294: build steps count what stands: stand one up the scene's way)
+				_force_built(String(g.kind).trim_prefix("build_"), g.target)
 			forced.append("%s (%s) at %s" % [g.id, g.kind, _hm(t)])
 			_goal_seen.erase(String(g.id))
 	if open_n == 0:
@@ -422,6 +456,32 @@ func _force_state(g: GoalData) -> void:
 				game.residents.append("bot_resident_%d" % game.residents.size())
 		"atmosphere":
 			game.atmosphere = maxi(game.atmosphere, g.target)
+		"market_land":  # (the land office the scene's way)
+			for id: String in MarketGrid.PLOTS:
+				if game.land_plots.size() >= g.target:
+					break
+				if not game.land_plots.has(id):
+					game.land_plots.append(id)
+		"beauty_market":  # (D1306: decorations placed the scene's way)
+			for n: int in 200:
+				if Beauty.market(game) >= g.target:
+					break
+				game.atmosphere += 20
+		"beauty_farm":
+			var added: Array = game.place_edits(&"farm").get("added", [])
+			for n: int in 300:
+				if Beauty.farm(game) >= g.target:
+					break
+				added.append({"id": "bot_fence", "x": 0.0, "z": 0.0})
+				game.place_edits(&"farm")["added"] = added
+		"beauty_house":
+			HouseRules.items(game)
+			var its: Array = game.house_rooms.get("_items", [])
+			for n: int in 300:
+				if Beauty.house(game) >= g.target:
+					break
+				its.append({"piece": "bot_lamp", "x": 0.0, "z": 0.0})
+				game.house_rooms["_items"] = its
 		"sea_water":
 			game.water_plots.append("sea_0_0")
 		"sea_fishers":
