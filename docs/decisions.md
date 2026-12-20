@@ -12427,3 +12427,123 @@ stands out from its door (D216), in the hall. Town extras step 11 (_pharmacy_awa
 (12) cells of the hall moves (uid kept) to the nearest place to PHARMACY_AT (31, 37) at least that far, that the grid
 takes, the player's own land first; a new game seeds it there. The owner's save: (22, 24) → (35, 41), the sensei at its
 door by the bridge. Probe tools/smoke/d1241_pharmacy.gd.
+
+## D1242 — Tetsu: one fisherman per owned water part, at his own water, apart (20 Dec 2026, overnight)
+Polish-05 §0 (the owner: "all the fishermen stand together in one place"). D1209–D1211 seated each Old Tetsu on the
+nearest *owned* free cell within 200 m of his part: with the player's land in one place, every part's nearest owned
+cell was the same plot. `_shore_seat` no longer needs owned land (§0: "owning the water is enough"), the line must
+reach his own part's water, and no two seats are closer than TETSU_APART (9 m); a free cell (nothing on it) still
+comes first (D1209). Farm water keeps its farm helpers (D1032), not Tetsu. Probe tools/smoke/d1242_tetsu_apart.gd
+needs a window (the game crashes headless while loading scenes): not run yet, on the window list.
+
+## D1243 — Overnight working rules (20 Dec 2026)
+The owner (at the Mac late evening): Godot headless while they're up, windowed runs once they're asleep. The full
+game segfaults headless while loading its scenes, so scene probes, screenshots and FPS wait for a window; rules are
+checked by unit tests and the headless rules bot. Tests run directly in the project (CLAUDE.md, 20 Dec; the request's
+"synced copy" is the older rule). polish-01–04 and market-events-01 are built (their progress files list only art
+left); the night goes to polish-05. "market-events-01.md" is `docs/requests/market-event-01.md`.
+
+## D1244 — Levels 8–10: the mountain at 8, the sea at 9, the island at 10 (polish-05 §2)
+MarketRules.MOUNTAIN_LEVEL 4 → 8 (the mountain's further areas 8–12: AREA_LEVELS [0, 8, 9, 9, 10, 10, 11, 11, 12]);
+WATERS sea 12 → 9. Iron ore, stone and clay still come from the woods before 8 (the craft table's tools need them
+from level 2). The island stays at 10, now only through the mothership (D1252).
+
+## D1245 — Chapters 13–18 rewritten: the mountain path, the open sea, Grandmother's lantern, then the island
+Reading: polish-05 names them "Chapter 8/9/10" by their level, and §13 says new chapters come after chapter 12; so
+they are chapters 13 (level 8), 14 (9) and 15 (10), replacing the old island chapters 13–18 (D835, D915, D926), and
+the island's own chapters follow: 16 Hoshimi-jima (Projects 1–3), 17 The stone tower (4–6), 18 Relight the flame
+(7–8; Project 9 is a free side goal). CHAPTER_LEVELS {13: 8, 14: 9, 15: 10, 16–18: 10}. New goal kinds:
+mountain_visit, clear_mountain, got_iron_ore (GameState.add_item records iron gained), mountain_animal (caught or
+calmed on the mountain), make_rope, rumour/letter/meet_keeper (StoryTalks: data/story/talk_<id>.tres, a request
+story_talk once its chapter is open), sea_water, sea_fishers, port, export_crate, build_imported_goods,
+import_request_done, tourist_served, mothership, ticket_sold, island_projects. From chapter 13 a step already done
+counts at once (polish-02 #9: the lifetime count). The mountain traveller is Haru (c16, the pilgrim); the port's
+captain Funaki (x02). test_chapter_order knows the new kinds and their order.
+
+## D1246 — The market mood (polish-05 §6)
+MarketMood: a value −100…100 (Calm 0), tiers Upset < −59, Grumpy < −19, Calm, Happy ≥ 20, Thriving ≥ 60. Moved only by
+SOURCES, read from what the game records (orders delivered +1, missed −4 (new record order_missed in
+_expire_orders), import requests ±, thieves caught/escaped, giants fed/defended/left hungry/smashing, a customer left,
+queues, port waits, stalls empty, tourists happy, festivals); a batch counts at most ×5. Drifts back to Calm 0.5
+points a real minute, read lazily (no per-frame work). Effects (per tier): customers ×0.7/0.85/1/1/1 (MarketVisitors
+._crowd), tips ×0.8/0.9/1/1.05/1.2 (_roll_kokorozuke and import tips), rare customers ×0/1/1/1/1.5, tourists
+×0/0.8/1/1/1.25 (Upset: the liner skips). "Why?" keeps the last 20 changes. Debug: mood_debug_set {value}.
+Not wired yet: "customer_left", "queue_long" from the market scene and "stall_empty_long" (sources exist, the
+scene hooks are listed as half-done).
+
+## D1247 — Beauty scores (polish-05 §11)
+Beauty: market (the atmosphere eased: 100·(1−e^(−atm/220))), farm tidiness (farm decorations placed + 2 a farm
+building + ½ a bought plot, eased at 40), farmhouse coziness (furniture, lamps/plants/rugs double, +2 a furnished
+room, eased at 30), each 0–100, computed when asked. They scale the liner's tourists (×0.8–1.2) and helpers'
+speed on a tidy farm (≤ +10%, not wired yet). Tasks using them: later in the night.
+
+## D1250 — Sea trade: the port, three partners, export contracts, imports (polish-05 §3)
+- The sea (level 9) brings the port as a ruin: repair_port (3,000 coins, 40 planks, 30 stone, 10 rope); the trade
+  ship and the liner dock only at a repaired port; fill_crate needs it.
+- The cargo and trader ships are the trade ship's two halves on one schedule: a game day in port, a game day away
+  (was 20/40 min and 15/45 min). Each visit sails for one partner in turn (data/sea/partners: Port Kohaku 琥珀港,
+  Shirayuki 白雪港, Seiran 青嵐港), its contract 3–6 crates of one good it wants (unlocked, in season), each about
+  1,500 coins' worth at level 9 (+35% a level), 30–150 units; a crate pays its goods × 1.35; all filled: half the
+  crates' pay more, 10 kokorozuke (+2 a friendship level), a rare seed, friendship +1 (levels at 2, 5, 9, 14 full
+  contracts). The trader brings the partner's goods, 4 + 2·friendship of each, cheaper with friendship.
+- Partners' goods use items the game has (no new icons tonight): Kohaku wants rice, tsukemono, tea leaves, green tea,
+  candles, sells kokuto (sugar), banana (tropical fruit), silk; Shirayuki wants jam, honey, dyed cloth, dye, charcoal,
+  sells wool, smoked carp (smoked fish), blueberries, milk; Seiran wants cloth, yunomi (pottery), sake bottles, rice,
+  and pearls after the reef pier, sells porcelain and glassware. Spices, coconut, cocoa, coffee and books need new
+  items with art: on the art list.
+- Pre-orders: preorder_import {item, count} pays 75% of the price now; the goods come when that partner's ship docks.
+- sea_tick (run by the game every few seconds and by the bot): pre-orders delivered, the liner's arrival, import
+  requests, ticket sales and wages. Debug: sea_debug_ship {ship: trade|liner} moves the clock to its arrival.
+
+## D1251 — The Import shop's requests (polish-05 §3)
+ImportRequests: once the port is repaired and an Import shop stands; at most 5 in any 48 real minutes and 5 open;
+4–12 min between chances; 1–3 imported goods each (how many by price), a deadline of one game day; fair rule: a good
+is asked only if the storehouse has it or its partner's ship docks before the deadline (the request names the ship);
+can't be refused. Delivered: its goods × 1.4 in coins, 1–3 kokorozuke (× the mood's tips), a heart with the customer
+(a full one stays full). Missed: 30% of its value paid back (never below 0 coins), a heart lost, once, the mood −6.
+Who asks: a customer the player has talked with or a resident. Debug: import_debug_request.
+
+## D1252 — The mothership replaces the island's charter (polish-05 §5)
+unlock_mothership at level 10 with the port repaired: 88,888 coins, 666 kokorozuke, 300 wood, 200 stone, 100 bamboo,
+80 rope, 50 iron ore and 20 koban (the "rare materials": gold coins from the mountain's caves and chests). The old
+island_charter refuses ("replaced"); an older save whose ship was chartered keeps it as the mothership (D1257's
+migration). travel {to: island|mainland} (the first arrival told); while on the island the game asks to sail back
+before any mainland action (UI: see the progress file for what is wired).
+
+## D1253 — Island tickets and voyages (polish-05 §5)
+The ship ticket office (D832's building) sells island tickets once the mothership is unlocked: a sale every 40 s
+(28, 18 with the speed upgrade) per window (1–3), twice as fast while the liner is in port; tourists from the liner
+join the queue (half of them, from level 10). Ticket 60/90/130 coins by the price upgrade, doubled once the lodge is
+restored. Passengers wait at the port up to the ship's capacity (12/24/40); more queue (8/14/22 at most, the rest
+leave: "queue_long" −2); passengers waiting over 10 min with no captain: "port_wait_long" −2. set_sail carries them
+(the first voyage calm; then calm 50, dolphins 15 (tips), a floating crate 15, fog 10 (×1.5 time), pirates 10 (×0.5
+with a lookout, ×0.8 with sailors)); their island spending (40 coins each, ×1.5 with the onsen, ×1.1 with a cook)
+paid on arrival. Pirates: cut all 5 hooks → a chest; a toll → 5% of the trip; failing or ignoring → 10% (never more;
+passengers never harmed). voyage_end {skip} skips after the first voyage.
+
+## D1254 — The crew, wages and debt (polish-05 §5)
+hire_crew {captain | sailor | lookout | cook} (the captain first): coins and goods once; a daily wage at each game
+midnight (captain 600 + 10 rice, sailor 250 + 3 onigiri, lookout 250 + 2 green tea, cook 300 + 10 rice + 2 miso).
+Unpaid: the crew stops and the wage (goods at their price) becomes a debt growing 10% a game day, capped at +100%
+(the request's suggestion, taken); pay_debt brings the crew back. With a captain, full trips sail by themselves
+(resolved at once: pirates take 10% unless a lookout). Debug: voyage_debug {debt} / {event}.
+
+## D1255 — The tourist liner (polish-05 §4)
+The luxury ship already at sea (polish-04 #27) is the liner: every 2 game days (offset 18 min from the trade ship),
+in port 12 min (half a game day), 20–40 tourists × the mood's tourist factor × beauty's (0 when Upset). While in port:
+customers ×(1 + 0.35·tourists/30), tips ×1.5. "Serve 10 tourists" counts the visit's tourists on arrival. Not built
+tonight: tourists' own look (hat, camera, suitcase) and souvenirs as a separate good; sales ×1.5 on the tourists'
+share (SeaTrade.tourist_spend exists, not yet applied to sales).
+
+## D1256 — Beauty → see D1247 (number kept free for the beauty tasks)
+
+## D1257 — Hoshimi-jima's nine projects replace the Lighthouse Island's places (polish-05 §1)
+docs/island.md's Lighthouse Island (D823) is replaced by polish-05's Hoshimi-jima: projects in order, each in 2–3
+stages (IslandPlaceData.stages; each stage pays the listed cost and waits its time): 1 port and beach (yields isaki),
+2 keeper's house (the old lighthouse keeper, Isamu, i01), 3 island fields (kokuto: sugar cane), 4 onsen (tourist
+income ×1.5), 5 Lantern Shrine stone tower (the fox shrine maiden: Lady Byakko, y01, the cast's Inari messenger, written
+shy), 6 reef pier (pearls; Seiran asks for pearls), 7 lodge (tickets ×2), 8 the flame (the finale: "lantern_relit",
+the Lantern Festival), 9 sea cave and hilltop forest (sea glass). Costs 8k–80k coins, 20–200 kokorozuke and the
+whole game's materials. The places reuse the old models and spots (onsen on the salt house, lodge on the kitchen,
+the shrine on the lighthouse): new art on the art list. Older saves: restored places mapped onto the projects
+(nothing lost; the next is the first not restored).
