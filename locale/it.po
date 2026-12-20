@@ -3330,6 +3330,9 @@ msgstr "Aiutanti di fattoria di notte"
 msgid "Farm landowner"
 msgstr "Proprietario della fattoria"
 
+msgid "Farm monument"
+msgstr "Monumento della fattoria"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Il personale della fattoria cura colture, animali e frutteto; ognuno è pagato ogni giorno."
 
@@ -3425,6 +3428,9 @@ msgstr "Fertilizzante: cresce più in fretta"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "Fertilizzante: tienilo e passa sulle colture; ogni uso toglie metà del tempo rimasto."
+
+msgid "Festival boat"
+msgstr "Barca della festa"
 
 msgid "Festival days and shrine decorations"
 msgstr "Giorni di festa e decorazioni del santuario"
@@ -4052,6 +4058,9 @@ msgstr "Ayu dorato"
 
 msgid "Golden hour"
 msgstr "Ora dorata"
+
+msgid "Golden koi pond"
+msgstr "Laghetto delle carpe d'oro"
 
 msgid "Golden rice"
 msgstr "Riso dorato"
@@ -5697,6 +5706,9 @@ msgstr "Ortolano"
 msgid "Market landowner"
 msgstr "Proprietario del mercato"
 
+msgid "Market lantern gate"
+msgstr "Portale delle lanterne del mercato"
+
 msgid "Market mood"
 msgstr "Umore del mercato"
 
@@ -5969,6 +5981,9 @@ msgstr "Permessi di montagna"
 
 msgid "Mountain rocks"
 msgstr "Rocce di montagna"
+
+msgid "Mountain shrine"
+msgstr "Santuario di montagna"
 
 msgid "Move"
 msgstr "Sposta"
@@ -9351,9 +9366,6 @@ msgstr "I luoghi dell'isola"
 msgid "The island's sea"
 msgstr "Il mare dell'isola"
 
-msgid "The island's ship"
-msgstr "La nave dell'isola"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "La cucina profuma di nuovo di mochi! Portali al mercato: Okane-san ti aspetta."
 
@@ -10580,6 +10592,9 @@ msgstr "Dove venderlo"
 
 msgid "White banner"
 msgstr "Stendardo bianco"
+
+msgid "White hare companion"
+msgstr "Compagna lepre bianca"
 
 msgid "White strawberries"
 msgstr "Fragole bianche"

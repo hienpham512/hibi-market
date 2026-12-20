@@ -12673,3 +12673,14 @@ tangled, pale corals), island_sea_cave(_closed) (a cliff of smooth natural rocks
 fence, a lantern, a sign, sea glass and shells, a tide pool with a starfish; closed: rocks fallen in the mouth) and
 island_fields(_overgrown) (ridged rows of jointed sugar cane, a roller press, cut cane bundles, a basket of kokuto;
 overgrown: weeds, fallen canes, the press broken). The island's projects show them.
+
+## D1274 — The milestones' unique decorations (polish-05 §14)
+tools/blender/milestone_decor.py in the soft style: decor_farm_monument (a stone farmer spirit in a layered straw
+raincoat with a rice sheaf, carved rice ears on the plinth, offerings, flowers), decor_golden_koi_pond (a stone rim,
+golden koi, lotus pads, a bud and an open flower, a red arched bridge), decor_market_gate_arch (a timber gate with a
+tiled cap, a name board, two rows of red and white chochin, paper streamers), decor_festival_boat (a vermilion-edged
+boat, a red tasselled canopy, a drum, lanterns, streamers in five colours), decor_mountain_shrine (a hokora with a bark
+roof and chigi, a bell rope, a torii, a stone lantern, a mossy boulder, ferns) and decor_mountain_pet (the game's
+white hare on a coiled straw cushion). Each is a build piece tagged "gift" and "milestone": never in the shop, given by
+its milestone's 100% (MilestoneStages). Catalogue icons rendered from the models in Blender (lit, transparent); the
+game's own icon capture needs a window and can redo them later.

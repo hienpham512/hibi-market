@@ -3330,6 +3330,9 @@ msgstr "夜の農場の手伝い"
 msgid "Farm landowner"
 msgstr "畑の地主"
 
+msgid "Farm monument"
+msgstr "畑の記念像"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "農場のスタッフが作物・動物・果樹の世話をしてくれます。給料は毎日。"
 
@@ -3425,6 +3428,9 @@ msgstr "肥料：早く育つ"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "肥料：手に持って育つ作物の上を動かすと、残り時間が半分になります。"
+
+msgid "Festival boat"
+msgstr "祭りの舟"
 
 msgid "Festival days and shrine decorations"
 msgstr "祭りの日と神社の飾り"
@@ -4052,6 +4058,9 @@ msgstr "金色の鮎"
 
 msgid "Golden hour"
 msgstr "夕暮れ"
+
+msgid "Golden koi pond"
+msgstr "金の鯉の池"
 
 msgid "Golden rice"
 msgstr "黄金米"
@@ -5697,6 +5706,9 @@ msgstr "青物農家"
 msgid "Market landowner"
 msgstr "市場の地主"
 
+msgid "Market lantern gate"
+msgstr "市場の提灯門"
+
 msgid "Market mood"
 msgstr "市場の気分"
 
@@ -5969,6 +5981,9 @@ msgstr "山の許可証"
 
 msgid "Mountain rocks"
 msgstr "山の岩"
+
+msgid "Mountain shrine"
+msgstr "山の祠"
 
 msgid "Move"
 msgstr "移動"
@@ -9351,9 +9366,6 @@ msgstr "島の場所"
 msgid "The island's sea"
 msgstr "島の海"
 
-msgid "The island's ship"
-msgstr "島の船"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
 
@@ -10580,6 +10592,9 @@ msgstr "どこで売るか"
 
 msgid "White banner"
 msgstr "白ののぼり"
+
+msgid "White hare companion"
+msgstr "白うさぎの友"
 
 msgid "White strawberries"
 msgstr "白いちご"

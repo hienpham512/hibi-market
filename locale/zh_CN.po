@@ -3330,6 +3330,9 @@ msgstr "夜间的农场帮手"
 msgid "Farm landowner"
 msgstr "农场地主"
 
+msgid "Farm monument"
+msgstr "农场纪念像"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "农场员工替你照料作物、动物和果园；每天发工资。"
 
@@ -3425,6 +3428,9 @@ msgstr "肥料：长得更快"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "肥料：拿着在生长中的作物上移动，每次减去剩余时间的一半。"
+
+msgid "Festival boat"
+msgstr "节日彩船"
 
 msgid "Festival days and shrine decorations"
 msgstr "节日和神社装饰"
@@ -4052,6 +4058,9 @@ msgstr "金色香鱼"
 
 msgid "Golden hour"
 msgstr "黄金时刻"
+
+msgid "Golden koi pond"
+msgstr "金锦鲤池"
 
 msgid "Golden rice"
 msgstr "黄金米"
@@ -5697,6 +5706,9 @@ msgstr "菜园农夫"
 msgid "Market landowner"
 msgstr "市场地主"
 
+msgid "Market lantern gate"
+msgstr "市场灯笼门"
+
 msgid "Market mood"
 msgstr "市场心情"
 
@@ -5969,6 +5981,9 @@ msgstr "山林许可证"
 
 msgid "Mountain rocks"
 msgstr "山石"
+
+msgid "Mountain shrine"
+msgstr "山间小祠"
 
 msgid "Move"
 msgstr "移动"
@@ -9351,9 +9366,6 @@ msgstr "岛上的地方"
 msgid "The island's sea"
 msgstr "岛屿之海"
 
-msgid "The island's ship"
-msgstr "岛上的船"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "厨房又飘起麻糬香了！带去市集吧：阿金在等你。"
 
@@ -10580,6 +10592,9 @@ msgstr "在哪里卖"
 
 msgid "White banner"
 msgstr "白旗"
+
+msgid "White hare companion"
+msgstr "白兔伙伴"
 
 msgid "White strawberries"
 msgstr "白草莓"

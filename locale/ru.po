@@ -3330,6 +3330,9 @@ msgstr "Ночные помощники на ферме"
 msgid "Farm landowner"
 msgstr "Владелец фермы"
 
+msgid "Farm monument"
+msgstr "Памятник ферме"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Работники фермы ухаживают за посевами, животными и садом; каждому платят каждый день."
 
@@ -3425,6 +3428,9 @@ msgstr "Удобрение: растёт быстрее"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "Удобрение: ведите над посевами; каждое применение убирает половину оставшегося времени."
+
+msgid "Festival boat"
+msgstr "Праздничная лодка"
 
 msgid "Festival days and shrine decorations"
 msgstr "Праздники и украшения святилища"
@@ -4052,6 +4058,9 @@ msgstr "Золотая аю"
 
 msgid "Golden hour"
 msgstr "Золотой час"
+
+msgid "Golden koi pond"
+msgstr "Пруд с золотыми карпами"
 
 msgid "Golden rice"
 msgstr "Золотой рис"
@@ -5697,6 +5706,9 @@ msgstr "Огородник"
 msgid "Market landowner"
 msgstr "Владелец рынка"
 
+msgid "Market lantern gate"
+msgstr "Ворота с фонарями"
+
 msgid "Market mood"
 msgstr "Настроение рынка"
 
@@ -5969,6 +5981,9 @@ msgstr "Горные разрешения"
 
 msgid "Mountain rocks"
 msgstr "Горные камни"
+
+msgid "Mountain shrine"
+msgstr "Горное святилище"
 
 msgid "Move"
 msgstr "Переместить"
@@ -9351,9 +9366,6 @@ msgstr "Места острова"
 msgid "The island's sea"
 msgstr "Море острова"
 
-msgid "The island's ship"
-msgstr "Корабль острова"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "На кухне снова пахнет моти! Несите на рынок: Оканэ-сан ждёт."
 
@@ -10580,6 +10592,9 @@ msgstr "Где продавать"
 
 msgid "White banner"
 msgstr "Белое знамя"
+
+msgid "White hare companion"
+msgstr "Белый заяц-спутник"
 
 msgid "White strawberries"
 msgstr "Белая клубника"

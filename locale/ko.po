@@ -3330,6 +3330,9 @@ msgstr "밤의 농장 일꾼"
 msgid "Farm landowner"
 msgstr "농장 지주"
 
+msgid "Farm monument"
+msgstr "농장 기념상"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "농장 직원이 작물, 동물, 과수원을 돌봐 줘요. 급여는 매일."
 
@@ -3425,6 +3428,9 @@ msgstr "비료: 더 빨리 자라요"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "비료: 들고 자라는 작물 위로 움직이면 남은 시간이 절반으로 줄어요."
+
+msgid "Festival boat"
+msgstr "축제 배"
 
 msgid "Festival days and shrine decorations"
 msgstr "축제일과 신사 장식"
@@ -4052,6 +4058,9 @@ msgstr "황금 은어"
 
 msgid "Golden hour"
 msgstr "황금빛 저녁"
+
+msgid "Golden koi pond"
+msgstr "황금 잉어 연못"
 
 msgid "Golden rice"
 msgstr "황금쌀"
@@ -5697,6 +5706,9 @@ msgstr "채소 농부"
 msgid "Market landowner"
 msgstr "시장 지주"
 
+msgid "Market lantern gate"
+msgstr "시장 등롱 문"
+
 msgid "Market mood"
 msgstr "시장 분위기"
 
@@ -5969,6 +5981,9 @@ msgstr "산 허가증"
 
 msgid "Mountain rocks"
 msgstr "산 바위"
+
+msgid "Mountain shrine"
+msgstr "산의 사당"
 
 msgid "Move"
 msgstr "이동"
@@ -9351,9 +9366,6 @@ msgstr "섬의 장소"
 msgid "The island's sea"
 msgstr "섬의 바다"
 
-msgid "The island's ship"
-msgstr "섬의 배"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "부엌에서 다시 모찌 냄새가 나요! 시장으로 가져가요. 오카네 씨가 기다려요."
 
@@ -10580,6 +10592,9 @@ msgstr "어디서 파나요"
 
 msgid "White banner"
 msgstr "흰 깃발"
+
+msgid "White hare companion"
+msgstr "흰 토끼 친구"
 
 msgid "White strawberries"
 msgstr "흰 딸기"

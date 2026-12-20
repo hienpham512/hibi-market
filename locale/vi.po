@@ -3330,6 +3330,9 @@ msgstr "Người giúp việc nông trại ban đêm"
 msgid "Farm landowner"
 msgstr "Chủ đất trang trại"
 
+msgid "Farm monument"
+msgstr "Tượng đài trang trại"
+
 msgid "Farm staff tend the crops, the animals and the orchard for you; each is paid every day."
 msgstr "Nhân viên nông trại chăm cây trồng, vật nuôi và vườn cây cho bạn; mỗi người được trả lương hằng ngày."
 
@@ -3425,6 +3428,9 @@ msgstr "Phân bón: lớn nhanh hơn"
 
 msgid "Fertilizer: hold it and move over growing crops; each use takes away half of the time left."
 msgstr "Phân bón: cầm và rê qua cây; mỗi lần dùng bớt một nửa thời gian còn lại."
+
+msgid "Festival boat"
+msgstr "Thuyền lễ hội"
 
 msgid "Festival days and shrine decorations"
 msgstr "Ngày hội và đồ trang trí đền"
@@ -4052,6 +4058,9 @@ msgstr "Cá ayu vàng"
 
 msgid "Golden hour"
 msgstr "Hoàng hôn vàng"
+
+msgid "Golden koi pond"
+msgstr "Ao cá koi vàng"
 
 msgid "Golden rice"
 msgstr "Gạo vàng"
@@ -5697,6 +5706,9 @@ msgstr "Người trồng rau"
 msgid "Market landowner"
 msgstr "Chủ đất khu chợ"
 
+msgid "Market lantern gate"
+msgstr "Cổng đèn lồng chợ"
+
 msgid "Market mood"
 msgstr "Tâm trạng chợ"
 
@@ -5969,6 +5981,9 @@ msgstr "Giấy phép núi"
 
 msgid "Mountain rocks"
 msgstr "Đá núi"
+
+msgid "Mountain shrine"
+msgstr "Miếu trên núi"
 
 msgid "Move"
 msgstr "Di chuyển"
@@ -9351,9 +9366,6 @@ msgstr "Các nơi trên đảo"
 msgid "The island's sea"
 msgstr "Biển quanh đảo"
 
-msgid "The island's ship"
-msgstr "Tàu ra đảo"
-
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Bếp lại thơm mùi mochi! Mang ra chợ nhé: cô Okane đang đợi."
 
@@ -10580,6 +10592,9 @@ msgstr "Bán ở đâu"
 
 msgid "White banner"
 msgstr "Cờ trắng"
+
+msgid "White hare companion"
+msgstr "Bạn thỏ trắng"
 
 msgid "White strawberries"
 msgstr "Dâu tây trắng"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_market_gate_arch"
+display_name = "Market lantern gate"
+category = 9
+size = Vector2i(4, 1)
+models = PackedStringArray("res://assets/models/world/decor_market_gate_arch.glb")
+cost = 0
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 12
+icon = "catalog_decor_market_gate_arch"
+on_water = false
+sits_on = PackedStringArray("ground", "path")
+base = Vector2(4.0, 0.6)
+tags = PackedStringArray("lantern", "festive", "gift", "milestone")
