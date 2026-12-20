@@ -224,7 +224,180 @@ def island_onsen_ruin():
     return onsen(True)
 
 
-MODELS = {f.__name__: f for f in (island_onsen, island_onsen_ruin)}
+# --- the Lantern Shrine ---------------------------------------------------------------------------------------------
+
+def fox_statue(rnd, loc, yaw, stone, moss=None, toppled=False):
+    """A stone fox guardian (kitsune) on a plinth: a sitting body (lathed), a chest, a head with a long muzzle and two
+    tall ears, a bushy tail curled up its side, a red bib; carved, never a ball."""
+    x, y, z = loc
+    obj = []
+    k.box("FoxPlinth", (0.5, 0.5, 0.3), (x, y, z + 0.15), stone[0], bevel=0.03)
+    k.box("FoxPlinthTop", (0.56, 0.56, 0.06), (x, y, z + 0.33), stone[1], bevel=0.02)
+    base = z + 0.36
+    body = k.lathe("FoxBody", [(0.0, 0.0), (0.17, 0.0), (0.19, 0.12), (0.15, 0.3), (0.1, 0.42), (0.0, 0.45)], (x, y, base), stone[2], verts=12)
+    head = k.lathe("FoxHead", [(0.0, -0.08), (0.09, -0.06), (0.1, 0.02), (0.07, 0.08), (0.0, 0.1)], (x, y, base + 0.5), stone[2], verts=10)
+    muzzle = k.cyl("FoxMuzzle", 0.045, 0.16, (x + 0.1 * math.cos(yaw), y + 0.1 * math.sin(yaw), base + 0.47), stone[1], verts=8, r2=0.02,
+                   rot=(0, math.pi / 2, yaw))
+    parts = [body, head, muzzle]
+    for s in (-1, 1):
+        ex, ey = x - 0.05 * math.sin(yaw) * s, y + 0.05 * math.cos(yaw) * s
+        parts.append(k.prism("FoxEar", [(-0.035, 0.0), (0.035, 0.0), (0.0, 0.16)], 0.025, (ex, ey, base + 0.56), stone[2], bevel=0.005))
+        lx, ly = x + 0.08 * math.cos(yaw) - 0.09 * math.sin(yaw) * s, y + 0.08 * math.sin(yaw) + 0.09 * math.cos(yaw) * s
+        parts.append(k.cyl("FoxPaw", 0.04, 0.3, (lx, ly, base + 0.15), stone[1], verts=8))
+    tail = [(x - 0.15 * math.cos(yaw) + 0.1 * math.sin(yaw), y - 0.15 * math.sin(yaw) - 0.1 * math.cos(yaw), base + 0.05 + 0.4 * t) for t in (0.0, 0.35, 0.7, 1.0)]
+    if not toppled:  # (a fallen fox has lost its tail: broken off, the stump only)
+        parts.append(wo.sweep("FoxTail", tail, 0.12, 0.1, stone[2]))
+    bib = k.mat("FoxBib", (0.80, 0.20, 0.16) if not toppled else (0.55, 0.30, 0.26))
+    parts.append(k.cyl("FoxBib", 0.13, 0.08, (x + 0.06 * math.cos(yaw), y + 0.06 * math.sin(yaw), base + 0.33), bib, verts=10, r2=0.17))
+    if toppled:
+        for o in parts:
+            o.rotation_euler.x += 1.35
+            o.location.z = z + 0.1 + (o.location.z - base) * 0.15
+            o.location.y -= 0.5
+    if moss is not None:
+        rp.moss_on(rnd, (x, y, z), 0.25, 0.35, moss, n=3)
+
+
+def torii(rnd, loc, w, h, red, black, lean=0.0):
+    """A shrine gate: two round posts, the lower tie beam, the upper lintel curving up at its ends, a plaque."""
+    x, y, z = loc
+    for s in (-1, 1):
+        k.cyl("ToriiPost", 0.12, h, (x + s * w / 2, y, z + h / 2), red, verts=12, r2=0.1, rot=(lean, 0, 0))
+        k.cyl("ToriiFoot", 0.15, 0.25, (x + s * w / 2, y, z + 0.12), black, verts=12)
+    k.box("ToriiNuki", (w + 0.5, 0.12, 0.14), (x, y, z + h * 0.78), red, bevel=0.02, rot=(lean, 0, 0))
+    k.box("ToriiKasagi", (w + 0.9, 0.22, 0.14), (x, y + lean * h, z + h + 0.07), black, bevel=0.03, rot=(lean, 0, 0))
+    for s in (-1, 1):
+        k.box("ToriiTip", (0.4, 0.2, 0.12), (x + s * (w / 2 + 0.55), y + lean * h, z + h + 0.12), black, bevel=0.03, rot=(lean, s * 0.25, 0))
+    k.box("ToriiShimaki", (w + 0.7, 0.16, 0.1), (x, y + lean * h, z + h - 0.05), red, bevel=0.02, rot=(lean, 0, 0))
+    k.box("ToriiPlaque", (0.3, 0.06, 0.4), (x, y + lean * h * 0.9, z + h * 0.89), black, bevel=0.02)
+
+
+def lantern_shrine(stage):
+    """The Lantern Shrine on its hill (stage 0 the ruin, 1 the stone tower, 2 lit): a round tower of stones laid one by
+    one in tapering courses, a band of shimenawa with paper shide round it, the lamp room on top (a timber frame with
+    paper panels and a pointed roof), a red torii before it and two stone foxes. Ruin: a stump of tumbled courses, the
+    stones fallen round it, the torii leaning, a fox toppled, moss. Lit: the lamp room glowing, a flame inside, lanterns
+    hung at the torii, offerings (sake, rice cakes) at the foxes."""
+    k.reset()
+    rnd = random.Random(700 + stage)
+    stones = shades("Stone", STONE, rnd, 6, 0.08)
+    moss = k.mat("Moss", (0.38, 0.50, 0.25))
+    red = k.mat("ToriiRed", (0.80, 0.24, 0.16) if stage else (0.58, 0.32, 0.26))
+    black = k.mat("ToriiBlack", (0.12, 0.11, 0.10))
+    wood = shades("WoodFrame", (0.40, 0.29, 0.20), rnd, 3, 0.04)
+    courses = 30 if stage else 11
+    r0, r1, ch = 1.6, 1.05, 0.26
+    for c in range(courses):  # the tower: course by course, each stone its own size and shade
+        t = c / 30
+        r = r0 + (r1 - r0) * t
+        n = max(10, int(math.tau * r / 0.42))
+        for i in range(n):
+            if stage == 0 and c > 6 and rnd.random() < (c - 6) / 6:
+                continue  # (the ruin's top courses broken away)
+            a = (i + 0.5 * (c % 2)) / n * math.tau + rnd.uniform(-0.02, 0.02)
+            wdt = math.tau * r / n * rnd.uniform(0.88, 0.98)
+            hh = ch * rnd.uniform(0.9, 1.05)
+            k.box("TowerStone", (wdt, 0.3, hh), (math.cos(a) * r, math.sin(a) * r, c * ch + hh / 2), rnd.choice(stones),
+                  bevel=0.03, rot=(rnd.uniform(-0.02, 0.02), 0, a + math.pi / 2), segments=1)
+    core_h = courses * ch - (0.6 if stage == 0 else 0.0)
+    k.cyl("TowerCore", r0 - 0.2, core_h, (0, 0, core_h / 2), k.mat("TowerCore", (0.30, 0.29, 0.27)), verts=16, r2=(r0 + (r1 - r0) * courses / 30) - 0.2)
+    if stage == 0:  # (rubble heaped in the broken top: no flat lid)
+        for i in range(30):
+            a, d = rnd.uniform(0, math.tau), rnd.uniform(0, r0 - 0.3)
+            k.box("Rubble", (rnd.uniform(0.25, 0.4), 0.25, 0.2), (math.cos(a) * d, math.sin(a) * d, core_h + rnd.uniform(0.0, 0.25)), rnd.choice(stones),
+                  bevel=0.03, rot=(rnd.uniform(-0.5, 0.5), rnd.uniform(-0.5, 0.5), rnd.uniform(0, math.tau)), segments=1)
+    k.box("Doorway", (0.7, 0.4, 1.3), (0, -r0 + 0.1, 0.65), k.mat("Dark", (0.10, 0.09, 0.08)), bevel=0)
+    k.box("Lintel", (1.0, 0.36, 0.22), (0, -r0 + 0.02, 1.4), stones[0], bevel=0.03)
+    top = courses * ch
+    if stage == 0:
+        for i in range(40):  # fallen stones round the stump, half buried, mossy
+            a, d = rnd.uniform(0, math.tau), rnd.uniform(1.9, 3.6)
+            k.box("FallenStone", (rnd.uniform(0.3, 0.45), 0.28, 0.22), (math.cos(a) * d, math.sin(a) * d, 0.08), rnd.choice(stones), bevel=0.03,
+                  rot=(rnd.uniform(-0.4, 0.4), rnd.uniform(-0.4, 0.4), rnd.uniform(0, math.tau)), segments=1)
+            if rnd.random() < 0.4:
+                rp.moss_on(rnd, (math.cos(a) * d, math.sin(a) * d, 0.0), 0.2, 0.2, moss, n=2)
+        for i in range(12):
+            a = rnd.uniform(0, math.tau)
+            rp.moss_on(rnd, (math.cos(a) * r0, math.sin(a) * r0, rnd.uniform(0.3, top - 0.4)), 0.3, 0.3, moss, n=2)
+    else:
+        rope = k.mat("Shimenawa", (0.80, 0.70, 0.46), grain=True)
+        rp.rope_ring("Shimenawa", (0, 0, 0), r0 + (r1 - r0) * 0.3 + 0.18, 0.07, rope, n=40, z=0.3 * 30 * ch)
+        paper = k.mat("Shide", (0.97, 0.96, 0.92))
+        rr = r0 + (r1 - r0) * 0.3 + 0.24
+        for i in range(10):
+            a = i / 10 * math.tau
+            for f in range(4):
+                k.box("Shide", (0.1, 0.012, 0.08), (math.cos(a) * rr, math.sin(a) * rr, 0.3 * 30 * ch - 0.12 - 0.07 * f + (0.02 if f % 2 else 0)), paper,
+                      bevel=0, rot=(0, 0, a + math.pi / 2), segments=1)
+        # the lamp room: a floor ring, eight posts, paper panels between, a rail, the pointed roof and its finial
+        k.cyl("LampFloor", r1 + 0.3, 0.18, (0, 0, top + 0.09), wood[0], verts=16)
+        rail_r = r1 + 0.22
+        for i in range(16):
+            a = i / 16 * math.tau
+            k.box("RailPost", (0.06, 0.06, 0.5), (math.cos(a) * rail_r, math.sin(a) * rail_r, top + 0.43), rnd.choice(wood), bevel=0.01)
+        rp.rope_ring("Rail", (0, 0, 0), rail_r, 0.035, wood[1], n=32, z=top + 0.66)
+        lr, lh = r1 - 0.25, 1.6
+        lit = stage == 2
+        panel = k.mat("LampPaper", (1.0, 0.82, 0.48) if lit else (0.86, 0.82, 0.72), glow=lit)
+        for i in range(8):
+            a = i / 8 * math.tau
+            k.box("LampPost", (0.1, 0.1, lh), (math.cos(a) * lr, math.sin(a) * lr, top + 0.18 + lh / 2), rnd.choice(wood), bevel=0.01)
+            b = a + math.pi / 8
+            wdt = 2 * lr * math.sin(math.pi / 8)
+            k.box("LampPanel", (wdt * 0.92, 0.03, lh * 0.8), (math.cos(b) * lr * 0.95, math.sin(b) * lr * 0.95, top + 0.2 + lh / 2), panel, bevel=0,
+                  rot=(0, 0, b + math.pi / 2))
+            for z in (0.33, 0.66):  # the paper's crosspieces
+                k.box("LampBar", (wdt * 0.92, 0.035, 0.03), (math.cos(b) * lr * 0.96, math.sin(b) * lr * 0.96, top + 0.2 + lh * z), rnd.choice(wood), bevel=0,
+                      rot=(0, 0, b + math.pi / 2))
+        roof = shades("RoofCopper", (0.32, 0.52, 0.46), rnd, 3, 0.04)
+        for i in range(8):  # the roof in eight boarded facets of green-weathered copper
+            a = i / 8 * math.tau + math.pi / 8
+            facet = k.prism("RoofFacet", [(-lr * 0.92, 0.0), (lr * 0.92, 0.0), (0.0, 1.45)], 0.05,
+                            (math.cos(a) * lr * 0.98, math.sin(a) * lr * 0.98, top + 0.2 + lh), rnd.choice(roof), bevel=0.01)
+            # (stand the triangle up along the facet's eave, then lean it in toward the middle)
+            facet.rotation_mode = "XYZ"
+            facet.rotation_euler = (-math.asin(min(0.99, lr * 0.98 / 1.45)), 0.0, a + math.pi / 2)  # (its apex at the middle)
+        k.lathe("Finial", [(0.0, 0.0), (0.12, 0.0), (0.1, 0.15), (0.16, 0.28), (0.06, 0.45), (0.0, 0.6)], (0, 0, top + lh + 1.25), k.mat("Brass", (0.80, 0.64, 0.30)), verts=12)
+        if lit:  # the flame inside: a bowl and a tall soft flame of three tongues
+            k.lathe("FlameBowl", [(0.0, 0.0), (0.35, 0.05), (0.4, 0.2), (0.0, 0.2)], (0, 0, top + 0.45), k.mat("Iron", (0.25, 0.22, 0.20)), verts=12)
+            flame = k.mat("Flame", (1.0, 0.70, 0.30), glow=True)
+            for j, (dx, h) in enumerate(((0.0, 0.9), (0.12, 0.6), (-0.12, 0.65))):
+                k.lathe("Flame", [(0.0, 0.0), (0.12, 0.1), (0.1, h * 0.5), (0.0, h)], (dx, 0, top + 0.62), flame, verts=10)
+    # the torii before the tower, the two foxes; lit: lanterns on the torii and offerings
+    tz = 0.0
+    torii(rnd, (0, -4.6, tz), 2.4, 3.0, red, black, lean=0.12 if stage == 0 else 0.0)
+    stone = shades("FoxStone", (0.66, 0.65, 0.60), rnd, 3, 0.05)
+    fox_statue(rnd, (-1.6, -3.4, 0.0), math.pi * 0.5 - 0.3, stone, moss if stage == 0 else None, toppled=False)
+    fox_statue(rnd, (1.6, -3.4, 0.0), math.pi * 0.5 + 0.3, stone, moss if stage == 0 else None, toppled=stage == 0)
+    if stage == 2:
+        paper = k.mat("ChochinPaper", (0.98, 0.62, 0.30), glow=True)
+        frame = k.mat("ChochinCap", (0.12, 0.10, 0.09))
+        for s in (-1, 1):
+            wo.rope("ChochinCord", (s * 1.0, -4.6, 2.34), (s * 1.0, -4.6, 2.1), r=0.008)
+            rp.chochin(rnd, (s * 1.0, -4.6, 1.75), 0.16, 0.36, paper, frame)
+        sake = k.mat("SakeJar", (0.92, 0.90, 0.84))
+        for s in (-1, 1):
+            k.lathe("Sake", [(0.0, 0.0), (0.06, 0.0), (0.07, 0.1), (0.03, 0.18), (0.035, 0.22), (0.0, 0.22)], (s * 1.6 + 0.18, -3.1, 0.36), sake, verts=10)
+            for m in range(3):  # rice cakes stacked on a stand
+                k.cyl("Mochi", 0.07 - 0.015 * m, 0.04, (s * 1.6 - 0.15, -3.1, 0.38 + 0.04 * m), k.mat("Mochi", (0.97, 0.96, 0.92)), verts=12)
+    names = {0: "island_lantern_shrine_ruin", 1: "island_lantern_shrine_tower", 2: "island_lantern_shrine_lit"}
+    return names[stage]
+
+
+def island_lantern_shrine_ruin():
+    return lantern_shrine(0)
+
+
+def island_lantern_shrine_tower():
+    return lantern_shrine(1)
+
+
+def island_lantern_shrine_lit():
+    return lantern_shrine(2)
+
+
+MODELS = {f.__name__: f for f in (island_onsen, island_onsen_ruin, island_lantern_shrine_ruin, island_lantern_shrine_tower,
+                                   island_lantern_shrine_lit)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

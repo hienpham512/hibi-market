@@ -32,10 +32,10 @@ func _model_for(id: String) -> String:
 		return ""
 	if id.begins_with("lantern"):
 		if IslandRules.restored(game, "lantern_flame"):
-			return "res://assets/models/world/island_lighthouse_lit.glb"
+			return "res://assets/models/world/island_lantern_shrine_lit.glb"
 		if IslandRules.restored(game, "lantern_tower"):
-			return "res://assets/models/world/island_lighthouse_repaired.glb"
-		return "res://assets/models/world/island_lighthouse_ruin.glb"
+			return "res://assets/models/world/island_lantern_shrine_tower.glb"
+		return "res://assets/models/world/island_lantern_shrine_ruin.glb"
 	if IslandRules.restored(game, id):
 		return d.model
 	return d.ruin_model
