@@ -12959,3 +12959,13 @@ length; the river lantern's crumpled walls with a lotus painted flat on each; th
 a brushed sun crest laid onto the curve; the hawk and gull built of single feathers (two rows of coverts, secondaries,
 fingered primaries, a tail fan) each its own length and shade, round heads with eye rings. Painted marks are fans of
 clean triangles (the first try rendered black).
+
+## D1314 — The hawk and the gull shaped like the real birds
+The owner: "the birds still look weird, make them look better and real". The birds were a sausage body, a ball head
+and combs of separate feather strips. Now: one smooth body lofted through elliptical sections from the forehead,
+through the neck and chest, to the tail's root (the head a touch big: cute); a wedge beak arching to its tip (the
+kite's hooked); wings lofted as a real airfoil (a thick rounded leading edge, thin behind) over a real outline from
+tables (the elbow forward, the wrist, a broad blunt hand with six spread fingers for the black kite, a long pointed hand
+for the gull, the gull's hand drooping); colours painted where the real birds have them (the kite's dark flight
+feathers and pale slanting bar, the gull's grey mantle, white trailing edge, black tip with a white mirror, white tail
+with a black band); only the feathers' tips free along the trailing edge, overlapping.
