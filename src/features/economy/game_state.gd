@@ -296,9 +296,10 @@ func now() -> int:
 ## (tools/playtest/run_bot.sh, three styles) × the minutes the pacing targets give that level, so an efficient player
 ## reaches level 2 in ~20 min, 3 in ~55 min, 5 in ~3 h, 8 in ~12 h, 9 in ~18 h and 10 in ~25 h (a normal player a
 ## little later, inside the targets). Was 100 × level^1.5 (×1.5 for 1–3): level 10 in under 3 h of play.
-## (Levels 10–19, the reward levels, keep rising a little each: the long tail.)
-const LEVEL_XP: Array[int] = [0, 420, 970, 2790, 3710, 6680, 9780, 21920, 35680, 45650, 47000, 49000, 51000, 53000,
-	55000, 58000, 61000, 64000, 67000, 70000, 73000]
+## D1278 (the owner, 21 Dec: "level 3 to 4 takes too long; boring doing the same thing again and again"): no level
+## takes much longer than the one before: about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes for levels 2–10 (the bot),
+## then 2½–4½ h for the reward levels. (Levels 10–19 rise a little each.)
+const LEVEL_XP: Array[int] = [0, 420, 840, 1780, 2380, 3080, 4270, 7140, 10400, 13620, 15800, 16960, 18550, 20140, 20500, 22880, 23500, 25000, 26500, 28000, 31000]
 
 
 static func xp_for(at_level: int) -> int:

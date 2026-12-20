@@ -4,295 +4,228 @@
     "1": 0,
     "2": 1740,
     "3": 3480,
-    "4": 4320,
-    "5": 6240,
-    "6": 8040,
-    "7": 9780,
-    "8": 11640,
-    "9": 13440,
-    "10": 16440
+    "4": 4020,
+    "5": 5940,
+    "6": 7740,
+    "7": 9480,
+    "8": 11340,
+    "9": 13140,
+    "10": 14940
   },
-  "coins": 59278,
+  "coins": 60752,
   "forced": [
     "c1_rice (plant_rice) at 0h27",
     "c1_mochi (make_mochi) at 0h27",
     "c2_stock (stock) at 0h56",
     "c3_home (build_home) at 0h56",
-    "c4_plant_tea (plant_tea_leaves) at 1h39",
-    "c4_rush_tea (rush_field) at 1h39",
-    "c4_harvest_tea (grow_tea_leaves) at 1h39",
-    "c4_green_tea (make_green_tea) at 1h39",
-    "c4_rush_make (rush_make) at 1h39",
-    "c4_sakura (plant_sakura_tree) at 1h39",
-    "c4_craft (made_at_craft_table) at 1h39",
-    "c5_lanterns (place_lantern) at 2h11",
-    "c5_persimmon (plant_bamboo_grove) at 2h11",
-    "c5_feed (feed) at 2h11",
-    "c6_orders (order) at 2h41",
-    "c6_yuzu (plant_yuzu_tree) at 2h41",
-    "c7_attractions (build_attraction) at 3h10",
-    "c7_residents (residents) at 3h10",
-    "c7_trees (plant_tree) at 3h10",
-    "c7_mikan (plant_mikan) at 3h10",
-    "c7_orders (order) at 3h10",
-    "ch8_chestnut (plant_chestnut_tree) at 3h41",
-    "ch8_feed (feed) at 3h41",
-    "ch8_helpers (helpers_day) at 3h42",
-    "ch9_peach (plant_peach_tree) at 4h11",
-    "ch9_level (level) at 4h11",
-    "ch9_night (helpers_night) at 4h12",
-    "ch10_fisher (fishers) at 5h01",
-    "ch10_fish (fish) at 5h01",
-    "ch10_market_water (market_water) at 5h01",
-    "ch10_bridge (bridges) at 5h01",
-    "ch10_bamboo (plant_bamboo_grove) at 5h01",
-    "ch10_gather (gather) at 5h01",
-    "ch10_bridge (bridges) at 5h28",
-    "ch10_bridge (bridges) at 5h55",
-    "ch10_bridge (bridges) at 6h22",
-    "ch10_bridge (bridges) at 6h49",
-    "ch10_bridge (bridges) at 7h16",
-    "ch10_bridge (bridges) at 7h43",
-    "ch10_bridge (bridges) at 8h10",
-    "ch10_bridge (bridges) at 8h37",
-    "ch10_bridge (bridges) at 9h04",
-    "ch10_bridge (bridges) at 9h31",
-    "ch10_bridge (bridges) at 9h58",
-    "ch10_bridge (bridges) at 10h25",
-    "ch10_bridge (bridges) at 10h52",
-    "ch10_bridge (bridges) at 11h19",
-    "ch10_bridge (bridges) at 11h46",
-    "ch10_bridge (bridges) at 12h13",
-    "ch10_bridge (bridges) at 12h40",
-    "ch10_bridge (bridges) at 13h07",
-    "ch10_bridge (bridges) at 13h34",
-    "ch10_bridge (bridges) at 14h01",
-    "ch10_bridge (bridges) at 14h28",
-    "ch10_bridge (bridges) at 14h55",
-    "ch10_bridge (bridges) at 15h22",
-    "ch10_bridge (bridges) at 15h49",
-    "ch10_bridge (bridges) at 16h16",
-    "ch10_bridge (bridges) at 16h43",
-    "ch10_bridge (bridges) at 17h10",
-    "ch10_bridge (bridges) at 17h37",
-    "ch10_bridge (bridges) at 18h04",
-    "ch10_bridge (bridges) at 18h31",
-    "ch10_bridge (bridges) at 18h58",
-    "ch10_bridge (bridges) at 19h25",
-    "ch10_bridge (bridges) at 19h52",
-    "ch10_bridge (bridges) at 20h19",
-    "ch10_bridge (bridges) at 20h46",
-    "ch10_bridge (bridges) at 21h13",
-    "ch10_bridge (bridges) at 21h40",
-    "ch10_bridge (bridges) at 22h07",
-    "ch10_bridge (bridges) at 22h34",
-    "ch10_bridge (bridges) at 23h01",
-    "ch10_bridge (bridges) at 23h28",
-    "ch10_bridge (bridges) at 23h55",
-    "ch10_bridge (bridges) at 24h22",
-    "ch10_bridge (bridges) at 24h49",
-    "ch10_bridge (bridges) at 25h16",
-    "ch10_bridge (bridges) at 25h43",
-    "ch10_bridge (bridges) at 26h10",
-    "ch10_bridge (bridges) at 26h37",
-    "ch10_bridge (bridges) at 27h04",
-    "ch10_bridge (bridges) at 27h31",
-    "ch10_bridge (bridges) at 27h58",
-    "ch10_bridge (bridges) at 28h25",
-    "ch10_bridge (bridges) at 28h52",
-    "ch10_bridge (bridges) at 29h19",
-    "ch10_bridge (bridges) at 29h46",
-    "ch10_bridge (bridges) at 30h13",
-    "ch10_bridge (bridges) at 30h40",
-    "ch10_bridge (bridges) at 31h07",
-    "ch10_bridge (bridges) at 31h34",
-    "ch10_bridge (bridges) at 32h01",
-    "ch10_bridge (bridges) at 32h28",
-    "ch10_bridge (bridges) at 32h55",
-    "ch10_bridge (bridges) at 33h22",
-    "ch10_bridge (bridges) at 33h49",
-    "ch10_bridge (bridges) at 34h16",
-    "ch10_bridge (bridges) at 34h43",
-    "ch10_bridge (bridges) at 35h10",
-    "ch10_bridge (bridges) at 35h37",
-    "ch10_bridge (bridges) at 36h04",
-    "ch10_bridge (bridges) at 36h31",
-    "ch10_bridge (bridges) at 36h58",
-    "ch10_bridge (bridges) at 37h25",
-    "ch10_bridge (bridges) at 37h52",
-    "ch10_bridge (bridges) at 38h19",
-    "ch10_bridge (bridges) at 38h46",
-    "ch10_bridge (bridges) at 39h13",
-    "ch10_bridge (bridges) at 39h40",
-    "ch10_bridge (bridges) at 40h07",
-    "ch10_bridge (bridges) at 40h34",
-    "ch10_bridge (bridges) at 41h01",
-    "ch10_bridge (bridges) at 41h28",
-    "ch10_bridge (bridges) at 41h55",
-    "ch10_bridge (bridges) at 42h22",
-    "ch10_bridge (bridges) at 42h49",
-    "ch10_bridge (bridges) at 43h16",
-    "ch10_bridge (bridges) at 43h43",
-    "ch10_bridge (bridges) at 44h10",
-    "ch10_bridge (bridges) at 44h37",
-    "ch10_bridge (bridges) at 45h04",
-    "ch10_bridge (bridges) at 45h31",
-    "ch10_bridge (bridges) at 45h58",
-    "ch10_bridge (bridges) at 46h25",
-    "ch10_bridge (bridges) at 46h52",
-    "ch10_bridge (bridges) at 47h19",
-    "ch10_bridge (bridges) at 47h46",
-    "ch10_bridge (bridges) at 48h13",
-    "ch10_bridge (bridges) at 48h40",
-    "ch10_bridge (bridges) at 49h07",
-    "ch10_bridge (bridges) at 49h34",
-    "ch10_bridge (bridges) at 50h01",
-    "ch10_bridge (bridges) at 50h28",
-    "ch10_bridge (bridges) at 50h55",
-    "ch10_bridge (bridges) at 51h22",
-    "ch10_bridge (bridges) at 51h49",
-    "ch10_bridge (bridges) at 52h16",
-    "ch10_bridge (bridges) at 52h43",
-    "ch10_bridge (bridges) at 53h10",
-    "ch10_bridge (bridges) at 53h37",
-    "ch10_bridge (bridges) at 54h04",
-    "ch10_bridge (bridges) at 54h31",
-    "ch10_bridge (bridges) at 54h58",
-    "ch10_bridge (bridges) at 55h25",
-    "ch10_bridge (bridges) at 55h52",
-    "ch10_bridge (bridges) at 56h19",
-    "ch10_bridge (bridges) at 56h46",
-    "ch10_bridge (bridges) at 57h13",
-    "ch10_bridge (bridges) at 57h40",
-    "ch10_bridge (bridges) at 58h07",
-    "ch10_bridge (bridges) at 58h34",
-    "ch10_bridge (bridges) at 59h01",
-    "ch10_bridge (bridges) at 59h28",
-    "ch10_bridge (bridges) at 59h55",
-    "ch10_bridge (bridges) at 60h22",
-    "ch10_bridge (bridges) at 60h49",
-    "ch10_bridge (bridges) at 61h16",
-    "ch10_bridge (bridges) at 61h43",
-    "ch10_bridge (bridges) at 62h10",
-    "ch10_bridge (bridges) at 62h37",
-    "ch10_bridge (bridges) at 63h04",
-    "ch10_bridge (bridges) at 63h31",
-    "ch10_bridge (bridges) at 63h58",
-    "ch10_bridge (bridges) at 64h25",
-    "ch10_bridge (bridges) at 64h52",
-    "ch10_bridge (bridges) at 65h19",
-    "ch10_bridge (bridges) at 65h46",
-    "ch10_bridge (bridges) at 66h13",
-    "ch10_bridge (bridges) at 66h40",
-    "ch10_bridge (bridges) at 67h07",
-    "ch10_bridge (bridges) at 67h34",
-    "ch10_bridge (bridges) at 68h01",
-    "ch10_bridge (bridges) at 68h28",
-    "ch10_bridge (bridges) at 68h55",
-    "ch10_bridge (bridges) at 69h22",
-    "ch10_bridge (bridges) at 69h49",
-    "ch10_bridge (bridges) at 70h16",
-    "ch10_bridge (bridges) at 70h43",
-    "ch10_bridge (bridges) at 71h10",
-    "ch10_bridge (bridges) at 71h37",
-    "ch10_bridge (bridges) at 72h04",
-    "ch10_bridge (bridges) at 72h31",
-    "ch10_bridge (bridges) at 72h58",
-    "ch10_bridge (bridges) at 73h25",
-    "ch10_bridge (bridges) at 73h52",
-    "ch10_bridge (bridges) at 74h19",
-    "ch10_bridge (bridges) at 74h46",
-    "ch10_bridge (bridges) at 75h13",
-    "ch10_bridge (bridges) at 75h40",
-    "ch10_bridge (bridges) at 76h07",
-    "ch10_bridge (bridges) at 76h34",
-    "ch10_bridge (bridges) at 77h01",
-    "ch10_bridge (bridges) at 77h28",
-    "ch10_bridge (bridges) at 77h55",
-    "ch10_bridge (bridges) at 78h22",
-    "ch10_bridge (bridges) at 78h49",
-    "ch10_bridge (bridges) at 79h16",
-    "ch10_bridge (bridges) at 79h43",
-    "ch10_bridge (bridges) at 80h10",
-    "ch10_bridge (bridges) at 80h37",
-    "ch10_bridge (bridges) at 81h04",
-    "ch10_bridge (bridges) at 81h31",
-    "ch10_bridge (bridges) at 81h58",
-    "ch10_bridge (bridges) at 82h25",
-    "ch10_bridge (bridges) at 82h52",
-    "ch10_bridge (bridges) at 83h19",
-    "ch10_bridge (bridges) at 83h46",
-    "ch10_bridge (bridges) at 84h13",
-    "ch10_bridge (bridges) at 84h40",
-    "ch10_bridge (bridges) at 85h07",
-    "ch10_bridge (bridges) at 85h34",
-    "ch10_bridge (bridges) at 86h01",
-    "ch10_bridge (bridges) at 86h28",
-    "ch10_bridge (bridges) at 86h55",
-    "ch10_bridge (bridges) at 87h22",
-    "ch10_bridge (bridges) at 87h49",
-    "ch10_bridge (bridges) at 88h16",
-    "ch10_bridge (bridges) at 88h43",
-    "ch10_bridge (bridges) at 89h10",
-    "ch10_bridge (bridges) at 89h37",
-    "ch10_bridge (bridges) at 90h04",
-    "ch10_bridge (bridges) at 90h31",
-    "ch10_bridge (bridges) at 90h58",
-    "ch10_bridge (bridges) at 91h25",
-    "ch10_bridge (bridges) at 91h52",
-    "ch10_bridge (bridges) at 92h19",
-    "ch10_bridge (bridges) at 92h46",
-    "ch10_bridge (bridges) at 93h13",
-    "ch10_bridge (bridges) at 93h40",
-    "ch10_bridge (bridges) at 94h07",
-    "ch10_bridge (bridges) at 94h34",
-    "ch10_bridge (bridges) at 95h01",
-    "ch10_bridge (bridges) at 95h28",
-    "ch10_bridge (bridges) at 95h55",
-    "ch10_bridge (bridges) at 96h22",
-    "ch10_bridge (bridges) at 96h49",
-    "ch10_bridge (bridges) at 97h16",
-    "ch10_bridge (bridges) at 97h43",
-    "ch10_bridge (bridges) at 98h10",
-    "ch10_bridge (bridges) at 98h37",
-    "ch10_bridge (bridges) at 99h04",
-    "ch10_bridge (bridges) at 99h31",
-    "ch10_bridge (bridges) at 99h58",
-    "ch10_bridge (bridges) at 100h25",
-    "ch10_bridge (bridges) at 100h52",
-    "ch10_bridge (bridges) at 101h19",
-    "ch10_bridge (bridges) at 101h46",
-    "ch10_bridge (bridges) at 102h13",
-    "ch10_bridge (bridges) at 102h40",
-    "ch10_bridge (bridges) at 103h07",
-    "ch10_bridge (bridges) at 103h34",
-    "ch10_bridge (bridges) at 104h01",
-    "ch10_bridge (bridges) at 104h28",
-    "ch10_bridge (bridges) at 104h55",
-    "ch10_bridge (bridges) at 105h22",
-    "ch10_bridge (bridges) at 105h49",
-    "ch10_bridge (bridges) at 106h16",
-    "ch10_bridge (bridges) at 106h43",
-    "ch10_bridge (bridges) at 107h10",
-    "ch10_bridge (bridges) at 107h37",
-    "ch10_bridge (bridges) at 108h04",
-    "ch10_bridge (bridges) at 108h31",
-    "ch10_bridge (bridges) at 108h58",
-    "ch10_bridge (bridges) at 109h25",
-    "ch10_bridge (bridges) at 109h52"
+    "c4_plant_tea (plant_tea_leaves) at 1h34",
+    "c4_rush_tea (rush_field) at 1h34",
+    "c4_harvest_tea (grow_tea_leaves) at 1h34",
+    "c4_green_tea (make_green_tea) at 1h34",
+    "c4_rush_make (rush_make) at 1h34",
+    "c4_sakura (plant_sakura_tree) at 1h34",
+    "c4_craft (made_at_craft_table) at 1h34",
+    "c5_lanterns (place_lantern) at 2h06",
+    "c5_persimmon (plant_bamboo_grove) at 2h06",
+    "c5_feed (feed) at 2h06",
+    "c6_orders (order) at 2h36",
+    "c6_yuzu (plant_yuzu_tree) at 2h36",
+    "c7_attractions (build_attraction) at 3h05",
+    "c7_residents (residents) at 3h05",
+    "c7_trees (plant_tree) at 3h05",
+    "c7_mikan (plant_mikan) at 3h05",
+    "c7_orders (order) at 3h05",
+    "ch8_chestnut (plant_chestnut_tree) at 3h36",
+    "ch8_feed (feed) at 3h36",
+    "ch8_helpers (helpers_day) at 3h37",
+    "ch9_peach (plant_peach_tree) at 4h06",
+    "ch9_night (helpers_night) at 4h07",
+    "ch10_fisher (fishers) at 4h36",
+    "ch10_fish (fish) at 4h36",
+    "ch10_market_water (market_water) at 4h36",
+    "ch10_bridge (bridges) at 4h36",
+    "ch10_bamboo (plant_bamboo_grove) at 4h36",
+    "ch10_gather (gather) at 4h36",
+    "ch10_bridge (bridges) at 5h03",
+    "ch10_bridge (bridges) at 5h30",
+    "ch10_bridge (bridges) at 5h57",
+    "ch10_bridge (bridges) at 6h24",
+    "ch10_bridge (bridges) at 6h51",
+    "ch10_bridge (bridges) at 7h18",
+    "ch10_bridge (bridges) at 7h45",
+    "ch10_bridge (bridges) at 8h12",
+    "ch10_bridge (bridges) at 8h39",
+    "ch10_bridge (bridges) at 9h06",
+    "ch10_bridge (bridges) at 9h33",
+    "ch10_bridge (bridges) at 10h00",
+    "ch10_bridge (bridges) at 10h27",
+    "ch10_bridge (bridges) at 10h54",
+    "ch10_bridge (bridges) at 11h21",
+    "ch10_bridge (bridges) at 11h48",
+    "ch10_bridge (bridges) at 12h15",
+    "ch10_bridge (bridges) at 12h42",
+    "ch10_bridge (bridges) at 13h09",
+    "ch10_bridge (bridges) at 13h36",
+    "ch10_bridge (bridges) at 14h03",
+    "ch10_bridge (bridges) at 14h30",
+    "ch10_bridge (bridges) at 14h57",
+    "ch10_bridge (bridges) at 15h24",
+    "ch10_bridge (bridges) at 15h51",
+    "ch10_bridge (bridges) at 16h18",
+    "ch10_bridge (bridges) at 16h45",
+    "ch10_bridge (bridges) at 17h12",
+    "ch10_bridge (bridges) at 17h39",
+    "ch10_bridge (bridges) at 18h06",
+    "ch10_bridge (bridges) at 18h33",
+    "ch10_bridge (bridges) at 19h00",
+    "ch10_bridge (bridges) at 19h27",
+    "ch10_bridge (bridges) at 19h54",
+    "ch10_bridge (bridges) at 20h21",
+    "ch10_bridge (bridges) at 20h48",
+    "ch10_bridge (bridges) at 21h15",
+    "ch10_bridge (bridges) at 21h42",
+    "ch10_bridge (bridges) at 22h09",
+    "ch10_bridge (bridges) at 22h36",
+    "ch10_bridge (bridges) at 23h03",
+    "ch10_bridge (bridges) at 23h30",
+    "ch10_bridge (bridges) at 23h57",
+    "ch10_bridge (bridges) at 24h24",
+    "ch10_bridge (bridges) at 24h51",
+    "ch10_bridge (bridges) at 25h18",
+    "ch10_bridge (bridges) at 25h45",
+    "ch10_bridge (bridges) at 26h12",
+    "ch10_bridge (bridges) at 26h39",
+    "ch10_bridge (bridges) at 27h06",
+    "ch10_bridge (bridges) at 27h33",
+    "ch10_bridge (bridges) at 28h00",
+    "ch10_bridge (bridges) at 28h27",
+    "ch10_bridge (bridges) at 28h54",
+    "ch10_bridge (bridges) at 29h21",
+    "ch10_bridge (bridges) at 29h48",
+    "ch10_bridge (bridges) at 30h15",
+    "ch10_bridge (bridges) at 30h42",
+    "ch10_bridge (bridges) at 31h09",
+    "ch10_bridge (bridges) at 31h36",
+    "ch10_bridge (bridges) at 32h03",
+    "ch10_bridge (bridges) at 32h30",
+    "ch10_bridge (bridges) at 32h57",
+    "ch10_bridge (bridges) at 33h24",
+    "ch10_bridge (bridges) at 33h51",
+    "ch10_bridge (bridges) at 34h18",
+    "ch10_bridge (bridges) at 34h45",
+    "ch10_bridge (bridges) at 35h12",
+    "ch10_bridge (bridges) at 35h39",
+    "ch10_bridge (bridges) at 36h06",
+    "ch10_bridge (bridges) at 36h33",
+    "ch10_bridge (bridges) at 37h00",
+    "ch10_bridge (bridges) at 37h27",
+    "ch10_bridge (bridges) at 37h54",
+    "ch10_bridge (bridges) at 38h21",
+    "ch10_bridge (bridges) at 38h48",
+    "ch10_bridge (bridges) at 39h15",
+    "ch10_bridge (bridges) at 39h42",
+    "ch10_bridge (bridges) at 40h09",
+    "ch10_bridge (bridges) at 40h36",
+    "ch10_bridge (bridges) at 41h03",
+    "ch10_bridge (bridges) at 41h30",
+    "ch10_bridge (bridges) at 41h57",
+    "ch10_bridge (bridges) at 42h24",
+    "ch10_bridge (bridges) at 42h51",
+    "ch10_bridge (bridges) at 43h18",
+    "ch10_bridge (bridges) at 43h45",
+    "ch10_bridge (bridges) at 44h12",
+    "ch10_bridge (bridges) at 44h39",
+    "ch10_bridge (bridges) at 45h06",
+    "ch10_bridge (bridges) at 45h33",
+    "ch10_bridge (bridges) at 46h00",
+    "ch10_bridge (bridges) at 46h27",
+    "ch10_bridge (bridges) at 46h54",
+    "ch10_bridge (bridges) at 47h21",
+    "ch10_bridge (bridges) at 47h48",
+    "ch10_bridge (bridges) at 48h15",
+    "ch10_bridge (bridges) at 48h42",
+    "ch10_bridge (bridges) at 49h09",
+    "ch10_bridge (bridges) at 49h36",
+    "ch10_bridge (bridges) at 50h03",
+    "ch10_bridge (bridges) at 50h30",
+    "ch10_bridge (bridges) at 50h57",
+    "ch10_bridge (bridges) at 51h24",
+    "ch10_bridge (bridges) at 51h51",
+    "ch10_bridge (bridges) at 52h18",
+    "ch10_bridge (bridges) at 52h45",
+    "ch10_bridge (bridges) at 53h12",
+    "ch10_bridge (bridges) at 53h39",
+    "ch10_bridge (bridges) at 54h06",
+    "ch10_bridge (bridges) at 54h33",
+    "ch10_bridge (bridges) at 55h00",
+    "ch10_bridge (bridges) at 55h27",
+    "ch10_bridge (bridges) at 55h54",
+    "ch10_bridge (bridges) at 56h21",
+    "ch10_bridge (bridges) at 56h48",
+    "ch10_bridge (bridges) at 57h15",
+    "ch10_bridge (bridges) at 57h42",
+    "ch10_bridge (bridges) at 58h09",
+    "ch10_bridge (bridges) at 58h36",
+    "ch10_bridge (bridges) at 59h03",
+    "ch10_bridge (bridges) at 59h30",
+    "ch10_bridge (bridges) at 59h57",
+    "ch10_bridge (bridges) at 60h24",
+    "ch10_bridge (bridges) at 60h51",
+    "ch10_bridge (bridges) at 61h18",
+    "ch10_bridge (bridges) at 61h45",
+    "ch10_bridge (bridges) at 62h12",
+    "ch10_bridge (bridges) at 62h39",
+    "ch10_bridge (bridges) at 63h06",
+    "ch10_bridge (bridges) at 63h33",
+    "ch10_bridge (bridges) at 64h00",
+    "ch10_bridge (bridges) at 64h27",
+    "ch10_bridge (bridges) at 64h54",
+    "ch10_bridge (bridges) at 65h21",
+    "ch10_bridge (bridges) at 65h48",
+    "ch10_bridge (bridges) at 66h15",
+    "ch10_bridge (bridges) at 66h42",
+    "ch10_bridge (bridges) at 67h09",
+    "ch10_bridge (bridges) at 67h36",
+    "ch10_bridge (bridges) at 68h03",
+    "ch10_bridge (bridges) at 68h30",
+    "ch10_bridge (bridges) at 68h57",
+    "ch10_bridge (bridges) at 69h24",
+    "ch10_bridge (bridges) at 69h51",
+    "ch10_bridge (bridges) at 70h18",
+    "ch10_bridge (bridges) at 70h45",
+    "ch10_bridge (bridges) at 71h12",
+    "ch10_bridge (bridges) at 71h39",
+    "ch10_bridge (bridges) at 72h06",
+    "ch10_bridge (bridges) at 72h33",
+    "ch10_bridge (bridges) at 73h00",
+    "ch10_bridge (bridges) at 73h27",
+    "ch10_bridge (bridges) at 73h54",
+    "ch10_bridge (bridges) at 74h21",
+    "ch10_bridge (bridges) at 74h48",
+    "ch10_bridge (bridges) at 75h15",
+    "ch10_bridge (bridges) at 75h42",
+    "ch10_bridge (bridges) at 76h09",
+    "ch10_bridge (bridges) at 76h36",
+    "ch10_bridge (bridges) at 77h03",
+    "ch10_bridge (bridges) at 77h30",
+    "ch10_bridge (bridges) at 77h57",
+    "ch10_bridge (bridges) at 78h24",
+    "ch10_bridge (bridges) at 78h51",
+    "ch10_bridge (bridges) at 79h18",
+    "ch10_bridge (bridges) at 79h45"
   ],
   "friend": {},
   "idle_runs": [],
-  "idle_steps": 52,
+  "idle_steps": 59,
   "income": {
     "crates": 66,
-    "exports": 86582,
+    "exports": 70581,
     "goals": 9670,
-    "import_shop": 57848,
-    "sales": 4964105,
-    "tickets": 419640,
+    "import_shop": 61544,
+    "sales": 3553590,
+    "tickets": 338940,
     "tips": 0,
-    "voyages": 381120
+    "voyages": 300264
   },
   "island": [
     "port_beach",
@@ -302,8 +235,8 @@
     "lantern_tower",
     "reef_pier"
   ],
-  "kokoro": 1262,
-  "level": 19,
+  "kokoro": 49,
+  "level": 20,
   "level_state": {
     "1": {
       "coins": 1000,
@@ -327,443 +260,461 @@
       "t": 1000
     },
     "3": {
-      "coins": 1713,
-      "fox": 20,
+      "coins": 1738,
+      "fox": 15,
       "income": {
         "crates": 66,
         "goals": 240,
-        "sales": 8311,
+        "sales": 7375,
         "tips": 0
       },
       "spending": {
         "buildings": 1440,
-        "decorations": 4876,
+        "decorations": 4015,
         "land": 1028,
-        "seeds": 560
+        "seeds": 460
       },
-      "t": 3000
+      "t": 2700
     },
     "4": {
-      "coins": 6825,
-      "fox": 59,
+      "coins": 3961,
+      "fox": 53,
       "income": {
         "crates": 66,
-        "goals": 840,
-        "sales": 28315,
+        "goals": 660,
+        "sales": 15727,
         "tips": 0
       },
       "spending": {
         "buildings": 3760,
-        "decorations": 16668,
+        "decorations": 7284,
         "land": 1028,
-        "seeds": 1940
+        "seeds": 1420
       },
-      "t": 6080
+      "t": 4700
     },
     "5": {
-      "coins": 6189,
-      "fox": 180,
+      "coins": 5887,
+      "fox": 102,
       "income": {
         "crates": 66,
-        "goals": 2420,
-        "sales": 79451,
+        "goals": 1150,
+        "sales": 46723,
         "tips": 0
       },
       "spending": {
-        "buildings": 6990,
-        "decorations": 63070,
+        "buildings": 6490,
+        "decorations": 30994,
         "land": 2528,
-        "seeds": 3560,
+        "seeds": 2440,
         "upgrades": 600
       },
-      "t": 9840
+      "t": 7120
     },
     "6": {
-      "coins": 6269,
-      "fox": 424,
+      "coins": 6935,
+      "fox": 190,
       "income": {
         "crates": 66,
-        "goals": 7220,
-        "sales": 181383,
+        "goals": 2570,
+        "sales": 94595,
         "tips": 0
       },
       "spending": {
         "buildings": 8960,
-        "decorations": 163512,
-        "hiring": 1300,
+        "decorations": 75388,
         "land": 2528,
-        "seeds": 6500,
+        "seeds": 3820,
         "upgrades": 600
       },
-      "t": 16320
+      "t": 10180
     },
     "7": {
-      "coins": 7775,
-      "fox": 624,
+      "coins": 8024,
+      "fox": 364,
       "income": {
         "crates": 66,
-        "goals": 9670,
-        "sales": 358319,
+        "goals": 6670,
+        "sales": 164567,
         "tips": 0
       },
       "spending": {
         "buildings": 12290,
-        "decorations": 333502,
+        "decorations": 142061,
         "hiring": 1300,
         "land": 2528,
-        "seeds": 11060,
+        "seeds": 5500,
         "upgrades": 600
       },
-      "t": 26140
+      "t": 14080
     },
     "8": {
-      "coins": 10822,
-      "fox": 816,
+      "coins": 10832,
+      "fox": 542,
       "income": {
         "crates": 66,
         "goals": 9670,
-        "sales": 531550,
+        "sales": 233365,
         "tips": 0
       },
       "spending": {
         "buildings": 12950,
-        "decorations": 493826,
+        "decorations": 207591,
         "hiring": 1300,
         "land": 2528,
-        "seeds": 20260,
+        "seeds": 8300,
         "upgrades": 600
       },
-      "t": 40840
+      "t": 18580
     },
     "9": {
-      "coins": 22048,
-      "fox": 1046,
+      "coins": 20886,
+      "fox": 611,
       "income": {
         "crates": 66,
         "goals": 9670,
-        "sales": 801580,
+        "sales": 311589,
         "tips": 0
       },
       "spending": {
         "buildings": 14210,
-        "decorations": 731270,
+        "decorations": 265401,
         "hiring": 1300,
         "land": 7028,
-        "seeds": 35860,
+        "seeds": 12900,
         "upgrades": 600
       },
-      "t": 60780
+      "t": 24480
     },
     "10": {
-      "coins": 177102,
-      "fox": 1376,
+      "coins": 72659,
+      "fox": 699,
       "income": {
         "crates": 66,
-        "exports": 8911,
+        "exports": 4252,
         "goals": 9670,
-        "import_shop": 5012,
-        "sales": 1141287,
+        "import_shop": 1393,
+        "sales": 412469,
         "tips": 0
       },
       "spending": {
         "buildings": 16990,
-        "decorations": 876560,
+        "decorations": 287263,
         "hiring": 1300,
-        "import_payback": 5458,
+        "import_payback": 1613,
         "land": 17028,
         "port": 3000,
-        "seeds": 62528,
+        "seeds": 23017,
         "upgrades": 5980
       },
-      "t": 88240
+      "t": 33180
     },
     "11": {
-      "coins": 42855,
-      "fox": 1050,
+      "coins": 172981,
+      "fox": 828,
       "income": {
         "crates": 66,
-        "exports": 16810,
+        "exports": 6783,
         "goals": 9670,
-        "import_shop": 10668,
-        "sales": 1489380,
-        "tickets": 360,
+        "import_shop": 3626,
+        "sales": 532955,
         "tips": 0
       },
       "spending": {
         "buildings": 16990,
-        "crew": 5000,
-        "decorations": 1231703,
+        "decorations": 287263,
         "hiring": 1300,
-        "import_payback": 13063,
+        "import_payback": 4148,
         "land": 17028,
-        "mothership": 88888,
         "port": 3000,
-        "seeds": 91087,
+        "seeds": 34350,
         "upgrades": 17040
       },
-      "t": 116480
+      "t": 42780
     },
     "12": {
-      "coins": 31005,
-      "fox": 906,
+      "coins": 169088,
+      "fox": 945,
       "income": {
         "crates": 66,
-        "exports": 28860,
+        "exports": 6783,
         "goals": 9670,
-        "import_shop": 14959,
-        "sales": 1844682,
-        "tickets": 46800,
-        "tips": 0,
-        "voyages": 30912
+        "import_shop": 6118,
+        "sales": 666395,
+        "tips": 0
       },
       "spending": {
         "buildings": 18490,
-        "crew": 5000,
-        "decorations": 1585662,
+        "decorations": 409293,
         "hiring": 1300,
-        "import_payback": 19829,
-        "island": 51000,
+        "import_payback": 6915,
         "land": 17028,
-        "mothership": 88888,
         "port": 3000,
-        "rush": 2424,
-        "seeds": 121153,
-        "upgrades": 18460,
-        "wages": 13710
+        "seeds": 46458,
+        "upgrades": 18460
       },
-      "t": 147420
+      "t": 52760
     },
     "13": {
-      "coins": 31353,
-      "fox": 1023,
+      "coins": 13207,
+      "fox": 415,
       "income": {
         "crates": 66,
-        "exports": 37974,
+        "exports": 9821,
         "goals": 9670,
-        "import_shop": 19803,
-        "sales": 2227186,
-        "tickets": 93960,
+        "import_shop": 9996,
+        "sales": 806040,
+        "tickets": 2700,
         "tips": 0,
-        "voyages": 61392
+        "voyages": 1344
       },
       "spending": {
         "buildings": 19150,
         "crew": 5000,
-        "decorations": 1971943,
+        "decorations": 602109,
         "hiring": 1300,
-        "import_payback": 27213,
-        "island": 81000,
+        "import_payback": 9951,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 4488,
-        "seeds": 153238,
+        "seeds": 60494,
         "upgrades": 19880,
-        "wages": 27570
+        "wages": 630
       },
-      "t": 178900
+      "t": 63860
     },
     "14": {
-      "coins": 48420,
-      "fox": 288,
+      "coins": 18771,
+      "fox": 516,
       "income": {
         "crates": 66,
-        "exports": 44050,
+        "exports": 15897,
         "goals": 9670,
-        "import_shop": 22932,
-        "sales": 2625747,
-        "tickets": 140460,
+        "import_shop": 11067,
+        "sales": 953923,
+        "tickets": 21660,
         "tips": 0,
-        "voyages": 104496
+        "voyages": 14304
       },
       "spending": {
         "buildings": 19750,
         "crew": 5000,
-        "decorations": 2323822,
+        "decorations": 734052,
         "hiring": 1300,
-        "import_payback": 35112,
-        "island": 144000,
+        "import_payback": 13784,
+        "island": 24000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 16416,
-        "seeds": 183585,
+        "rush": 81,
+        "seeds": 74333,
         "upgrades": 21300,
-        "wages": 40800
+        "wages": 6300
       },
-      "t": 209920
+      "t": 76500
     },
     "15": {
-      "coins": 39443,
-      "fox": 85,
+      "coins": 26931,
+      "fox": 307,
       "income": {
         "crates": 66,
-        "exports": 50126,
+        "exports": 18935,
         "goals": 9670,
-        "import_shop": 27503,
-        "sales": 3040908,
-        "tickets": 189540,
+        "import_shop": 16002,
+        "sales": 1106504,
+        "tickets": 41220,
         "tips": 0,
-        "voyages": 153456
+        "voyages": 27120
       },
       "spending": {
         "buildings": 21010,
         "crew": 5000,
-        "decorations": 2732917,
+        "decorations": 863717,
         "hiring": 1300,
-        "import_payback": 43021,
-        "island": 204000,
+        "import_payback": 16828,
+        "island": 51000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 22380,
-        "seeds": 217392,
-        "upgrades": 21600,
-        "wages": 55290
+        "rush": 1641,
+        "seeds": 89664,
+        "upgrades": 22720,
+        "wages": 11790
       },
-      "t": 242620
+      "t": 89520
     },
     "16": {
-      "coins": 60276,
-      "fox": 12,
+      "coins": 33130,
+      "fox": 354,
       "income": {
         "crates": 66,
-        "exports": 59240,
+        "exports": 25011,
         "goals": 9670,
-        "import_shop": 33943,
-        "sales": 3472752,
-        "tickets": 241740,
+        "import_shop": 18109,
+        "sales": 1280244,
+        "tickets": 63360,
         "tips": 0,
-        "voyages": 204576
+        "voyages": 41616
       },
       "spending": {
         "buildings": 21490,
         "crew": 5000,
-        "decorations": 3180720,
+        "decorations": 1032381,
         "hiring": 1300,
-        "import_payback": 50252,
-        "island": 222000,
+        "import_payback": 19711,
+        "island": 66000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 28005,
-        "seeds": 251598,
-        "upgrades": 23020,
-        "wages": 70410
+        "rush": 2579,
+        "seeds": 106339,
+        "upgrades": 24140,
+        "wages": 18090
       },
-      "t": 277420
+      "t": 104300
     },
     "17": {
-      "coins": 59611,
-      "fox": 410,
+      "coins": 32391,
+      "fox": 432,
       "income": {
         "crates": 66,
-        "exports": 68354,
+        "exports": 31087,
         "goals": 9670,
-        "import_shop": 41440,
-        "sales": 3932316,
-        "tickets": 297420,
+        "import_shop": 23051,
+        "sales": 1456340,
+        "tickets": 85500,
         "tips": 0,
-        "voyages": 260520
+        "voyages": 55824
       },
       "spending": {
         "buildings": 22510,
         "crew": 5000,
-        "decorations": 3706312,
+        "decorations": 1211484,
         "hiring": 1300,
-        "import_payback": 58228,
-        "island": 222000,
+        "import_payback": 22875,
+        "island": 81000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 28005,
-        "seeds": 289094,
-        "upgrades": 23020,
-        "wages": 86790
+        "rush": 3517,
+        "seeds": 123595,
+        "upgrades": 25560,
+        "wages": 24390
       },
-      "t": 314560
+      "t": 119040
     },
     "18": {
-      "coins": 60185,
-      "fox": 813,
+      "coins": 47136,
+      "fox": 26,
       "income": {
         "crates": 66,
-        "exports": 77468,
+        "exports": 34125,
         "goals": 9670,
-        "import_shop": 49721,
-        "sales": 4417522,
-        "tickets": 354840,
+        "import_shop": 26915,
+        "sales": 1644802,
+        "tickets": 108960,
         "tips": 0,
-        "voyages": 316968
+        "voyages": 72024
       },
       "spending": {
         "buildings": 23230,
         "crew": 5000,
-        "decorations": 4256829,
+        "decorations": 1378718,
         "hiring": 1300,
-        "import_payback": 66800,
-        "island": 222000,
+        "import_payback": 26934,
+        "island": 96000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 28005,
-        "seeds": 328170,
-        "upgrades": 23020,
-        "wages": 103800
+        "rush": 10419,
+        "seeds": 141609,
+        "upgrades": 26980,
+        "wages": 31320
       },
-      "t": 352800
+      "t": 134700
     },
     "19": {
-      "coins": 59138,
-      "fox": 1225,
+      "coins": 48309,
+      "fox": 187,
       "income": {
         "crates": 66,
-        "exports": 83544,
+        "exports": 40201,
         "goals": 9670,
-        "import_shop": 57449,
-        "sales": 4927068,
-        "tickets": 414420,
+        "import_shop": 32389,
+        "sales": 1845754,
+        "tickets": 134280,
         "tips": 0,
-        "voyages": 376152
+        "voyages": 97080
       },
       "spending": {
         "buildings": 24130,
         "crew": 5000,
-        "decorations": 4832399,
+        "decorations": 1583305,
         "hiring": 1300,
-        "import_payback": 75964,
-        "island": 222000,
+        "import_payback": 31222,
+        "island": 120000,
         "land": 17028,
         "mothership": 88888,
         "port": 3000,
-        "rush": 28005,
-        "seeds": 368687,
-        "upgrades": 23020,
-        "wages": 120810
+        "rush": 10419,
+        "seeds": 161979,
+        "upgrades": 26980,
+        "wages": 38880
       },
-      "t": 392520
+      "t": 151560
+    },
+    "20": {
+      "coins": 51590,
+      "fox": 386,
+      "income": {
+        "crates": 66,
+        "exports": 46277,
+        "goals": 9670,
+        "import_shop": 36302,
+        "sales": 2057924,
+        "tickets": 161340,
+        "tips": 0,
+        "voyages": 124440
+      },
+      "spending": {
+        "buildings": 24670,
+        "crew": 5000,
+        "decorations": 1823700,
+        "hiring": 1300,
+        "import_payback": 35465,
+        "island": 120000,
+        "land": 17028,
+        "mothership": 88888,
+        "port": 3000,
+        "rush": 10419,
+        "seeds": 182539,
+        "upgrades": 26980,
+        "wages": 46440
+      },
+      "t": 169620
     }
   },
   "levels": {
     "1": 0,
     "2": 1000,
-    "3": 3000,
-    "4": 6080,
-    "5": 9840,
-    "6": 16320,
-    "7": 26140,
-    "8": 40840,
-    "9": 60780,
-    "10": 88240,
-    "11": 116480,
-    "12": 147420,
-    "13": 178900,
-    "14": 209920,
-    "15": 242620,
-    "16": 277420,
-    "17": 314560,
-    "18": 352800,
-    "19": 392520
+    "3": 2700,
+    "4": 4700,
+    "5": 7120,
+    "6": 10180,
+    "7": 14080,
+    "8": 18580,
+    "9": 24480,
+    "10": 33180,
+    "11": 42780,
+    "12": 52760,
+    "13": 63860,
+    "14": 76500,
+    "15": 89520,
+    "16": 104300,
+    "17": 119040,
+    "18": 134700,
+    "19": 151560,
+    "20": 169620
   },
   "log": [
     "unlocked shop_sweets_store at 0h01 (level 1)",
@@ -778,93 +729,95 @@
     "unlocked shop_goods_store at 0h18 (level 2)",
     "unlocked land_20 at 0h19 (level 2)",
     "chapter 2 at 0h29 (level 2)",
-    "level 3 at 0h50 (coins 1713, kokoro 20, chapter 2)",
-    "unlocked farm_duck_house at 0h51 (level 3)",
-    "unlocked farm_pickle_house at 0h52 (level 3)",
-    "unlocked shop_dango_cafe at 0h53 (level 3)",
+    "level 3 at 0h45 (coins 1738, kokoro 15, chapter 2)",
+    "unlocked farm_duck_house at 0h46 (level 3)",
+    "unlocked farm_pickle_house at 0h47 (level 3)",
+    "unlocked shop_dango_cafe at 0h48 (level 3)",
     "chapter 3 at 0h58 (level 3)",
-    "chapter 4 at 1h12 (level 3)",
-    "unlocked shop_tea_store at 1h13 (level 3)",
-    "level 4 at 1h41 (coins 6825, kokoro 59, chapter 4)",
-    "unlocked water_river at 1h42 (level 4)",
-    "unlocked farm_fish_pond at 1h43 (level 4)",
-    "unlocked farm_feed_mill at 1h44 (level 4)",
-    "chapter 5 at 1h44 (level 4)",
-    "unlocked farm_rabbit_hutch at 1h45 (level 4)",
-    "unlocked farm_bee_hives at 1h46 (level 4)",
-    "unlocked farm_cow_barn at 1h47 (level 4)",
-    "unlocked farm_honey_press at 1h48 (level 4)",
-    "unlocked farm_jam_kitchen at 1h49 (level 4)",
-    "chapter 6 at 2h14 (level 4)",
-    "chapter 7 at 2h43 (level 4)",
-    "unlocked farm_charcoal_kiln at 2h44 (level 5)",
-    "level 5 at 2h44 (coins 6189, kokoro 180, chapter 7)",
-    "unlocked farm_goat_shed at 2h45 (level 5)",
-    "unlocked farm_candle_workshop at 2h46 (level 5)",
-    "unlocked shop_fans_kites at 2h47 (level 5)",
-    "chapter 8 at 3h14 (level 5)",
-    "unlocked helper_f01_hiro at 3h15 (level 5)",
-    "chapter 9 at 3h44 (level 5)",
-    "unlocked helper_h01_broom at 3h45 (level 5)",
-    "level 6 at 4h32 (coins 6269, kokoro 424, chapter 9)",
-    "unlocked farm_dye_house at 4h33 (level 6)",
-    "unlocked farm_sheep_fold at 4h34 (level 6)",
-    "chapter 10 at 4h34 (level 6)",
-    "unlocked farm_soap_workshop at 4h35 (level 6)",
-    "unlocked farm_loom at 4h36 (level 6)",
-    "unlocked shop_bugs at 4h37 (level 6)",
-    "level 7 at 7h15 (coins 7775, kokoro 624, chapter 10)",
-    "unlocked shop_fishmonger at 7h16 (level 7)",
-    "level 8 at 11h20 (coins 10822, kokoro 816, chapter 10)",
-    "unlocked water_lake at 11h21 (level 8)",
-    "unlocked mountain at 11h21 (level 8)",
-    "unlocked shop_charm_shop at 11h22 (level 8)",
-    "level 9 at 16h53 (coins 22048, kokoro 1046, chapter 10)",
-    "unlocked water_sea at 16h54 (level 9)",
-    "unlocked farm_smokehouse at 16h55 (level 9)",
-    "unlocked shop_flowers at 16h56 (level 9)",
-    "unlocked port at 17h24 (level 9)",
-    "unlocked shop_imported_goods at 17h25 (level 9)",
-    "unlocked first_export at 18h34 (level 9)",
-    "level 10 at 24h30 (coins 177102, kokoro 1376, chapter 10)",
-    "unlocked mothership at 32h16 (level 10)",
-    "unlocked island_visit at 32h16 (level 10)",
-    "level 11 at 32h21 (coins 42855, kokoro 1050, chapter 10)",
-    "unlocked shop_fortune at 32h22 (level 11)",
-    "unlocked project_port_beach at 34h57 (level 11)",
-    "unlocked project_keeper_house at 35h59 (level 11)",
-    "unlocked project_fields at 39h32 (level 11)",
-    "level 12 at 40h57 (coins 31005, kokoro 906, chapter 10)",
-    "unlocked shop_goldfish at 40h58 (level 12)",
-    "level 13 at 49h41 (coins 31353, kokoro 1023, chapter 10)",
-    "unlocked shop_gyoza at 49h42 (level 13)",
-    "unlocked project_onsen at 51h35 (level 13)",
-    "level 14 at 58h18 (coins 48420, kokoro 288, chapter 10)",
-    "unlocked shop_izakaya at 58h19 (level 14)",
-    "unlocked project_lantern_tower at 65h53 (level 14)",
-    "level 15 at 67h23 (coins 39443, kokoro 85, chapter 10)",
-    "unlocked shop_kakigori at 67h24 (level 15)",
-    "unlocked project_reef_pier at 68h56 (level 15)",
-    "level 16 at 77h03 (coins 60276, kokoro 12, chapter 10)",
-    "unlocked shop_lantern_shop at 77h04 (level 16)",
-    "level 17 at 87h22 (coins 59611, kokoro 410, chapter 10)",
-    "unlocked shop_masks at 87h23 (level 17)",
-    "level 18 at 98h00 (coins 60185, kokoro 813, chapter 10)",
-    "unlocked shop_noodle at 98h01 (level 18)",
-    "level 19 at 109h02 (coins 59138, kokoro 1225, chapter 10)",
-    "unlocked shop_oden at 109h03 (level 19)"
+    "chapter 4 at 1h07 (level 3)",
+    "unlocked shop_tea_store at 1h08 (level 3)",
+    "level 4 at 1h18 (coins 3961, kokoro 53, chapter 4)",
+    "unlocked water_river at 1h19 (level 4)",
+    "unlocked farm_fish_pond at 1h20 (level 4)",
+    "unlocked farm_feed_mill at 1h21 (level 4)",
+    "unlocked farm_rabbit_hutch at 1h22 (level 4)",
+    "unlocked farm_bee_hives at 1h23 (level 4)",
+    "unlocked farm_cow_barn at 1h24 (level 4)",
+    "unlocked farm_honey_press at 1h25 (level 4)",
+    "unlocked farm_jam_kitchen at 1h26 (level 4)",
+    "chapter 5 at 1h39 (level 4)",
+    "level 5 at 1h58 (coins 5887, kokoro 102, chapter 5)",
+    "unlocked farm_charcoal_kiln at 1h59 (level 5)",
+    "unlocked farm_goat_shed at 2h00 (level 5)",
+    "unlocked farm_candle_workshop at 2h01 (level 5)",
+    "unlocked shop_fans_kites at 2h02 (level 5)",
+    "chapter 6 at 2h09 (level 5)",
+    "chapter 7 at 2h38 (level 5)",
+    "level 6 at 2h49 (coins 6935, kokoro 190, chapter 7)",
+    "unlocked farm_dye_house at 2h50 (level 6)",
+    "unlocked farm_sheep_fold at 2h51 (level 6)",
+    "unlocked farm_soap_workshop at 2h52 (level 6)",
+    "unlocked farm_loom at 2h53 (level 6)",
+    "unlocked shop_bugs at 2h54 (level 6)",
+    "chapter 8 at 3h09 (level 6)",
+    "unlocked helper_f01_hiro at 3h10 (level 6)",
+    "chapter 9 at 3h39 (level 6)",
+    "unlocked helper_h01_broom at 3h40 (level 6)",
+    "level 7 at 3h54 (coins 8024, kokoro 364, chapter 9)",
+    "unlocked shop_fishmonger at 3h55 (level 7)",
+    "chapter 10 at 4h09 (level 7)",
+    "level 8 at 5h09 (coins 10832, kokoro 542, chapter 10)",
+    "unlocked water_lake at 5h10 (level 8)",
+    "unlocked mountain at 5h10 (level 8)",
+    "unlocked shop_charm_shop at 5h11 (level 8)",
+    "level 9 at 6h48 (coins 20886, kokoro 611, chapter 10)",
+    "unlocked water_sea at 6h49 (level 9)",
+    "unlocked farm_smokehouse at 6h50 (level 9)",
+    "unlocked shop_flowers at 6h51 (level 9)",
+    "unlocked port at 7h19 (level 9)",
+    "unlocked shop_imported_goods at 7h20 (level 9)",
+    "unlocked first_export at 9h00 (level 9)",
+    "level 10 at 9h13 (coins 72659, kokoro 699, chapter 10)",
+    "level 11 at 11h53 (coins 172981, kokoro 828, chapter 10)",
+    "unlocked shop_fortune at 11h54 (level 11)",
+    "level 12 at 14h39 (coins 169088, kokoro 945, chapter 10)",
+    "unlocked shop_goldfish at 14h40 (level 12)",
+    "unlocked mothership at 17h13 (level 12)",
+    "unlocked island_visit at 17h13 (level 12)",
+    "level 13 at 17h44 (coins 13207, kokoro 415, chapter 10)",
+    "unlocked shop_gyoza at 17h45 (level 13)",
+    "unlocked project_port_beach at 20h09 (level 13)",
+    "unlocked project_keeper_house at 21h11 (level 13)",
+    "level 14 at 21h15 (coins 18771, kokoro 516, chapter 10)",
+    "unlocked shop_izakaya at 21h16 (level 14)",
+    "unlocked project_fields at 24h44 (level 14)",
+    "level 15 at 24h52 (coins 26931, kokoro 307, chapter 10)",
+    "unlocked shop_kakigori at 24h53 (level 15)",
+    "level 16 at 28h58 (coins 33130, kokoro 354, chapter 10)",
+    "unlocked shop_lantern_shop at 28h59 (level 16)",
+    "level 17 at 33h04 (coins 32391, kokoro 432, chapter 10)",
+    "unlocked shop_masks at 33h05 (level 17)",
+    "unlocked project_onsen at 37h02 (level 17)",
+    "level 18 at 37h25 (coins 47136, kokoro 26, chapter 10)",
+    "unlocked shop_noodle at 37h26 (level 18)",
+    "level 19 at 42h06 (coins 48309, kokoro 187, chapter 10)",
+    "unlocked shop_oden at 42h07 (level 19)",
+    "level 20 at 47h07 (coins 51590, kokoro 386, chapter 10)",
+    "unlocked shop_okonomiyaki at 47h08 (level 20)",
+    "unlocked project_lantern_tower at 60h29 (level 20)",
+    "unlocked project_reef_pier at 63h47 (level 20)"
   ],
   "loops": {
     "crop": [
-      29855,
-      6656740
+      21009,
+      5016920
     ],
     "export_crate": [
-      30,
+      24,
       0
     ],
     "import_request": [
-      125,
+      100,
       0
     ],
     "order": [
@@ -872,7 +825,7 @@
       0
     ],
     "sale": [
-      17659,
+      12359,
       0
     ]
   },
@@ -891,6 +844,7 @@
     "bot_lot_19": "noodle",
     "bot_lot_2": "yakitori",
     "bot_lot_20": "oden",
+    "bot_lot_21": "okonomiyaki",
     "bot_lot_3": "goods_store",
     "bot_lot_4": "dango_cafe",
     "bot_lot_5": "tea_store",
@@ -900,11 +854,11 @@
     "bot_lot_9": "charm_shop"
   },
   "materials": {
-    "iron_ore": 137,
-    "koban": 6,
-    "rope": 1051,
-    "stone": 631,
-    "wood": 1973
+    "iron_ore": 285,
+    "koban": 7,
+    "rope": 614,
+    "stone": 1191,
+    "wood": 619
   },
   "mood": [
     [
@@ -1029,315 +983,315 @@
     ],
     [
       18600,
-      0
+      -4
     ],
     [
       19200,
-      0
+      -14
     ],
     [
       19800,
-      0
+      -22
     ],
     [
       20400,
-      0
-    ],
-    [
-      21000,
-      0
-    ],
-    [
-      21600,
-      0
-    ],
-    [
-      22200,
-      0
-    ],
-    [
-      22800,
-      0
-    ],
-    [
-      23400,
-      0
-    ],
-    [
-      24000,
-      0
-    ],
-    [
-      24600,
-      0
-    ],
-    [
-      25200,
-      0
-    ],
-    [
-      25800,
-      0
-    ],
-    [
-      26400,
-      0
-    ],
-    [
-      27000,
-      0
-    ],
-    [
-      27600,
-      0
-    ],
-    [
-      28200,
-      0
-    ],
-    [
-      28800,
-      0
-    ],
-    [
-      29400,
-      -1
-    ],
-    [
-      30000,
-      -9
-    ],
-    [
-      30600,
-      -18
-    ],
-    [
-      31200,
-      -23
-    ],
-    [
-      31800,
-      -25
-    ],
-    [
-      32400,
       -28
     ],
     [
-      33000,
-      -30
+      21000,
+      -36
     ],
     [
-      33600,
-      -33
-    ],
-    [
-      34200,
-      -35
-    ],
-    [
-      34800,
-      -37
-    ],
-    [
-      35400,
-      -40
-    ],
-    [
-      36000,
-      -42
-    ],
-    [
-      36600,
+      21600,
       -44
     ],
     [
+      22200,
+      -51
+    ],
+    [
+      22800,
+      -59
+    ],
+    [
+      23400,
+      -59
+    ],
+    [
+      24000,
+      -59
+    ],
+    [
+      24600,
+      -61
+    ],
+    [
+      25200,
+      -64
+    ],
+    [
+      25800,
+      -66
+    ],
+    [
+      26400,
+      -71
+    ],
+    [
+      27000,
+      -77
+    ],
+    [
+      27600,
+      -85
+    ],
+    [
+      28200,
+      -99
+    ],
+    [
+      28800,
+      -94
+    ],
+    [
+      29400,
+      -100
+    ],
+    [
+      30000,
+      -100
+    ],
+    [
+      30600,
+      -100
+    ],
+    [
+      31200,
+      -100
+    ],
+    [
+      31800,
+      -99
+    ],
+    [
+      32400,
+      -100
+    ],
+    [
+      33000,
+      -100
+    ],
+    [
+      33600,
+      -96
+    ],
+    [
+      34200,
+      -100
+    ],
+    [
+      34800,
+      -100
+    ],
+    [
+      35400,
+      -100
+    ],
+    [
+      36000,
+      -100
+    ],
+    [
+      36600,
+      -100
+    ],
+    [
       37200,
-      -46
+      -100
     ],
     [
       37800,
-      -47
+      -99
     ],
     [
       38400,
-      -50
+      -100
     ],
     [
       39000,
-      -53
+      -99
     ],
     [
       39600,
-      -54
+      -100
     ],
     [
       40200,
-      -59
+      -100
     ],
     [
       40800,
-      -58
+      -100
     ],
     [
       41400,
-      -57
+      -100
     ],
     [
       42000,
-      -59
+      -100
     ],
     [
       42600,
-      -58
+      -100
     ],
     [
       43200,
-      -59
+      -100
     ],
     [
       43800,
-      -59
+      -100
     ],
     [
       44400,
-      -60
+      -100
     ],
     [
       45000,
-      -59
+      -100
     ],
     [
       45600,
-      -59
+      -100
     ],
     [
       46200,
-      -58
+      -96
     ],
     [
       46800,
-      -59
+      -100
     ],
     [
       47400,
-      -60
+      -100
     ],
     [
       48000,
-      -59
+      -100
     ],
     [
       48600,
-      -59
+      -100
     ],
     [
       49200,
-      -59
+      -100
     ],
     [
       49800,
-      -59
+      -100
     ],
     [
       50400,
-      -59
+      -100
     ],
     [
       51000,
-      -59
+      -100
     ],
     [
       51600,
-      -59
+      -100
     ],
     [
       52200,
-      -60
+      -100
     ],
     [
       52800,
-      -59
+      -100
     ],
     [
       53400,
-      -60
+      -100
     ],
     [
       54000,
-      -59
+      -100
     ],
     [
       54600,
-      -59
+      -100
     ],
     [
       55200,
-      -59
+      -100
     ],
     [
       55800,
-      -59
+      -100
     ],
     [
       56400,
-      -60
+      -100
     ],
     [
       57000,
-      -59
+      -100
     ],
     [
       57600,
-      -59
+      -100
     ],
     [
       58200,
-      -59
+      -100
     ],
     [
       58800,
-      -60
+      -100
     ],
     [
       59400,
-      -60
+      -100
     ],
     [
       60000,
-      -59
+      -100
     ],
     [
       60600,
-      -59
+      -100
     ],
     [
       61200,
-      -62
+      -100
     ],
     [
       61800,
-      -65
+      -100
     ],
     [
       62400,
-      -69
+      -100
     ],
     [
       63000,
-      -75
+      -100
     ],
     [
       63600,
-      -76
+      -96
     ],
     [
       64200,
-      -79
+      -100
     ],
     [
       64800,
-      -85
+      -100
     ],
     [
       65400,
@@ -1389,7 +1343,7 @@
     ],
     [
       72600,
-      -97
+      -100
     ],
     [
       73200,
@@ -1433,7 +1387,7 @@
     ],
     [
       79200,
-      -99
+      -100
     ],
     [
       79800,
@@ -1445,7 +1399,7 @@
     ],
     [
       81000,
-      -97
+      -100
     ],
     [
       81600,
@@ -1473,7 +1427,7 @@
     ],
     [
       85200,
-      -100
+      -98
     ],
     [
       85800,
@@ -1481,7 +1435,7 @@
     ],
     [
       86400,
-      -97
+      -100
     ],
     [
       87000,
@@ -1501,7 +1455,7 @@
     ],
     [
       89400,
-      -94
+      -93
     ],
     [
       90000,
@@ -1509,7 +1463,7 @@
     ],
     [
       90600,
-      -99
+      -100
     ],
     [
       91200,
@@ -1521,7 +1475,7 @@
     ],
     [
       92400,
-      -100
+      -98
     ],
     [
       93000,
@@ -1537,19 +1491,19 @@
     ],
     [
       94800,
-      -99
+      -100
     ],
     [
       95400,
-      -99
+      -100
     ],
     [
       96000,
-      -99
+      -100
     ],
     [
       96600,
-      -99
+      -100
     ],
     [
       97200,
@@ -1561,7 +1515,7 @@
     ],
     [
       98400,
-      -98
+      -100
     ],
     [
       99000,
@@ -1617,7 +1571,7 @@
     ],
     [
       106800,
-      -98
+      -100
     ],
     [
       107400,
@@ -1625,7 +1579,7 @@
     ],
     [
       108000,
-      -99
+      -100
     ],
     [
       108600,
@@ -1649,11 +1603,11 @@
     ],
     [
       111600,
-      -99
+      -100
     ],
     [
       112200,
-      -99
+      -100
     ],
     [
       112800,
@@ -1705,7 +1659,7 @@
     ],
     [
       120000,
-      -100
+      -99
     ],
     [
       120600,
@@ -1761,15 +1715,15 @@
     ],
     [
       128400,
-      -99
+      -98
     ],
     [
       129000,
-      -99
+      -100
     ],
     [
       129600,
-      -99
+      -100
     ],
     [
       130200,
@@ -1789,7 +1743,7 @@
     ],
     [
       132600,
-      -94
+      -97
     ],
     [
       133200,
@@ -1821,11 +1775,11 @@
     ],
     [
       137400,
-      -99
+      -100
     ],
     [
       138000,
-      -99
+      -100
     ],
     [
       138600,
@@ -1865,7 +1819,7 @@
     ],
     [
       144000,
-      -97
+      -100
     ],
     [
       144600,
@@ -1905,7 +1859,7 @@
     ],
     [
       150000,
-      -97
+      -100
     ],
     [
       150600,
@@ -1933,11 +1887,11 @@
     ],
     [
       154200,
-      -100
+      -99
     ],
     [
       154800,
-      -98
+      -100
     ],
     [
       155400,
@@ -1961,7 +1915,7 @@
     ],
     [
       158400,
-      -97
+      -91
     ],
     [
       159000,
@@ -1993,11 +1947,11 @@
     ],
     [
       163200,
-      -98
+      -100
     ],
     [
       163800,
-      -98
+      -100
     ],
     [
       164400,
@@ -2021,7 +1975,7 @@
     ],
     [
       167400,
-      -97
+      -100
     ],
     [
       168000,
@@ -2057,7 +2011,7 @@
     ],
     [
       172800,
-      -99
+      -100
     ],
     [
       173400,
@@ -2077,7 +2031,7 @@
     ],
     [
       175800,
-      -95
+      -98
     ],
     [
       176400,
@@ -2193,7 +2147,7 @@
     ],
     [
       193200,
-      -99
+      -100
     ],
     [
       193800,
@@ -2205,7 +2159,7 @@
     ],
     [
       195000,
-      -99
+      -100
     ],
     [
       195600,
@@ -2309,7 +2263,7 @@
     ],
     [
       210600,
-      -99
+      -100
     ],
     [
       211200,
@@ -2337,7 +2291,7 @@
     ],
     [
       214800,
-      -98
+      -99
     ],
     [
       215400,
@@ -2365,7 +2319,7 @@
     ],
     [
       219000,
-      -96
+      -98
     ],
     [
       219600,
@@ -2385,7 +2339,7 @@
     ],
     [
       222000,
-      -99
+      -100
     ],
     [
       222600,
@@ -2461,7 +2415,7 @@
     ],
     [
       233400,
-      -99
+      -100
     ],
     [
       234000,
@@ -2481,7 +2435,7 @@
     ],
     [
       236400,
-      -96
+      -97
     ],
     [
       237000,
@@ -2537,7 +2491,7 @@
     ],
     [
       244800,
-      -94
+      -97
     ],
     [
       245400,
@@ -2625,11 +2579,11 @@
     ],
     [
       258000,
-      -98
+      -99
     ],
     [
       258600,
-      -99
+      -100
     ],
     [
       259200,
@@ -2653,7 +2607,7 @@
     ],
     [
       262200,
-      -95
+      -98
     ],
     [
       262800,
@@ -2729,7 +2683,7 @@
     ],
     [
       273600,
-      -97
+      -100
     ],
     [
       274200,
@@ -2826,857 +2780,138 @@
     [
       288000,
       -97
-    ],
-    [
-      288600,
-      -100
-    ],
-    [
-      289200,
-      -100
-    ],
-    [
-      289800,
-      -100
-    ],
-    [
-      290400,
-      -100
-    ],
-    [
-      291000,
-      -100
-    ],
-    [
-      291600,
-      -100
-    ],
-    [
-      292200,
-      -100
-    ],
-    [
-      292800,
-      -96
-    ],
-    [
-      293400,
-      -100
-    ],
-    [
-      294000,
-      -100
-    ],
-    [
-      294600,
-      -100
-    ],
-    [
-      295200,
-      -100
-    ],
-    [
-      295800,
-      -100
-    ],
-    [
-      296400,
-      -100
-    ],
-    [
-      297000,
-      -100
-    ],
-    [
-      297600,
-      -100
-    ],
-    [
-      298200,
-      -100
-    ],
-    [
-      298800,
-      -100
-    ],
-    [
-      299400,
-      -100
-    ],
-    [
-      300000,
-      -100
-    ],
-    [
-      300600,
-      -100
-    ],
-    [
-      301200,
-      -98
-    ],
-    [
-      301800,
-      -100
-    ],
-    [
-      302400,
-      -100
-    ],
-    [
-      303000,
-      -100
-    ],
-    [
-      303600,
-      -100
-    ],
-    [
-      304200,
-      -100
-    ],
-    [
-      304800,
-      -100
-    ],
-    [
-      305400,
-      -94
-    ],
-    [
-      306000,
-      -100
-    ],
-    [
-      306600,
-      -100
-    ],
-    [
-      307200,
-      -100
-    ],
-    [
-      307800,
-      -100
-    ],
-    [
-      308400,
-      -100
-    ],
-    [
-      309000,
-      -100
-    ],
-    [
-      309600,
-      -100
-    ],
-    [
-      310200,
-      -100
-    ],
-    [
-      310800,
-      -100
-    ],
-    [
-      311400,
-      -100
-    ],
-    [
-      312000,
-      -100
-    ],
-    [
-      312600,
-      -100
-    ],
-    [
-      313200,
-      -100
-    ],
-    [
-      313800,
-      -100
-    ],
-    [
-      314400,
-      -100
-    ],
-    [
-      315000,
-      -100
-    ],
-    [
-      315600,
-      -100
-    ],
-    [
-      316200,
-      -100
-    ],
-    [
-      316800,
-      -97
-    ],
-    [
-      317400,
-      -100
-    ],
-    [
-      318000,
-      -100
-    ],
-    [
-      318600,
-      -100
-    ],
-    [
-      319200,
-      -100
-    ],
-    [
-      319800,
-      -100
-    ],
-    [
-      320400,
-      -100
-    ],
-    [
-      321000,
-      -100
-    ],
-    [
-      321600,
-      -100
-    ],
-    [
-      322200,
-      -100
-    ],
-    [
-      322800,
-      -100
-    ],
-    [
-      323400,
-      -100
-    ],
-    [
-      324000,
-      -100
-    ],
-    [
-      324600,
-      -100
-    ],
-    [
-      325200,
-      -100
-    ],
-    [
-      325800,
-      -100
-    ],
-    [
-      326400,
-      -100
-    ],
-    [
-      327000,
-      -100
-    ],
-    [
-      327600,
-      -100
-    ],
-    [
-      328200,
-      -100
-    ],
-    [
-      328800,
-      -100
-    ],
-    [
-      329400,
-      -100
-    ],
-    [
-      330000,
-      -100
-    ],
-    [
-      330600,
-      -100
-    ],
-    [
-      331200,
-      -94
-    ],
-    [
-      331800,
-      -100
-    ],
-    [
-      332400,
-      -100
-    ],
-    [
-      333000,
-      -100
-    ],
-    [
-      333600,
-      -100
-    ],
-    [
-      334200,
-      -100
-    ],
-    [
-      334800,
-      -100
-    ],
-    [
-      335400,
-      -100
-    ],
-    [
-      336000,
-      -100
-    ],
-    [
-      336600,
-      -100
-    ],
-    [
-      337200,
-      -100
-    ],
-    [
-      337800,
-      -100
-    ],
-    [
-      338400,
-      -100
-    ],
-    [
-      339000,
-      -100
-    ],
-    [
-      339600,
-      -100
-    ],
-    [
-      340200,
-      -100
-    ],
-    [
-      340800,
-      -100
-    ],
-    [
-      341400,
-      -100
-    ],
-    [
-      342000,
-      -100
-    ],
-    [
-      342600,
-      -100
-    ],
-    [
-      343200,
-      -100
-    ],
-    [
-      343800,
-      -100
-    ],
-    [
-      344400,
-      -100
-    ],
-    [
-      345000,
-      -100
-    ],
-    [
-      345600,
-      -100
-    ],
-    [
-      346200,
-      -100
-    ],
-    [
-      346800,
-      -100
-    ],
-    [
-      347400,
-      -100
-    ],
-    [
-      348000,
-      -100
-    ],
-    [
-      348600,
-      -95
-    ],
-    [
-      349200,
-      -100
-    ],
-    [
-      349800,
-      -100
-    ],
-    [
-      350400,
-      -100
-    ],
-    [
-      351000,
-      -100
-    ],
-    [
-      351600,
-      -100
-    ],
-    [
-      352200,
-      -100
-    ],
-    [
-      352800,
-      -100
-    ],
-    [
-      353400,
-      -100
-    ],
-    [
-      354000,
-      -100
-    ],
-    [
-      354600,
-      -100
-    ],
-    [
-      355200,
-      -100
-    ],
-    [
-      355800,
-      -100
-    ],
-    [
-      356400,
-      -100
-    ],
-    [
-      357000,
-      -100
-    ],
-    [
-      357600,
-      -100
-    ],
-    [
-      358200,
-      -100
-    ],
-    [
-      358800,
-      -100
-    ],
-    [
-      359400,
-      -100
-    ],
-    [
-      360000,
-      -97
-    ],
-    [
-      360600,
-      -100
-    ],
-    [
-      361200,
-      -100
-    ],
-    [
-      361800,
-      -100
-    ],
-    [
-      362400,
-      -100
-    ],
-    [
-      363000,
-      -100
-    ],
-    [
-      363600,
-      -100
-    ],
-    [
-      364200,
-      -100
-    ],
-    [
-      364800,
-      -100
-    ],
-    [
-      365400,
-      -100
-    ],
-    [
-      366000,
-      -100
-    ],
-    [
-      366600,
-      -100
-    ],
-    [
-      367200,
-      -100
-    ],
-    [
-      367800,
-      -100
-    ],
-    [
-      368400,
-      -100
-    ],
-    [
-      369000,
-      -100
-    ],
-    [
-      369600,
-      -100
-    ],
-    [
-      370200,
-      -100
-    ],
-    [
-      370800,
-      -100
-    ],
-    [
-      371400,
-      -100
-    ],
-    [
-      372000,
-      -100
-    ],
-    [
-      372600,
-      -100
-    ],
-    [
-      373200,
-      -100
-    ],
-    [
-      373800,
-      -100
-    ],
-    [
-      374400,
-      -94
-    ],
-    [
-      375000,
-      -100
-    ],
-    [
-      375600,
-      -100
-    ],
-    [
-      376200,
-      -100
-    ],
-    [
-      376800,
-      -100
-    ],
-    [
-      377400,
-      -100
-    ],
-    [
-      378000,
-      -100
-    ],
-    [
-      378600,
-      -100
-    ],
-    [
-      379200,
-      -100
-    ],
-    [
-      379800,
-      -100
-    ],
-    [
-      380400,
-      -100
-    ],
-    [
-      381000,
-      -100
-    ],
-    [
-      381600,
-      -100
-    ],
-    [
-      382200,
-      -100
-    ],
-    [
-      382800,
-      -100
-    ],
-    [
-      383400,
-      -100
-    ],
-    [
-      384000,
-      -100
-    ],
-    [
-      384600,
-      -100
-    ],
-    [
-      385200,
-      -100
-    ],
-    [
-      385800,
-      -100
-    ],
-    [
-      386400,
-      -100
-    ],
-    [
-      387000,
-      -100
-    ],
-    [
-      387600,
-      -98
-    ],
-    [
-      388200,
-      -100
-    ],
-    [
-      388800,
-      -100
-    ],
-    [
-      389400,
-      -100
-    ],
-    [
-      390000,
-      -100
-    ],
-    [
-      390600,
-      -100
-    ],
-    [
-      391200,
-      -100
-    ],
-    [
-      391800,
-      -99
-    ],
-    [
-      392400,
-      -100
-    ],
-    [
-      393000,
-      -100
-    ],
-    [
-      393600,
-      -100
-    ],
-    [
-      394200,
-      -100
-    ],
-    [
-      394800,
-      -100
-    ],
-    [
-      395400,
-      -100
-    ],
-    [
-      396000,
-      -100
     ]
   ],
   "mood_log": [
     [
-      1800395980,
+      1800288000,
+      3.0,
+      "An import request delivered in time"
+    ],
+    [
+      1800288000,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395960,
+      1800288000,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395940,
+      1800287980,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395920,
+      1800287960,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395920,
+      1800287960,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395900,
+      1800287940,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395880,
-      -6.0,
-      "An import request missed"
-    ],
-    [
-      1800395880,
+      1800287920,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395880,
+      1800287920,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395840,
+      1800287880,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395820,
+      1800287840,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395800,
+      1800287820,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395800,
+      1800287800,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395780,
+      1800287800,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395760,
+      1800287760,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395760,
+      1800287760,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395740,
+      1800287740,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395740,
+      1800287740,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395720,
+      1800287700,
       -1.0,
       "A customer left without being served"
     ],
     [
-      1800395700,
+      1800287700,
       -1.0,
       "A customer left without being served"
     ]
   ],
-  "played": 396000,
+  "played": 288000,
   "refused": {
-    "fill_order:missing_ingredients": 59391,
-    "island_restore:not_enough_fox": 115,
-    "island_restore:not_enough_materials": 3684,
+    "fill_order:missing_ingredients": 43191,
+    "island_restore:not_enough_fox": 190,
+    "island_restore:not_enough_materials": 2621,
     "repair_port:not_enough_materials": 30,
-    "unlock_mothership:not_enough_materials": 465,
-    "upgrade:not_enough_materials": 156
+    "unlock_mothership:not_enough_coins": 27,
+    "unlock_mothership:not_enough_materials": 453,
+    "upgrade:not_enough_materials": 105
   },
   "sell_fail": {
-    "no_stock": 2138,
-    "sold_out": 35619
+    "no_stock": 2038,
+    "sold_out": 41027
   },
   "spending": {
-    "buildings": 24670,
+    "buildings": 25450,
     "crew": 5000,
-    "decorations": 4876362,
+    "decorations": 3331916,
     "hiring": 1300,
-    "import_payback": 76884,
-    "island": 222000,
+    "import_payback": 65405,
+    "island": 252000,
     "land": 17028,
     "mothership": 88888,
     "port": 3000,
-    "rush": 28005,
-    "seeds": 371896,
-    "upgrades": 23020,
-    "wages": 122700
+    "rush": 33597,
+    "seeds": 323889,
+    "upgrades": 28700,
+    "wages": 98730
   },
   "stock": {
     "bot_lot_0": {},
@@ -3693,6 +2928,7 @@
     "bot_lot_19": {},
     "bot_lot_2": {},
     "bot_lot_20": {},
+    "bot_lot_21": {},
     "bot_lot_3": {},
     "bot_lot_4": {},
     "bot_lot_5": {},
@@ -3703,95 +2939,100 @@
   },
   "storehouse": {
     "bamboo": 2,
+    "books": 4,
+    "cocoa": 4,
+    "coffee_beans": 1,
     "dyed_cloth": 10,
-    "iron_ore": 137,
-    "koban": 6,
-    "land_deed": 157,
-    "nail": 1912,
-    "plank": 1590,
-    "porcelain": 6,
-    "rope": 1051,
-    "stone": 631,
-    "wood": 1973
+    "glassware": 2,
+    "iron_ore": 285,
+    "koban": 7,
+    "land_deed": 102,
+    "nail": 1247,
+    "plank": 800,
+    "porcelain": 1,
+    "rope": 614,
+    "stone": 1191,
+    "wood": 619
   },
   "style": "market",
   "unlocks": {
-    "farm_bee_hives": 6360,
-    "farm_candle_workshop": 9960,
-    "farm_charcoal_kiln": 9840,
+    "farm_bee_hives": 4980,
+    "farm_candle_workshop": 7260,
+    "farm_charcoal_kiln": 7140,
     "farm_chicken_coop": 1020,
-    "farm_cow_barn": 6420,
-    "farm_duck_house": 3060,
-    "farm_dye_house": 16380,
-    "farm_feed_mill": 6240,
-    "farm_fish_pond": 6180,
-    "farm_goat_shed": 9900,
-    "farm_honey_press": 6480,
-    "farm_jam_kitchen": 6540,
-    "farm_loom": 16560,
-    "farm_pickle_house": 3120,
-    "farm_rabbit_hutch": 6300,
-    "farm_sheep_fold": 16440,
-    "farm_smokehouse": 60900,
-    "farm_soap_workshop": 16500,
-    "first_export": 66840,
-    "helper_f01_hiro": 11700,
-    "helper_h01_broom": 13500,
-    "island_visit": 116160,
+    "farm_cow_barn": 5040,
+    "farm_duck_house": 2760,
+    "farm_dye_house": 10200,
+    "farm_feed_mill": 4860,
+    "farm_fish_pond": 4800,
+    "farm_goat_shed": 7200,
+    "farm_honey_press": 5100,
+    "farm_jam_kitchen": 5160,
+    "farm_loom": 10380,
+    "farm_pickle_house": 2820,
+    "farm_rabbit_hutch": 4920,
+    "farm_sheep_fold": 10260,
+    "farm_smokehouse": 24600,
+    "farm_soap_workshop": 10320,
+    "first_export": 32400,
+    "helper_f01_hiro": 11400,
+    "helper_h01_broom": 13200,
+    "island_visit": 61980,
     "land_16": 480,
     "land_17": 540,
     "land_18": 600,
     "land_19": 720,
     "land_20": 1140,
-    "mothership": 116160,
-    "mountain": 40860,
-    "port": 62640,
-    "project_fields": 142320,
-    "project_keeper_house": 129540,
-    "project_lantern_tower": 237180,
-    "project_onsen": 185700,
-    "project_port_beach": 125820,
-    "project_reef_pier": 248160,
-    "shop_bugs": 16620,
-    "shop_charm_shop": 40920,
-    "shop_dango_cafe": 3180,
-    "shop_fans_kites": 10020,
-    "shop_fishmonger": 26160,
-    "shop_flowers": 60960,
-    "shop_fortune": 116520,
-    "shop_goldfish": 147480,
+    "mothership": 61980,
+    "mountain": 18600,
+    "port": 26340,
+    "project_fields": 89040,
+    "project_keeper_house": 76260,
+    "project_lantern_tower": 217740,
+    "project_onsen": 133320,
+    "project_port_beach": 72540,
+    "project_reef_pier": 229620,
+    "shop_bugs": 10440,
+    "shop_charm_shop": 18660,
+    "shop_dango_cafe": 2880,
+    "shop_fans_kites": 7320,
+    "shop_fishmonger": 14100,
+    "shop_flowers": 24660,
+    "shop_fortune": 42840,
+    "shop_goldfish": 52800,
     "shop_goods_store": 1080,
-    "shop_gyoza": 178920,
-    "shop_imported_goods": 62700,
-    "shop_izakaya": 209940,
-    "shop_kakigori": 242640,
-    "shop_lantern_shop": 277440,
-    "shop_masks": 314580,
-    "shop_noodle": 352860,
-    "shop_oden": 392580,
+    "shop_gyoza": 63900,
+    "shop_imported_goods": 26400,
+    "shop_izakaya": 76560,
+    "shop_kakigori": 89580,
+    "shop_lantern_shop": 104340,
+    "shop_masks": 119100,
+    "shop_noodle": 134760,
+    "shop_oden": 151620,
+    "shop_okonomiyaki": 169680,
     "shop_sweets_store": 60,
-    "shop_tea_store": 4380,
+    "shop_tea_store": 4080,
     "shop_vegetable_store": 120,
     "shop_yakitori": 180,
-    "water_lake": 40860,
-    "water_river": 6120,
-    "water_sea": 60840
+    "water_lake": 18600,
+    "water_river": 4740,
+    "water_sea": 24540
   },
   "xp_by": {
     "build_farm": 360,
     "buy_land": 75,
     "claim_goal": 1390,
-    "deliver_import_request": 1766,
-    "fill_crate": 1320,
+    "deliver_import_request": 1549,
+    "fill_crate": 1056,
     "fill_order": 10,
-    "harvest": 510791,
-    "island_finish": 3255,
+    "harvest": 360794,
+    "island_finish": 2921,
     "next_chapter": 225,
     "open_water": 90,
     "repair_port": 120,
-    "sell": 87678,
-    "till": 29725,
+    "sell": 63522,
+    "till": 20877,
     "unlock_mothership": 500,
-    "upgrade": 490
+    "upgrade": 610
   }
 }

@@ -12715,3 +12715,12 @@ moss, a stone cup of rice grains, a bamboo vase of wild flowers, a sheaf leaning
 big flat stones and small ones, moss in the gaps, a dark bed with pebbles, green water, koi of real length and curve,
 notched lily pads, a layered water lily, irises, a two-plank bridge on stone posts (the red toy bridge gone). The
 mountain shrine's torii built at full size and scaled, so its posts and beam keep a real torii's proportions.
+
+## D1278 — No level much longer than the one before (the owner overrides §12.3's later targets)
+The owner (21 Dec): "level 3 to 4 takes too long, reduce it; what about other levels; it is boring doing the same
+thing again and again". The bot measured each level on D1261's table: 16, 33, 52, 63, 111, 125, 238, 311, 404 minutes
+for levels 1→2 … 9→10 (and 7 h a level after): each step from level 5 on nearly doubled. GameState.LEVEL_XP now aims
+at about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes, then 2½–4½ h for the reward levels. Bot after (farm / market /
+decorator): 3→4 34 / 33 / 42 min; level 5 at 2.0 / 2.0 / 2.5 h; level 8 at 4.9 / 5.2 / 6.7 h; level 10 at 8.4 / 9.2 /
+11.4 h; the port at 7–9 h, the mothership at 15–19 h. This is faster than polish-05 §12.3 for levels 8–10 (12–15 h,
+25–35 h): the owner's newer word wins; the long goals stay in the mothership's cost and the island's projects.
