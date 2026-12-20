@@ -12706,3 +12706,12 @@ goya's identical wart balls (low ridges) and a floating cut end. RENDER_TO=<dir>
 tools/blender/new_goods.py renders them.
 The milestone decorations' six icons rendered the same way (stone, wood, tile, straw, water, cloth and plant surfaces
 added to icon_render's kinds; a painted model, the hare, keeps its own texture).
+
+## D1277 — Milestone decorations redrawn from real things, not assembled shapes
+The owner: "these also need redrawing more realistic, not AI generated". The farm monument is now a roadside stone
+farmer deity as carved in rice country: one rough upright field stone on a low natural slab, the figure carved shallowly
+in its face (head under a kasa, a bowl and a rice paddle, robe lines), a faded red cloth bib tied on, lichen and stains,
+moss, a stone cup of rice grains, a bamboo vase of wild flowers, a sheaf leaning on it. The koi pond: an uneven shore of
+big flat stones and small ones, moss in the gaps, a dark bed with pebbles, green water, koi of real length and curve,
+notched lily pads, a layered water lily, irises, a two-plank bridge on stone posts (the red toy bridge gone). The
+mountain shrine's torii built at full size and scaled, so its posts and beam keep a real torii's proportions.

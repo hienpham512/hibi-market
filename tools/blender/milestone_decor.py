@@ -48,109 +48,184 @@ def flowers(rnd, centre, r, n, z=0.0):
         ss.stud("FlowerHeart", (x, y, z + 0.17), 0.014, k.mat("Heart", (0.98, 0.78, 0.25)))
 
 
-def decor_farm_monument():
-    k.reset()
-    rnd = random.Random(1301)
-    stone = shades("Stone", STONE, rnd, 4, 0.05)
-    moss = k.mat("Moss", (0.40, 0.54, 0.26))
-    ip.sbox("Plinth", (1.0, 1.0, 0.35), (0, 0, 0.175), stone[0], r=0.08)
-    ip.sbox("PlinthMid", (0.82, 0.82, 0.45), (0, 0, 0.575), stone[1], r=0.07)
-    ip.sbox("PlinthTop", (0.92, 0.92, 0.1), (0, 0, 0.85), stone[2], r=0.04)
-    for sd in (-1, 1):  # carved rice ears on the plinth's front, in relief
-        ip.rod("CarvedStem", [(sd * 0.25, -0.415, 0.4), (sd * 0.18, -0.42, 0.62), (sd * 0.05, -0.42, 0.72)], 0.018, stone[3])
-        for g in range(6):
-            t = g / 6
-            ss.stud("CarvedGrain", (sd * (0.22 - 0.15 * t), -0.43, 0.48 + 0.22 * t), 0.022, stone[3], facing=(math.pi / 2, 0, 0))
-    z = 0.9
-    # the farmer spirit: a round seated body in a straw raincoat (layers of straw), a round head under a wide hat
-    ip.soft(k.lathe("Body", [(0.0, 0.0), (0.3, 0.0), (0.32, 0.12), (0.27, 0.36), (0.18, 0.55), (0.0, 0.6)], (0, 0, z), stone[1], verts=24))
-    straw = shades("StrawStone", (0.72, 0.68, 0.58), rnd, 3, 0.03)
-    for row in range(6):  # the mino coat: rows of fine straw hanging down, layered like a real raincoat
-        rr = 0.29 - 0.02 * row
-        for i in range(40):
-            a = i / 40 * math.tau + row * 0.07
-            ln = rnd.uniform(0.14, 0.2)
-            z0 = z + 0.52 - 0.08 * row
-            ip.rod("Mino", [(math.cos(a) * rr * 0.92, math.sin(a) * rr * 0.92, z0), (math.cos(a) * rr * 1.06, math.sin(a) * rr * 1.06, z0 - ln)], 0.009, rnd.choice(straw))
-    ip.soft(k.lathe("Head", [(0.0, -0.13), (0.11, -0.11), (0.14, 0.0), (0.11, 0.1), (0.0, 0.13)], (0, 0, z + 0.74), stone[2], verts=20))
-    ip.soft(k.lathe("Hat", [(0.0, 0.0), (0.34, 0.0), (0.33, 0.03), (0.12, 0.14), (0.04, 0.2), (0.0, 0.21)], (0, 0, z + 0.8), stone[0], verts=24))
-    ink = k.mat("Carving", (0.42, 0.40, 0.36))
-    for sd in (-1, 1):  # a calm carved face: closed eyes, a smile
-        ip.rod("Eye", [(sd * 0.07, -0.125, z + 0.77), (sd * 0.045, -0.135, z + 0.76), (sd * 0.02, -0.125, z + 0.77)], 0.008, ink)
-    ip.rod("Smile", [(-0.035, -0.13, z + 0.7), (0.0, -0.138, z + 0.69), (0.035, -0.13, z + 0.7)], 0.008, ink)
-    # the rice sheaf in its arms: many stalks tied in the middle, grain heads bowing
-    gold = shades("RiceGold", (0.88, 0.74, 0.38), rnd, 3, 0.05)
-    rope = k.mat("Rope", (0.78, 0.66, 0.42), grain=True)
-    for i in range(28):
+def lichen(rnd, objs_centre, r, h, n=10):
+    """Pale lichen and dark weathering stains on old stone: thin irregular patches."""
+    cx, cy, cz = objs_centre
+    pale = k.mat("Lichen", (0.78, 0.80, 0.64))
+    dark = k.mat("Stain", (0.38, 0.37, 0.33))
+    for i in range(n):
         a = rnd.uniform(0, math.tau)
-        r = rnd.uniform(0.0, 0.07)
-        bx, by = 0.12 + math.cos(a) * r, -0.22 + math.sin(a) * r
-        ip.rod("Stalk", [(bx, by, z + 0.2), (bx + 0.01, by - 0.02, z + 0.55), (bx + 0.1 * math.cos(a), by - 0.12, z + 0.72)], 0.008, rnd.choice(gold))
-        for g in range(4):
-            ss.stud("Grain", (bx + 0.1 * math.cos(a) + 0.02 * g, by - 0.12 - 0.02 * g, z + 0.7 - 0.03 * g), 0.012, rnd.choice(gold))
-    rp.rope_ring("SheafTie", (0.12, -0.22, 0), 0.08, 0.018, rope, z=z + 0.4)
-    # offerings: a little tray of rice balls, a sake jar; moss; flowers round the plinth
-    tray = k.mat("Tray", (0.58, 0.36, 0.22), grain=True)
-    ip.sbox("Tray", (0.36, 0.22, 0.04), (0, -0.7, 0.02), tray, r=0.015)
-    for i in range(3):
-        ip.soft(k.lathe("Onigiri", [(0.0, 0.0), (0.05, 0.0), (0.045, 0.04), (0.0, 0.07)], (-0.1 + 0.1 * i, -0.7, 0.04), k.mat("Rice", (0.97, 0.96, 0.93)), verts=3))
-    ip.soft(k.lathe("Sake", [(0.0, 0.0), (0.06, 0.0), (0.07, 0.1), (0.03, 0.18), (0.035, 0.22), (0.0, 0.22)], (0.32, -0.65, 0.0), k.mat("Jar", (0.92, 0.9, 0.84)), verts=14))
-    rp.moss_on(rnd, (0.0, 0.0, 0.0), 0.5, 0.35, moss, n=6)
-    flowers(rnd, (0.0, 0.0), 1.0, 14)
+        z = cz + rnd.uniform(0.0, h)
+        m = pale if i % 3 else dark
+        o = ss.stud("Lichen", (cx + math.cos(a) * r, cy + math.sin(a) * r, z), rnd.uniform(0.03, 0.07), m, facing=(math.pi / 2, 0, a + math.pi / 2))
+        o.scale = (1.0, rnd.uniform(0.5, 1.4), 0.15)
+
+
+def decor_farm_monument():
+    """A roadside stone farmer deity (ta-no-kami, as the old ones in rice country are carved): one rough field stone set
+    upright on a flat natural slab, the figure carved shallowly into its face (a round head under a kasa, hands holding
+    a rice paddle and a rice-ball bowl), a faded red cloth bib and cap tied on by the farmers, a stone offering cup with
+    rice, a bamboo vase of wild flowers, lichen, moss in its cracks, a rice sheaf leaning beside it."""
+    k.reset()
+    rnd = random.Random(1311)
+    stone = shades("Stone", (0.58, 0.56, 0.51), rnd, 4, 0.05)
+    moss = k.mat("Moss", (0.38, 0.50, 0.24))
+    slab = ip.srock("SlabStone", (0.95, 0.75, 0.16), (0.0, 0.0, 0.0), stone[0], rnd, sink=0.1, detail=3)
+    body = ip.srock("FigureStone", (0.62, 0.48, 1.25), (0.0, 0.05, 0.1), stone[1], rnd, sink=0.0, detail=4)
+    # the carving on its front face: shallow relief, the same stone a shade darker in its cuts
+    cut = k.mat("StoneCut", (0.46, 0.44, 0.40))
+    fz = 0.18
+    fy = -0.17
+    ip.soft(k.lathe("CarvedHead", [(0.0, -0.1), (0.09, -0.08), (0.11, 0.0), (0.09, 0.08), (0.0, 0.1)], (0, fy, fz + 0.95), stone[2], verts=20)).scale = (1.0, 0.45, 1.0)
+    ip.soft(k.lathe("CarvedKasa", [(0.0, 0.0), (0.19, 0.0), (0.18, 0.02), (0.06, 0.09), (0.0, 0.1)], (0, fy + 0.01, fz + 1.02), stone[2], verts=20)).scale = (1.0, 0.5, 1.0)
+    for sd in (-1, 1):
+        ip.rod("Eye", [(sd * 0.05, fy - 0.05, fz + 0.96), (sd * 0.03, fy - 0.052, fz + 0.955), (sd * 0.012, fy - 0.05, fz + 0.96)], 0.006, cut)
+    ip.rod("Mouth", [(-0.025, fy - 0.05, fz + 0.9), (0.0, fy - 0.053, fz + 0.893), (0.025, fy - 0.05, fz + 0.9)], 0.006, cut)
+    ip.rod("RobeLine", [(-0.18, fy - 0.02, fz + 0.3), (-0.13, fy - 0.04, fz + 0.62), (-0.05, fy - 0.05, fz + 0.83)], 0.012, cut)
+    ip.rod("RobeLine", [(0.18, fy - 0.02, fz + 0.3), (0.13, fy - 0.04, fz + 0.62), (0.05, fy - 0.05, fz + 0.83)], 0.012, cut)
+    ip.soft(k.lathe("Bowl", [(0.0, 0.0), (0.06, 0.0), (0.08, 0.04), (0.0, 0.04)], (-0.07, fy - 0.03, fz + 0.58), stone[3], verts=16))
+    ip.rod("Paddle", [(0.08, fy - 0.04, fz + 0.45), (0.1, fy - 0.05, fz + 0.75)], 0.018, stone[3])
+    ip.soft(k.lathe("PaddleBlade", [(0.0, 0.0), (0.045, 0.02), (0.04, 0.09), (0.0, 0.11)], (0.1, fy - 0.05, fz + 0.73), stone[3], verts=12)).scale = (1.0, 0.3, 1.0)
+    # the faded red cloth the farmers tied on: a bib in soft folds and a cap
+    red = [k.mat("Cloth", c) for c in ((0.72, 0.24, 0.20), (0.62, 0.22, 0.20))]
+    rings = []
+    for q in range(6):
+        t = q / 5
+        w2 = 0.12 + 0.06 * t
+        rings.append([(x, fy - 0.035 + 0.6 * x * x - 0.006 * math.sin(x * 50), fz + 0.86 - 0.2 * t) for x in [-w2 + 2 * w2 * j / 10 for j in range(11)]])
+    ss.loft("Bib", rings, red, solid=0.008, face_mat=lambda i, j: (j // 3) % 2)
+    ip.rod("BibTie", [(-0.12, fy - 0.025, fz + 0.86), (0.0, fy - 0.04, fz + 0.865), (0.12, fy - 0.025, fz + 0.86)], 0.009, red[1])
+    # the offering: a stone cup of rice, a bamboo vase of wild flowers, the sheaf
+    ip.soft(k.lathe("Cup", [(0.0, 0.0), (0.07, 0.0), (0.08, 0.06), (0.07, 0.07), (0.0, 0.05)], (0.22, -0.42, 0.12), stone[0], verts=16))
+    rice = k.mat("Rice", (0.96, 0.95, 0.90))
+    for i in range(30):
+        a2, d2 = rnd.uniform(0, math.tau), 0.06 * math.sqrt(rnd.random())
+        g = ss.stud("RiceGrain", (0.22 + math.cos(a2) * d2, -0.42 + math.sin(a2) * d2, 0.185), 0.008, rice)
+        g.scale = (1.0, 1.8, 0.7)
+        g.rotation_euler.z = rnd.uniform(0, math.tau)
+    bam = k.mat("Bamboo", (0.62, 0.60, 0.36))
+    ss.cyl("Vase", 0.04, 0.26, (-0.28, -0.38, 0.25), bam, verts=14)
+    ss.cyl("VaseNode", 0.043, 0.015, (-0.28, -0.38, 0.2), bam, verts=14)
+    stem = k.mat("FlowerStem", (0.34, 0.50, 0.24))
+    pet = [k.mat("Petal", c) for c in ((0.98, 0.88, 0.30), (0.92, 0.92, 0.96), (0.86, 0.56, 0.74))]
+    for i in range(6):
+        a2 = rnd.uniform(-0.6, 0.6)
+        top = (-0.28 + 0.12 * math.sin(a2), -0.38 + 0.06 * math.cos(a2 * 3), 0.6 + rnd.uniform(0, 0.12))
+        ip.rod("Stem", [(-0.28, -0.38, 0.36), top], 0.005, stem)
+        m = rnd.choice(pet)
+        for p in range(6):
+            b = p / 6 * math.tau
+            pt = ss.stud("Petal", (top[0] + 0.022 * math.cos(b), top[1] + 0.022 * math.sin(b), top[2]), 0.016, m)
+            pt.scale = (1.6, 0.8, 0.4)
+            pt.rotation_euler.z = b
+        ss.stud("Heart", top, 0.01, k.mat("Heart", (0.96, 0.74, 0.22)))
+    gold = shades("RiceGold", (0.80, 0.66, 0.34), rnd, 3, 0.06)
+    for i in range(40):  # the sheaf leaning on the stone's side
+        a2 = rnd.uniform(0, math.tau)
+        r2 = rnd.uniform(0.0, 0.06)
+        bx, by = 0.42 + math.cos(a2) * r2, 0.05 + math.sin(a2) * r2
+        tip = (bx - 0.2 + rnd.uniform(-0.05, 0.05), by + rnd.uniform(-0.08, 0.08), 0.95 + rnd.uniform(-0.05, 0.05))
+        ip.rod("Stalk", [(bx, by, 0.12), (bx - 0.12, by, 0.75), tip], 0.006, rnd.choice(gold))
+        for g in range(5):
+            gg = ss.stud("Grain", (tip[0] + 0.02 * g, tip[1], tip[2] - 0.04 * g), 0.011, rnd.choice(gold))
+            gg.scale = (0.8, 0.8, 1.6)
+    rp.rope_ring("SheafTie", (0.34, 0.05, 0), 0.07, 0.016, k.mat("Rope", (0.70, 0.60, 0.40), grain=True), z=0.62)
+    lichen(rnd, (0.0, 0.05, 0.25), 0.3, 1.0, n=16)
+    rp.moss_on(rnd, (0.0, 0.0, 0.0), 0.6, 0.25, moss, n=8)
+    flowers(rnd, (0.0, 0.0), 0.9, 8)
     return "decor_farm_monument"
 
 
 def decor_golden_koi_pond():
+    """A garden koi pond: an irregular shore of natural stones of many sizes (some big and flat, set as seats, some small
+    pebbles between), moss and low ferns in the gaps, clear green water over a dark bed with pebbles, golden and orange
+    koi of real length, water lilies with notched pads and an open flower, irises at one edge, and a weathered plank
+    bridge of two boards on stone posts across the narrow end."""
     k.reset()
-    rnd = random.Random(1302)
-    stones = shades("Stone", STONE, rnd, 5, 0.07)
-    R = 1.3
-    for i in range(20):  # the rim: smooth stones one by one
-        a = i / 20 * math.tau
-        ip.srock("RimStone", (rnd.uniform(0.42, 0.55), rnd.uniform(0.35, 0.45), rnd.uniform(0.22, 0.3)), (math.cos(a) * R, math.sin(a) * R, 0.0), rnd.choice(stones), rnd, sink=0.3)
-    ip.soft(k.lathe("PondBed", [(0.0, -0.35), (R, -0.35), (R, -0.05), (0.0, -0.05)], (0, 0, 0), k.mat("PondBed", (0.38, 0.42, 0.34)), verts=32))
-    water = k.mat("PondWater", (0.42, 0.66, 0.66))
-    ip.soft(k.cyl("Water", R * 0.98, 0.02, (0, 0, 0.06), water, verts=40))
-    gold = [k.mat("Koi", c) for c in ((0.98, 0.72, 0.18), (1.0, 0.82, 0.30), (0.96, 0.62, 0.16))]
-    white = k.mat("KoiWhite", (0.98, 0.96, 0.9))
-    for i in range(5):  # golden koi: a tapering body, a split tail, side fins, a white patch on some
-        a, d = rnd.uniform(0, math.tau), rnd.uniform(0.2, 0.85)
-        x, y, yaw = math.cos(a) * d, math.sin(a) * d, rnd.uniform(0, math.tau)
-        fx, fy = math.cos(yaw), math.sin(yaw)
-        m = rnd.choice(gold)
-        ip.soft(k.lathe("KoiBody", [(0.0, -0.16), (0.04, -0.1), (0.055, 0.02), (0.035, 0.12), (0.0, 0.17)], (x, y, 0.06), m, verts=12)).rotation_euler = (math.pi / 2, 0, yaw - math.pi / 2)
+    rnd = random.Random(1312)
+    stones = shades("Stone", (0.56, 0.55, 0.50), rnd, 6, 0.08)
+    moss = k.mat("Moss", (0.36, 0.50, 0.22))
+
+    def shore(a):
+        return 1.25 + 0.25 * math.sin(a * 2 + 0.6) + 0.12 * math.sin(a * 5 + 1.3)
+    a = 0.0
+    while a < math.tau:  # the shore: big and small stones alternating, never even
+        big = rnd.random() < 0.45
+        sz = (rnd.uniform(0.5, 0.8), rnd.uniform(0.4, 0.6), rnd.uniform(0.22, 0.38)) if big else (rnd.uniform(0.2, 0.32), rnd.uniform(0.18, 0.28), rnd.uniform(0.1, 0.18))
+        r = shore(a) + rnd.uniform(-0.05, 0.08)
+        st = ip.srock("ShoreStone", sz, (math.cos(a) * r, math.sin(a) * r * 0.8, 0.0), rnd.choice(stones), rnd, sink=0.35)
+        if big and rnd.random() < 0.6:
+            rp.moss_on(rnd, (math.cos(a) * r, math.sin(a) * r * 0.8, 0.0), sz[0] * 0.5, sz[2], moss, n=3)
+        a += (0.42 if big else 0.22) / max(1.0, r) * 1.6
+    bed = k.mat("PondBed", (0.22, 0.26, 0.20))
+    bedo = ip.soft(k.lathe("PondBed", [(0.0, -0.4), (1.05, -0.4), (1.12, -0.05), (0.0, -0.05)], (0, 0, 0), bed, verts=40))
+    bedo.scale = (1.05, 0.85, 1.0)
+    for i in range(40):  # pebbles on the bed
+        a2, d2 = rnd.uniform(0, math.tau), 1.1 * math.sqrt(rnd.random())
+        ip.srock("Pebble", (0.06, 0.05, 0.03), (math.cos(a2) * d2, math.sin(a2) * d2 * 0.8, -0.38), rnd.choice(stones), rnd, sink=0.3, detail=1)
+    koi = [k.mat("Koi", c) for c in ((0.96, 0.66, 0.14), (0.98, 0.78, 0.26), (0.94, 0.44, 0.12))]
+    white = k.mat("KoiWhite", (0.97, 0.95, 0.9))
+    for i in range(6):  # the koi, each its own length and curve, swimming just under the surface
+        a2, d2 = rnd.uniform(0, math.tau), rnd.uniform(0.15, 0.9)
+        x, y, yaw = math.cos(a2) * d2, math.sin(a2) * d2 * 0.75, rnd.uniform(0, math.tau)
+        L = rnd.uniform(0.28, 0.4)
+        bend = rnd.uniform(-0.25, 0.25)
+        pts, widths = [], []
+        for q in range(17):
+            t = q / 16
+            ang = yaw + bend * (t - 0.5) * 2
+            pts.append((x + math.cos(ang) * (t - 0.5) * L, y + math.sin(ang) * (t - 0.5) * L, -0.03 + 0.01 * math.sin(t * math.pi)))
+        m = rnd.choice(koi)
+        for q in range(16):
+            t = (q + 0.5) / 16
+            w = 0.05 * math.sin(math.pi * min(1.0, 0.15 + t * 0.95)) + 0.008
+            ip.rod("KoiBody", [pts[q], pts[q + 1]], w * L / 0.35, m)
+        tail = pts[0]
+        ang = yaw - bend
         for sd in (-1, 1):
-            ip.rod("KoiTail", [(x - fx * 0.15, y - fy * 0.15, 0.07), (x - fx * 0.24 - fy * sd * 0.05, y - fy * 0.24 + fx * sd * 0.05, 0.075)], 0.022, m)
-            ip.rod("KoiFin", [(x + fx * 0.03, y + fy * 0.03, 0.065), (x + fx * 0.0 - fy * sd * 0.08, y + fy * 0.0 + fx * sd * 0.08, 0.065)], 0.012, m)
+            ip.rod("KoiTail", [tail, (tail[0] - math.cos(ang + sd * 0.5) * 0.08, tail[1] - math.sin(ang + sd * 0.5) * 0.08, tail[2])], 0.012, m)
         if i % 2:
-            ss.stud("KoiPatch", (x + fx * 0.04, y + fy * 0.04, 0.105), 0.03, white)
-    pad = shades("LotusPad", (0.36, 0.58, 0.30), rnd, 3, 0.05)
-    for i in range(7):  # lotus pads, each its own size, a notch; buds and one open flower
-        a, d = rnd.uniform(0, math.tau), rnd.uniform(0.3, 1.0)
-        r = rnd.uniform(0.1, 0.18)
-        p = ip.soft(k.cyl("LotusPad", r, 0.012, (math.cos(a) * d, math.sin(a) * d, 0.08), rnd.choice(pad), verts=20))
-        p.rotation_euler = (rnd.uniform(-0.05, 0.05), rnd.uniform(-0.05, 0.05), rnd.uniform(0, math.tau))
-    pink = [k.mat("Lotus", c) for c in ((0.97, 0.76, 0.82), (0.98, 0.88, 0.9))]
-    for j in range(8):
-        b = j / 8 * math.tau
-        p = ip.soft(k.lathe("LotusPetal", [(0.0, 0.0), (0.04, 0.02), (0.035, 0.09), (0.0, 0.11)], (0.45 + 0.03 * math.cos(b), -0.3 + 0.03 * math.sin(b), 0.09), pink[j % 2], verts=8))
-        p.rotation_euler = (0.6 * math.cos(b + math.pi / 2), 0.6 * math.sin(b - math.pi / 2), b)
-    ss.stud("LotusHeart", (0.45, -0.3, 0.14), 0.03, k.mat("Seedpod", (0.96, 0.84, 0.36)))
-    ip.soft(k.lathe("LotusBud", [(0.0, 0.0), (0.035, 0.03), (0.03, 0.09), (0.0, 0.13)], (-0.5, 0.4, 0.08), pink[0], verts=10))
-    # the little arched bridge across one side
-    wood = shades("WoodBridge", (0.80, 0.30, 0.20), rnd, 2, 0.03)
-    deck = []
-    for i in range(9):
-        t = i / 8
-        deck.append((-0.9 + 1.8 * t, -0.75, 0.25 + 0.25 * math.sin(math.pi * t)))
-    for i, p in enumerate(deck):
-        ip.sbox("BridgePlank", (0.18, 0.5, 0.04), p, rnd.choice(shades("WoodPlank", (0.62, 0.46, 0.30), rnd, 3, 0.05)), r=0.012,
-                rot=(0, -math.atan2(0.25 * math.pi * math.cos(math.pi * i / 8), 1.8), 0))
+            p2 = pts[10]
+            ss.stud("KoiPatch", (p2[0], p2[1], p2[2] + 0.02), 0.035, white).scale = (1.4, 0.8, 0.4)
+    water = k.mat("PondWater", (0.30, 0.48, 0.42))
+    wo = ip.soft(k.cyl("PondWater", 1.12, 0.01, (0, 0, 0.0), water, verts=48))
+    wo.scale = (1.05, 0.85, 1.0)
+    pad = shades("LilyPad", (0.30, 0.48, 0.22), rnd, 4, 0.06)
+    for i in range(9):  # lily pads: round with their notch, each its size and tilt, some edges turned brown
+        a2, d2 = rnd.uniform(0, math.tau), rnd.uniform(0.3, 1.05)
+        r = rnd.uniform(0.08, 0.17)
+        cxp, cyp = math.cos(a2) * d2, math.sin(a2) * d2 * 0.8
+        notch = rnd.uniform(0, math.tau)
+        ring = [(cxp + math.cos(notch + 0.35 + t * (math.tau - 0.7)) * r, cyp + math.sin(notch + 0.35 + t * (math.tau - 0.7)) * r, 0.015) for t in [j / 16 for j in range(17)]]
+        ss.loft("LilyPad", [[(cxp, cyp, 0.016)] * 17, ring], [rnd.choice(pad)], solid=0.005)
+    pink = [k.mat("LilyPetal", c) for c in ((0.98, 0.80, 0.86), (0.99, 0.90, 0.93))]
+    for layer, (n, r, tilt) in enumerate(((8, 0.07, 0.9), (8, 0.055, 0.5), (6, 0.035, 0.2))):
+        for j in range(n):
+            b = j / n * math.tau + layer * 0.3
+            pt = ss.stud("LilyPetal", (0.55 + math.cos(b) * r, -0.25 + math.sin(b) * r, 0.04 + 0.02 * layer), 0.035, pink[layer % 2])
+            pt.scale = (1.6, 0.7, 0.35)
+            pt.rotation_euler = (0, -tilt, b)
+    ss.stud("LilyHeart", (0.55, -0.25, 0.09), 0.02, k.mat("Stamens", (0.98, 0.80, 0.30)))
+    iris_leaf = shades("IrisLeaf", (0.30, 0.50, 0.26), rnd, 3, 0.05)
+    iris = k.mat("IrisPetal", (0.42, 0.34, 0.70))
+    for i in range(5):  # irises at the far edge: sword leaves and purple flowers
+        x0, y0 = -1.1 + 0.15 * i, 0.75 + rnd.uniform(-0.05, 0.05)
+        for l in range(5):
+            ip.rod("IrisLeaf", [(x0, y0, 0.0), (x0 + rnd.uniform(-0.08, 0.08), y0 + rnd.uniform(-0.05, 0.05), rnd.uniform(0.45, 0.7))], 0.012, rnd.choice(iris_leaf))
+        if i % 2 == 0:
+            top = (x0, y0, 0.72)
+            for p in range(3):
+                b = p / 3 * math.tau
+                pt = ss.stud("IrisPetal", (top[0] + 0.03 * math.cos(b), top[1] + 0.03 * math.sin(b), top[2] - 0.02), 0.03, iris)
+                pt.scale = (1.8, 0.8, 0.4)
+                pt.rotation_euler = (0, 0.6, b)
+    # the plank bridge: two weathered boards on four squat stone posts across the narrow end
+    planks = shades("WoodPlank", (0.50, 0.44, 0.36), rnd, 3, 0.05)
     for sd in (-1, 1):
-        ip.rod("BridgeRail", [(p[0], p[1] + sd * 0.24, p[2] + 0.28) for p in deck], 0.025, wood[0])
-        for p in deck[::2]:
-            ss.cyl("RailPost", 0.025, 0.28, (p[0], p[1] + sd * 0.24, p[2] + 0.14), wood[1], verts=10)
-    flowers(rnd, (0.0, 1.6), 0.5, 6)
+        ip.sbox("BridgePlank", (0.16, 1.1, 0.06), (1.3 + sd * 0.085, 0.0, 0.26), rnd.choice(planks), r=0.015, rot=(rnd.uniform(-0.02, 0.02), 0, 0.03 * sd))
+    for sy in (-0.5, 0.5):
+        ip.srock("BridgeStone", (0.36, 0.3, 0.3), (1.3, sy, 0.0), rnd.choice(stones), rnd, sink=0.1)
+    flowers(rnd, (-1.4, -0.9), 0.3, 4)
     return "decor_golden_koi_pond"
 
 
@@ -273,7 +348,11 @@ def decor_mountain_shrine():
         ip.rod("BellRope", [(0.01 * st - 0.01, -0.33, z + 0.45), (0.01 * st - 0.01 + 0.005, -0.34, 0.25)], 0.012, m)
     red = k.mat("ToriiRed", (0.86, 0.30, 0.20))
     black = k.mat("ToriiBlack", (0.14, 0.12, 0.11))
-    ip.torii(rnd, (0, -2.2, 0.0), 0.8, 1.1, red, black)
+    before = set(bpy.data.objects)
+    ip.torii(rnd, (0, 0, 0.0), 2.0, 2.4, red, black)  # (built full size, so its posts and beam keep a real torii's thickness, then scaled)
+    for o in set(bpy.data.objects) - before:
+        o.scale = tuple(v * 0.5 for v in o.scale)
+        o.location = (o.location[0] * 0.5, o.location[1] * 0.5 - 1.6, o.location[2] * 0.5)
     ls = shades("LanternStone", STONE, rnd, 3, 0.04)
     ip.stone_lantern_small(rnd, (-0.75, -0.6, 0.0), ls, True, moss)
     fern = shades("Fern", (0.36, 0.56, 0.26), rnd, 3, 0.05)
