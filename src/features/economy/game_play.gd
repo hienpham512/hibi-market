@@ -9763,6 +9763,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if r.data.has("fled") and not bug:  # (D1346: it runs on, non-stop, for its cave, the next click may come at once)
 		_sound(&"click")
 		_chasing.erase(index)
+		if mo != null and mo.running() and p.place_id == &"forest":  # (D1358: missed: it jinks aside and runs on)
+			var side_to: Vector3 = mo.model.global_position + mo.model.global_basis.x.normalized() * DODGE_SIDE * (1.0 if randf() < 0.5 else -1.0)
+			mo.dodge(_on_ground(p, [side_to] as Array[Vector3])[0])
 		if mo != null and not mo.running() and not node.has_meta(&"fleeing"):
 			hud.toast(tr("It ran off for its cave! After it."))
 			_flee(p, node, mo, key, int(r.data.get("left", CatchRules.RUN_SECONDS)))
@@ -9865,35 +9868,24 @@ func _flee(p: PlaceBase, node: Node3D, mo: AnimalMotion, key: String, left: int)
 			node.remove_meta(&"fleeing")
 		return
 	var from: Vector3 = body.global_position
-	# (its run lasts its time, at about FLEE_SPEED: a cave about that far, the way winding from tree to tree)
-	var budget: float = FLEE_SPEED * maxf(2.0, float(left) - 0.5)
-	var cave: Vector3 = _cave_for_run(p, from, budget * 0.6)
+	# D1358 (the owner: "faster toward the cave; as soon as it reaches the cave it disappears; the closest cave; on the
+	# way it dodges and hides under the trees"): to the nearest cave at FLEE_SPEED, zig-zagging under the trees on the way
+	var cave: Vector3 = _cave_near(p, from, 1.0e9)
 	if cave == Vector3.INF:  # (no cave at all: off into the undergrowth)
-		cave = from + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * budget * 0.6
-	var points: Array[Vector3] = _winding(p, from, cave, budget)
-	var length: float = 0.0
-	var last: Vector3 = from
-	for q: Vector3 in points:
-		length += Vector2(q.x - last.x, q.z - last.z).length()
-		last = q
+		cave = from + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * 16.0
 	_dust(p, p.to_local(from))
 	_trail(body, false, 1.2)
-	mo.run_path(_on_ground(p, points), clampf(length / maxf(1.0, float(left) - 0.5), 2.6, 7.0))
-	var until: int = CatchRules.run_until(game, key)
+	mo.run_path(_on_ground(p, _dodging(p, from, cave)), FLEE_SPEED)
 	while is_instance_valid(mo) and is_instance_valid(body) and mo.running() and node.has_meta(&"fleeing"):
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().process_frame
 	if not is_instance_valid(node) or not node.has_meta(&"fleeing"):
 		return  # (caught on the way)
 	node.remove_meta(&"fleeing")
 	if not is_instance_valid(body) or MarketRules.gather_left(game, key) > 0:
 		return
-	body.visible = false  # (in its cave: out of sight and reach)
+	body.visible = false  # (in its cave: gone at once)
 	mo.stop_run()
 	mo.roam = 0.0
-	while game.now() < until - 1:  # (in its cave's mouth early: it slips in on its time)
-		await get_tree().create_timer(0.25).timeout
-		if not is_instance_valid(node) or MarketRules.gather_left(game, key) > 0:
-			return
 	var r: BackendResult = await ask(&"chase_lost", {"spot": key})
 	if not r.accepted or not is_instance_valid(node):
 		return
@@ -9953,62 +9945,45 @@ func _flee_mountain(p: PlaceBase, node: Node3D, mo: AnimalMotion) -> void:
 		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
 
 
-const FLEE_SPEED: float = 4.0
+const FLEE_SPEED: float = 6.5  # (D1358: a dash, m a second)
+const DODGE_SIDE: float = 1.6     # (how far it jinks aside when a try misses it)
 
 
-## The cave its run ends in: the one whose distance is nearest `want` (so the run is neither a hop nor a marathon).
-func _cave_for_run(p: PlaceBase, from: Vector3, want: float) -> Vector3:
-	var best := Vector3.INF
-	var best_d: float = INF
-	var any: Vector3 = _cave_near(p, from, 1.0e9)
-	if any == Vector3.INF:
-		return any
-	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
-		var piece: PlacePiece = p.layout.pieces[i]
-		if piece.model == null or not piece.model.resource_path.ends_with("cave_a.glb") or p.piece_nodes[i] == null:
-			continue
-		var n: Node3D = p.piece_nodes[i]
-		var mouth: Vector3 = n.global_position + n.global_basis.z.normalized() * 1.2
-		var d: float = absf(Vector2(mouth.x - from.x, mouth.z - from.z).length() - want)
-		if d < best_d:
-			best_d = d
-			best = mouth
-	return best if best != Vector3.INF else any
-
-
-## Its way to `to`, about `length` m long: from tree to tree (the nearest few ahead of it, picked a little at random),
-## drifting toward `to`, then straight in.
-func _winding(p: PlaceBase, from: Vector3, to: Vector3, length: float) -> Array[Vector3]:
-	var trees: Array[Vector3] = []
-	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
-		var n: Node3D = p.piece_nodes[i]
-		if n != null and n.visible and MarketRules.group_of(p.layout.pieces[i]) == "tree":
-			trees.append(n.global_position)
+## Its way to `to`: under each tree near the straight line (within 5 m of it), in their order along it, passing each
+## trunk on alternate sides (a zig-zag); with no trees on the way, a zig-zag of its own every 4 m.
+func _dodging(p: PlaceBase, from: Vector3, to: Vector3) -> Array[Vector3]:
+	var way := Vector2(to.x - from.x, to.z - from.z)
+	var length: float = way.length()
 	var out: Array[Vector3] = []
-	var used: Array[Vector3] = []
-	var at: Vector3 = from
-	var ran: float = 0.0
-	for step: int in 16:
-		var to_go: float = Vector2(to.x - at.x, to.z - at.z).length()
-		if ran + to_go >= length * 0.9 or trees.is_empty():
-			break
-		var ahead: Array = []  # ([score, tree])
-		for t: Vector3 in trees:
-			var d: float = Vector2(t.x - at.x, t.z - at.z).length()
-			if d < 3.0 or d > 11.0 or used.has(t):
-				continue
-			var closer: float = to_go - Vector2(to.x - t.x, to.z - t.z).length()  # (how much nearer `to` it brings it)
-			ahead.append([closer + randf_range(-3.0, 3.0) - (2.0 if ran + d + to_go < length * 0.7 and closer > 0.0 else 0.0), t])
-		if ahead.is_empty():
-			break
-		ahead.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
-		var pick: Vector3 = ahead[randi() % mini(3, ahead.size())][1]
-		used.append(pick)
-		var side := Vector3(pick.z - at.z, 0, at.x - pick.x).normalized() * 0.9  # (past its trunk, not through it)
-		var q: Vector3 = pick + side
-		ran += Vector2(q.x - at.x, q.z - at.z).length()
-		out.append(q)
-		at = q
+	if length < 2.0:
+		out.append(to)
+		return out
+	var dir: Vector2 = way / length
+	var side3 := Vector3(-dir.y, 0, dir.x)
+	var found: Array = []  # ([along, trunk])
+	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+		var n: Node3D = p.piece_nodes[i]
+		if n == null or not n.visible or MarketRules.group_of(p.layout.pieces[i]) != "tree":
+			continue
+		var rel := Vector2(n.global_position.x - from.x, n.global_position.z - from.z)
+		var along: float = rel.dot(dir)
+		if along > 1.5 and along < length - 1.5 and absf(rel.cross(dir)) < 5.0:
+			found.append([along, n.global_position])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var flip: float = 1.0 if randf() < 0.5 else -1.0
+	var last_along: float = -10.0
+	for f: Array in found:
+		if float(f[0]) - last_along < 3.0:
+			continue
+		last_along = float(f[0])
+		out.append((f[1] as Vector3) + side3 * 0.55 * flip)  # (under its crown, by the trunk)
+		flip = -flip
+	if out.is_empty():
+		var steps: int = int(length / 4.0)
+		for k: int in range(1, steps):
+			var q := Vector3(from.x + way.x * k / steps, from.y, from.z + way.y * k / steps)
+			out.append(q + side3 * 1.2 * flip)
+			flip = -flip
 	out.append(to)
 	return out
 

@@ -64,10 +64,9 @@ func test_chase_catch_keep_and_sell() -> void:
 		clock.time += MarketRules.gather_left(game, spot) + 1
 	assert_true(_ask(&"chase", {"spot": spot}).data.has("fled"), "a new run")
 	var until: int = CatchRules.run_until(game, spot)
-	assert_eq(until, clock.time + CatchRules.RUN_SECONDS, "D1346: it has its time to reach its cave")
-	assert_eq(_ask(&"chase_lost", {"spot": spot}).error, &"not_ready", "not in its cave before its time")
-	clock.time = until
-	assert_true(_ask(&"chase_lost", {"spot": spot}).data.has("escaped"), "in its cave: gone")
+	assert_eq(until, clock.time + CatchRules.RUN_SECONDS, "D1346: its longest run")
+	assert_true(_ask(&"chase_lost", {"spot": spot}).data.has("escaped"), "D1358: in its cave: gone at once")
+	assert_eq(_ask(&"chase_lost", {"spot": spot}).error, &"bad_request", "once")
 	assert_true(MarketRules.gather_left(game, spot) > 0, "gone until it comes back")
 	while MarketRules.gather_left(game, spot) > 0:
 		clock.time += MarketRules.gather_left(game, spot) + 1

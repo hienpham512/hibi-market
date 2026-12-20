@@ -26,7 +26,10 @@ const ANIMAL_ESCAPE: float = 0.2
 ## gone): an animal's first try starts its run (RUN_SECONDS to reach its cave); every try (one use of its tool) is a
 ## chance to catch it; it gets away only by reaching the cave (`chase_lost`, from its arrival, or a try once its time is
 ## up). `chases[spot]` keeps {"n": tries, "until": when it reaches the cave}.
-const RUN_SECONDS: int = 14
+## D1358 (the owner: "faster, to the closest cave; as soon as it reaches the cave it disappears"): RUN_SECONDS is
+## the longest a run may last (a try after it: it was in); it is gone the moment it is in its cave, told by its arrival
+## (`chase_lost`, the player's loss, so taken when told).
+const RUN_SECONDS: int = 30
 
 
 ## When the animal at `spot` reaches its cave (0: not running).
@@ -143,14 +146,12 @@ func _escaped(spot: String, find: ForestFindData, out: BackendResult, rng: Rando
 	return out
 
 
-## D1346: the running animal reached its cave (told by its arrival): gone, once its time is up (a second's grace).
+## D1346, D1358: the running animal reached its cave (told by its arrival): gone.
 func _chase_lost(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
 	var until: int = run_until(game, spot)
 	if until <= 0:
 		return _no(&"bad_request")
-	if game.now() < until - 1:
-		return _no(&"not_ready")
 	var find: ForestFindData = MarketRules.forest_find(game, spot)
 	if find == null:
 		game.chases.erase(spot)

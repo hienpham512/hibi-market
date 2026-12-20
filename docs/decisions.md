@@ -13278,3 +13278,11 @@ them". The serow's picture was an old realistic render (D908) while the serow se
 from it (render_icon.py). Every catch card's picture checked against its model: the forest's and the mountain's all
 match now. The Amami rabbit's and the gull's match their models, but those are the old realistic ones: Tripo prompts
 in docs/animal-prompts.md; once made, models and pictures are redone together.
+
+## D1358 — A chased forest animal dashes for the nearest cave, under the trees, and is gone in it
+The owner: "make the animal run faster toward the cave; as soon as it reaches the cave it disappears; it runs to the
+closest cave; on the way it dodges and hides under the trees". It runs to the nearest cave at 6.5 m a second (was
+about 4, to a cave picked for a 14 s run), passing under each tree near its way on alternate sides (a zig-zag; with no
+trees, a zig-zag of its own), jinking 1.6 m aside at each missed try; the moment it is in, it is gone (`chase_lost`
+takes its arrival at once; RUN_SECONDS is now only the longest a run may last, 30 s). In the window: the nearest cave
+5.2 m off, gone 1.2 s after the first try, two jinks. Near a cave it gets away almost at once: the chase is a dash.

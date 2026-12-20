@@ -226,6 +226,16 @@ func run_path(points: Array[Vector3], speed: float) -> void:
 	run_to(_path.pop_front(), speed)
 
 
+## D1358: a jink aside mid-run: to `at` first, then on along its way.
+func dodge(at: Vector3) -> void:
+	if _run_to == Vector3.INF:
+		return
+	_path.push_front(_run_to)
+	_fly_from = model.global_position
+	_fly_t = 0.0
+	_run_to = at
+
+
 ## Stops its run where it is (caught, or gone).
 func stop_run() -> void:
 	_path.clear()
