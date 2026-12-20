@@ -50,7 +50,6 @@ var _target: float = 0.0
 var _last_at: Vector2 = Vector2.INF
 const CARD_W: float = 400.0
 const EDGE: float = 10.0
-const BOTTOM_ROOM: float = 140.0  # (never over the bottom bar)
 
 
 func _ready() -> void:
@@ -181,24 +180,38 @@ func bounce() -> void:
 func _place_card() -> void:
 	if _card == null:
 		return
-	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
-	if anchor == null or not is_instance_valid(anchor) or not anchor.is_inside_tree() or cam == null:
-		_card.visible = _last_at != Vector2.INF
+	# D1330 (the owner: "I change my mind: put it fixed at the right bottom"): no longer over the giant; at the bottom
+	# right, just left of the toolkit's button (the dock), its bottom on the screen's
+	var screen: Vector2 = get_viewport().get_visible_rect().size if get_viewport() != null else Vector2.ZERO
+	if screen == Vector2.ZERO:
 		return
-	var screen: Vector2 = get_viewport().get_visible_rect().size
-	var at: Vector2 = _last_at
-	if not cam.is_position_behind(anchor.global_position):
-		at = cam.unproject_position(anchor.global_position)
-	if at == Vector2.INF:
-		return
-	_last_at = at
 	var sz: Vector2 = _card.get_combined_minimum_size()
 	_card.size = sz
-	var pos := Vector2(at.x - sz.x * 0.5, at.y - sz.y - 6.0)
-	pos.x = clampf(pos.x, EDGE, maxf(EDGE, screen.x - sz.x - EDGE))
-	pos.y = clampf(pos.y, EDGE, maxf(EDGE, screen.y - sz.y - BOTTOM_ROOM))
+	var right: float = screen.x - EDGE
+	var dock: Control = _dock_button()
+	if dock != null:
+		right = dock.get_global_rect().position.x - EDGE
+	var pos := Vector2(right - sz.x, screen.y - sz.y - EDGE)
+	pos.x = maxf(EDGE, pos.x)
+	pos.y = maxf(EDGE, pos.y)
 	_card.position = pos
 	_card.visible = true
+
+
+var _dock: Control
+
+
+## The HUD's toolkit button row at the bottom right (its "Dock", the row at its foot), or null.
+func _dock_button() -> Control:
+	if _dock != null and is_instance_valid(_dock) and _dock.is_visible_in_tree():
+		return _dock
+	_dock = null
+	var d: Node = get_tree().root.find_child("Dock", true, false) if get_tree() != null else null
+	if d is Control and (d as Control).is_visible_in_tree() and d.get_child_count() > 0:
+		var foot: Node = d.get_child(d.get_child_count() - 1)
+		if foot is Control:
+			_dock = foot
+	return _dock
 
 
 ## Folded: the face, name, time and the bar; open: the goods and the words too.

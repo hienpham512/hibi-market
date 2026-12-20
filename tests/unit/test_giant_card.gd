@@ -43,3 +43,29 @@ func test_a_giant_standing_still_mid_walk_is_sent_on_or_lets_go() -> void:
 	assert_eq(ev._target, "", "a new target next")
 	ev.giant.free()
 	ev.free()
+
+
+## D1330: the card stays at the bottom right, just left of the dock's Map and Toolkit, whatever the giant does.
+func test_the_card_sits_at_the_bottom_right_left_of_the_dock() -> void:
+	var root: Window = (Engine.get_main_loop() as SceneTree).root
+	var dock := VBoxContainer.new()
+	dock.name = "Dock"
+	var foot := Control.new()
+	foot.custom_minimum_size = Vector2(150, 60)
+	dock.add_child(foot)
+	root.add_child(dock)
+	var screen: Vector2 = root.get_visible_rect().size
+	dock.position = Vector2(screen.x - 160, screen.y - 70)
+	var bar := GiantBar.new()
+	root.add_child(bar)
+	bar.set_giant("Bakekujira", "Calm night", null, 0)
+	GiantBar.folded = true  # (folded: its height known headless; the wrapped tips have no width here)
+	bar._apply_fold()
+	bar._place_card()
+	var r: Rect2 = bar._card.get_global_rect()
+	assert_true(r.end.x <= foot.get_global_rect().position.x, "left of the dock")
+	assert_true(r.end.x > screen.x * 0.5, "on the right side")
+	assert_true(absf(r.end.y - (screen.y - GiantBar.EDGE)) < 1.0, "its foot at the screen's bottom")
+	GiantBar.folded = false
+	bar.free()
+	dock.free()

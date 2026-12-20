@@ -13080,3 +13080,8 @@ The owner, after D1328: "what about the others". Chapter 12's touch (festival fl
 also told once on a card (NeedCard: the touch's icon, "The market celebrates: <name>", its words, one "Lovely" button),
 the first time the player is at the market after it opens (with the notification as before). Level 7's stays on its
 level card (D1328). A touch already told in a save is not told again.
+
+## D1330 — The giant's card fixed at the bottom right
+The owner: "I change my mind: put it fixed at the right bottom". The giant's card (D1321) no longer follows the giant:
+it stands at the bottom right of the screen, just left of the Map and Toolkit buttons, its foot on the screen's bottom
+edge. Everything in it is as before (face, name, strength, time, bar, goods, tips; folding).
