@@ -145,6 +145,7 @@ func _ready() -> void:
 		col.add_child(go)
 		col.add_child(HSeparator.new())
 	if not show_me_text.is_empty():  # (D1304)
+		col.add_child(_ship_preview())  # (D1316: the worn mothership turning slowly in the card)
 		var ship_l: Label = UiStyle.label(show_me_text, 11, UiStyle.TEXT)
 		ship_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ship_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -189,6 +190,67 @@ func _ready() -> void:
 	_fit_scroll.call_deferred(scroll)
 	# (D1025, the owner: "remove Got it: the ✕ closes it")
 	UiMotion.pop_in(card, 0.8)
+
+
+## D1316 (HANDOFF: "no 3D preview in the level-10 card"): the mothership as she waits at the port, worn under her tarp,
+## turning slowly on a calm sea in a small window of its own.
+const SHIP_WORN: String = "res://assets/models/world/ship_mothership_worn.glb"
+var _ship_pivot: Node3D
+
+
+func _ship_preview() -> Control:
+	var box := SubViewportContainer.new()
+	box.custom_minimum_size = Vector2(360, 170)
+	box.stretch = true
+	box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var view := SubViewport.new()
+	view.own_world_3d = true
+	view.transparent_bg = true
+	view.msaa_3d = Viewport.MSAA_2X
+	box.add_child(view)
+	var env := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_CLEAR_COLOR
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.9, 0.88, 0.85)
+	e.ambient_light_energy = 0.7
+	env.environment = e
+	view.add_child(env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-45, -35, 0)
+	sun.light_color = Color(1.0, 0.92, 0.8)
+	view.add_child(sun)
+	_ship_pivot = Node3D.new()
+	view.add_child(_ship_pivot)
+	var sea := MeshInstance3D.new()  # (a round patch of calm water under her)
+	var disc := CylinderMesh.new()
+	disc.top_radius = 9.0
+	disc.bottom_radius = 9.0
+	disc.height = 0.05
+	var wm := StandardMaterial3D.new()
+	wm.albedo_color = Color(0.26, 0.48, 0.6, 0.85)
+	wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	wm.roughness = 0.2
+	disc.material = wm
+	sea.mesh = disc
+	sea.position.y = -0.25
+	view.add_child(sea)
+	var scene := load(SHIP_WORN) as PackedScene
+	if scene != null:
+		var ship: Node3D = scene.instantiate() as Node3D
+		_ship_pivot.add_child(ship)
+		ToonMaterials.apply(ship)
+	var cam := Camera3D.new()
+	cam.fov = 32.0
+	view.add_child(cam)
+	cam.look_at_from_position(Vector3(0, 7.5, 17.0), Vector3(0, 1.6, 0))
+	return box
+
+
+func _process(delta: float) -> void:
+	if _ship_pivot != null and is_instance_valid(_ship_pivot):
+		_ship_pivot.rotation.y += delta * 0.35
+		_ship_pivot.position.y = 0.05 * sin(Time.get_ticks_msec() / 700.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

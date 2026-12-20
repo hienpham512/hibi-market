@@ -45,8 +45,8 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
 - Not seen in a window yet: everything since the morning was tested headless only (owner at the Mac). To check when
   windowed runs are allowed: markers on the Challenges button, the Milestones tab, Show me at level 10, the talk →
   window return, night guards patrolling.
-- Liner: no tourists' own look or souvenir goods (art). Level-10 card: no 3D preview in the card (D1304).
-- Lantern Festival: rules, reward and forecast only; no festival scene (lanterns rising, giants strolling).
+- Liner: no tourists' own look or souvenir goods (art). Level-10 card: the worn mothership turns in it (D1316; not yet seen in a window).
+- Lantern Festival: scene added (D1310); market touches and their models D1311–D1315 (headless only, not seen in a window).
 - Island: the scene shows the old models at the old spots for the new projects (art list); no island build
   mode/storehouse. Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
 - New partner goods (spices, coconut, cocoa, coffee, books) and island crops still need their art before they go in.

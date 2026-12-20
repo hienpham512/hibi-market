@@ -12977,3 +12977,8 @@ tips (64 stations along the span); each flight feather a slightly lighter or dar
 no raised lines; the kite's six primaries real tapered feathers with round tips, curling up, a shaft on each; the
 flight feathers dark underneath too (the paler underside no longer shows at the edge); the tail's end scalloped,
 forked for the kite, rounded for the gull.
+
+## D1316 — The level-10 card shows the mothership
+HANDOFF listed "no 3D preview in the level-10 card" (D1304). Above its words and "Show me", the card now has a small
+3D window of its own (own world, clear background): the worn mothership under her tarp on a round patch of calm water,
+turning slowly and bobbing. Only the card with show_me_text has it; other level-ups stay as they were.
