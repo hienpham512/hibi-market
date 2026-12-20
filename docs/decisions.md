@@ -12704,3 +12704,5 @@ The models lost what read as generated: the peels' rows of identical dots (pores
 studded scales and stick fins (scales in the surface, a darker back, fins as membranes with rays, a crescent tail), the
 goya's identical wart balls (low ridges) and a floating cut end. RENDER_TO=<dir> blender -b --python
 tools/blender/new_goods.py renders them.
+The milestone decorations' six icons rendered the same way (stone, wood, tile, straw, water, cloth and plant surfaces
+added to icon_render's kinds; a painted model, the hare, keeps its own texture).

@@ -25,6 +25,13 @@ KINDS = [
     (("Cover", "Pages", "Slip", "Thread", "Cord", "Tie", "Knot", "Stitch"), ("paper", 120.0, 0.12, 0.2, 0.85)),
     (("Leaf", "Midrib"), ("veins", 40.0, 0.18, 0.3, 0.5)),
     (("Shell", "Flesh"), ("speckle", 80.0, 0.12, 0.2, 0.5)),
+    (("Stone", "Rock", "Rim", "Plinth", "Base", "Boulder", "PondBed", "Lantern", "Fox"), ("pores", 60.0, 0.18, 0.5, 0.9)),
+    (("Wood", "Plank", "Board", "Post", "Rail", "Lintel", "Tie", "Bridge", "Strake", "Gunwale", "Drum"), ("grain", 30.0, 0.2, 0.35, 0.7)),
+    (("Tile", "Roof", "Bark", "Ridge"), ("speckle", 70.0, 0.15, 0.3, 0.8)),
+    (("Water", "PondWater"), ("speckle", 20.0, 0.06, 0.05, 0.08)),
+    (("Straw", "Mino", "Cushion", "Rope"), ("fibre", 80.0, 0.25, 0.5, 0.95)),
+    (("Moss", "Fern", "Frond", "Lotus", "Petal"), ("veins", 60.0, 0.2, 0.3, 0.6)),
+    (("Canopy", "Streamer", "Noren", "Shide"), ("weave", 120.0, 0.12, 0.2, 0.85)),
 ]
 DEFAULT = ("speckle", 80.0, 0.15, 0.25, 0.6)
 
@@ -38,6 +45,8 @@ def kind_of(name):
 
 def surface(mat):
     """Rebuild a material's nodes: its base colour varied by a pattern of its kind, a bump, its roughness."""
+    if mat.use_nodes and any(n.type == "TEX_IMAGE" for n in mat.node_tree.nodes):
+        return  # (a painted model, the game's animals: its own texture kept)
     pattern, scale, spread, bump, rough = kind_of(mat.name)
     base = (0.8, 0.8, 0.8, 1.0)
     if mat.use_nodes and mat.node_tree.nodes.get("Principled BSDF"):

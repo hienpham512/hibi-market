@@ -309,6 +309,10 @@ if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for name in args or list(MODELS):
         out = MODELS[name]()
+        if os.environ.get("RENDER_TO"):  # (D1276's realistic icon render)
+            import icon_render
+            icon_render.render(os.path.join(os.environ["RENDER_TO"], "catalog_" + out + ".png"))
+            continue
         tris = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == "MESH" for p in o.data.polygons)
         k.export(os.path.join(OUT, out + ".glb"))
         print("MODEL", out, "objects", len(bpy.data.objects), "triangles", tris)
