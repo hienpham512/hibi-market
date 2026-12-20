@@ -104,6 +104,7 @@ func _step() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
 		_busy = false
 		return
+	_festival_view(plan)  # (D1310: its scene while it is on and the player is at the market)
 	if bool(plan.get("festival", false)):  # (D1303: the Lantern Festival: no giant to face; its reward once)
 		if GiantRules.festival_now(game) and not bool(plan.get("festival_claimed", false)) and not _busy:
 			_busy = true
@@ -169,6 +170,25 @@ func _step() -> void:
 	if giant != null and market != null and not game.giant.is_empty():
 		_roam(market)  # (D1150: hungry, it goes building to building)
 		_flee(market)  # (D1151: everyone near it runs away)
+
+
+## D1310: the Lantern Festival's scene (sky lanterns, giants strolling in peace) at the market while it is on.
+var _festival: FestivalScene
+
+
+func _festival_view(plan: Dictionary) -> void:
+	var market := _market()
+	var on: bool = bool(plan.get("festival", false)) and GiantRules.festival_now(play.game) \
+		and play.game.now() <= int(plan.get("to", 0)) and market != null and market.layout != null
+	if on and (_festival == null or not is_instance_valid(_festival)):
+		_festival = FestivalScene.new()
+		_festival.name = "LanternFestival"
+		_festival.market = market
+		_festival.day = int(plan.get("day", 0))
+		market.add_child(_festival)
+	elif not on and _festival != null and is_instance_valid(_festival):
+		_festival.queue_free()
+		_festival = null
 
 
 ## The liked items tonight as words with what the player has: "rice (6), pumpkins (0)".

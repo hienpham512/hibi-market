@@ -12916,3 +12916,12 @@ harvests, fish, talks, thieves caught) and the ending's reward: 20,000 coins, 20
 through `ending_claim` (rule 6; the fanfare only after it is accepted, rule 7). Then "Keep playing" (free play: the
 challenges, milestones, the Lantern Festival). Closed unclaimed, it waits as the first row of the Chapters card; a save
 already past the end gets that row too. Tested headless only; not yet seen in a window.
+
+## D1310 — The Lantern Festival's scene
+D1303 gave the festival its rules and reward only. Now, while it is on and the player is at the market, a
+FestivalScene stands over the market: 40 paper sky lanterns (warm glowing paper, a dark frame ring) rise from round
+the middle, sway in a soft breeze and fade high up, new ones always rising; 5 of them carry real lights. Two giant
+spirits (by the night, from Daidarabotchi, Mikoshi-nyūdō, Yuki-nyūdō, Ōgama) stroll a slow loop of street points round
+the town's edge, stopping to look up: no meter, no smashing, nobody runs. The lanterns are built in code (no new art);
+a modelled sky lantern can replace the mesh later. Debug: F8 → "Lantern Festival now" (10 minutes). Tested headless
+only; not yet seen in a window.

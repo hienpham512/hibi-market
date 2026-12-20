@@ -504,3 +504,20 @@ func test_a_visit_waits_while_the_player_is_away() -> void:
 	assert_false(game.giant.has("paused_at"), "running again")
 	assert_eq(float(game.giant.need), 10.0, "the rest as it was")
 	_teardown()
+
+
+func test_the_festival_scene_lanterns_rise() -> void:
+	# D1310: the scene's sky lanterns rise and start again from the bottom once high up
+	var f := FestivalScene.new()
+	f.day = 3
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(f)
+	var l := f.get_child(0) as Node3D
+	var y0: float = l.position.y
+	f._process(0.5)
+	assert_true(l.position.y > y0, "it rises")
+	f._process(80.0)
+	assert_true(l.position.y < FestivalScene.TOP, "high up, it starts again")
+	assert_eq(f.get_child_count(), FestivalScene.LANTERNS, "every lantern (no market: no giants)")
+	host.free()

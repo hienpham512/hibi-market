@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim", &"giant_pause", &"giant_resume"]:
+			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim", &"giant_pause", &"giant_resume", &"giant_debug_festival"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -720,6 +720,15 @@ func _giant_debug_time_up(_r: BackendRequest) -> BackendResult:
 	if not OS.is_debug_build() or game.giant.is_empty():
 		return BackendResult.refuse("", &"bad_request")
 	game.giant["until"] = game.now()
+	return _ok_empty()
+
+
+## D1310: debug builds only: tonight is the Lantern Festival, from now for 10 minutes (to see its scene).
+func _giant_debug_festival(_r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build() or not game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	game.giant_night = {"day": MarketRules.game_day(game.now()), "giant": "", "from": game.now(), "to": game.now() + 600,
+		"strength": 0, "festival": true}
 	return _ok_empty()
 
 
