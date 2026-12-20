@@ -13266,3 +13266,8 @@ The owner: "defeating the thief and the giant gives XP too". As the challenges (
 level needs (in fives, at least 20): a giant fed full in time 10% (515 XP at level 8), almost full when its time ran
 out 5%, sent home by the defences 6%; still hungry, nothing. A thief caught, by the player or the guards, 4% (205 XP at
 level 8). Told as "+N XP" once the rules accept it.
+
+## D1356 — A find goes only when the tool's animation is done
+The owner: "the object in the forest only disappears when the tool's animation is done". The refresh after the rules
+said yes hid it at once (it was regrowing); it is marked as going before the ask, so it stands while the tool works,
+then shrinks away. In the window: hidden during the work 11 frames of 11 before, 0 after.

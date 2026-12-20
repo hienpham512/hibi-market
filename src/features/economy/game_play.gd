@@ -9515,10 +9515,14 @@ func _gather(p: PlaceBase, index: int) -> void:
 	if find != null and _working:  # (D1348, the owner: "chopping a tree, the player can't click other trees: they wait
 		return                     # until the one being done is done")
 	_working = find != null
+	if find != null:  # (D1356, the owner: "the object only disappears when the tool's animation is done": the refresh
+		p.piece_nodes[index].set_meta(&"vanishing", true)  # after the rules said yes leaves it standing till then)
 	var r: BackendResult = await ask(&"gather", {"spot": key})  # (polish-02 #31: the rules know what stands there)
 	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
 		_working = false
+		if find != null and is_instance_valid(p.piece_nodes[index]):
+			p.piece_nodes[index].remove_meta(&"vanishing")
 		return
 	if find != null:  # (D511: the tool at work on it, then it goes; it grows back on its own time)
 		_tool_hint(p, p.piece_nodes[index], false)
