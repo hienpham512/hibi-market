@@ -414,6 +414,17 @@ func switch_to(place: StringName) -> void:
 	if place == current or _switching or not places.has(place):
 		switch_ui.show_place(current)
 		return
+	# (polish-05 §5, D1258: Hoshimi-jima is reached only on the mothership, and left only on it: leaving asks first)
+	if play != null and game != null and play.sea_ui != null and Voyages.mothership(game):
+		if place == &"island" and not Voyages.on_island(game):
+			switch_ui.show_place(current)
+			play.sea_ui.sail(true)
+			return
+		if place != &"island" and Voyages.on_island(game):
+			switch_ui.show_place(current)
+			if await play.sea_ui.ask_leave():
+				play.sea_ui.sail(false)
+			return
 	_switching = true
 	hud.close_popups()
 	if play != null:

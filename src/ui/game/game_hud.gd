@@ -8,6 +8,8 @@ extends CanvasLayer
 
 signal storehouse_pressed
 signal customers_pressed  # (D1198: the customers' count clicked)
+signal mood_pressed  # (polish-05 §6, D1258: the market mood clicked: "Why?")
+const MOOD_COLOURS: Array[Color] = [Color("e8806a"), Color("e8b36a"), Color("e8e0cc"), Color("b9e08a"), Color("8fe0a8")]
 signal customers_met_pressed  # (D1220: the Toolkit's Customers: who the player has talked to)
 signal shop_pressed
 signal build_pressed
@@ -46,6 +48,7 @@ var _fox: Label
 var _level: Label
 var _skill_dot: Control
 var _xp: ProgressBar
+var _mood: Button  # (polish-05 §6: the market mood under the level's bar)
 var _atmos: Label
 var _clock: Label
 var _weather: Label
@@ -221,6 +224,15 @@ func _ready() -> void:
 	lv_col.add_child(lv_name)
 	_xp = _bar(78.0)
 	lv_col.add_child(_xp)
+	_mood = UiStyle.button("", 8)
+	_mood.name = "MoodChip"
+	_mood.flat = true
+	_mood.focus_mode = Control.FOCUS_NONE
+	_mood.tooltip_text = tr("Market mood: click to see why")
+	_mood.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_mood.add_theme_constant_override(&"h_separation", 3)
+	_mood.pressed.connect(func() -> void: mood_pressed.emit())
+	lv_col.add_child(_mood)
 	# the money: coins, kokorozuke and the market's atmosphere
 	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(14, 6, 16, 6))
 	top.add_child(wallet)
@@ -876,6 +888,10 @@ func _process(delta: float) -> void:
 			_skill_dot.visible = game.skill_points() > 0
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level) if game.level < LevelTrack.MAX_LEVEL else LevelTrack.GIFT_XP)  # (D820)
 		_atmos.text = grouped(atmosphere)
+		if _mood != null:  # (polish-05 §6: its tier's name and kanji, coloured by how happy)
+			var t: int = MarketMood.tier(game)
+			_mood.text = "%s %s" % [MarketMood.TIER_KANJI[t], tr(MarketMood.TIER_NAMES[t])]
+			_mood.add_theme_color_override(&"font_color", MOOD_COLOURS[t])
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
 			_today_badge.visible = n > 0

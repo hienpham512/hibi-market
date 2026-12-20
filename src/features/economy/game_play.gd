@@ -11,6 +11,7 @@ const CLICK_PIXELS: float = 7.0
 
 var game: GameState
 var hud: GameHud
+var sea_ui: SeaUi
 var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
@@ -111,6 +112,8 @@ func _ready() -> void:
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
 	hud.customers_pressed.connect(open_customers_here)  # (D1198)
+	sea_ui = SeaUi.new(self)  # (polish-05, D1258: the sea's and the island trip's windows)
+	hud.mood_pressed.connect(func() -> void: sea_ui.open_mood())
 	hud.customers_met_pressed.connect(open_customers_met)  # (D1220)
 	hud.town_pressed.connect(open_town)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
@@ -2573,7 +2576,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm",
 	&"buy_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
 	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"change_order",  # (D924: rush without a card)
-	&"upgrade_house"]
+	&"upgrade_house", &"repair_port", &"unlock_mothership", &"office_upgrade", &"hire_crew", &"pay_debt"]  # (polish-05)
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 ## D970 (the owner: "remove this card from the chapters' and the challenges' reward claims only"): their coins fly to
@@ -7019,6 +7022,8 @@ func _process(delta: float) -> void:
 	_update_hover(delta)
 	_follow_held()
 	_rock_luxury_ship()
+	if sea_ui != null:
+		sea_ui.tick(delta)  # (polish-05: the sea's time: ships, requests, tickets, wages)
 	_expire_tick -= delta
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
@@ -10261,7 +10266,9 @@ func _fill_donations(w: CatalogWindow) -> void:
 func open_ticket_office() -> void:
 	var w := CatalogWindow.new()
 	w.title = tr("Ship ticket office")
-	w.tabs = [["ship", tr("The island's ship"), _fill_ticket_office]]
+	# (polish-05 §5, D1258: the mothership, the tickets and the crew; the old charter gone)
+	w.tabs = [["ship", tr("Mothership"), sea_ui.fill_mothership], ["star", tr("Ticket office"), sea_ui.fill_office],
+		["staff", tr("Crew"), sea_ui.fill_crew]]
 	if IslandRules.ship(game):  # (D839: its own tab, so the ship's button stays at the top of the first)
 		w.tabs.append(["sea_glass", tr("Sea glass exchange"), _fill_sea_glass_exchange])
 	open_window(w)
@@ -21054,8 +21061,13 @@ func open_port(at_tab: int = 0, highlight: String = "") -> void:
 	w.tabs = [["ship", tr("Import"), _fill_boats_import], ["boat_stall", tr("Export"), _fill_boats_export],
 		["orders", tr("Requests"), _fill_boats_requests],
 		["ship", tr(String(SHIP_NAMES["trader"])), func(win: CatalogWindow) -> void: _ship_tab(win, "trader")],
-		["ship", tr(String(SHIP_NAMES["cargo"])), func(win: CatalogWindow) -> void: _ship_tab(win, "cargo")]]
+		["ship", tr(String(SHIP_NAMES["cargo"])), func(win: CatalogWindow) -> void: _ship_tab(win, "cargo")],
+		["ship", tr("Trade"), sea_ui.fill_trade],  # (polish-05 §3, D1258: the port's repair, partners, pre-orders)
+		["orders", tr("Import requests"), sea_ui.fill_requests,
+			func() -> bool: return ImportRequests.open_requests(game).any(func(e: Variant) -> bool: return Materials.has_all(game, (e as Dictionary).goods))]]
 	w.tab = at_tab
+	if at_tab == 0 and SeaTrade.sea_open(game) and not SeaTrade.port_ready(game):
+		w.tab = 5  # (the port to mend first)
 	open_window(w)
 
 
