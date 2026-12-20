@@ -4626,6 +4626,9 @@ msgstr "Hallo! Ich freue mich immer, hierherzukommen."
 msgid "Helper"
 msgstr "Helfer"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "Die Helfer pausieren hier: Nur du stellst her und holst ab."
+
 msgid "Helpers do it first"
 msgstr "Helfer machen es zuerst"
 
@@ -4634,6 +4637,9 @@ msgstr "Helfer zuerst"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "Helfer zuerst: jede Ware, ob sie wächst oder nicht; die Hofhelfer erledigen die markierten zuerst."
+
+msgid "Helpers may make, collect and rush here."
+msgstr "Helfer dürfen hier herstellen, abholen und beschleunigen."
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Hennen legen nach einer Mahlzeit Reis Eier."
@@ -5588,6 +5594,9 @@ msgstr "Legendär"
 
 msgid "Let go"
 msgstr "Entlassen"
+
+msgid "Let helpers work here"
+msgstr "Helfer hier arbeiten lassen"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "In die Wildnis zurücklassen. Seine Herzen gehen mit."
@@ -7262,6 +7271,9 @@ msgstr "Einfügen (V)"
 
 msgid "Paths"
 msgstr "Wege"
+
+msgid "Pause helpers here"
+msgstr "Helfer hier pausieren"
 
 msgid "Pause order takers"
 msgstr "Annehmer pausieren"

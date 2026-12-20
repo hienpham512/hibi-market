@@ -13330,3 +13330,10 @@ town hall says 98%". D1343 cut each object's clicks to a tenth, but hits made be
 made, refused as "needs_tool". The area stayed at 44 of 45 (98%), and the gathering spots inside it (rocks, clay,
 caves) open only once it is cleared to the end. Now such an object clears on the next click, with no tool used (the
 rules and the click both). test_mountain_clear covers it.
+
+## D1363 — A factory can be paused for the helpers
+The owner: "the factory can have a pause button so helpers will not touch it anymore". The factory's Make tab has
+"Pause helpers here" / "Let helpers work here" (like the order takers' pause, D1220). A paused factory is the
+player's alone: the rules refuse any helper's craft, collect and rush there (`paused`), and the helpers' rounds pass
+it by (the order keeper, the factory keeper, the keeper's rush). The player's own Make, Collect and Rush work as
+before. Saved in prefs.factories_paused. test_factory_pause covers it.

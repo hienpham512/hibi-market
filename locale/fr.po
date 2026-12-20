@@ -4626,6 +4626,9 @@ msgstr "Bonjour ! J'ai toujours hâte de venir ici."
 msgid "Helper"
 msgstr "Aide"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "Les aides sont en pause ici : vous seul fabriquez et récupérez."
+
 msgid "Helpers do it first"
 msgstr "Les aides s'en occupent d'abord"
 
@@ -4634,6 +4637,9 @@ msgstr "Aides d'abord"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "Aides d'abord : n'importe quel bien, qu'il pousse ou non ; les aides de la ferme font d'abord ceux marqués."
+
+msgid "Helpers may make, collect and rush here."
+msgstr "Les aides peuvent fabriquer, récupérer et accélérer ici."
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Les poules pondent après un repas de riz."
@@ -5588,6 +5594,9 @@ msgstr "Légendaire"
 
 msgid "Let go"
 msgstr "Renvoyer"
+
+msgid "Let helpers work here"
+msgstr "Laisser les aides travailler ici"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "Le rendre à la nature. Ses cœurs partent avec lui."
@@ -7262,6 +7271,9 @@ msgstr "Coller (V)"
 
 msgid "Paths"
 msgstr "Chemins"
+
+msgid "Pause helpers here"
+msgstr "Mettre les aides en pause ici"
 
 msgid "Pause order takers"
 msgstr "Mettre en pause"

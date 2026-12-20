@@ -4626,6 +4626,9 @@ msgstr "こんにちは！ここに来るのがいつも楽しみなの。"
 msgid "Helper"
 msgstr "手伝い"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "ここでは手伝いを止めています。作るのも受け取るのもあなただけです。"
+
 msgid "Helpers do it first"
 msgstr "手伝いが先にやる"
 
@@ -4634,6 +4637,9 @@ msgstr "手伝い優先"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "手伝い優先：育っていてもいなくても、どの品でも。印をつけたものを手伝いが最初にします。"
+
+msgid "Helpers may make, collect and rush here."
+msgstr "手伝いはここで作る・受け取る・急がせることができます。"
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "ニワトリは米を食べると卵を産みます。"
@@ -5588,6 +5594,9 @@ msgstr "伝説"
 
 msgid "Let go"
 msgstr "やめてもらう"
+
+msgid "Let helpers work here"
+msgstr "手伝いに任せる"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "野に帰します。ハートも一緒に消えます。"
@@ -7262,6 +7271,9 @@ msgstr "貼り付け (V)"
 
 msgid "Paths"
 msgstr "道"
+
+msgid "Pause helpers here"
+msgstr "ここの手伝いを止める"
 
 msgid "Pause order takers"
 msgstr "注文受付を一時停止"

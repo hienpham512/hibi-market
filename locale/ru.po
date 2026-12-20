@@ -4626,6 +4626,9 @@ msgstr "Здравствуйте! Я всегда с радостью сюда �
 msgid "Helper"
 msgstr "Помощник"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "Помощники здесь на паузе: делаете и забираете только вы."
+
 msgid "Helpers do it first"
 msgstr "Помощники делают первым"
 
@@ -4634,6 +4637,9 @@ msgstr "Помощникам сначала"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "Помощникам сначала: любой товар, растёт он или нет; помощники фермы займутся отмеченными в первую очередь."
+
+msgid "Helpers may make, collect and rush here."
+msgstr "Помощники могут здесь делать, забирать и ускорять."
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Куры несут яйца после риса."
@@ -5588,6 +5594,9 @@ msgstr "Легендарный"
 
 msgid "Let go"
 msgstr "Отпустить"
+
+msgid "Let helpers work here"
+msgstr "Пустить помощников"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "Отпустить на волю. Его сердечки уйдут вместе с ним."
@@ -7262,6 +7271,9 @@ msgstr "Вставить (V)"
 
 msgid "Paths"
 msgstr "Дорожки"
+
+msgid "Pause helpers here"
+msgstr "Остановить помощников здесь"
 
 msgid "Pause order takers"
 msgstr "Приостановить приём"

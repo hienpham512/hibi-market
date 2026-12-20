@@ -4626,6 +4626,9 @@ msgstr "Xin chào! Mình luôn mong được đến đây."
 msgid "Helper"
 msgstr "Người giúp"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "Người giúp đang tạm dừng ở đây: chỉ bạn làm và thu."
+
 msgid "Helpers do it first"
 msgstr "Người giúp làm trước"
 
@@ -4634,6 +4637,9 @@ msgstr "Ưu tiên người giúp"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "Ưu tiên người giúp: bất kỳ món nào, đang lớn hay chưa; người giúp làm món được đánh dấu trước."
+
+msgid "Helpers may make, collect and rush here."
+msgstr "Người giúp có thể làm, thu và làm nhanh ở đây."
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "Gà đẻ trứng sau bữa cơm."
@@ -5588,6 +5594,9 @@ msgstr "Truyền thuyết"
 
 msgid "Let go"
 msgstr "Cho nghỉ"
+
+msgid "Let helpers work here"
+msgstr "Cho người giúp làm ở đây"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "Thả nó về với thiên nhiên. Trái tim của nó cũng đi theo."
@@ -7262,6 +7271,9 @@ msgstr "Dán (V)"
 
 msgid "Paths"
 msgstr "Đường đi"
+
+msgid "Pause helpers here"
+msgstr "Tạm dừng người giúp ở đây"
 
 msgid "Pause order takers"
 msgstr "Tạm dừng nhận đơn"

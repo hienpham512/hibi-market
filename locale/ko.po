@@ -4626,6 +4626,9 @@ msgstr "안녕하세요! 여기 오는 게 늘 기다려져요."
 msgid "Helper"
 msgstr "도우미"
 
+msgid "Helpers are paused here: only you make and collect."
+msgstr "여기서는 도우미를 멈췄어요. 만들고 거두는 건 당신만 해요."
+
 msgid "Helpers do it first"
 msgstr "도우미가 먼저 하기"
 
@@ -4634,6 +4637,9 @@ msgstr "도우미 우선"
 
 msgid "Helpers first: any good, growing or not; the farm helpers do the marked ones before anything else."
 msgstr "도우미 우선: 자라는 중이든 아니든 어떤 물건이든; 표시한 것을 도우미가 가장 먼저 합니다."
+
+msgid "Helpers may make, collect and rush here."
+msgstr "도우미가 여기서 만들고, 거두고, 서두를 수 있어요."
 
 msgid "Hens lay eggs after a meal of rice."
 msgstr "닭은 쌀을 먹으면 알을 낳아요."
@@ -5588,6 +5594,9 @@ msgstr "전설"
 
 msgid "Let go"
 msgstr "내보내기"
+
+msgid "Let helpers work here"
+msgstr "도우미에게 맡기기"
 
 msgid "Let it go back to the wild. Its hearts go with it."
 msgstr "야생으로 돌려보내요. 하트도 함께 사라져요."
@@ -7262,6 +7271,9 @@ msgstr "붙여넣기 (V)"
 
 msgid "Paths"
 msgstr "길"
+
+msgid "Pause helpers here"
+msgstr "여기 도우미 멈추기"
 
 msgid "Pause order takers"
 msgstr "주문 담당 일시 정지"

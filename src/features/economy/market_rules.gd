@@ -280,6 +280,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
+	backend.register(&"pause_factory", Callable(self, "_pause_factory"))  # (D1363)
 	backend.register(&"chapter_gift", Callable(self, "_chapter_gift_request"))  # (D1022)
 	backend.register(&"welcome_home", Callable(self, "_welcome_home"))  # (D526)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
@@ -737,6 +738,8 @@ func _craft(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
+	if not String(r.payload.get("by", "")).is_empty() and factory_paused(game, ws):
+		return _no(&"paused")  # (D1363: paused for the helpers)
 	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
 	if slots_used(game, ws) >= queue_size(at_level):
 		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
@@ -806,6 +809,8 @@ static func craft_progress(state: GameState, ws: String) -> float:
 
 func _collect(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
+	if not String(r.payload.get("by", "")).is_empty() and factory_paused(game, ws):
+		return _no(&"paused")  # (D1363)
 	if craft_progress(game, ws) < 1.0:
 		return _no(&"not_ready")
 	var first: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
@@ -2853,6 +2858,8 @@ func _rush(r: BackendRequest) -> BackendResult:
 		return _no(&"not_ready")
 	var price: Vector2i = rush_price(game, kind, key)
 	var by := String(r.payload.get("by", ""))
+	if not by.is_empty() and kind == "craft" and factory_paused(game, key):
+		return _no(&"paused")  # (D1363)
 	if not by.is_empty():  # (D499: the order keeper, allowed to)
 		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)):
 			return _no(&"not_allowed")
@@ -3912,6 +3919,25 @@ func _set_taking(r: BackendRequest) -> BackendResult:
 			exclude.append(String(id))
 	game.staff[who]["taking"] = {"max": clampi(int(r.payload.get("max", TAKER_MAX)), 1, 60), "prefer": prefer, "exclude": exclude}
 	return _ok()
+
+
+## D1363 (the owner: "the factory can have a pause button so helpers will not touch it anymore"): pause_factory
+## {workshop, paused}. A paused factory is the player's alone: no helper makes, collects or rushes there.
+func _pause_factory(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	if ws.is_empty():
+		return _no(&"bad_request")
+	var list: Array = (game.prefs.get("factories_paused", []) as Array).duplicate()
+	list.erase(ws)
+	if bool(r.payload.get("paused", false)):
+		list.append(ws)
+	game.prefs["factories_paused"] = list
+	game.notify()
+	return BackendResult.accept("", {"paused": list.has(ws)})
+
+
+static func factory_paused(state: GameState, ws: String) -> bool:
+	return (state.prefs.get("factories_paused", []) as Array).has(ws)
 
 
 ## D1220 (the owner: "in Taken orders, a pause button: the order takers take no more orders"): pause_takers {paused}.

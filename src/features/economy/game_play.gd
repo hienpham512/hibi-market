@@ -4587,6 +4587,22 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 		head.add_child(rush_all)
 	head.add_child(collect)
 	w.row(head)
+	# D1363 (the owner: "a pause button so helpers will not touch it anymore"): the helpers kept off this factory
+	var paused: bool = MarketRules.factory_paused(game, ws)
+	var pause_row := HBoxContainer.new()
+	pause_row.add_theme_constant_override(&"separation", 12)
+	var said: Label = _plain(tr("Helpers are paused here: only you make and collect.") if paused
+		else tr("Helpers may make, collect and rush here."), 10, Color("ffb38a") if paused else Color(UiPanel.TEXT, 0.75))
+	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_row.add_child(said)
+	var pb: Button = UiStyle.button(tr("Let helpers work here") if paused else tr("Pause helpers here"), 11)
+	UiStyle.kind(pb, &"primary" if paused else &"default")
+	pb.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"pause_factory", {"workshop": ws, "paused": not paused})
+		if r.accepted:
+			_refresh_window())
+	pause_row.add_child(pb)
+	w.row(pause_row)
 	var places := GridContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
 	places.columns = 5  # (no long rows: D87)
 	places.add_theme_constant_override(&"h_separation", 8)
@@ -12861,6 +12877,8 @@ func _order_work(who: String, farm: FarmBase) -> void:
 			if recipe == null:
 				continue
 			var ws := String(recipe.workshop)
+			if MarketRules.factory_paused(game, ws):  # (D1363: the player's alone)
+				continue
 			if MarketRules.craft_progress(game, ws) >= 1.0 and (await _staff_ask(&"collect", {"workshop": ws}, who)).accepted:
 				return
 			var have: bool = true
@@ -13016,6 +13034,8 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 
 
 func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -> bool:
+	if MarketRules.factory_paused(game, ws):  # (D1363)
+		return false
 	var slot: BuildingSlot = farm.layout.building(StringName(ws))
 	if slot == null:
 		return false
@@ -13785,7 +13805,7 @@ func _keeper_make_room(who: String, need: Dictionary) -> bool:
 			if String(rc.output) != String(id):
 				continue
 			var ws: String = String(rc.workshop)
-			if not game.crafting.has(ws):
+			if not game.crafting.has(ws) or MarketRules.factory_paused(game, ws):  # (D1363)
 				break
 			var step: int = MarketRules.factory_step(game, ws)
 			if MarketRules.slots_used(game, ws) < MarketRules.queue_size(step):
