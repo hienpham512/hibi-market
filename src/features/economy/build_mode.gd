@@ -35,6 +35,9 @@ var _place_window: CatalogWindow
 ## Polish-04 #12 (the owner: "in tree build mode (planting trees), only trees can be placed"): Place and the shop show
 ## only trees, and only trees can be picked up.
 var tree_mode: bool = false
+## D1319 (polish-05 §1, Project 2: "island build mode"): building on Hoshimi-jima, once the keeper's house is repaired:
+## decorations only, set down in the village on dry land; the island's own rocks and trees stay where they are.
+var island: bool = false
 var _op_ids: int = 0
 var _right_at: Vector2 = Vector2.INF  # (where the right button went down: a click, not a turn of the camera)
 
@@ -49,7 +52,12 @@ func toggle() -> void:
 func start() -> void:
 	if active:
 		return
-	if play != null and not play.place() is FarmBase:  # (polish-04 #15: build mode only on the farm and in the market)
+	island = play != null and play.place() is IslandBase
+	if island and not island_allowed(game):
+		if hud != null:
+			hud.toast(tr("Repair the keeper's house first: then you can decorate the island."))
+		return
+	if play != null and not island and not play.place() is FarmBase:  # (polish-04 #15: build mode only on the farm and in the market)
 		return
 	active = true
 	session.clear()
@@ -58,6 +66,16 @@ func start() -> void:
 	chosen = {}
 	_show_bar(true)
 	_update_hint()
+
+
+## D1319: the island's build mode opens with its keeper's house repaired.
+static func island_allowed(state: GameState) -> bool:
+	return state != null and IslandRules.restored(state, "keeper_house")
+
+
+## D1319: what can go on the island: the catalogue's decorations (no stalls, trees, plots, workshops or pens).
+static func island_entry(e: Dictionary) -> bool:
+	return String(e.get("kind", "")) == "decor"
 
 
 # --- the player's things and the shop -------------------------------------------------------------------------------
@@ -86,10 +104,14 @@ func owned_entries() -> Array:
 				out.append(_entry_from_tree(tree_only, _owned(tkey)))
 		return out
 	for e: Dictionary in play.catalog.entries:
+		if island and not island_entry(e):
+			continue
 		var key: String = _key_of(e)
 		var have: int = _owned(key)
 		if have > 0 or session.in_cart(key) > 0:
 			out.append(_entry_from_catalog(e, have))
+	if island:
+		return out
 	for t: Variant in game.tree_types.values():
 		var tree: TreeData = t
 		var key: String = "sapling:" + String(tree.id)
@@ -160,7 +182,11 @@ func _owned(key: String) -> int:
 func shop_sections() -> Array:
 	var decor: Array = []
 	for e: Dictionary in play.catalog.entries:
+		if island and not island_entry(e):
+			continue
 		decor.append(_entry_from_catalog(e, _owned(_key_of(e))))
+	if island:
+		return [["category_decor", tr("Decorations"), decor]]
 	var trees: Array = []
 	for t: Variant in game.tree_types.values():
 		trees.append(_entry_from_tree(t as TreeData, _owned("sapling:" + String((t as TreeData).id))))
@@ -310,6 +336,7 @@ func finish(keep: bool, pay: bool) -> void:
 	_last_entry = {}
 	active = false
 	tree_mode = false
+	island = false
 	_show_bar(false)
 	if p != null:
 		play.hud.atmosphere = p.atmosphere()
@@ -458,7 +485,8 @@ func _commit(p: PlaceBase) -> void:
 			"sell":
 				var payload: Dictionary = {"model": String(op.model), "x": float(op.x), "z": float(op.z), "yaw": float(op.yaw)}
 				if op.has("entry_ref"):
-					payload["added"] = (game.place_edits(&"farm").added as Array).find(op.entry_ref)
+					payload["added"] = (game.place_edits(p.place_id).added as Array).find(op.entry_ref)
+					payload["place"] = String(p.place_id)
 				else:
 					payload["index"] = int(op.index)
 				var r4: BackendResult = await play.ask(&"sell_decor", payload)
@@ -572,7 +600,12 @@ func click(point: Vector3) -> void:
 			return
 		if hit.type == "piece":
 			var i: int = int(hit.index)
+			if island and not (p.layout.pieces[i] as PlacePiece).has_meta(&"entry"):
+				_choose({})  # (D1319: the island's own rocks and trees are not the player's to move)
+				return
 			_choose({"type": "piece", "index": i, "node": p.piece_nodes[i]})
+		elif island:
+			_choose({})  # (D1319: the island's places are restored through their projects, not moved)
 		else:
 			_choose({"type": "building", "slot": hit.slot, "node": p.building_nodes[(hit.slot as BuildingSlot).id]})
 		return
@@ -863,6 +896,8 @@ func _room(p: PlaceBase, at: Vector3) -> bool:
 			return false
 		return not (p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL
 			and not game.water_plots.has(MarketRules.farm_water_plot_at(p.terrain, at.x, at.z)))  # (D641)
+	if island:  # (D1319: in the village, on dry land)
+		return IslandBase.VILLAGE.has_point(Vector2(at.x, at.z)) and not (p.terrain != null and p.terrain.height(at.x, at.z) < LookDev.WATER_LEVEL)
 	var tile: bool = held.type == "new" and String((held.entry.get("entry", {}) as Dictionary).get("id", "")).begins_with("tile_")
 	# D582 (the owner: "anywhere they want, on condition they have bought that land"): on the farm's own land (the
 	# base land and the meadows bought)
@@ -1206,8 +1241,10 @@ func _ask_sell_now(p: PlaceBase, i: int) -> void:
 		return
 	BuildBar.ask_sell(hud, tr(String(e.name)), int(e.cost) / 2, func() -> void:
 		var payload: Dictionary = {"model": model, "x": piece.position.x, "z": piece.position.z, "yaw": piece.yaw_degrees}
+		var at_place: StringName = play.place().place_id if play.place() != null else &"farm"
 		if piece.has_meta(&"entry"):
-			payload["added"] = (game.place_edits(&"farm").added as Array).find(piece.get_meta(&"entry"))
+			payload["added"] = (game.place_edits(at_place).added as Array).find(piece.get_meta(&"entry"))
+			payload["place"] = String(at_place)
 		else:
 			payload["index"] = i
 		var r: BackendResult = await play.ask(&"sell_decor", payload)
@@ -1283,7 +1320,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if Controls.pressed(event, &"hibi_build"):
-		if play != null and (play.place() is FarmBase) or active:  # (polish-04 #15)
+		if play != null and (play.place() is FarmBase or play.place() is IslandBase) or active:  # (polish-04 #15; D1319 the island)
 			toggle()
 	elif Controls.pressed(event, &"hibi_turn"):
 		if active and held.is_empty() and not chosen.is_empty() and String(chosen.type) != "":

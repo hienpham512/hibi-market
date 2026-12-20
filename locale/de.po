@@ -7887,6 +7887,9 @@ msgstr "%s reparieren"
 msgid "Repair the keeper's house"
 msgstr "Das Haus des Wärters reparieren"
 
+msgid "Repair the keeper's house first: then you can decorate the island."
+msgstr "Repariere zuerst das Haus des Leuchtturmwärters: dann kannst du die Insel schmücken."
+
 msgid "Repair the port"
 msgstr "Den Hafen reparieren"
 

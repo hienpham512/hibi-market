@@ -7887,6 +7887,9 @@ msgstr "修理%s"
 msgid "Repair the keeper's house"
 msgstr "修好守灯人的房子"
 
+msgid "Repair the keeper's house first: then you can decorate the island."
+msgstr "先修好守灯人的房子，然后就能装饰小岛了。"
+
 msgid "Repair the port"
 msgstr "修好港口"
 

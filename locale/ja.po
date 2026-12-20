@@ -7887,6 +7887,9 @@ msgstr "%sを修理"
 msgid "Repair the keeper's house"
 msgstr "灯台守の家を直す"
 
+msgid "Repair the keeper's house first: then you can decorate the island."
+msgstr "まず灯台守の家を直しましょう。そうすれば島を飾れます。"
+
 msgid "Repair the port"
 msgstr "港を直す"
 

@@ -47,7 +47,7 @@ window, test copy) **no errors**; probes on your save with `--no-save` (nothing 
   window return, night guards patrolling.
 - Liner: tourists carry a camera and take photos (D1317) and look for souvenirs, four gift packs from the craft table (D1318). Level-10 card: the worn mothership turns in it (D1316; not yet seen in a window).
 - Lantern Festival: scene added (D1310); market touches and their models D1311–D1315 (headless only, not seen in a window).
-- Island: the scene shows the old models at the old spots for the new projects (art list); no island build
+- Island: the scene shows the old models at the old spots for the new projects (art list); build mode with the keeper's house (D1319, not seen in a window); no separate
   mode/storehouse. Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
 - Partner goods and island crops have their art (D1275–D1276); no recipes use them yet.
 

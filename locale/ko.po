@@ -7887,6 +7887,9 @@ msgstr "%s 수리"
 msgid "Repair the keeper's house"
 msgstr "등대지기의 집 고치기"
 
+msgid "Repair the keeper's house first: then you can decorate the island."
+msgstr "먼저 등대지기의 집을 고치세요. 그러면 섬을 꾸밀 수 있어요."
+
 msgid "Repair the port"
 msgstr "항구 고치기"
 

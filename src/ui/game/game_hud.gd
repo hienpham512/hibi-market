@@ -1457,7 +1457,7 @@ func set_place(place: StringName) -> void:
 			(_dock[icon] as Control).visible = ONLY_IN[icon] == place
 	# polish-04 #15 (the owner: "build mode only exists in the farm and the market"): no Build button elsewhere
 	if _dock.has("build"):
-		_build_here = place in [&"farm", &"market"]
+		_build_here = place in [&"farm", &"market", &"island"]  # (D1319: the island too, once its keeper's house is repaired)
 		var cell: Control = (_dock["build"] as Control).get_parent().get_parent() as Control
 		if cell != null:
 			cell.visible = _build_here

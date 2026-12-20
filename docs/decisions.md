@@ -12998,3 +12998,12 @@ a matcha gift tin, a senbei gift box, a honey gift jar, yokan in furoshiki. Item
 code per good). Tourists (D1317) go first to a shop with a souvenir on its shelf (70%) and take souvenirs first at the
 counter. Pictures in tools/blender/new_goods.py (rendered lit), hand-drawn line icons; names in 10 languages. The CJK
 font subset was not rerun (the game was open): some of the new names' characters may show as boxes until it is.
+
+## D1319 — Build mode on the island
+polish-05 §1, Project 2 (the keeper's house) unlocks "island storehouse, island build mode". Build (button or B) now
+works on Hoshimi-jima once the keeper's house is restored (before, a toast says to repair it): the catalogue's
+decorations only (no stalls, trees, plots, workshops or pens), set down in the village (IslandBase.VILLAGE) on dry
+land; the island's own rocks, trees and project places can't be chosen, moved or sold. What is placed is kept in the
+island's own edits (PlaceBase applies them on load like the farm's); sell_decor takes a place ("farm" or "island";
+on the island only what the player set down). The storehouse stays the one shared storehouse: a second one would
+only split the same goods. Tested by rules (test_island_build); not yet seen in a window.

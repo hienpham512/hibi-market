@@ -30,5 +30,6 @@ anyone; at most 10% taken), a crew with daily wages and capped debt.
 | 9 | Sea cave and hilltop forest | 36,000 · 50 · rope 60, iron 50, wood 70 | 2 | sea glass |
 
 Chapters 16–18 follow them (Hoshimi-jima, The stone tower, Relight the flame). Not built yet: the Lantern Festival
-itself, island crops beyond kokuto (shīkwāsā, pineapple, goya: new items with art), tide pools, the island's own
-build mode and storehouse (Project 2 says so; the old island scene's place models stand in).
+itself, island crops beyond kokuto (shīkwāsā, pineapple, goya: new items with art), tide pools. Build mode on the
+island opens with the keeper's house (D1319): decorations only, in the village on dry land; the storehouse is the
+one shared storehouse (its HUD button works everywhere).

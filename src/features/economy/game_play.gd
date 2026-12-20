@@ -61,7 +61,8 @@ func _ready() -> void:
 			guide("build_market")
 		else:
 			build.toggle()
-			guide("build_farm"))
+			if place() is FarmBase:
+				guide("build_farm"))
 	game.levelled_up.connect(func(lv: int) -> void:
 		_sound(&"fanfare")
 		_level_card.call_deferred(lv)

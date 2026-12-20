@@ -7887,6 +7887,9 @@ msgstr "Sửa %s"
 msgid "Repair the keeper's house"
 msgstr "Sửa nhà người giữ đèn"
 
+msgid "Repair the keeper's house first: then you can decorate the island."
+msgstr "Hãy sửa nhà người gác đèn trước: rồi bạn có thể trang trí hòn đảo."
+
 msgid "Repair the port"
 msgstr "Sửa cảng"
 
