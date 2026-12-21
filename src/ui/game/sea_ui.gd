@@ -187,25 +187,23 @@ func fill_crew(w: CatalogWindow) -> void:
 var _sailing: bool = false
 
 
-## D1375 (the owner: "remove the loading screen of the ship"): to the island (`to_island`) or back, at once: the
-## mothership seen leaving the harbour the first time only, then the place.
-func sail(to_island: bool) -> void:
+## D1375, D1381 (the owner: "I can not go to the island if I am not at the market, and can not go back; going to the
+## island should have a different loading screen"): to the island (`to_island`) or back to `dest` on the mainland
+## (the market if none), from wherever the player is: the rules first (Voyages' travel), then the sea crossing's own
+## screen (Places.voyage, VoyageCurtain) while the place changes.
+func sail(to_island: bool, dest: StringName = &"market") -> void:
 	var game: GameState = _game()
 	if _sailing or not Voyages.mothership(game):
 		return
 	_sailing = true
+	play.close_window()
 	var r: BackendResult = await play.ask(&"travel", {"to": "island" if to_island else "mainland"})
 	if not r.accepted:
 		_sailing = false
 		play.hud.toast(play._reason(r.error))
 		return
-	var ship: Node3D = play._island_ship if is_instance_valid(play._island_ship) else null
-	var motion: ShipMotion = ship.get_node_or_null("ShipMotion") as ShipMotion if ship != null else null
-	if motion != null and to_island and bool(r.data.get("first", false)) and ship.is_visible_in_tree():
-		await motion.sail_out()
-		motion.moored()
+	await play.places.voyage(&"island" if to_island else (dest if dest != &"island" else &"market"), to_island)
 	_sailing = false
-	play.places.switch_to(&"island" if to_island else &"market")
 	if to_island and bool(r.data.get("first", false)):
 		play.notify("ship", tr("You're on Hoshimi-jima. To manage the farm or market, sail back first."), null, "", "ship")
 

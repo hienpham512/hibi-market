@@ -8337,6 +8337,12 @@ msgstr "Hãy ra đảo trước"
 msgid "Sail to the island: click the mothership at the market's port, or the Map."
 msgstr "Đến đảo: nhấp vào tàu mẹ ở cảng chợ, hoặc dùng Bản đồ."
 
+msgid "Sailing back to the mainland…"
+msgstr "Đang quay về đất liền…"
+
+msgid "Sailing to Hoshimi-jima…"
+msgstr "Đang ra khơi tới Hoshimi-jima…"
+
 msgid "Sailors"
 msgstr "Thủy thủ"
 

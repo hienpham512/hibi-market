@@ -8337,6 +8337,12 @@ msgstr "먼저 섬으로 가세요"
 msgid "Sail to the island: click the mothership at the market's port, or the Map."
 msgstr "섬으로: 시장 항구의 모선을 클릭하거나 지도에서."
 
+msgid "Sailing back to the mainland…"
+msgstr "본토로 돌아가는 중…"
+
+msgid "Sailing to Hoshimi-jima…"
+msgstr "호시미지마로 항해 중…"
+
 msgid "Sailors"
 msgstr "선원들"
 

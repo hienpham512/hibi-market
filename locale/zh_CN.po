@@ -8337,6 +8337,12 @@ msgstr "先乘船去岛上"
 msgid "Sail to the island: click the mothership at the market's port, or the Map."
 msgstr "前往岛上：点击市场港口的母船，或使用地图。"
 
+msgid "Sailing back to the mainland…"
+msgstr "正在返回本土…"
+
+msgid "Sailing to Hoshimi-jima…"
+msgstr "正在驶往星见岛…"
+
 msgid "Sailors"
 msgstr "水手"
 

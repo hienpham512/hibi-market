@@ -8337,6 +8337,12 @@ msgstr "Navigue d'abord jusqu'à l'île"
 msgid "Sail to the island: click the mothership at the market's port, or the Map."
 msgstr "Allez sur l'île : cliquez sur le navire-mère au port du marché, ou sur la Carte."
 
+msgid "Sailing back to the mainland…"
+msgstr "Retour vers le continent…"
+
+msgid "Sailing to Hoshimi-jima…"
+msgstr "En route vers Hoshimi-jima…"
+
 msgid "Sailors"
 msgstr "Marins"
 

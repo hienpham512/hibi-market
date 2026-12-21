@@ -13522,3 +13522,13 @@ The owner: "why hire crew asking for things can not farm or make it at the farm?
 made only at the market's sushi stall, from nori that comes only from the sea (the fishing boats, a level-12 good)
 while the crew is hired at level 10. Now 10 mochi (rice ×3 in the farm's sweets kitchen, from level 1). The whole crew
 is farm-made: the captain plank + rope, the sailors rope + mochi (rope from bamboo, planks from wood, the craft table).
+
+## D1381 — Sail to the island from anywhere and back; the crossing has its own screen (21 Dec)
+The owner: "I can not go to the island if I am not at the market, and can not go back when I am at the island; going
+to the island should have a different loading screen, not the one for switching land." Every trip now goes one way:
+Places.switch_to → SeaUi.sail(to_island, dest) → the travel rule → Places.voyage(place) behind VoyageCurtain, from
+any place (farm, forest, mountain) and back to the place chosen on the Map (not always the market). The Map closes before
+"Leave the island?" so that question is never hidden behind it. VoyageCurtain is drawn, not loaded: a sky by the hour,
+rolling waves, gulls, the mothership with square sails crossing, the island (lantern tower) or the mainland's hills
+ahead, "Sailing to Hoshimi-jima…" / "Sailing back to the mainland…", about 2.5 s, over the notices. The noren curtain
+stays for the land. Probe tools/smoke/d1381_sail_anywhere.gd (farm → Map → island → Map → farm).
