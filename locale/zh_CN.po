@@ -318,6 +318,9 @@ msgstr "%s修复好了！"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s非常开心，祝福了你的农场：直到早上作物长得更快，鱼也更容易上钩。"
 
+msgid "%s is thrown back: the building is safe for now."
+msgstr "%s被推了回去：建筑暂时安全了。"
+
 msgid "%s is yours: things may go on it now."
 msgstr "%s归你了：现在可以在上面放东西了。"
 

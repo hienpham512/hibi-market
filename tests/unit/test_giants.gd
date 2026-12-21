@@ -211,7 +211,9 @@ func test_defended_calm_night_and_bell() -> void:
 	assert_true(_ask(&"giant_bell").accepted, "a temple: the bell rings")
 	assert_eq(_ask(&"giant_bell").error, &"cooldown", "then waits")
 	clock.time += ThiefRules.config().bell_cooldown
+	game.giant["smashing"] = {"store": "s1", "at": game.now(), "seconds": 6}
 	assert_true(_ask(&"giant_bell").accepted, "rings again after its cooldown")
+	assert_true((game.giant.smashing as Dictionary).is_empty(), "D1376: the bell resets its countdown at a building")
 	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "defended"})
 	assert_true(r.accepted and (r.data.got as Array).size() >= 1, "defended: it bows and goes, a small bag")
 	_visit("bakekujira")

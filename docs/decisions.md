@@ -13454,3 +13454,25 @@ one… to go to the island first unlock the mother ship, then hire captain and s
   milestone's bonus (was more tourists) is now tips ×1.1.
 - The trader ship's rare seeds and saplings for kokorozuke go with it (Tama's rare corner still sells them). The
   Import shop's customer asks (ShopAsks) wait for the island's Import shop.
+
+## D1376 — The giant: right up to the wall, a real smash, the bell resets it, strolls once fed (21 Dec night)
+The owner: "rerig the giant, giant need to go close to the building to destroy it and need to have the destroy
+animation; when the giant is near the building and player press the bell … it being push away, the destroy count
+down reset, it need to walk near again; after pass the blue bar safe … giant keep moving around the market".
+- **The rig**: checked first (bones against the mesh, front and side, every clip): the joints sit right and the auto
+  weights bend cleanly, so the skeleton stays. What was missing was the animation: the giants pounded with their
+  "pushed back" clip. New clips, made on each model's own rig (tools/blender/giant_clips.py, the arms' rest angle read
+  per model: T-pose or A-pose): **smash** (both fists raised over the head, leaning back; slammed down in front with a
+  crouch; 1.67 s, the blow at 0.75 s) for Daidarabotchi, Mikoshi-nyūdō, Ōgama, Yuki-nyūdō and Umibōzu (its own,
+  legless); **stagger** (thrown back by the bell: arms flung up, a stumble) for the four two-legged ones.
+- **Close**: it walks to its target's wall (half the building's width + 1.4 m), not a few metres off its middle; the
+  countdown starts only once it stands there (it used to start 6.5 m off, as it passed).
+- **The smash**: while the countdown runs it plays its smash clip; each blow lands in time with it: a jolt, a knock,
+  the building shudders, a puff of dust at the wall.
+- **The bell**: rung near it, the giant is thrown back from the building (stagger), its countdown is cleared in the
+  rules too (`giant_bell` resets `smashing`); its stun over, it walks back to the wall and the countdown starts again
+  from the full time. A toast says the building is safe for now.
+- **Fed into the blue** (giant_almost, 60%): no more smashing, and no more standing: it strolls street point to street
+  point (8–30 m a walk), looking about a few seconds at each, until it is full or its time is up. Not while it eats.
+- Checked in the game (tools/smoke/d1376_giant.gd, the owner's save, nothing saved): walked to 2.6 m from the town
+  hall's middle, smash clip played, bell → thrown 5 m, walked back, countdown anew; fed: 36 m strolled in 25 s.

@@ -318,6 +318,9 @@ msgstr "%s đã được phục hồi!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s vui đến mức ban phước cho trang trại: đến sáng cây lớn nhanh hơn và cá cắn câu sớm hơn."
 
+msgid "%s is thrown back: the building is safe for now."
+msgstr "%s bị đẩy lùi: tòa nhà tạm thời an toàn."
+
 msgid "%s is yours: things may go on it now."
 msgstr "%s là của bạn: giờ có thể đặt đồ lên đó."
 

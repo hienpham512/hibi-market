@@ -318,6 +318,9 @@ msgstr "%sがよみがえりました！"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%sはとても喜んで農園を祝福しました：朝まで作物が早く育ち、魚もよく釣れます。"
 
+msgid "%s is thrown back: the building is safe for now."
+msgstr "%sは押し返された。建物はひとまず無事です。"
+
 msgid "%s is yours: things may go on it now."
 msgstr "%sはあなたのものになりました：物を置けます。"
 

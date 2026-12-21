@@ -318,6 +318,9 @@ msgstr "%s이(가) 복원되었습니다!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s이(가) 너무 기뻐서 농장을 축복했어요: 아침까지 작물이 빨리 자라고 물고기도 잘 물어요."
 
+msgid "%s is thrown back: the building is safe for now."
+msgstr "%s이(가) 밀려났어요. 건물은 당분간 안전해요."
+
 msgid "%s is yours: things may go on it now."
 msgstr "%s은(는) 이제 당신의 것: 물건을 놓을 수 있어요."
 

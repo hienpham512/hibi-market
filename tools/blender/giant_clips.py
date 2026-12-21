@@ -9,6 +9,8 @@ weights, every other clip and the Character Studio's fixes stay as they are).
   Ōgama           hop (crouch, spring, arms up, land), croak (the throat puffing three times, the head up)
   Yuki-nyūdō      freeze_breath (leaning in, the chest pumping out the cold), flinch (arms up before the face,
                   leaning away, a shiver), bow
+  D1376: smash (fists over the head, slammed down) and stagger (thrown back by the bell) for the four two-legged
+  giants; smash for Umibōzu too.
 
 The characters face -Y in Blender; a turn about +X leans the body forward; an arm hanging down turns to the front
 about −X. Every clip loops (the game holds an action until the character moves on).
@@ -175,11 +177,56 @@ def flinch():
     return [(0, REST), (5, guard(0)), (9, guard(6)), (13, guard(-6)), (17, guard(5)), (21, guard(-5)), (30, guard(0)), (40, REST)]
 
 
+ARM = {"down": 0.0}  # (how far each model's upper arms hang below level at rest, degrees: T-pose 0, A-pose ~30)
+
+
+def _arm(spec, up, fwd=0.0, side_bend=0.0):
+    """Both upper arms `up` degrees above level (whatever their rest), then `fwd` degrees toward the front: a turn
+    about the forward axis (Y) raises an arm, about Z brings it forward (the characters face -Y)."""
+    raise_by = up + ARM["down"]
+    both(spec, "upperarm", lambda s: [(Y, -raise_by if s == "l" else raise_by)]
+         + ([(Z, -fwd if s == "l" else fwd)] if fwd else []))
+    if side_bend:
+        both(spec, "lowerarm", lambda s: [(Y, -side_bend if s == "l" else side_bend)])
+    return spec
+
+
+def smash():
+    """D1376 (the owner: "the giant needs a destroy animation"): both fists raised over the head (leaning back), then
+    slammed down in front with a crouch, held a moment, back up. 40 frames (1.67 s); the blow lands at frame 18
+    (0.75 s): the game's pound matches it (GiantEvent.SMASH_SECONDS, SMASH_HIT)."""
+    wind = _arm({"spine": [(X, -10)], "chest": [(X, -6)], "head": [(X, -10)]}, 82, 22, 35)
+    slam = _arm({"_drop": 0.14, "spine": [(X, 22)], "chest": [(X, 8)], "head": [(X, 4)]}, -25, 80)
+    both(slam, "upperleg", lambda s: [(X, -24)])
+    both(slam, "lowerleg", lambda s: [(X, 36)])
+    rest = _arm({}, -55, 8)
+    return [(0, rest), (12, wind), (15, wind), (18, slam), (27, slam), (40, rest)]
+
+
+def smash_umibozu():
+    """The sea monk (no legs): the same blow, its body bending from the base."""
+    wind = _arm({"spine.1": [(X, -6)], "spine.2": [(X, -6)], "head": [(X, -10)]}, 82, 22, 35)
+    slam = _arm({"spine.1": [(X, 12)], "spine.2": [(X, 14)], "chest": [(X, 8)], "head": [(X, 4)]}, -25, 80)
+    rest = _arm({}, -55, 8)
+    return [(0, rest), (12, wind), (15, wind), (18, slam), (27, slam), (40, rest)]
+
+
+def stagger():
+    """D1376: pushed back by the bell: thrown back, arms flung up and out, a stumble, upright again (32 frames)."""
+    back = _arm({"spine": [(X, -22)], "chest": [(X, -10)], "head": [(X, -14)], "_drop": 0.05}, 45, -10)
+    both(back, "upperleg", lambda s: [(X, 14 if s == "l" else -18)])
+    both(back, "lowerleg", lambda s: [(X, 16)])
+    sway = _arm({"spine": [(X, -8), (Y, 5)], "head": [(X, -5), (Z, 8)]}, 5)
+    rest = _arm({}, -55, 8)
+    return [(0, rest), (5, back), (12, back), (20, sway), (32, rest)]
+
+
 CLIPS = {
-    "e07_daidarabotchi": {"bow": bow},
-    "e08_mikoshi_nyudo": {"bow": bow},  # (drink_tea bent the sleeve badly: it sits and eats with its own clips)
-    "e10_ogama": {"hop": hop, "croak": croak},
-    "e11_yuki_nyudo": {"freeze_breath": freeze_breath, "flinch": flinch, "bow": bow},
+    "e07_daidarabotchi": {"bow": bow, "smash": smash, "stagger": stagger},
+    "e08_mikoshi_nyudo": {"bow": bow, "smash": smash, "stagger": stagger},  # (drink_tea bent the sleeve badly)
+    "e09_umibozu": {"smash": smash_umibozu},
+    "e10_ogama": {"hop": hop, "croak": croak, "smash": smash, "stagger": stagger},
+    "e11_yuki_nyudo": {"freeze_breath": freeze_breath, "flinch": flinch, "bow": bow, "smash": smash, "stagger": stagger},
 }
 
 
@@ -193,6 +240,8 @@ def build(cid):
     for pb in rig.pose.bones:
         pb.rotation_mode = "QUATERNION"
     hip_h = rig.data.bones["hips"].head_local.z if "hips" in rig.data.bones else 0.5
+    ua = rig.data.bones["upperarm.l"]
+    ARM["down"] = math.degrees(math.atan2(ua.head_local.z - ua.tail_local.z, ua.tail_local.x - ua.head_local.x))
     for name, fn in CLIPS[cid].items():
         BASE.clear()
         if name == "drink_tea":  # (sitting as its own sit_ground sits)

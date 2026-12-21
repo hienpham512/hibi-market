@@ -318,6 +318,9 @@ msgstr "%s восстановлен!"
 msgid "%s is so happy they bless your farm: crops grow faster and fish bite sooner until morning."
 msgstr "%s так рад, что благословил ферму: до утра посевы растут быстрее, а рыба клюёт чаще."
 
+msgid "%s is thrown back: the building is safe for now."
+msgstr "%s отброшен: здание пока в безопасности."
+
 msgid "%s is yours: things may go on it now."
 msgstr "%s теперь ваша: на ней можно ставить."
 

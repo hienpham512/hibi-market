@@ -442,6 +442,7 @@ func _giant_bell(r: BackendRequest) -> BackendResult:
 	bells[at] = game.now()
 	game.giant["bells"] = bells
 	game.giant["bell_at"] = game.now()
+	game.giant["smashing"] = {}  # (D1376: its countdown at a building reset: it must walk back and start again)
 	return BackendResult.accept("", {"push": cfg.bell_push, "stun": cfg.bell_stun, "next": game.now() + cfg.bell_cooldown})
 
 
