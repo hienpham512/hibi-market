@@ -23,7 +23,7 @@ static func where(g: GoalData) -> String:
 		return "mountain"
 	if kind in ["letter"]:
 		return "farm"
-	if kind in ["make_rope", "rumour", "mothership", "ticket_sold", "port", "export_crate", "sea_water", "sea_fishers", "tourist_served"]:
+	if kind in ["make_rope", "rumour", "mothership", "crew_ready", "port", "export_line", "boat_buy", "sea_water", "sea_fishers"]:
 		return ""  # (polish-05: their own buttons, or anywhere)
 	return "market"
 
@@ -82,12 +82,12 @@ static func steps(g: GoalData) -> Array:
 			["star", GoalGuide._t("Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level.")],
 			["clock", GoalGuide._t("Come back when it is done and Finish it: its person comes home.")]]
 	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915: the island chapters)
-		var sail: Array = ["ship", GoalGuide._t("Sail to the island: the ticket office at the market's port, or the Map.")]
+		var sail: Array = ["ship", GoalGuide._t("Sail to the island: click the mothership at the market's port, or the Map.")]
 		match kind:
 			"island_collect":
 				return [sail, ["star", GoalGuide._t("Click a restored place: when its basket is full, Collect.")]]
 			"island_trade":
-				return [sail, ["coin", GoalGuide._t("The ticket office's Sea glass exchange: trade sea glass for the island's goods.")]]
+				return [sail, ["coin", GoalGuide._t("The mothership's Sea glass exchange: trade sea glass for the island's goods.")]]
 			"gather_island":
 				return [sail, ["basket", GoalGuide._t("Click the island's plants, rocks and fishing rocks with the right tool.")]]
 		return [sail]
@@ -263,8 +263,8 @@ static func steps(g: GoalData) -> Array:
 				["ayu", GoalGuide._t("Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one.")]]
 		"island_ship":  # (D835)
 			return [to_market,
-				["build", GoalGuide._t("Tap Build (G): in Services, build the Ship ticket office at the market.")],
-				["ship", GoalGuide._t("Click the ticket office and charter the island's ship (from Town level 10).")]]
+				["ship", GoalGuide._t("Click the mothership at the port: unlock her (from Town level 10).")],
+				["person", GoalGuide._t("Then hire the captain and the sailors in her Crew tab.")]]
 		"island_restore":  # (D835)
 			return [["ship", GoalGuide._t("Press M (or the Map button) and sail to the Lighthouse Island.")],
 				["build", GoalGuide._t("Click the next ruined place on the island: pay what it takes and Restore.")],
@@ -299,7 +299,7 @@ static func steps(g: GoalData) -> Array:
 		"rumour":
 			return [["talk", GoalGuide._t("Press Listen below: a traveller from the mountain tells what he saw at sea.")]]
 		"meet_keeper":
-			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership (the ship ticket office at the port).")],
+			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership (click her at the port).")],
 				["talk", GoalGuide._t("Then press Listen below to meet the lighthouse keeper.")]]
 		"mountain_visit":
 			return [["mountain_permit", GoalGuide._t("Press M (or the Map button, bottom right) and click the mountain to travel there.")],
@@ -320,21 +320,21 @@ static func steps(g: GoalData) -> Array:
 				["person", GoalGuide._t("Old Tetsu stands on the shore of each sea water you own: click him.")],
 				["coin", GoalGuide._t("Press Hire for 30 days: he fishes that water for you.")]]
 		"port":
-			return [["ship", GoalGuide._t("Press Open the port below, then its Trade tab.")],
-				["plank", GoalGuide._t("The repair takes coins, planks, stone and rope: the Trade tab shows how many.")],
-				["ship", GoalGuide._t("Once repaired, the trade ships and the tourist liner dock here.")]]
-		"export_crate":
-			return [["ship", GoalGuide._t("When the cargo ship is in port, press Open the port below.")],
-				["orders", GoalGuide._t("Load its crates with the goods it asks for: a full crate counts.")]]
-		"tourist_served":
-			return [["ship", GoalGuide._t("The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes.")],
-				["person", GoalGuide._t("Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them.")]]
+			return [["ship", GoalGuide._t("Press Open the port below, then its Harbour tab.")],
+				["plank", GoalGuide._t("The repair takes coins, planks, stone and rope: the Harbour tab shows how many.")],
+				["ship", GoalGuide._t("Once repaired, the fishing boats call there and Grandmother's mothership is moored by the jetty.")]]
+		"export_line":
+			return [["ship", GoalGuide._t("When the fishing boats are in, press Open the port below: its Export tab.")],
+				["orders", GoalGuide._t("Sell a good up to what the boats want: a filled line pays night coins too.")]]
+		"boat_buy":
+			return [["ship", GoalGuide._t("When the fishing boats are in, open the port: its Import tab.")],
+				["coin", GoalGuide._t("Buy their sea fish or the goods from other lands.")]]
 		"mothership":
-			return [["ship", GoalGuide._t("Press Ship ticket office below (it stands at the port).")],
+			return [["ship", GoalGuide._t("Press Show the mothership below and click her, moored at the port.")],
 				["coin", GoalGuide._t("Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10).")]]
-		"ticket_sold":
-			return [["ship", GoalGuide._t("With the mothership unlocked, tickets sell by themselves at the ship ticket office.")],
-				["person", GoalGuide._t("Set sail when the ship is full, so there is room for more passengers.")]]
+		"crew_ready":
+			return [["ship", GoalGuide._t("Click the mothership at the port: its Crew tab.")],
+				["person", GoalGuide._t("Hire the captain first, then the sailors. They stay for good.")]]
 		"island_projects":
 			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership.")],
 				["build", GoalGuide._t("Click Clear the island port and beach there and pay its first stage.")]]

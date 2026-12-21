@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
-## Polish-05 §2–§6 (D1244–D1255): the sea at 9, the port, the trade ship's partners and contracts, the Import shop's
-## requests, the market mood, the mothership, voyages and the crew.
+## Polish-05 §2–§6 (D1244–D1255), D1375: the sea at 9, the port, the market mood, the mothership and its crew, the
+## island's projects; the big ships, tickets and liner gone.
 
 var clock: FixedUtcClock
 var game: GameState
@@ -40,7 +40,7 @@ func test_levels_moved() -> void:
 	assert_eq(MarketRules.chapter_level(15), 10, "Grandmother's lantern at 10")
 
 
-func test_port_and_contract() -> void:
+func test_port_repair() -> void:
 	_setup()
 	game.level = 9
 	assert_eq((ask(&"repair_port") as BackendResult).error, &"locked", "the sea first")
@@ -50,25 +50,40 @@ func test_port_and_contract() -> void:
 	assert_true(ask(&"repair_port").accepted, "the port repaired")
 	assert_eq(game.coins, 100000 - int(SeaTrade.PORT_COST.coins), "paid once")
 	assert_eq(ask(&"repair_port").error, &"already", "once")
-	assert_eq(SeaTrade.partners().size(), 3, "three partners")
-	# into port
-	ask(&"sea_debug_ship", {"ship": "trade"})
-	assert_true(bool(Ships.phase("cargo", game.now()).docked), "docked")
-	var crates: Array = Ships.crates(game)
-	assert_true(crates.size() >= 3 and crates.size() <= 6, "3–6 crates")
-	for c: Dictionary in crates:
-		assert_true(int(c.count) >= SeaTrade.CRATE_MIN and int(c.count) <= SeaTrade.CRATE_MAX, "30–150 a crate")
-		_stock({String(c.item): int(c.count)})
-	var partner := String(game.ships.cargo.partner)
-	var coins: int = game.coins
-	var fox: int = game.kokorozuke
-	for i: int in crates.size():
-		assert_true(ask(&"fill_crate", {"index": i}).accepted, "a crate filled")
-		assert_eq(ask(&"fill_crate", {"index": i}).error, &"bad_request", "each pays once")
-	assert_true(game.coins > coins, "paid")
-	assert_true(game.kokorozuke >= fox + SeaTrade.BONUS_KOKORO, "the full contract's bonus")
-	assert_eq(SeaTrade.friend_count(game, partner), 1, "friendship up once")
-	assert_eq(int(game.lifetime.get("export_crate", 0)), crates.size(), "export crates counted")
+	assert_eq(SeaTrade.partners().size(), 3, "three partners (the goods from far ports)")
+	_teardown()
+
+
+## D1375: the tickets, passengers, liner, contracts and pre-orders gone; only the port's repair and the small boats.
+func test_big_ships_gone() -> void:
+	_setup()
+	for a: StringName in [&"fill_crate", &"buy_trader", &"preorder_import", &"set_sail", &"voyage_end", &"office_upgrade",
+			&"pay_debt", &"island_charter", &"sea_debug_ship"]:
+		assert_false(ask(a).accepted, "%s is gone" % a)
+	assert_true(ask(&"sea_tick").accepted, "the sea's tick still answers")
+	_teardown()
+
+
+## D1375: an old save's ticket office and import shop are taken down: their price back, their shelves to the storehouse.
+func test_removed_buildings_refunded() -> void:
+	_setup()
+	game.coins = 0
+	game.market_pieces.append({"uid": "t1", "id": "ship_ticket_office", "x": 0, "z": 0, "turn": 0, "bp": false})
+	game.market_pieces.append({"uid": "i1", "id": "imported_goods", "x": 4, "z": 0, "turn": 0, "bp": false})
+	game.market_pieces.append({"uid": "i2", "id": "imported_goods", "x": 8, "z": 0, "turn": 0, "bp": true})
+	game.lots["i1"] = "imported_goods"
+	game.stock["i1"] = {"silk": 3}
+	game.build_inventory["imported_goods"] = 1
+	game.sea = {"port": true, "waiting": 12, "debt": 400, "office": {"windows": 1}, "crew": {"captain": {}, "cook": {}}}
+	var silk: int = game.count(&"silk")
+	MarketRules.retire_removed(game)
+	assert_eq(game.market_pieces.size(), 0, "all taken down")
+	assert_eq(game.coins, 800 + 480, "the built ones' price back (not the blueprint's)")
+	assert_eq(game.count(&"silk"), silk + 3, "the shelf's goods to the storehouse")
+	assert_false(game.lots.has("i1"), "no shop left")
+	assert_false(game.build_inventory.has("imported_goods"), "none kept to place")
+	assert_false(game.sea.has("waiting") or game.sea.has("debt") or game.sea.has("office"), "tickets, debt, office dropped")
+	assert_true(Voyages.crew_hired(game, "captain") and Voyages.crew_hired(game, "sailors"), "the hired crew kept")
 	_teardown()
 
 
@@ -95,7 +110,8 @@ func test_mood() -> void:
 	_teardown()
 
 
-func test_mothership_voyage_crew() -> void:
+## D1375: click the mothership: unlock her, hire the captain then the sailors (once), then sail at once.
+func test_mothership_crew_travel() -> void:
 	_setup()
 	game.level = 10
 	game.waters_open.append("sea")
@@ -108,47 +124,28 @@ func test_mothership_voyage_crew() -> void:
 	assert_eq(game.coins, 100000 - 88888, "exactly its cost")
 	assert_eq(game.kokorozuke, 700 - 666, "666 kokorozuke")
 	assert_eq(ask(&"unlock_mothership").error, &"already", "once")
-	assert_true(IslandRules.can_go(game), "the island reached by it")
+	assert_false(IslandRules.can_go(game), "no crew yet: not to the island")
+	assert_eq(ask(&"travel", {"to": "island"}).error, &"no_crew", "the crew first")
+	assert_eq(ask(&"hire_crew", {"role": "sailors"}).error, &"captain_first", "the captain first")
+	game.coins = 0
+	assert_eq(ask(&"hire_crew", {"role": "captain"}).error, &"not_enough_coins", "the captain's pay")
+	game.coins = 20000
+	_stock({"rope": 100, "plank": 100, "onigiri": 30})
+	assert_true(ask(&"hire_crew", {"role": "captain"}).accepted, "the captain hired")
+	assert_eq(ask(&"hire_crew", {"role": "captain"}).error, &"already", "once")
+	var r: BackendResult = ask(&"hire_crew", {"role": "sailors"})
+	assert_true(r.accepted and bool(r.data.ready), "the sailors hired: ready")
+	assert_eq(game.coins, 20000 - 5000 - 4000, "both paid once")
+	assert_eq(int(game.lifetime.get("crew_ready", 0)), 1, "counted for the chapter")
+	assert_true(IslandRules.can_go(game), "the island reached")
 	assert_true(ask(&"travel", {"to": "island"}).data.first, "the first arrival told")
 	assert_true(Voyages.on_island(game), "on the island")
+	assert_false(ask(&"travel", {"to": "island"}).accepted, "already there")
 	assert_true(ask(&"travel", {"to": "mainland"}).accepted, "back")
-	# a voyage with pirates: never more than 10% lost
-	game.sea["waiting"] = 20
-	ask(&"set_sail", {"ride": false})
-	ask(&"voyage_end", {"skip": true})
-	clock.time += 100
-	ask(&"voyage_end")
-	game.sea["waiting"] = 20
-	assert_true(ask(&"set_sail", {"ride": false}).accepted, "sailing")
-	ask(&"voyage_debug", {"event": "pirates"})
-	var income: int = int(game.sea.voyage.income)
-	var r: BackendResult = ask(&"voyage_pirates", {"cut": 2})
-	assert_true(int(r.data.lost) <= int(ceil(income * 0.1)), "at most 10% lost")
+	assert_false(ask(&"travel", {"to": "island"}).data.first, "told once")
 	var coins: int = game.coins
-	ask(&"voyage_end", {"skip": true})
-	assert_eq(game.coins, coins + income - int(r.data.lost), "the rest paid")
-	# the crew: wages at midnight, debt when unpaid, capped
-	game.coins = 20000
-	_stock({"rope": 100, "plank": 100, "rice": 30})
-	assert_eq(ask(&"hire_crew", {"role": "sailor"}).error, &"not_ready", "a captain first")
-	assert_true(ask(&"hire_crew", {"role": "captain"}).accepted, "a captain hired")
-	clock.time += Voyages.GAME_DAY
-	Voyages.tick(game)
-	assert_false(bool(game.sea.get("crew_stopped", false)), "the first wage paid")
-	game.coins = 0
-	game.add_item(&"rice", -game.count(&"rice"))
-	clock.time += Voyages.GAME_DAY
-	Voyages.tick(game)
-	assert_true(bool(game.sea.get("crew_stopped", false)), "unpaid: the crew stops")
-	var owed: int = Voyages.debt(game)
-	assert_true(owed > 0, "a debt")
-	clock.time += Voyages.GAME_DAY * 3
-	assert_eq(Voyages.debt(game), int(round(owed * 1.3)), "10% a day")
-	clock.time += Voyages.GAME_DAY * 30
-	assert_eq(Voyages.debt(game), owed * 2, "capped at +100%")
-	game.coins = 100000
-	assert_true(ask(&"pay_debt").accepted, "paid")
-	assert_true(Voyages.crew_sails(game), "the crew back")
+	clock.time += 86400 * 5
+	assert_eq(game.coins, coins, "no wages, no debt")
 	_teardown()
 
 
@@ -159,9 +156,8 @@ func test_island_projects() -> void:
 	game.coins = 10_000_000
 	game.fox = 100000
 	assert_eq(ask(&"island_restore", {"place": "port_beach"}).error, &"locked", "the mothership first")
-	assert_eq(ask(&"island_charter").error, &"replaced", "the old charter gone")
 	game.sea["mothership"] = true
-	game.island["ship"] = true
+	game.sea["crew"] = {"captain": {}, "sailors": {}}
 	for id: String in ["wood", "rope", "stone", "plank", "nail", "bamboo", "rice", "charcoal", "candle", "iron_ore", "pearl",
 			"dyed_cloth", "porcelain", "koban", "beeswax"]:
 		game.add_item(StringName(id), 5000)

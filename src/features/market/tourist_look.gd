@@ -1,7 +1,6 @@
 class_name TouristLook
 extends Node3D
-## D1317 (HANDOFF, D1255: "the tourists' own look"): while the liner is in port, the extra share of the day's crowd
-## it brings are tourists, and they look it: an old rangefinder camera in the left hand (held before the chest, the
+## D1317 (HANDOFF, D1255: "the tourists' own look"); D1375: the island's tourists (no liner in the market now) look it: an old rangefinder camera in the left hand (held before the chest, the
 ## lens ahead), and now and then, standing still, a photo: a quick white flash from the lens. The right hand stays free
 ## for what they buy. A child of the character; characters without hands carry nothing (no tourist look).
 
@@ -16,19 +15,6 @@ var _flash: OmniLight3D
 var _next: float = 0.0
 var _flash_left: float = 0.0
 var _rng := RandomNumberGenerator.new()
-
-
-## The share of the day's customers who are the liner's tourists now (0 when it is not in port).
-static func share(game: GameState) -> float:
-	if game == null:
-		return 0.0
-	var crowd: float = SeaTrade.tourist_crowd(game)
-	return 0.0 if crowd <= 1.0 else (crowd - 1.0) / crowd
-
-
-## Whether a new customer arriving now is a tourist (day customers only, while the liner is in port).
-static func picks(game: GameState, night: bool, roll: float) -> bool:
-	return not night and roll < share(game)
 
 
 ## D1318: whether `item` is a souvenir (a gift pack tourists look for).

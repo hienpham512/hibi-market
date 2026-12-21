@@ -282,9 +282,6 @@ msgstr "%s сыт и доволен"
 msgid "%s is happy!"
 msgstr "%s доволен!"
 
-msgid "%s is in port"
-msgstr "%s в порту"
-
 msgid "%s is in your customer collection now!"
 msgstr "%s теперь в вашей коллекции покупателей!"
 
@@ -335,9 +332,6 @@ msgstr "%s с нами! Работа:"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s многому научился: уровень %d!"
-
-msgid "%s leaves in 5 minutes"
-msgstr "%s отплывает через 5 минут"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%s оставляет подарок: %d пакетов семян (%s)."
@@ -540,6 +534,9 @@ msgstr "1 купчая"
 msgid "1 seller"
 msgstr "1 продавец"
 
+msgid "1. Unlock the mothership  ·  2. Hire the captain and the sailors  ·  3. Sail to the island"
+msgstr "1. Открыть флагман  ·  2. Нанять капитана и матросов  ·  3. Отплыть на остров"
+
 msgid "10% more coins on each sale"
 msgstr "На 10% больше монет за каждую продажу"
 
@@ -588,9 +585,6 @@ msgstr "Метла, что всю ночь метёт под фруктовым�
 msgid "A calm samurai captain; his net never misses."
 msgstr "Спокойный капитан-самурай; его сеть не знает промаха."
 
-msgid "A calm sea. The island's hills rise ahead."
-msgstr "Спокойное море. Впереди встают холмы острова."
-
 msgid "A chest hidden on the mountain"
 msgstr "Сундук, спрятанный в горах"
 
@@ -611,12 +605,6 @@ msgstr "Корова"
 
 msgid "A cozy farm and spirit market"
 msgstr "Уютная ферма и рынок духов"
-
-msgid "A crate floats by. Click it to pull it aboard!"
-msgstr "Мимо плывёт ящик. Щёлкни, чтобы поднять его на борт!"
-
-msgid "A crew can be hired once the mothership is unlocked."
-msgstr "Команду можно нанять, когда флагман открыт."
 
 msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
 msgstr "Покупатель попадает в коллекцию, когда вы поговорили с ним, выполнили одну его просьбу и наполнили его сердечки."
@@ -726,9 +714,6 @@ msgstr "Спрятанный сундук"
 msgid "A hidden chest! %s, %s and more."
 msgstr "Спрятанный сундук! %s, %s и ещё."
 
-msgid "A higher ticket price"
-msgstr "Более высокая цена билета"
-
 msgid "A hive"
 msgstr "Улей"
 
@@ -770,9 +755,6 @@ msgstr "Пришло письмо от моей ученицы, спустя с�
 
 msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
 msgstr "Длинноносый горный дух: в темноте от его глаз ничто не скроется."
-
-msgid "A longer queue area"
-msgstr "Более длинная зона очереди"
 
 msgid "A market fair: more customers come"
 msgstr "Ярмарка: покупателей больше"
@@ -909,9 +891,6 @@ msgstr "Серау успокаивается козьим кормом: его 
 msgid "A sheep"
 msgstr "Овца"
 
-msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
-msgstr "Из порта к Острову маяка ходит корабль: за морем старая рыбацкая деревня, её маяк тёмен много лет. Зафрахтуйте его один раз, и он будет возить вас и горожан, когда захотите."
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "Навык, изученный позже, всё ещё нуждается в нём: сначала верните тот."
 
@@ -1010,6 +989,9 @@ msgstr "Мастерская сама идёт по очереди: постав
 
 msgid "Abalone"
 msgstr "Морское ушко"
+
+msgid "Aboard"
+msgstr "На борту"
 
 msgid "Aburaage"
 msgstr "Абураагэ"
@@ -1155,8 +1137,8 @@ msgstr "Заказ на импорт доставлен вовремя"
 msgid "An import request missed"
 msgstr "Заказ на импорт провален"
 
-msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
-msgstr "Старая рыбацкая деревня за морем, её маяк тёмен: туда ходит корабль, если зафрахтовать его в билетной кассе на рынке."
+msgid "An old fishing village across the sea, its lighthouse dark: reached on Grandmother's mothership once her crew is aboard."
+msgstr "Старая рыбацкая деревня за морем, её маяк погас: туда плывут на флагмане бабушки, когда команда на борту."
 
 msgid "An old glass float"
 msgstr "Старый стеклянный поплавок"
@@ -1191,8 +1173,8 @@ msgstr "А пустой участок рядом, где была кондит�
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "А праздник продолжается! Растите, стройте. Кто знает, кто придёт следующим?"
 
-msgid "And the old port needs mending. Once it stands, ships from Kohaku, Shirayuki and Seiran will call."
-msgstr "А старый порт нужно починить. Когда он встанет, придут корабли из Кохаку, Сираюки и Сэйрана."
+msgid "And the old port needs mending. Once it stands, the fishing boats will call again, with goods from far ports."
+msgstr "А старый порт надо починить. Когда он встанет, рыбацкие лодки снова будут заходить, с товарами из дальних портов."
 
 msgid "And turn it: press Q or E (or drag with the right mouse button)."
 msgstr "И поверните её: Q или E (или тяните правой кнопкой мыши)."
@@ -1295,9 +1277,6 @@ msgstr "Не меньше 2 букв"
 
 msgid "At most 16 letters"
 msgstr "Не больше 16 букв"
-
-msgid "At sea. It comes back in %s."
-msgstr "В море. Вернётся через %s."
 
 msgid "At the market, tap Build (G) and open Homes."
 msgstr "На рынке нажмите «Строить» (G) и откройте «Дома»."
@@ -1554,6 +1533,9 @@ msgstr "Лодки"
 msgid "Boats go on the water"
 msgstr "Лодки ставят на воду"
 
+msgid "Boats in, boats out, fish on the quay: this port hasn't been so busy since your grandmother's day."
+msgstr "Лодки приходят и уходят, рыба на причале: в этом порту не было так людно со времён твоей бабушки."
+
 msgid "Boats on the river again, and a bridge to cross it. Now the town can grow past the water."
 msgstr "Снова лодки на реке и мост через неё. Теперь город может расти за водой."
 
@@ -1577,9 +1559,6 @@ msgstr "Громкий голос, лучшая рыба на реке."
 
 msgid "Both ends on land, water between"
 msgstr "Оба конца на земле, вода между ними"
-
-msgid "Bought from the trader ship: %s"
-msgstr "Куплено на торговом корабле: %s"
 
 msgid "Bought seeds"
 msgstr "Купил семена"
@@ -1704,9 +1683,6 @@ msgstr "Построить: %s"
 msgid "Build the reef pier"
 msgstr "Построить причал у рифа"
 
-msgid "Build the ship ticket office in the market to sell island tickets."
-msgstr "Построй на рынке билетную кассу, чтобы продавать билеты на остров."
-
 msgid "Build your first home at the market"
 msgstr "Постройте свой первый дом на рынке"
 
@@ -1743,8 +1719,8 @@ msgstr "Завал: длинная очередь"
 msgid "Buy"
 msgstr "Купить"
 
-msgid "Buy %d goods from the trade ship"
-msgstr "Купите %d товаров у торгового корабля"
+msgid "Buy %d goods from the fishing boats"
+msgstr "Купить %d товаров у рыбацких лодок"
 
 msgid "Buy %d more animals for your %s"
 msgstr "Купите ещё %d животных для: %s"
@@ -1757,6 +1733,9 @@ msgstr "Купить ещё 1 участок рынка"
 
 msgid "Buy 2 more field plots"
 msgstr "Купить ещё 2 грядки"
+
+msgid "Buy 5 goods from the fishing boats"
+msgstr "Купить 5 товаров у рыбацких лодок"
 
 msgid "Buy a part of the market's water at the land office."
 msgstr "Купите участок воды у рынка в земельной конторе."
@@ -1835,6 +1814,9 @@ msgstr "Купите саженцы в лавке Тамы («Магазин» �
 
 msgid "Buy seeds"
 msgstr "Купить семена"
+
+msgid "Buy their sea fish or the goods from other lands."
+msgstr "Покупайте их морскую рыбу или товары из других земель."
 
 msgid "Buy this land"
 msgstr "Купить эту землю"
@@ -2090,12 +2072,6 @@ msgstr "Лавка амулетов"
 
 msgid "Charm stall"
 msgstr "Прилавок амулетов"
-
-msgid "Charter the ship"
-msgstr "Зафрахтовать корабль"
-
-msgid "Charter the ship at the market's ticket office"
-msgstr "Зафрахтуйте корабль в билетной кассе рынка"
 
 msgid "Cheerful"
 msgstr "В духе"
@@ -2385,6 +2361,12 @@ msgstr "Нажимайте на растения, камни и рыболовн
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "Щёлкните земельную контору или табличку «Продаётся» на земле вокруг города."
 
+msgid "Click the mothership at the port: its Crew tab."
+msgstr "Нажмите на флагман в порту: вкладка «Команда»."
+
+msgid "Click the mothership at the port: unlock her (from Town level 10)."
+msgstr "Нажмите на флагман в порту и откройте его (с 10-го уровня города)."
+
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "Нажмите на следующее разрушенное место на острове: заплатите нужное и Восстановите."
 
@@ -2399,9 +2381,6 @@ msgstr "Нажмите на место острова: заплатите нуж
 
 msgid "Click the stall and open Upgrade."
 msgstr "Щёлкните прилавок и откройте «Улучшение»."
-
-msgid "Click the ticket office and charter the island's ship (from Town level 10)."
-msgstr "Нажмите на кассу и зафрахтуйте корабль на остров (с 10-го уровня)."
 
 msgid "Click the water (or Cast) to cast again."
 msgstr "Нажмите на воду (или «Забросить»), чтобы забросить снова."
@@ -2433,9 +2412,6 @@ msgstr "Нажмите, чтобы перейти"
 msgid "Click to hire"
 msgstr "Нажмите, чтобы нанять"
 
-msgid "Click to load it"
-msgstr "Нажмите, чтобы погрузить"
-
 msgid "Click to open it"
 msgstr "Нажмите, чтобы открыть"
 
@@ -2453,9 +2429,6 @@ msgstr "Щелчок — поставить · %s повернуть, Shift+%s �
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "Нажмите, чтобы поставить · R — повернуть · правый клик или Esc — убрать"
-
-msgid "Click to pre-order"
-msgstr "Щёлкни для предзаказа"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "Щелчок — поставить сюда · R — повернуть · × или Esc — хватит"
@@ -2586,9 +2559,6 @@ msgstr "Вернитесь, когда будет готово, и Заверш�
 msgid "Comes back after"
 msgstr "Вернётся через"
 
-msgid "Comes with the next ship from its port."
-msgstr "Придёт со следующим кораблём из своего порта."
-
 msgid "Coming soon"
 msgstr "Скоро"
 
@@ -2603,9 +2573,6 @@ msgstr "Поздравляем!"
 
 msgid "Continue"
 msgstr "Продолжить"
-
-msgid "Contracts filled, imports on the shelves, tourists off the liner: this port hasn't been so busy since your grandmother's day."
-msgstr "Контракты выполнены, импорт на полках, туристы с лайнера: в порту не было так оживлённо со времён твоей бабушки."
 
 msgid "Controls"
 msgstr "Управление"
@@ -2687,9 +2654,6 @@ msgstr "Ремёсла"
 
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "Делает инструменты, доски, верёвку, гвозди и мелкие украшения."
-
-msgid "Crate loaded"
-msgstr "Ящик погружен"
 
 msgid "Crates"
 msgstr "Ящики"
@@ -2808,17 +2772,11 @@ msgstr "Покупатели проходят и берут что нравит�
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "Покупатели, молящиеся здесь, оставляют пожертвования: днём монеты, ночью кокородзукэ, иногда материалы. У каждого храма и святилища свой ящик: забирайте на месте."
 
-msgid "Customers ×%.2f  ·  tips ×%.2f  ·  tourists ×%.2f"
-msgstr "Покупатели ×%.2f  ·  чаевые ×%.2f  ·  туристы ×%.2f"
+msgid "Customers ×%.2f  ·  tips ×%.2f"
+msgstr "Покупатели ×%.2f  ·  чаевые ×%.2f"
 
 msgid "Customers' orders"
 msgstr "Заказы покупателей"
-
-msgid "Cut"
-msgstr "Резать"
-
-msgid "Cut!"
-msgstr "Срезано!"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "Срезает травы, траву и камыш."
@@ -2991,9 +2949,6 @@ msgstr "У вас есть %s? Это моё любимое!"
 msgid "Does it all by itself"
 msgstr "Делает всё сам"
 
-msgid "Dolphins race the ship! The passengers are delighted: more tips."
-msgstr "Дельфины мчатся наперегонки с кораблём! Пассажиры в восторге: больше чаевых."
-
 msgid "Don't buy"
 msgstr "Не покупать"
 
@@ -3087,9 +3042,6 @@ msgstr "В каждой области свои животные: они поя�
 msgid "Each care counts."
 msgstr "Считается каждый уход."
 
-msgid "Each crate counts."
-msgstr "Считается каждый ящик."
-
 msgid "Each deed the town hall issues makes the next a little dearer."
 msgstr "Каждая выданная купчая делает следующую чуть дороже."
 
@@ -3104,6 +3056,9 @@ msgstr "Каждая обставленная комната добавляет 
 
 msgid "Each good bought counts."
 msgstr "Считается каждый купленный товар."
+
+msgid "Each good sold counts."
+msgstr "Каждый проданный товар засчитывается."
 
 msgid "Each helper has a favourite job (★): give it to them."
 msgstr "У каждого помощника есть любимая работа (★): дайте её."
@@ -3146,9 +3101,6 @@ msgstr "Каждый инструмент изнашивается после с
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "Каждый уровень города открывает новые культуры, рецепты, здания и украшения.\nКаждый уровень даёт и очко навыка: нажмите K (или «Ваш город» → «Навыки») и изучите навык.\nКарточка уровня показывает новое: ищите в лавках и в режиме строительства."
-
-msgid "Each visit sails for one port in turn. Fill all of a contract's crates for a big bonus and its friendship."
-msgstr "Каждый рейс — для одного порта по очереди. Заполни все ящики контракта ради большой награды и дружбы."
 
 msgid "Each: +%d心付, a little blessing"
 msgstr "Каждый: +%d心付, немного благословения"
@@ -3260,12 +3212,6 @@ msgstr "Все задания на сегодня выполнены."
 
 msgid "Every chapter"
 msgstr "Все главы"
-
-msgid "Every crate loaded! A bonus of kokorozuke."
-msgstr "Все ящики погружены! Награда — кокородзукэ."
-
-msgid "Every crate loaded: the bonus is yours."
-msgstr "Все ящики погружены: награда ваша."
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "Каждое украшение и достопримечательность добавляют атмосферы."
@@ -3474,9 +3420,6 @@ msgstr "Земледелие"
 msgid "Farming items"
 msgstr "Товары для фермы"
 
-msgid "Faster sellers"
-msgstr "Быстрые продавцы"
-
 msgid "Favourite"
 msgstr "Любимое"
 
@@ -3603,6 +3546,9 @@ msgstr "Выполнить 6 заказов"
 msgid "Fill a customer's hearts to put them in your collection."
 msgstr "Заполните сердца покупателя, чтобы добавить его в коллекцию."
 
+msgid "Fill a fishing boat's export line"
+msgstr "Заполнить строку экспорта рыбацких лодок"
+
 msgid "Fill all"
 msgstr "Положить всё"
 
@@ -3611,9 +3557,6 @@ msgstr "Положить всё и доставить"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "Заполнить каждое место на полке тем, что есть на складе."
-
-msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
-msgstr "Заполните ящики товарами со склада до отплытия: каждый хорошо оплачивается, все вместе — награда."
 
 msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
 msgstr "Выполняйте мои заказы — заплачу щедро. И заведите уток: утиные яйца продаются в любом порту."
@@ -3629,9 +3572,6 @@ msgstr "Заполните сердца для коллекции: %d/10"
 
 msgid "Fill what you have"
 msgstr "Положить что есть"
-
-msgid "Fill your first export crate"
-msgstr "Заполнить первый экспортный ящик"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "Заполните полку овощной лавки"
@@ -3819,9 +3759,6 @@ msgstr "Цветочный прилавок"
 msgid "Flowers"
 msgstr "Цветы"
 
-msgid "Fog rolls in: the crossing is slower. The ship's lanterns light the way."
-msgstr "Наползает туман: плавание медленнее. Фонари корабля освещают путь."
-
 msgid "Foggy mornings, top atmosphere"
 msgstr "Туманные утра, лучшая атмосфера"
 
@@ -3932,9 +3869,6 @@ msgstr "Друг всех зверей"
 
 msgid "Friend of the mountain"
 msgstr "Друг горы"
-
-msgid "Friendship %d/5 (%d contracts filled)"
-msgstr "Дружба %d/5 (выполнено контрактов: %d)"
 
 msgid "From"
 msgstr "Из"
@@ -4232,9 +4166,6 @@ msgstr "Товары"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Товары берутся со склада: выращивайте и делайте их на ферме."
-
-msgid "Goods from other lands, for kokorozuke."
-msgstr "Товары из дальних земель — за кокородзукэ."
 
 msgid "Goods in an order, at most: %d"
 msgstr "Товаров в заказе, не больше: %d"
@@ -4719,6 +4650,9 @@ msgstr "Подсказка: %s"
 msgid "Hint: what to do next"
 msgstr "Подсказка: что делать дальше"
 
+msgid "Hire"
+msgstr "Нанять"
+
 msgid "Hire 2 farm helpers for the day"
 msgstr "Нанять 2 дневных помощника"
 
@@ -4776,9 +4710,6 @@ msgstr "Сначала наймите его."
 msgid "Hire me: I'll fish this water for you."
 msgstr "Найми меня: я буду рыбачить здесь для тебя."
 
-msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
-msgstr "Наём один раз, затем жалованье каждую полночь. Капитан сам водит полные рейсы; матросы и дозорный отгоняют пиратов; кок радует пассажиров."
-
 msgid "Hire one and give them a stall: they sell there while you are away."
 msgstr "Наймите одного и дайте ему лавку: он будет торговать там, пока вас нет."
 
@@ -4791,11 +4722,26 @@ msgstr "Наймите и дайте работу: поля, животные, �
 msgid "Hire staff"
 msgstr "Нанять работников"
 
+msgid "Hire the captain and the sailors"
+msgstr "Нанять капитана и матросов"
+
+msgid "Hire the captain first, then the sailors. They stay for good."
+msgstr "Сначала наймите капитана, потом матросов. Они остаются навсегда."
+
+msgid "Hire the captain first."
+msgstr "Сначала наймите капитана."
+
+msgid "Hire the crew"
+msgstr "Нанять команду"
+
 msgid "Hired"
 msgstr "Нанятые"
 
 msgid "Hired here: %d (%d by day, %d by night) · see Hired"
 msgstr "Нанято: %d (днём %d, ночью %d) · см. «Нанятые»"
+
+msgid "Hired once, they stay: the captain first, then the sailors."
+msgstr "Нанятые раз, они остаются: сначала капитан, потом матросы."
 
 msgid "Hired ×%d"
 msgstr "Нанято ×%d"
@@ -4986,9 +4932,6 @@ msgstr "Спешите? Щёлкните карточку времени вве�
 msgid "In line to buy"
 msgstr "Стоит в очереди"
 
-msgid "In port: it leaves in %s."
-msgstr "В порту: отплывает через %s."
-
 msgid "In season"
 msgstr "По сезону"
 
@@ -5168,9 +5111,6 @@ msgstr "Это перекроет дорожку"
 
 msgid "It's yours: open Owned."
 msgstr "Теперь оно ваше: откройте «Есть»."
-
-msgid "Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them."
-msgstr "Его 20–40 туристов засчитываются сразу по прибытии: держите прилавки полными, чтобы продавать им."
 
 msgid "Its bell rings only when the giant is near a shrine or the temple."
 msgstr "Колокол звонит, только когда великан рядом со святилищем или храмом."
@@ -5715,32 +5655,17 @@ msgstr "Выставить"
 msgid "Load %d"
 msgstr "Загрузить %d"
 
-msgid "Load %d crates on the trade ship"
-msgstr "Погрузите %d ящиков на торговый корабль"
-
 msgid "Load all"
 msgstr "Всё"
 
-msgid "Load every crate: a bonus of %d心付 and a rare seed."
-msgstr "Погрузите все ящики: награда %d心付 и редкое семя."
-
 msgid "Load everything"
 msgstr "Загрузить всё"
-
-msgid "Load its crates with the goods it asks for: a full crate counts."
-msgstr "Загрузите его ящики нужными товарами: засчитывается полный ящик."
-
-msgid "Loaded"
-msgstr "Погружено"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "Только посмотрите: куры, зелёные грядки и люди при деле. Ваша бабушка рассмеялась бы."
 
 msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
 msgstr "Только посмотреть: «Выпустить» показывает персонажа там, куда смотрит камера (без события). F8 скрывает панель."
-
-msgid "Lookout"
-msgstr "Дозорный"
 
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "Ухаживает за украшениями города: атмосфера остаётся высокой."
@@ -6972,8 +6897,8 @@ msgstr "На воде"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "Вкл.: если товар из списка распродан и на складе его нет, продавец ставит вместо него другой товар лавки, чтобы торговля шла. Выкл.: продавец строго держится вашего списка."
 
-msgid "Once repaired, the trade ships and the tourist liner dock here."
-msgstr "После ремонта сюда заходят торговые корабли и туристический лайнер."
+msgid "Once repaired, the fishing boats call there and Grandmother's mothership is moored by the jetty."
+msgstr "После починки туда заходят рыбацкие лодки, а у пирса пришвартован флагман бабушки."
 
 msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
 msgstr "Когда всё поле ваше, в «Земле на продажу» появится «Поставить грядки»: где угодно на ферме."
@@ -7073,9 +6998,6 @@ msgstr "Открыть дом"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "Откройте дом и его Стройку: расставьте мебель."
-
-msgid "Open the import shop"
-msgstr "Открыть лавку импорта"
 
 msgid "Open the island lodge"
 msgstr "Открыть островную гостиницу"
@@ -7275,9 +7197,6 @@ msgstr "Часть старого города: остаётся."
 msgid "Passengers waited too long at the port"
 msgstr "Пассажиры слишком долго ждали в порту"
 
-msgid "Passengers waiting: %d/%d  ·  in the queue: %d  ·  a ticket %s"
-msgstr "Ждут пассажиров: %d/%d  ·  в очереди: %d  ·  билет %s"
-
 msgid "Past days"
 msgstr "Прошлые дни"
 
@@ -7296,9 +7215,6 @@ msgstr "Остановить помощников здесь"
 msgid "Pause order takers"
 msgstr "Приостановить приём"
 
-msgid "Pay a toll"
-msgstr "Заплатить пошлину"
-
 msgid "Pay and keep"
 msgstr "Оплатить и сохранить"
 
@@ -7307,9 +7223,6 @@ msgstr "Оплатить покупки?"
 
 msgid "Pay its price: the sea's fish and the port come with it."
 msgstr "Заплатите цену: вместе с ней — морская рыба и порт."
-
-msgid "Pay the debt: %d銭"
-msgstr "Погасить долг: %d銭"
 
 msgid "Peach tree"
 msgstr "Персиковое дерево"
@@ -7434,9 +7347,6 @@ msgstr "Ананасовый джем"
 msgid "Pipe"
 msgstr "Трубка"
 
-msgid "Pirates! The cat-eared Kaizoku-neko throw their hooks. Cut every hook before they pull alongside, or pay a toll."
-msgstr "Пираты! Кошкоухие Кайдзоку-нэко бросают крюки. Перережь все крюки, пока они не подошли вплотную, или заплати пошлину."
-
 msgid "Place"
 msgstr "Поставить"
 
@@ -7503,17 +7413,11 @@ msgstr "Места"
 msgid "Places %d"
 msgstr "Места %d"
 
-msgid "Places restored: %d of %d"
-msgstr "Восстановлено мест: %d из %d"
-
 msgid "Plain planks"
 msgstr "Простые доски"
 
 msgid "Plank"
 msgstr "Доска"
-
-msgid "Planks and rope from the sea!"
-msgstr "Доски и верёвка из моря!"
 
 msgid "Plant %d crops"
 msgstr "Посадить культур: %d"
@@ -7641,12 +7545,6 @@ msgstr "Молиться: %s (осталось %d)"
 msgid "Prayers here so far: %d"
 msgstr "Молитв здесь: %d"
 
-msgid "Pre-order: pay now (75% of the price), the goods come when their port's ship docks."
-msgstr "Предзаказ: плати сейчас (75% цены), товары придут, когда причалит корабль их порта."
-
-msgid "Pre-ordered: %s"
-msgstr "Предзаказано: %s"
-
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "Нажмите «Нанять на 30 дней»: он будет ловить в этой воде для вас."
 
@@ -7671,8 +7569,8 @@ msgstr "Нажмите M (или кнопку «Карта» справа вни
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "Нажмите M (или кнопку «Карта» справа внизу) и отправляйтесь на рынок."
 
-msgid "Press Open the port below, then its Trade tab."
-msgstr "Нажмите «Открыть порт» ниже, затем вкладку «Торговля»."
+msgid "Press Open the port below, then its Harbour tab."
+msgstr "Нажмите «Открыть порт» ниже, затем вкладку «Гавань»."
 
 msgid "Press Read the letter below."
 msgstr "Нажмите «Прочитать письмо» ниже."
@@ -7683,8 +7581,8 @@ msgstr "Нажмите «Ускорить» у того, что делается
 msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
 msgstr "Нажмите «Ускорить»: немного монет (или кокородзукэ) — и сразу готово."
 
-msgid "Press Ship ticket office below (it stands at the port)."
-msgstr "Нажмите «Билетная касса корабля» ниже (она в порту)."
+msgid "Press Show the mothership below and click her, moored at the port."
+msgstr "Нажмите «Показать флагман» ниже и щёлкните по нему у причала."
 
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
@@ -7742,9 +7640,6 @@ msgstr "Садовник-обрезчик"
 
 msgid "Pufferfish"
 msgstr "Иглобрюх"
-
-msgid "Pull the crate aboard"
-msgstr "Поднять ящик на борт"
 
 msgid "Purin"
 msgstr "Пурин"
@@ -8280,8 +8175,11 @@ msgstr "Плыть обратно"
 msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
 msgstr "«Отведи его к Хосими-дзиме. Исаму будет ждать. Зажги фонарь за меня, чтобы духи нашли дорогу домой»."
 
-msgid "Sail to Hoshimi-jima on the mothership (the ship ticket office at the port)."
-msgstr "Отплывите на Хосими-дзиму на флагмане (билетная касса корабля в порту)."
+msgid "Sail to Hoshimi-jima"
+msgstr "Отплыть на Хосими-дзиму"
+
+msgid "Sail to Hoshimi-jima on the mothership (click her at the port)."
+msgstr "Плывите на Хосими-дзиму на флагмане (нажмите на него в порту)."
 
 msgid "Sail to Hoshimi-jima on the mothership."
 msgstr "Отплывите на Хосими-дзиму на флагмане."
@@ -8292,14 +8190,8 @@ msgstr "Плыть на остров"
 msgid "Sail to the island first"
 msgstr "Сначала доплыви до острова"
 
-msgid "Sail to the island: the ticket office at the market's port, or the Map."
-msgstr "Отплывите на остров: касса в порту рынка или Карта."
-
-msgid "Sailing back to the mainland"
-msgstr "Обратный путь на материк"
-
-msgid "Sailing to Hoshimi-jima"
-msgstr "Плывём к Хосими-дзиме"
+msgid "Sail to the island: click the mothership at the market's port, or the Map."
+msgstr "На остров: нажмите на флагман в порту рынка или на Карту."
 
 msgid "Sailors"
 msgstr "Матросы"
@@ -8484,6 +8376,9 @@ msgstr "Продать товаров на рынке: %d"
 msgid "Sell %d goods at your %s"
 msgstr "Продайте %d товаров в лавке: %s"
 
+msgid "Sell %d goods to the fishing boats"
+msgstr "Продать %d товаров рыбацким лодкам"
+
 msgid "Sell %d goods to the spirits at night"
 msgstr "Продайте ночью %d товаров духам"
 
@@ -8499,9 +8394,6 @@ msgstr "Продать (50%)"
 msgid "Sell 1 · %d銭"
 msgstr "Продать 1 · %d銭"
 
-msgid "Sell 10 island tickets"
-msgstr "Продать 10 билетов на остров"
-
 msgid "Sell 15 goods"
 msgstr "Продайте 15 товаров"
 
@@ -8516,6 +8408,9 @@ msgstr "Продать духам ночью 40 товаров"
 
 msgid "Sell 5 goods to customers"
 msgstr "Продайте покупателям 5 товаров"
+
+msgid "Sell a good up to what the boats want: a filled line pays night coins too."
+msgstr "Продайте товар до нужного лодкам количества: заполненная строка приносит и ночные монеты."
 
 msgid "Sell for half"
 msgstr "Продать за полцены"
@@ -8558,9 +8453,6 @@ msgstr "Продаётся за"
 
 msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
 msgstr "Продаётся за %d銭 (было %d銭) · покупателей ×%.1f"
-
-msgid "Sells in the Import shop."
-msgstr "Продаётся в лавке заморских товаров."
 
 msgid "Sells: %s"
 msgstr "Продаёт: %s"
@@ -8615,12 +8507,6 @@ msgstr "Отпущены: благословение храма растёт."
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "Поставьте у места рыбалки; вскоре в ней будет 3 улова этой воды."
-
-msgid "Set sail when the ship is full, so there is room for more passengers."
-msgstr "Отплывайте, когда корабль полон, чтобы освободить места для новых пассажиров."
-
-msgid "Set sail with the passengers"
-msgstr "Отплыть с пассажирами"
 
 msgid "Set traps in the forest's lake or cave, or chase animals in the woods."
 msgstr "Ставьте ловушки у лесного озера или в пещере, или ловите зверей в лесу."
@@ -8694,14 +8580,8 @@ msgstr "Ворота симэнава"
 msgid "Shio"
 msgstr "Сио"
 
-msgid "Ship capacity"
-msgstr "Вместимость корабля"
-
 msgid "Ship crate"
 msgstr "Ящик для судна"
-
-msgid "Ship ticket office"
-msgstr "Билетная касса корабля"
 
 msgid "Shipper"
 msgstr "Судовладелец"
@@ -8741,6 +8621,9 @@ msgstr "Показать карточку (H)"
 
 msgid "Show the interface"
 msgstr "Показать интерфейс"
+
+msgid "Show the mothership"
+msgstr "Показать флагман"
 
 msgid "Show the plots"
 msgstr "Показать участки"
@@ -8810,9 +8693,6 @@ msgstr "Древо навыков"
 
 msgid "Skills"
 msgstr "Навыки"
-
-msgid "Skip"
-msgstr "Пропустить"
 
 msgid "Skipjack tuna"
 msgstr "Полосатый тунец"
@@ -9117,6 +8997,9 @@ msgstr "Верный замах"
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "Настаивает гортензии в густо-синий краситель."
 
+msgid "Steers the mothership to Hoshimi-jima."
+msgstr "Ведёт флагман к Хосими-дзиме."
+
 msgid "Step %d/%d"
 msgstr "Ступень %d/%d"
 
@@ -9420,9 +9303,6 @@ msgstr "Нажмите «Строить» (G), откройте «Своё» и 
 msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
 msgstr "Нажмите «Строить» (G), откройте «Своё» и посадите их на свободной траве фермы."
 
-msgid "Tap Build (G): in Services, build the Ship ticket office at the market."
-msgstr "Нажмите «Стройка» (G): в «Службах» постройте на рынке билетную кассу корабля."
-
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "Нажмите «Строить (G)»: фонари, сады, святилища, наборы."
 
@@ -9624,11 +9504,8 @@ msgstr "Сломанный причал"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "Самый оживлённый момент: %s, %d в очереди в %s"
 
-msgid "The captain sails full trips by himself."
-msgstr "Капитан сам водит полные рейсы."
-
-msgid "The cargo ship"
-msgstr "Грузовой корабль"
+msgid "The captain and the sailors are aboard. The island is a short trip away."
+msgstr "Капитан и матросы на борту. До острова рукой подать."
 
 msgid "The cat"
 msgstr "Кошка"
@@ -9645,17 +9522,8 @@ msgstr "Книга глав"
 msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
 msgstr "Верстак делает доски, гвозди и верёвку; они иногда находятся и за работой."
 
-msgid "The crew is back at work."
-msgstr "Команда снова за работой."
-
-msgid "The crew sailed a full trip to the island: +%d銭"
-msgstr "Команда сходила полным рейсом на остров: +%d銭"
-
-msgid "The crew stopped: unpaid wages are a debt growing 10% a day (up to double)."
-msgstr "Команда остановилась: невыплаченное жалованье — долг, растущий на 10% в день (до двойного)."
-
-msgid "The crew's wage couldn't be paid: they stopped work. Pay the debt at the ticket office."
-msgstr "Жалованье команде не выплачено: она остановилась. Погаси долг в билетной кассе."
+msgid "The crew is aboard: the mothership can sail to Hoshimi-jima. Click it at the port."
+msgstr "Команда на борту: флагман может плыть на Хосими-дзиму. Нажмите на него в порту."
 
 msgid "The dog"
 msgstr "Собака"
@@ -9702,8 +9570,8 @@ msgstr "Рыба пуглива: попробуйте через %s."
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "Рыбаки каждый день продают часть улова.\nПокупайте здесь рыбу для блюд, где она нужна; улов меняется в течение дня."
 
-msgid "The fishing boats are at sea: they come in when the cargo ship sails, in %s."
-msgstr "Рыбацкие лодки в море: вернутся, когда уйдёт грузовой корабль, через %s."
+msgid "The fishing boats are at sea: they come back in %s."
+msgstr "Рыбацкие лодки в море: вернутся через %s."
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "Рыбацкие лодки вернулись: свежая морская рыба в порту"
@@ -9837,8 +9705,11 @@ msgstr "Настроение медленно возвращается к спо
 msgid "The mothership can now be unlocked: she waits at the port under her tarp."
 msgstr "Теперь можно открыть корабль-матку: он ждёт в порту под брезентом."
 
-msgid "The mothership is full of passengers: set sail from the ticket office."
-msgstr "Флагман полон пассажиров: отплывай из билетной кассы."
+msgid "The mothership is ready, but it needs a crew: hire the captain, then the sailors (Crew tab)."
+msgstr "Флагман готов, но нужна команда: наймите капитана, затем матросов (вкладка «Команда»)."
+
+msgid "The mothership's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "Обмен морского стекла на флагмане: меняйте морское стекло на товары острова."
 
 msgid "The mountain path"
 msgstr "Горная тропа"
@@ -9861,8 +9732,8 @@ msgstr "Старый мост"
 msgid "The old fishermen have gone: their hire, %d銭, is paid back."
 msgstr "Прежние рыбаки ушли: плата за наём, %d銭, возвращена."
 
-msgid "The old port is in ruins. Mend it and ships from three far ports will call: export contracts, imports, and the tourist liner."
-msgstr "Старый порт в руинах. Почини его, и придут корабли из трёх дальних портов: экспортные контракты, импорт и туристический лайнер."
+msgid "The old port is in ruins. Mend it and the fishing boats will call, and Grandmother's mothership can be moored there."
+msgstr "Старый порт в руинах. Почините его — и рыбацкие лодки будут заходить, а флагман бабушки сможет там пришвартоваться."
 
 msgid "The old road"
 msgstr "Старая дорога"
@@ -9876,26 +9747,17 @@ msgstr "Открытое море"
 msgid "The orders of the day"
 msgstr "Заказы дня"
 
-msgid "The passengers' island spending: +%d銭"
-msgstr "Траты пассажиров на острове: +%d銭"
-
 msgid "The pharmacy"
 msgstr "Аптека"
-
-msgid "The pirates sail off sulking. They dropped a chest!"
-msgstr "Пираты уплывают надувшись. Они уронили сундук!"
-
-msgid "The pirates took a little of the trip's takings. Everyone aboard is safe."
-msgstr "Пираты забрали немного выручки за рейс. Все на борту целы."
-
-msgid "The pirates took their toll and left."
-msgstr "Пираты взяли пошлину и ушли."
 
 msgid "The port"
 msgstr "Порт"
 
-msgid "The port stands again! Ships will call."
-msgstr "Порт снова стоит! Корабли придут."
+msgid "The port is mended: the fishing boats call here (Import, Export, Requests), and Grandmother's mothership is moored by the left jetty."
+msgstr "Порт починен: здесь бывают рыбацкие лодки (Импорт, Экспорт, Заказы), а флагман бабушки стоит у левого пирса."
+
+msgid "The port stands again! The fishing boats will call."
+msgstr "Порт снова стоит! Рыбацкие лодки будут заходить."
 
 msgid "The queue is full"
 msgstr "Очередь заполнена"
@@ -9903,8 +9765,8 @@ msgstr "Очередь заполнена"
 msgid "The recipe opens at"
 msgstr "Рецепт откроется на"
 
-msgid "The repair takes coins, planks, stone and rope: the Trade tab shows how many."
-msgstr "Для ремонта нужны монеты, доски, камни и верёвки: сколько — видно во вкладке «Торговля»."
+msgid "The repair takes coins, planks, stone and rope: the Harbour tab shows how many."
+msgstr "Ремонт требует монет, досок, камня и верёвки: сколько — во вкладке «Гавань»."
 
 msgid "The restoration has begun: come back when it is done."
 msgstr "Восстановление началось: возвращайтесь, когда закончится."
@@ -9929,9 +9791,6 @@ msgstr "Полка полна: товар встанет первым, а пос
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "Полки пусты: нажмите на лавку, чтобы выложить товар."
-
-msgid "The ship is yours: the Lighthouse Island is open (Map)."
-msgstr "Корабль ваш: Остров маяка открыт (Карта)."
 
 msgid "The south meadow"
 msgstr "Южный луг"
@@ -9966,8 +9825,8 @@ msgstr "История завершена: тебя ждёт награда за
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "Ученик приезжает в гости. Мидори-сэнсэй просит ваш лучший чай и дважды поправляет причёску."
 
-msgid "The tarp is off and the sails are up: Grandmother's mothership is yours. Sail to Hoshimi-jima from here."
-msgstr "Брезент снят, паруса подняты: флагман бабушки твой. Отсюда можно плыть на Хосими-дзиму."
+msgid "The tarp is off: Grandmother's mothership is yours. Now hire a captain and sailors."
+msgstr "Брезент снят: флагман бабушки ваш. Теперь наймите капитана и матросов."
 
 msgid "The tea house"
 msgstr "Чайный дом"
@@ -9987,9 +9846,6 @@ msgstr "Вор уже ушёл."
 msgid "The thief's bag"
 msgstr "Мешок вора"
 
-msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
-msgstr "Обмен морского стекла в кассе: морское стекло на товары острова."
-
 msgid "The time it takes to grow and the seeds to buy are in the price."
 msgstr "Время роста и семена входят в цену."
 
@@ -10001,12 +9857,6 @@ msgstr "Высший уровень"
 
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Высший уровень: теперь опыт превращается в подарки кокородзукэ"
-
-msgid "The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes."
-msgstr "Туристический лайнер заходит в отремонтированный порт каждые 48 минут игры на 12 минут."
-
-msgid "The tourist liner is in port: %d tourists in town!"
-msgstr "Туристический лайнер в порту: в городе %d туристов!"
 
 msgid "The town"
 msgstr "Город"
@@ -10025,15 +9875,6 @@ msgstr "В городе не больше 24 жителей, и каждый ж�
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "Городок у воды: лавки, магазины и покупатели днём и ночью."
-
-msgid "The trade ship is at sea: back in %s."
-msgstr "Торговый корабль в море: вернётся через %s."
-
-msgid "The trade ship is in port: it leaves in %s."
-msgstr "Торговый корабль в порту: отплывает через %s."
-
-msgid "The trader ship"
-msgstr "Торговый корабль"
 
 msgid "The trap is filling: %s left."
 msgstr "Ловушка наполняется: осталось %s."
@@ -10091,6 +9932,9 @@ msgstr "Просьба"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "Затем щёлкните и откройте «Подготовка», чтобы заполнить полки."
+
+msgid "Then hire the captain and the sailors in her Crew tab."
+msgstr "Затем наймите капитана и матросов во вкладке «Команда»."
 
 msgid "Then press Listen below to meet the lighthouse keeper."
 msgstr "Затем нажмите «Послушать» ниже, чтобы встретить смотрителя маяка."
@@ -10224,17 +10068,8 @@ msgstr "Три набора"
 msgid "Thriving"
 msgstr "цветущий"
 
-msgid "Ticket office"
-msgstr "Билетная касса"
-
 msgid "Ticket passengers can land; the beach opens to them."
 msgstr "Пассажиры с билетами могут сойти на берег; пляж открыт для них."
-
-msgid "Ticket windows"
-msgstr "Окна кассы"
-
-msgid "Tickets go on sale once the mothership is unlocked."
-msgstr "Билеты поступят в продажу, когда флагман открыт."
 
 msgid "Tidy workshop"
 msgstr "Опрятная мастерская"
@@ -10413,9 +10248,6 @@ msgstr "Итого: %d心付"
 msgid "Total: %d銭"
 msgstr "Итого: %d銭"
 
-msgid "Tourist liner in port %s–%s"
-msgstr "Круизный лайнер в порту %s–%s"
-
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "Туристы остаются на ночь: билеты на остров стоят вдвое больше."
 
@@ -10466,9 +10298,6 @@ msgstr "Градостроитель"
 
 msgid "Townhouse"
 msgstr "Городской дом"
-
-msgid "Trade"
-msgstr "Торговля"
 
 msgid "Trade?"
 msgstr "Обменять?"
@@ -10656,6 +10485,12 @@ msgstr "Отменить (Ctrl+Z)"
 msgid "Unlock the mothership"
 msgstr "Открыть флагман"
 
+msgid "Unlock the mothership at the port and hire her crew"
+msgstr "Откройте флагман в порту и наймите команду"
+
+msgid "Unlock the mothership first: then hire its crew here."
+msgstr "Сначала откройте флагман, затем наймите здесь команду."
+
 msgid "Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10)."
 msgstr "Откройте флагман за указанные монеты, кокородзукэ и товары (10-й уровень города)."
 
@@ -10715,9 +10550,6 @@ msgstr "Улучшения"
 
 msgid "Upgrades and what to make: click the factory on the farm."
 msgstr "Улучшения и что делать: нажмите на мастерскую на ферме."
-
-msgid "Upgrades: more windows, faster sellers, a longer queue, a dearer ticket, a bigger ship."
-msgstr "Улучшения: больше окон, быстрые продавцы, длинная очередь, дорогой билет, большой корабль."
 
 msgid "Upset"
 msgstr "Расстроенное"
@@ -10896,9 +10728,6 @@ msgstr "Ткёт из шерсти ткань и красит её."
 msgid "Welcome home, keeper."
 msgstr "С возвращением, смотритель."
 
-msgid "Welcome the first tourist liner (serve 10 tourists)"
-msgstr "Встретить первый туристический лайнер (обслужить 10 туристов)"
-
 msgid "Welcome your first 2 residents"
 msgstr "Встретьте первых 2 жителей"
 
@@ -10968,8 +10797,17 @@ msgstr "Когда будет готово, щёлкните мастерску�
 msgid "When the bridge is open (travellers)"
 msgstr "Когда открыт мост (путники)"
 
-msgid "When the cargo ship is in port, press Open the port below."
-msgstr "Когда грузовое судно в порту, нажмите «Открыть порт» ниже."
+msgid "When the fishing boats are in, buy their goods (Port, Import)."
+msgstr "Когда рыбацкие лодки в порту, покупайте их товары (Порт, Импорт)."
+
+msgid "When the fishing boats are in, open the port: its Import tab."
+msgstr "Когда рыбацкие лодки в порту, откройте порт: вкладка «Импорт»."
+
+msgid "When the fishing boats are in, press Open the port below: its Export tab."
+msgstr "Когда рыбацкие лодки в порту, нажмите «Открыть порт» ниже: вкладка «Экспорт»."
+
+msgid "When the fishing boats are in, sell them what they want (Port, Export)."
+msgstr "Когда рыбацкие лодки в порту, продайте им то, что они хотят (Порт, Экспорт)."
 
 msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
 msgstr "Когда поплавок уйдёт под воду и появится «!», сразу нажмите (или Пробел), чтобы подсечь."
@@ -10992,17 +10830,11 @@ msgstr "Когда на острове восстановлено: соляно�
 msgid "When the keeper's house is restored (comes over on the ship)"
 msgstr "Когда восстановлен дом смотрителя (приплывает на корабле)"
 
-msgid "When the sea opens, ships will call at the port."
-msgstr "Когда откроется море, в порт будут заходить корабли."
+msgid "When the sea opens, fishing boats will call at the port."
+msgstr "Когда откроется море, в порт будут заходить рыбацкие лодки."
 
 msgid "When the tower stands, the spirits will see its shape from afar. The giants will be calmer."
 msgstr "Когда башня встанет, духи увидят её издалека. Великаны станут спокойнее."
-
-msgid "When the trade ship is in port, buy its goods."
-msgstr "Когда торговый корабль в порту, покупайте его товары."
-
-msgid "When the trade ship is in port, load its crates (Orders, Ships)."
-msgstr "Когда торговый корабль в порту, грузите ящики (Заказы, Корабли)."
 
 msgid "When this post's guards catch a thief, its bag waits here for you."
 msgstr "Когда стражники этого поста ловят вора, его мешок ждёт вас здесь."
@@ -11121,9 +10953,6 @@ msgstr "Можно пожелать в старом храме (на рынке)
 msgid "Wishes"
 msgstr "Желания"
 
-msgid "With the mothership unlocked, tickets sell by themselves at the ship ticket office."
-msgstr "Когда флагман открыт, билеты продаются сами в билетной кассе корабля."
-
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "Без тени и веера едят быстрее и уходят раньше."
 
@@ -11159,6 +10988,9 @@ msgstr "Шерстяная ткань"
 
 msgid "Work here"
 msgstr "Работать здесь"
+
+msgid "Work the sails and the lines."
+msgstr "Управляются с парусами и снастями."
 
 msgid "Working (2 h on, 30 min rest)"
 msgstr "Работает (2 ч, затем 30 мин отдыха)"
@@ -11334,9 +11166,6 @@ msgstr "Ваши рисовые поля"
 msgid "Your places"
 msgstr "Ваши места"
 
-msgid "Your pre-order came in on the trade ship: %s"
-msgstr "Твой предзаказ прибыл торговым кораблём: %s"
-
 msgid "Your sellers free to work"
 msgstr "Свободные продавцы"
 
@@ -11460,8 +11289,8 @@ msgstr "здания нельзя разрушить"
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "купите участок: %s (лавка Тамы · Воды, или земельная контора)"
 
-msgid "buy it from the trade ships"
-msgstr "купите у торговых кораблей"
+msgid "buy it from the fishing boats"
+msgstr "купите у рыбацких лодок"
 
 msgid "buy_animals"
 msgstr "buy_animals"
@@ -11616,6 +11445,9 @@ msgstr "в режиме стройки"
 msgid "in line"
 msgstr "в очереди"
 
+msgid "in port"
+msgstr "в порту"
+
 msgid "it came"
 msgstr "приходил"
 
@@ -11634,8 +11466,8 @@ msgstr "озеро"
 msgid "lanterns"
 msgstr "фонари"
 
-msgid "leaves in %s"
-msgstr "отплывает через %s"
+msgid "leave in %s"
+msgstr "уходят через %s"
 
 msgid "likely"
 msgstr "вероятно"
@@ -11861,9 +11693,6 @@ msgstr "овощи"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "гости немного платят, +%d атмосферы"
-
-msgid "wage %d銭 a day"
-msgstr "жалованье %d銭 в день"
 
 msgid "wages %d銭 a day"
 msgstr "жалованье %d銭 в день"

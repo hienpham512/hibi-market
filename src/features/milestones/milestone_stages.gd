@@ -74,7 +74,7 @@ static func bonus(state: GameState, id: String) -> bool:
 
 
 const BONUS_FISHERS: float = 0.9   # farm_waters: the fishermen's rest between catches ×0.9
-const BONUS_TOURISTS: float = 1.1  # market_waters: the liner's tourists ×1.1
+const BONUS_TIPS: float = 1.1     # market_waters: tips ×1.1 (D1375: was the liner's tourists)
 const BONUS_TOOLS: float = 0.1     # mountain_cleared: one tool use in ten spared
 
 

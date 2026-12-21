@@ -3,8 +3,8 @@ extends RefCounted
 ## Polish-05 §6 (D1246): the market mood (気分), from Upset to Thriving: how happy the town is with the market.
 ## A value from -100 to 100 (0 = Calm), moved only by the listed sources (SOURCES, by what the game records, and
 ## change() for the rest), drifting back toward Calm over time (DRIFT_PER_MIN, read lazily from the clock: nothing
-## runs per frame). Never a game over, never a block: its tier only scales customers, tips, rare customers and the
-## tourist liner (EFFECTS).
+## runs per frame). Never a game over, never a block: its tier only scales customers, tips and rare customers
+## (EFFECTS; its "tourists" column was the liner's, unused since D1375).
 ## Saved in GameState.mood: {value, at, log: [[unix, delta, reason]]}.
 
 enum Tier { UPSET, GRUMPY, CALM, HAPPY, THRIVING }

@@ -554,6 +554,8 @@ func goal_have(g: GoalData) -> int:
 				return 1 if SeaTrade.port_ready(self) else 0
 			"mothership":
 				return 1 if Voyages.mothership(self) else 0
+			"crew_ready":  # (D1375: the captain and the sailors aboard)
+				return 1 if Voyages.ready(self) else 0
 			"island_projects":
 				return IslandRules.started(self)
 			"island_restore":  # (D835: the island's places restored, all told)

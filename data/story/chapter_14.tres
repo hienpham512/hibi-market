@@ -6,7 +6,7 @@
 script = ExtResource("1_c")
 number = 14
 title = "The open sea"
-intro = PackedStringArray("c08_tetsu|The sea is open to us now. Buy a stretch of it and I'll find you a fisherman who knows the deep water.", "x02_funaki|And the old port needs mending. Once it stands, ships from Kohaku, Shirayuki and Seiran will call.")
-outro = PackedStringArray("x02_funaki|Contracts filled, imports on the shelves, tourists off the liner: this port hasn't been so busy since your grandmother's day.", "x02_funaki|She had a ship of her own, you know. A big one. Ask about it at the farmhouse.")
+intro = PackedStringArray("c08_tetsu|The sea is open to us now. Buy a stretch of it and I'll find you a fisherman who knows the deep water.", "x02_funaki|And the old port needs mending. Once it stands, the fishing boats will call again, with goods from far ports.")
+outro = PackedStringArray("x02_funaki|Boats in, boats out, fish on the quay: this port hasn't been so busy since your grandmother's day.", "x02_funaki|She had a ship of her own, you know. A big one. Ask about it at the farmhouse.")
 people = PackedStringArray("c08_tetsu", "x02_funaki")
-pictures = PackedStringArray("ship", "catalog_imported_goods")
+pictures = PackedStringArray("ship", "boat_stall")

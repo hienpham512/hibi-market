@@ -287,6 +287,7 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
+	retire_removed(game)  # (D1375)
 	for extra: Variant in [FarmLandRules.new(game), ExchangeRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game), MarketMood.new(game), SeaTrade.new(game), Voyages.new(game), StoryTalks.new(game), MilestoneStages.new(game), MarketTouches.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
@@ -1031,8 +1032,6 @@ func _sell(r: BackendRequest) -> BackendResult:
 		paid = int(round(paid * StaffSkills.COUNTS_TWICE_PRICE))
 	if item != null:  # (D757: a good on sale pays its discount)
 		paid = PriorityRules.after_sale(game, String(item.id), paid)
-	# (polish-05 §4, D1297: while the liner is in port its tourists spend ×1.5: the crowd's average, SeaTrade)
-	paid = int(round(paid * SeaTrade.tourist_spend(game)))
 	game.coins += paid
 	game.earn("sales", paid)
 	game.earned_today += paid
@@ -1086,7 +1085,8 @@ func _roll_kokorozuke(tier: int, night: bool, salt: String) -> int:
 	rng.seed = hash(salt + str(game.now()) + str(game.sold_today) + str(game.coins))
 	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0) \
 		* (1.0 + skill_bonus(game, "tip_bonus")) \
-		* MarketMood.effect(game, "tips") * SeaTrade.tourist_tips(game)  # (polish-04 #40; polish-05 §4, §6)
+		* MarketMood.effect(game, "tips") \
+		* (MilestoneStages.BONUS_TIPS if MilestoneStages.bonus(game, "market_waters") else 1.0)  # (polish-04 #40; polish-05 §6; D1375)
 	if rng.randf() >= chance:
 		return 0
 	var n: int = 1 + rng.randi_range(0, 1 + tier / 2)
@@ -3087,6 +3087,32 @@ static func retire_plots(state: GameState) -> void:
 			var pid: String = String((p as Dictionary).get("id", ""))
 			state.build_inventory[pid] = int(state.build_inventory.get(pid, 0)) + 1
 	state.rented.clear()
+
+
+## D1375 (the owner, 21 Dec: no ticket office, no import shop in the market: it will be on the island): pieces of
+## buildings taken out of the game are taken down: their price back in coins (a blueprint: nothing), what their
+## shelves held back to the storehouse. The sea's old tickets, passengers and wages dropped (Voyages.migrate).
+const REMOVED_PIECES: Dictionary = {"ship_ticket_office": 800, "imported_goods": 480}
+
+
+static func retire_removed(state: GameState) -> void:
+	Voyages.migrate(state)
+	for p: Variant in state.market_pieces.duplicate():
+		var d: Dictionary = p
+		var id: String = String(d.get("id", ""))
+		if not REMOVED_PIECES.has(id):
+			continue
+		state.market_pieces.erase(p)
+		var uid: String = String(d.get("uid", ""))
+		if not bool(d.get("bp", false)):
+			state.coins += int(REMOVED_PIECES[id])
+		for item: Variant in (state.stock.get(uid, {}) as Dictionary):
+			state.add_item(StringName(String(item)), int(state.stock[uid][item]))
+		state.stock.erase(uid)
+		state.lots.erase(uid)
+		state.damaged.erase(uid)
+	for id: Variant in REMOVED_PIECES:
+		state.build_inventory.erase(String(id))
 
 
 ## Polish-04 #40: a skill's rank (how many points are in it).

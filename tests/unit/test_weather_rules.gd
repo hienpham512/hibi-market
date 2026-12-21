@@ -85,19 +85,15 @@ func test_sea_trade_imports() -> void:  # (polish-02 #34)
 	var backend := LocalBackend.new()
 	MarketRules.new(game).register(backend)
 	clock.time = 1_800_000_000
-	while not bool(Ships.phase("trader", clock.time).docked) or String(SeaTrade.partner_now(game).id) != "kohaku":
-		clock.time += 600  # (polish-05: silk comes with Port Kohaku's ship)
-	var stock: Array = Ships.trader_stock(game)
-	var at: int = -1
-	for i: int in stock.size():
-		if String(stock[i].kind) == "import" and String(stock[i].id) == "silk":
-			at = i
-	assert_true(at >= 0, "the trader brings silk from other lands")
-	var r: BackendResult = backend.submit(BackendRequest.new(&"buy_trader", {"index": at, "count": 2}))
+	game.sea["port"] = true
+	while bool(Ships.phase("cargo", clock.time).docked):
+		clock.time += 60  # (D1375: the goods from other lands come with the fishing boats now)
+	assert_true(Ships.boat_goods(game).has("silk"), "the boats bring silk from other lands")
+	var r: BackendResult = backend.submit(BackendRequest.new(&"buy_boat_fish", {"item": "silk", "count": 2, "confirmed": true}))
 	assert_true(r.accepted and game.count(&"silk") == 2, "bought for coins, into the storehouse")
 	var silk: ItemData = game.items[&"silk"]
 	assert_eq(String(silk.store), "imported", "sold in the Imported goods store")
-	assert_true(game.town_types.has(&"imported_goods"), "the store exists to build")
+	assert_true(game.town_types.has(&"imported_goods"), "the Import shop's type kept (for the island)")
 	assert_false(OrderRules.can_make(game, silk), "never asked for in orders: it can't be made")
 	game.free()
 	UtcClock.set_shared(null)

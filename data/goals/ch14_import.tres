@@ -6,9 +6,9 @@
 script = ExtResource("1_g")
 id = &"ch14_import"
 order = 110
-text = "Open the import shop"
-kind = &"build_imported_goods"
-target = 1
+text = "Buy 5 goods from the fishing boats"
+kind = &"boat_buy"
+target = 5
 coins = 1200
 fox = 15
 xp = 120

@@ -304,8 +304,8 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		add.call("gather", "gather", "", rng.randi_range(10, 20) + lv / 2)
 	if int(life.get("crate", 0)) > 0 and Ships.open(game):
 		add.call("export", "crate", "", rng.randi_range(3, 7))
-	if int(life.get("import", 0)) > 0 and Ships.open(game):
-		add.call("import", "import", "", rng.randi_range(2, 5))
+	if int(life.get("boat_buy", 0)) > 0 and Ships.open(game):  # (D1375: bought from the fishing boats)
+		add.call("import", "boat_buy", "", rng.randi_range(2, 5))
 	if int(life.get("order", 0)) > 0:
 		add.call("orders", "order", "", rng.randi_range(3, 6))
 	if int(life.get("sell_night", 0)) > 0:

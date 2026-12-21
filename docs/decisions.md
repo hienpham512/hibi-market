@@ -13424,3 +13424,33 @@ script's _process, then removed:
   1,635 draw calls (their own and their shadows'), already merged per model; merging across buildings (per area) is
   the next big win. Occasional 75–140 ms frames with no script cost are GPU-side (a "timeout waiting for fence" once).
   Running the game inside the editor adds the editor's own drawing: the exported game or a plain run is smoother.
+
+## D1375 — The island trip simplified: the mothership, its crew, no tickets, no tourists, no big ships (21 Dec night)
+The owner: "remove the loading screen of the ship to go to the islands, remove the ticket stalls, remove the tourist
+features… remove the import store (it will be on the island)… remove the big board of import export, keep the small
+one… to go to the island first unlock the mother ship, then hire captain and sailors, then ready."
+- **The mothership** is moored at the port's big berth (by the left jetty, where the cargo ship tied up), worn under
+  its tarp from level 10 with the port repaired. **Clicking her** opens her window: Mothership (unlock once, as before;
+  then "Sail to Hoshimi-jima") and Crew (the captain, then the sailors, each hired once for coins and goods: captain
+  5,000 + 30 rope + 30 planks; sailors 4,000 + 20 rope + 10 onigiri). No wages, no debt: cozy. The island opens only
+  with the whole crew aboard (`Voyages.ready`; `IslandRules.ship` follows it); the map's island button opens her
+  window until then. Chosen so the step is short and clear: two hires, two rows with pictures and a Hire button.
+- **No loading screen**: the trip is the normal place change (VoyageCard deleted); the first time, she is seen sailing
+  out of the harbour first.
+- **Removed**: the ship ticket office (building, window, upgrades, passengers, voyage events, pirates), the tourist
+  liner (its visits, crowd, tips, spending, forecast line, day report, notifications), the tourists' look in the market
+  (TouristLook keeps only its camera model code for the island), the market's Import shop, the lord's pleasure ship
+  (the luxury landmark: it was the liner's look-alike and cost draw calls), and **"the big board" read as the big
+  ships**: the trade ship (cargo crates, contracts, friendship, pre-orders) and the trader ship (its stock). Kept: the
+  fishing boats' Import, Export and Requests (the small one), on the old cargo ship's clock, and the port's repair
+  (the Port's last tab is now "Harbour").
+- **Old saves**: placed ticket offices and Import shops are taken down on load, their price back in coins (a
+  blueprint: nothing), what their shelves held back to the storehouse; old ticket, passenger, wage, debt, contract,
+  pre-order and liner keys dropped; an old sailor, lookout or cook counts as the sailors (`MarketRules.retire_removed`,
+  `Voyages.migrate`). The owner's save: the office at the port refunded 800.
+- **Chapters**: 14 "Fill your first export crate" → "Fill a fishing boat's export line"; "Open the import shop" →
+  "Buy 5 goods from the fishing boats"; "Welcome the first tourist liner" removed; 15 "Sell 10 island tickets" →
+  "Hire the captain and the sailors". The daily Export/Import challenges count the fishing boats. The market-waters
+  milestone's bonus (was more tourists) is now tips ×1.1.
+- The trader ship's rare seeds and saplings for kokorozuke go with it (Tama's rare corner still sells them). The
+  Import shop's customer asks (ShopAsks) wait for the island's Import shop.

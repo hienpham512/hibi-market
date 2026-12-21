@@ -418,7 +418,10 @@ func switch_to(place: StringName) -> void:
 	if play != null and game != null and play.sea_ui != null and Voyages.mothership(game):
 		if place == &"island" and not Voyages.on_island(game):
 			switch_ui.show_place(current)
-			play.sea_ui.sail(true)
+			if Voyages.ready(game):
+				play.sea_ui.sail(true)
+			else:
+				play.sea_ui.open_mothership()  # (D1375: the crew to hire first)
 			return
 		if place != &"island" and Voyages.on_island(game):
 			switch_ui.show_place(current)

@@ -6,8 +6,8 @@ extends RefCounted
 ## - **Farm tidiness**: decorations, fences and paths placed on the farm (its edits), its buildings and pens, and the
 ##   farm land bought (fields grouped).
 ## - **Farmhouse coziness**: furniture in the house, lamps, plants and rugs counting double, the rooms furnished.
-## They feed tasks and chapters (daily kinds "beauty_market", "beauty_farm", "beauty_house"), the market mood and the
-## tourist liner (tourist_factor), and small bonuses (helpers a little faster on a tidy farm).
+## They feed tasks and chapters (daily kinds "beauty_market", "beauty_farm", "beauty_house"), the market mood, and small
+## bonuses (helpers a little faster on a tidy farm).
 
 const MARKET_EASE: float = 220.0
 const FARM_EASE: float = 40.0
@@ -38,11 +38,6 @@ static func house(state: GameState) -> int:
 		rooms[HouseRules.room_at(float(it.x), float(it.z))] = true
 	pts += 2.0 * float(rooms.size())
 	return _eased(pts, HOUSE_EASE)
-
-
-## The liner brings more tourists to a beautiful market: ×0.8 at 0 to ×1.2 at 100.
-static func tourist_factor(state: GameState) -> float:
-	return 0.8 + 0.4 * float(market(state)) / 100.0
 
 
 ## Helpers work a little faster on a tidy farm: up to 10% at 100.

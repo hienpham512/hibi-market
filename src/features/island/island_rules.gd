@@ -20,7 +20,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"island_restore", &"island_finish", &"island_charter"]:
+	for action: StringName in [&"island_restore", &"island_finish"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	backend.register(&"island_collect", Callable(self, "_island_collect"))
 	backend.register(&"island_trade", Callable(self, "_island_trade"))
@@ -82,14 +82,9 @@ static func is_open(state: GameState) -> bool:
 	return state.level >= OPEN_LEVEL and Voyages.mothership(state)  # (polish-05 §5: only through the mothership)
 
 
-## D832 (the owner: "first unlock the mother ship: a ticket office at the market"): the island's ship is chartered at
-## the ticket office (CHARTER: coins and materials, from OPEN_LEVEL); then the island can be visited.
-const CHARTER_COINS: int = 3000
-const CHARTER_ITEMS: Dictionary = {"plank": 20, "rope": 12, "nail": 10}
-
-
+## D1375: the island is reached by the mothership once its crew is aboard (Voyages.ready).
 static func ship(state: GameState) -> bool:
-	return bool(_i(state).get("ship", false))
+	return Voyages.ready(state)
 
 
 static func can_go(state: GameState) -> bool:
@@ -175,7 +170,7 @@ func _island_collect(r: BackendRequest) -> BackendResult:
 	return BackendResult.accept("", {"place": id, "item": d.yield_item, "count": d.yield_count})
 
 
-## D839: the sea glass exchange at the ticket office (once chartered): sea glass for the island's rare things.
+## D839: the sea glass exchange on the mothership (once she sails): sea glass for the island's rare things.
 ## [good id, how many, sea glass].
 const TRADES: Array = [["pearl", 1, 8], ["kue", 1, 20], ["akamutsu", 2, 12], ["awabi", 3, 6], ["sea_salt", 5, 3],
 	["biwa", 4, 4], ["tsubaki", 4, 4]]
@@ -195,30 +190,6 @@ func _island_trade(r: BackendRequest) -> BackendResult:
 	game.record(&"island_trade")  # (D915)
 	game.notify()
 	return BackendResult.accept("", {"item": String(t[0]), "count": int(t[1])})
-
-
-## D832: the ship chartered at the ticket office: the island opens.
-func _island_charter(_r: BackendRequest) -> BackendResult:
-	return BackendResult.refuse("", &"replaced")  # (polish-05 §5, D1252: the mothership replaced the charter)
-	@warning_ignore("unreachable_code")
-	if not is_open(game):
-		return BackendResult.refuse("", &"locked")
-	if ship(game):
-		return BackendResult.refuse("", &"already")
-	if game.coins < CHARTER_COINS:
-		return BackendResult.refuse("", &"not_enough_coins")
-	for item: Variant in CHARTER_ITEMS:
-		if game.count(StringName(String(item))) < int(CHARTER_ITEMS[item]):
-			return BackendResult.refuse("", &"not_enough_materials")
-	game.coins -= CHARTER_COINS
-	game.spend("island", CHARTER_COINS)
-	for item: Variant in CHARTER_ITEMS:
-		game.add_item(StringName(String(item)), -int(CHARTER_ITEMS[item]))
-	_i(game)["ship"] = true
-	game.add_xp(80)
-	game.record(&"island_ship")
-	game.notify()
-	return BackendResult.accept("", {"ship": true})
 
 
 func _island_restore(r: BackendRequest) -> BackendResult:

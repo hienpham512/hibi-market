@@ -282,9 +282,6 @@ msgstr "%sは満腹で大喜び"
 msgid "%s is happy!"
 msgstr "%sが喜んでいます！"
 
-msgid "%s is in port"
-msgstr "%sが港に着きました"
-
 msgid "%s is in your customer collection now!"
 msgstr "%sがお客さま図鑑に加わりました！"
 
@@ -335,9 +332,6 @@ msgstr "%sが加わりました！仕事は："
 
 msgid "%s learned a lot: level %d!"
 msgstr "%sはたくさん覚えました：レベル%d！"
-
-msgid "%s leaves in 5 minutes"
-msgstr "%sはあと5分で出航します"
 
 msgid "%s leaves you a gift: %d %s seeds."
 msgstr "%sからの贈り物：%d袋の%sの種。"
@@ -540,6 +534,9 @@ msgstr "土地の権利書1枚"
 msgid "1 seller"
 msgstr "売り子1人"
 
+msgid "1. Unlock the mothership  ·  2. Hire the captain and the sailors  ·  3. Sail to the island"
+msgstr "1. 母船を解放  ·  2. 船長と水夫を雇う  ·  3. 島へ出航"
+
 msgid "10% more coins on each sale"
 msgstr "売るたびに10%多くの銭"
 
@@ -588,9 +585,6 @@ msgstr "夜じゅう果樹の下を掃くほうき。"
 msgid "A calm samurai captain; his net never misses."
 msgstr "落ち着いた侍の隊長。網を外したことがない。"
 
-msgid "A calm sea. The island's hills rise ahead."
-msgstr "穏やかな海。前方に島の丘が見えてきた。"
-
 msgid "A chest hidden on the mountain"
 msgstr "山に隠された宝箱"
 
@@ -611,12 +605,6 @@ msgstr "ウシ"
 
 msgid "A cozy farm and spirit market"
 msgstr "のんびり畑と妖怪の市"
-
-msgid "A crate floats by. Click it to pull it aboard!"
-msgstr "箱が流れてきた。クリックして引き上げよう！"
-
-msgid "A crew can be hired once the mothership is unlocked."
-msgstr "母船を手に入れたら船員をやとえます。"
 
 msgid "A customer joins the collection once you have talked with them, delivered one of their requests and filled their hearts."
 msgstr "お客さまは、話をして、お願いを一つ届けて、ハートを満タンにすると図鑑に加わります。"
@@ -726,9 +714,6 @@ msgstr "隠された宝箱"
 msgid "A hidden chest! %s, %s and more."
 msgstr "隠された宝箱！%s、%s ほか。"
 
-msgid "A higher ticket price"
-msgstr "切符の値上げ"
-
 msgid "A hive"
 msgstr "巣箱を1つ"
 
@@ -770,9 +755,6 @@ msgstr "教え子から手紙が来たの。四十年ぶりよ。信じられる
 
 msgid "A long-nosed mountain spirit; nothing escapes its eyes in the dark."
 msgstr "鼻の長い山の精霊。闇の中でもその目から逃れるものはない。"
-
-msgid "A longer queue area"
-msgstr "長い行列の場所"
 
 msgid "A market fair: more customers come"
 msgstr "市の縁日：お客さんが増えます"
@@ -909,9 +891,6 @@ msgstr "カモシカはヤギのえさで落ち着きます：飼料小屋で作
 msgid "A sheep"
 msgstr "ヒツジを1頭"
 
-msgid "A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."
-msgstr "港から灯台島へ船が出ます：海の向こうの古い漁村で、灯台は何年も消えたまま。一度借りれば、いつでもあなたと町の人を渡してくれます。"
-
 msgid "A skill learned after it still needs it: take that one back first."
 msgstr "あとで覚えたスキルがまだこれを必要としています：先にそちらを戻してね。"
 
@@ -1010,6 +989,9 @@ msgstr "作業場は順番どおりに作ります：出かける前にいくつ
 
 msgid "Abalone"
 msgstr "アワビ"
+
+msgid "Aboard"
+msgstr "乗船中"
 
 msgid "Aburaage"
 msgstr "油揚げ"
@@ -1155,8 +1137,8 @@ msgstr "輸入品の頼みを期限内に届けた"
 msgid "An import request missed"
 msgstr "輸入品の頼みに間に合わなかった"
 
-msgid "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market."
-msgstr "海の向こうの古い漁村、灯台は消えたまま：市場の切符売り場で船を借りれば行けます。"
+msgid "An old fishing village across the sea, its lighthouse dark: reached on Grandmother's mothership once her crew is aboard."
+msgstr "海の向こうの古い漁村。灯台は消えたまま。乗組員がそろえば、祖母の母船で行けます。"
 
 msgid "An old glass float"
 msgstr "古いガラスの浮き玉"
@@ -1191,8 +1173,8 @@ msgstr "それに隣の空き地、昔はお菓子屋さんだったのよ…誰
 msgid "And the festival goes on! Keep growing, keep building. Who knows who will come next?"
 msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来るかな？"
 
-msgid "And the old port needs mending. Once it stands, ships from Kohaku, Shirayuki and Seiran will call."
-msgstr "古い港も直さないとな。港が立ち直れば、琥珀、白雪、青嵐から船が来るぞ。"
+msgid "And the old port needs mending. Once it stands, the fishing boats will call again, with goods from far ports."
+msgstr "それに古い港は修理が必要だ。直れば漁船がまた寄って、遠い港の品も運んでくる。"
 
 msgid "And turn it: press Q or E (or drag with the right mouse button)."
 msgstr "回してみましょう：Q か E を押す（または右ボタンでドラッグ）。"
@@ -1295,9 +1277,6 @@ msgstr "2文字以上"
 
 msgid "At most 16 letters"
 msgstr "16文字まで"
-
-msgid "At sea. It comes back in %s."
-msgstr "航海中です。あと%sで戻ります。"
 
 msgid "At the market, tap Build (G) and open Homes."
 msgstr "市場で「建てる」（G）を押し、「家」を開きます。"
@@ -1554,6 +1533,9 @@ msgstr "舟"
 msgid "Boats go on the water"
 msgstr "舟は水の上に置きます"
 
+msgid "Boats in, boats out, fish on the quay: this port hasn't been so busy since your grandmother's day."
+msgstr "船が出入りし、岸壁には魚。おばあさんの頃以来、こんなににぎやかな港はなかったよ。"
+
 msgid "Boats on the river again, and a bridge to cross it. Now the town can grow past the water."
 msgstr "また川に舟が戻り、渡る橋もできた。これで町は水の向こうまで広がれる。"
 
@@ -1577,9 +1559,6 @@ msgstr "大きな声、川一番の魚。"
 
 msgid "Both ends on land, water between"
 msgstr "両端は陸、間は水に"
-
-msgid "Bought from the trader ship: %s"
-msgstr "交易船から買いました：%s"
 
 msgid "Bought seeds"
 msgstr "種を買った"
@@ -1704,9 +1683,6 @@ msgstr "%sを建てる"
 msgid "Build the reef pier"
 msgstr "サンゴ礁の桟橋をつくる"
 
-msgid "Build the ship ticket office in the market to sell island tickets."
-msgstr "島への切符を売るには、市場に船の切符売り場を建てよう。"
-
 msgid "Build your first home at the market"
 msgstr "市場に最初の家を建てる"
 
@@ -1743,8 +1719,8 @@ msgstr "大忙し：長い行列"
 msgid "Buy"
 msgstr "買う"
 
-msgid "Buy %d goods from the trade ship"
-msgstr "交易船から品を%d個買う"
+msgid "Buy %d goods from the fishing boats"
+msgstr "漁船から品物を%d個買う"
 
 msgid "Buy %d more animals for your %s"
 msgstr "動物をあと%d匹買う（%s）"
@@ -1757,6 +1733,9 @@ msgstr "市場の土地をもう1区画買う"
 
 msgid "Buy 2 more field plots"
 msgstr "畑を2区画買い足す"
+
+msgid "Buy 5 goods from the fishing boats"
+msgstr "漁船から品物を5個買う"
 
 msgid "Buy a part of the market's water at the land office."
 msgstr "土地事務所で市場の水辺を一区画買いましょう。"
@@ -1835,6 +1814,9 @@ msgstr "苗木はタマの農具店で買います（道具箱の「店」→「
 
 msgid "Buy seeds"
 msgstr "種を買う"
+
+msgid "Buy their sea fish or the goods from other lands."
+msgstr "海の魚や、よその国の品を買いましょう。"
 
 msgid "Buy this land"
 msgstr "この土地を買う"
@@ -2090,12 +2072,6 @@ msgstr "お守り屋"
 
 msgid "Charm stall"
 msgstr "お守りの屋台"
-
-msgid "Charter the ship"
-msgstr "船を借りる"
-
-msgid "Charter the ship at the market's ticket office"
-msgstr "市場の切符売り場で船を借りましょう"
 
 msgid "Cheerful"
 msgstr "ごきげん"
@@ -2385,6 +2361,12 @@ msgstr "島の草木や岩、釣り岩を合う道具でクリックします。
 msgid "Click the land office, or a For sale sign on the land around the town."
 msgstr "土地役所か、町の周りの「売り地」の札をクリック。"
 
+msgid "Click the mothership at the port: its Crew tab."
+msgstr "港の母船をクリック:「乗組員」タブ。"
+
+msgid "Click the mothership at the port: unlock her (from Town level 10)."
+msgstr "港の母船をクリックして解放します(町レベル10から)。"
+
 msgid "Click the next ruined place on the island: pay what it takes and Restore."
 msgstr "島の次の荒れた場所をクリック：必要なものを払って修復しましょう。"
 
@@ -2399,9 +2381,6 @@ msgstr "島のその場所をクリック：必要なもの（お金と材料）
 
 msgid "Click the stall and open Upgrade."
 msgstr "屋台をクリックし「改築」を開きます。"
-
-msgid "Click the ticket office and charter the island's ship (from Town level 10)."
-msgstr "切符売り場をクリックして島の船を借りましょう（町レベル10から）。"
 
 msgid "Click the water (or Cast) to cast again."
 msgstr "水面をクリック（または「投げる」）でもう一度投げます。"
@@ -2433,9 +2412,6 @@ msgstr "クリックでそこへ行く"
 msgid "Click to hire"
 msgstr "クリックで雇う"
 
-msgid "Click to load it"
-msgstr "クリックで積み込む"
-
 msgid "Click to open it"
 msgstr "クリックで開く"
 
@@ -2453,9 +2429,6 @@ msgstr "クリックで置く · %s 回す、Shift+%s 戻す · %s %s 大きさ 
 
 msgid "Click to place · R turn · Right-click or Esc to put back"
 msgstr "クリックで置く・Rで回す・右クリックかEscで戻す"
-
-msgid "Click to pre-order"
-msgstr "クリックで予約"
 
 msgid "Click to put it here · R turns · × or Esc stops placing"
 msgstr "クリックでここに置く · Rで回転 · ×かEscでやめる"
@@ -2586,9 +2559,6 @@ msgstr "終わったら戻って仕上げましょう：その場所の人が帰
 msgid "Comes back after"
 msgstr "また採れるまで"
 
-msgid "Comes with the next ship from its port."
-msgstr "その港の次の船で届きます。"
-
 msgid "Coming soon"
 msgstr "準備中"
 
@@ -2603,9 +2573,6 @@ msgstr "おめでとうございます！"
 
 msgid "Continue"
 msgstr "つづきから"
-
-msgid "Contracts filled, imports on the shelves, tourists off the liner: this port hasn't been so busy since your grandmother's day."
-msgstr "契約は満たされ、輸入品は棚に、客船からは観光客。おばあさんの頃以来の賑わいだ。"
 
 msgid "Controls"
 msgstr "操作"
@@ -2687,9 +2654,6 @@ msgstr "工芸品"
 
 msgid "Crafts tools, planks, rope, nails and small decorations from materials."
 msgstr "素材から道具・板・縄・釘・小さな飾りを作ります。"
-
-msgid "Crate loaded"
-msgstr "荷箱を積みました"
 
 msgid "Crates"
 msgstr "木箱"
@@ -2808,17 +2772,11 @@ msgstr "客が通りかかって好きな物を買います：銭は自然に入
 msgid "Customers who pray here leave a donation: coins by day, kokorozuke by night, now and then a material. Each temple and shrine keeps its own box: collect it at its place."
 msgstr "ここで祈る客はお賽銭を残します：昼は銭、夜は心付、ときどき素材も。寺と神社はそれぞれ自分の箱を持っています。その場所で集めましょう。"
 
-msgid "Customers ×%.2f  ·  tips ×%.2f  ·  tourists ×%.2f"
-msgstr "お客さん ×%.2f・心付け ×%.2f・観光客 ×%.2f"
+msgid "Customers ×%.2f  ·  tips ×%.2f"
+msgstr "客 ×%.2f  ·  心付 ×%.2f"
 
 msgid "Customers' orders"
 msgstr "お客さんの注文"
-
-msgid "Cut"
-msgstr "切る"
-
-msgid "Cut!"
-msgstr "切った！"
 
 msgid "Cuts herbs, grass and reeds."
 msgstr "草・薬草・葦を刈る。"
@@ -2991,9 +2949,6 @@ msgstr "%sはある？大好物なの！"
 msgid "Does it all by itself"
 msgstr "全部ひとりでこなします"
 
-msgid "Dolphins race the ship! The passengers are delighted: more tips."
-msgstr "イルカが船と競走！乗客は大喜び：心付けが増えます。"
-
 msgid "Don't buy"
 msgstr "買わない"
 
@@ -3087,9 +3042,6 @@ msgstr "区域ごとに動物がいます。その区域を開くと出てきま
 msgid "Each care counts."
 msgstr "世話1回ごとに数えます。"
 
-msgid "Each crate counts."
-msgstr "木箱1つごとに数えます。"
-
 msgid "Each deed the town hall issues makes the next a little dearer."
 msgstr "権利書を出すたびに、次は少し高くなります。"
 
@@ -3104,6 +3056,9 @@ msgstr "家具のある部屋ごとにさらに上がります。"
 
 msgid "Each good bought counts."
 msgstr "買った品1つごとに数えます。"
+
+msgid "Each good sold counts."
+msgstr "売った品ひとつごとに数えます。"
 
 msgid "Each helper has a favourite job (★): give it to them."
 msgstr "手伝いにはそれぞれ得意な仕事（★）があります：それを任せましょう。"
@@ -3146,9 +3101,6 @@ msgstr "道具は決まった回数で壊れ、手持ちの次の1つに替わ�
 
 msgid "Each town level opens new crops, recipes, buildings and decorations.\nEach level also gives a skill point: press K (or Your town, Skills) and learn a skill.\nThe level card shows what is new: look for them in the stores and in build mode."
 msgstr "町のレベルが上がるたびに、新しい作物、レシピ、建物、飾りが開きます。\nレベルが上がるとスキルポイントももらえます：K（または「あなたの町」→「スキル」）でスキルを覚えましょう。\nレベルのカードに新しいものが出ます：店や建設モードで探してみましょう。"
-
-msgid "Each visit sails for one port in turn. Fill all of a contract's crates for a big bonus and its friendship."
-msgstr "船は毎回、順番にひとつの港のために来ます。契約の箱をすべて満たすと大きなボーナスと友好が得られます。"
 
 msgid "Each: +%d心付, a little blessing"
 msgstr "1匹につき：+%d心付、少しのご加護"
@@ -3260,12 +3212,6 @@ msgstr "今日のお題はすべて達成。"
 
 msgid "Every chapter"
 msgstr "すべての章"
-
-msgid "Every crate loaded! A bonus of kokorozuke."
-msgstr "全部の荷箱を積みました！心付けのご褒美です。"
-
-msgid "Every crate loaded: the bonus is yours."
-msgstr "すべての箱を積みました：ボーナスはあなたのもの。"
 
 msgid "Every decoration and attraction adds atmosphere."
 msgstr "飾りや名所はどれも雰囲気を上げます。"
@@ -3474,9 +3420,6 @@ msgstr "農業"
 msgid "Farming items"
 msgstr "農具・資材"
 
-msgid "Faster sellers"
-msgstr "売り子をはやく"
-
 msgid "Favourite"
 msgstr "好物"
 
@@ -3603,6 +3546,9 @@ msgstr "注文を6件こなす"
 msgid "Fill a customer's hearts to put them in your collection."
 msgstr "ハートを満タンにするとコレクションに加わります。"
 
+msgid "Fill a fishing boat's export line"
+msgstr "漁船の輸出の注文をひとつ満たす"
+
 msgid "Fill all"
 msgstr "全部入れる"
 
@@ -3611,9 +3557,6 @@ msgstr "全部入れて届ける"
 
 msgid "Fill every place on the shelf with what is in the storehouse."
 msgstr "倉庫にある品で棚をいっぱいにします。"
-
-msgid "Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."
-msgstr "出航前に蔵の品で荷箱を満たしましょう。一つごとに良い稼ぎ、全部でご褒美です。"
 
 msgid "Fill my orders and I'll pay well. And raise some ducks: duck eggs sell in every port."
 msgstr "注文に応えてくれたら、たっぷり払うよ。それにアヒルを飼うといい。アヒルの卵はどの港でも売れる。"
@@ -3629,9 +3572,6 @@ msgstr "ハートを満タンにするとコレクション入り：%d/10"
 
 msgid "Fill what you have"
 msgstr "あるだけ入れる"
-
-msgid "Fill your first export crate"
-msgstr "初めての輸出の箱を満たす"
 
 msgid "Fill your vegetable stall's shelf"
 msgstr "八百屋の棚を満たす"
@@ -3819,9 +3759,6 @@ msgstr "花屋台"
 msgid "Flowers"
 msgstr "花"
 
-msgid "Fog rolls in: the crossing is slower. The ship's lanterns light the way."
-msgstr "霧が出てきた：航海がゆっくりに。船の提灯が道を照らします。"
-
 msgid "Foggy mornings, top atmosphere"
 msgstr "霧の朝、最高の雰囲気"
 
@@ -3932,9 +3869,6 @@ msgstr "動物たちの友"
 
 msgid "Friend of the mountain"
 msgstr "山の友"
-
-msgid "Friendship %d/5 (%d contracts filled)"
-msgstr "友好 %d/5（契約 %d件 達成）"
 
 msgid "From"
 msgstr "材料"
@@ -4232,9 +4166,6 @@ msgstr "品物"
 
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
-
-msgid "Goods from other lands, for kokorozuke."
-msgstr "異国の品々を心付けで。"
 
 msgid "Goods in an order, at most: %d"
 msgstr "1つの注文の品数の上限：%d"
@@ -4719,6 +4650,9 @@ msgstr "ヒント：%s"
 msgid "Hint: what to do next"
 msgstr "ヒント：次にすること"
 
+msgid "Hire"
+msgstr "雇う"
+
 msgid "Hire 2 farm helpers for the day"
 msgstr "昼の手伝いを2人雇う"
 
@@ -4776,9 +4710,6 @@ msgstr "まず雇いましょう。"
 msgid "Hire me: I'll fish this water for you."
 msgstr "雇ってくれ。この水で魚を釣ってやるよ。"
 
-msgid "Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."
-msgstr "やとうのは一度、そのあと毎晩0時に日給。船長は満員の便を自分で出し、水夫と見張りは海賊を防ぎ、料理人は乗客を喜ばせます。"
-
 msgid "Hire one and give them a stall: they sell there while you are away."
 msgstr "雇って屋台を任せましょう。留守の間もそこで売ってくれます。"
 
@@ -4791,11 +4722,26 @@ msgstr "雇ったら仕事を任せます：畑、動物、果樹園、工房、
 msgid "Hire staff"
 msgstr "スタッフを雇う"
 
+msgid "Hire the captain and the sailors"
+msgstr "船長と水夫を雇う"
+
+msgid "Hire the captain first, then the sailors. They stay for good."
+msgstr "まず船長、次に水夫を雇います。ずっと乗ってくれます。"
+
+msgid "Hire the captain first."
+msgstr "まず船長を雇いましょう。"
+
+msgid "Hire the crew"
+msgstr "乗組員を雇う"
+
 msgid "Hired"
 msgstr "雇用中"
 
 msgid "Hired here: %d (%d by day, %d by night) · see Hired"
 msgstr "雇った数：%d（昼 %d、夜 %d）・「雇用中」を見る"
+
+msgid "Hired once, they stay: the captain first, then the sailors."
+msgstr "一度雇えばずっといます。まず船長、次に水夫。"
 
 msgid "Hired ×%d"
 msgstr "雇用中 ×%d"
@@ -4986,9 +4932,6 @@ msgstr "急ぐなら？上の時刻のカードをクリックして、銭で夕
 msgid "In line to buy"
 msgstr "買う列に並んでいる"
 
-msgid "In port: it leaves in %s."
-msgstr "入港中：%s後に出航します。"
-
 msgid "In season"
 msgstr "旬"
 
@@ -5168,9 +5111,6 @@ msgstr "道をふさいでしまいます"
 
 msgid "It's yours: open Owned."
 msgstr "あなたのものです：「所持」を開きましょう。"
-
-msgid "Its 20 to 40 tourists count as soon as it arrives: keep your stalls stocked to sell to them."
-msgstr "20〜40人の観光客は着いた時点で数えられます。売り台に品物をそろえて売ろう。"
 
 msgid "Its bell rings only when the giant is near a shrine or the temple."
 msgstr "鐘は大妖怪が祠かお寺の近くにいるときだけ鳴らせます。"
@@ -5715,32 +5655,17 @@ msgstr "並べる"
 msgid "Load %d"
 msgstr "%d 個"
 
-msgid "Load %d crates on the trade ship"
-msgstr "交易船に木箱を%d個積む"
-
 msgid "Load all"
 msgstr "全部"
 
-msgid "Load every crate: a bonus of %d心付 and a rare seed."
-msgstr "すべての箱を積むと：%d心付とレアな種のボーナス。"
-
 msgid "Load everything"
 msgstr "すべて並べる"
-
-msgid "Load its crates with the goods it asks for: a full crate counts."
-msgstr "求められた品物を箱に積もう。満杯の箱が数えられます。"
-
-msgid "Loaded"
-msgstr "積み込み済み"
 
 msgid "Look at that: hens, rows of green, and people to tend them. Your grandmother would laugh out loud."
 msgstr "見てごらん：鶏に、緑の畝に、世話をする人たち。おばあさんなら大笑いしただろうね。"
 
 msgid "Look only: Release shows a character where the camera looks (no event). F8 hides this."
 msgstr "見るだけ：「出す」でカメラの見ている所にキャラを出します（イベントなし）。F8で隠す。"
-
-msgid "Lookout"
-msgstr "見張り"
 
 msgid "Looks after the town's decorations: the atmosphere stays high."
 msgstr "町の飾りの世話をして、雰囲気を高く保ちます。"
@@ -6972,8 +6897,8 @@ msgstr "水の上"
 msgid "On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."
 msgstr "オン：品書きの品が売り切れて蔵にもないとき、売り子がこの店の別の品に入れ替えて、売り続けます。オフ：売り子はあなたの品書きをそのまま守ります。"
 
-msgid "Once repaired, the trade ships and the tourist liner dock here."
-msgstr "直せば、交易船と観光船がここに着きます。"
+msgid "Once repaired, the fishing boats call there and Grandmother's mothership is moored by the jetty."
+msgstr "直れば漁船が寄り、祖母の母船が桟橋につながれます。"
 
 msgid "Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land."
 msgstr "畑がすべて自分のものになると、「土地の販売」に「区画を置く」が出ます：農場のどこにでも区画を置けます。"
@@ -7073,9 +6998,6 @@ msgstr "母屋を開く"
 
 msgid "Open the farmhouse and its Build: place furniture."
 msgstr "農家に入って「建てる」：家具を置きます。"
-
-msgid "Open the import shop"
-msgstr "輸入品店を開く"
 
 msgid "Open the island lodge"
 msgstr "島の宿を開く"
@@ -7275,9 +7197,6 @@ msgstr "古い町の一部なので、そのままです。"
 msgid "Passengers waited too long at the port"
 msgstr "乗客が港で待ちすぎた"
 
-msgid "Passengers waiting: %d/%d  ·  in the queue: %d  ·  a ticket %s"
-msgstr "待っている乗客：%d/%d・行列：%d・切符 %s"
-
 msgid "Past days"
 msgstr "過去の日"
 
@@ -7296,9 +7215,6 @@ msgstr "ここの手伝いを止める"
 msgid "Pause order takers"
 msgstr "注文受付を一時停止"
 
-msgid "Pay a toll"
-msgstr "通行料を払う"
-
 msgid "Pay and keep"
 msgstr "支払って確定"
 
@@ -7307,9 +7223,6 @@ msgstr "買ったものの代金を払いますか？"
 
 msgid "Pay its price: the sea's fish and the port come with it."
 msgstr "代金を払おう。海の魚と港が手に入ります。"
-
-msgid "Pay the debt: %d銭"
-msgstr "借金を払う：%d銭"
 
 msgid "Peach tree"
 msgstr "桃の木"
@@ -7434,9 +7347,6 @@ msgstr "パイナップルジャム"
 msgid "Pipe"
 msgstr "キセル"
 
-msgid "Pirates! The cat-eared Kaizoku-neko throw their hooks. Cut every hook before they pull alongside, or pay a toll."
-msgstr "海賊だ！ねこ耳の海賊猫がかぎ縄を投げてきた。横づけされる前にぜんぶ切るか、通行料を払おう。"
-
 msgid "Place"
 msgstr "置く"
 
@@ -7503,17 +7413,11 @@ msgstr "行き先"
 msgid "Places %d"
 msgstr "場所 %d"
 
-msgid "Places restored: %d of %d"
-msgstr "よみがえった場所：%d/%d"
-
 msgid "Plain planks"
 msgstr "素朴な板"
 
 msgid "Plank"
 msgstr "板"
-
-msgid "Planks and rope from the sea!"
-msgstr "海から板と縄が！"
 
 msgid "Plant %d crops"
 msgstr "作物を%d個植える"
@@ -7641,12 +7545,6 @@ msgstr "%sで祈る（残り%d）"
 msgid "Prayers here so far: %d"
 msgstr "ここでの参拝数：%d"
 
-msgid "Pre-order: pay now (75% of the price), the goods come when their port's ship docks."
-msgstr "予約：いま支払い（価格の75%）、その港の船が着いたら品物が届きます。"
-
-msgid "Pre-ordered: %s"
-msgstr "予約した：%s"
-
 msgid "Press Hire for 30 days: he fishes that water for you."
 msgstr "「30日雇う」を押そう。その水辺で釣ってくれます。"
 
@@ -7671,8 +7569,8 @@ msgstr "M（または右下の「地図」）を押して農場へ。"
 msgid "Press M (or the Map button, bottom right) and travel to the market."
 msgstr "M（または右下の「地図」）を押して市場へ。"
 
-msgid "Press Open the port below, then its Trade tab."
-msgstr "下の「港を開く」を押し、「交易」タブへ。"
+msgid "Press Open the port below, then its Harbour tab."
+msgstr "下の「港を開く」を押し、「港」タブへ。"
 
 msgid "Press Read the letter below."
 msgstr "下の「手紙を読む」を押そう。"
@@ -7683,8 +7581,8 @@ msgstr "作っている物の「急ぐ」を押す：少しの銭（または心
 msgid "Press Rush: pay a few coins (or kokorozuke) and it is ready at once."
 msgstr "「急ぐ」を押す：少しの銭（または心付け）ですぐに実ります。"
 
-msgid "Press Ship ticket office below (it stands at the port)."
-msgstr "下の「船の切符売り場」を押そう(港にあります)。"
+msgid "Press Show the mothership below and click her, moored at the port."
+msgstr "下の「母船を見る」を押し、港につながれた母船をクリック。"
 
 msgid "Press a key…"
 msgstr "キーを押す…"
@@ -7742,9 +7640,6 @@ msgstr "剪定名人"
 
 msgid "Pufferfish"
 msgstr "フグ"
-
-msgid "Pull the crate aboard"
-msgstr "箱を引き上げる"
 
 msgid "Purin"
 msgstr "プリン"
@@ -8280,8 +8175,11 @@ msgstr "船で戻る"
 msgid "Sail her to Hoshimi-jima. Isamu will be waiting. Light the lantern for me, so the spirits find their way home."
 msgstr "「船で星見島へ。勇が待っています。わたしの代わりに灯をともして、精霊たちが家へ帰れるように。」"
 
-msgid "Sail to Hoshimi-jima on the mothership (the ship ticket office at the port)."
-msgstr "母船で星見島へ渡ろう(港の船の切符売り場から)。"
+msgid "Sail to Hoshimi-jima"
+msgstr "星見島へ出航"
+
+msgid "Sail to Hoshimi-jima on the mothership (click her at the port)."
+msgstr "母船で星見島へ(港で母船をクリック)。"
 
 msgid "Sail to Hoshimi-jima on the mothership."
 msgstr "母船で星見島へ渡ろう。"
@@ -8292,14 +8190,8 @@ msgstr "島へ渡る"
 msgid "Sail to the island first"
 msgstr "まず島へ渡ろう"
 
-msgid "Sail to the island: the ticket office at the market's port, or the Map."
-msgstr "島へ渡る：市場の港の切符売り場か、地図から。"
-
-msgid "Sailing back to the mainland"
-msgstr "本土へ帰航中"
-
-msgid "Sailing to Hoshimi-jima"
-msgstr "星見島へ航海中"
+msgid "Sail to the island: click the mothership at the market's port, or the Map."
+msgstr "島へ:市場の港で母船をクリック、またはマップから。"
 
 msgid "Sailors"
 msgstr "水夫"
@@ -8484,6 +8376,9 @@ msgstr "市場で品物を%d個売る"
 msgid "Sell %d goods at your %s"
 msgstr "品物を%d個、%sで売る"
 
+msgid "Sell %d goods to the fishing boats"
+msgstr "漁船に品物を%d個売る"
+
 msgid "Sell %d goods to the spirits at night"
 msgstr "夜に妖怪へ品を%d売る"
 
@@ -8499,9 +8394,6 @@ msgstr "売る（50%）"
 msgid "Sell 1 · %d銭"
 msgstr "1つ売る・%d銭"
 
-msgid "Sell 10 island tickets"
-msgstr "島への切符を10枚売る"
-
 msgid "Sell 15 goods"
 msgstr "品物を15個売る"
 
@@ -8516,6 +8408,9 @@ msgstr "夜に妖怪へ40個売る"
 
 msgid "Sell 5 goods to customers"
 msgstr "お客さんに品物を5つ売る"
+
+msgid "Sell a good up to what the boats want: a filled line pays night coins too."
+msgstr "漁船の欲しい数まで売りましょう。満たすと心付ももらえます。"
 
 msgid "Sell for half"
 msgstr "半額で売る"
@@ -8558,9 +8453,6 @@ msgstr "売値"
 
 msgid "Sells for %d銭 (was %d銭)  ·  draws ×%.1f customers"
 msgstr "%d銭で売れます（元は%d銭）・ お客さん×%.1f"
-
-msgid "Sells in the Import shop."
-msgstr "舶来品店で売れます。"
 
 msgid "Sells: %s"
 msgstr "売り物：%s"
@@ -8615,12 +8507,6 @@ msgstr "放しました：お寺のご加護が増します。"
 
 msgid "Set it at a fishing spot; after a while it holds 3 of that water's catch."
 msgstr "釣り場に仕掛けると、しばらくしてその水の魚が3匹入ります。"
-
-msgid "Set sail when the ship is full, so there is room for more passengers."
-msgstr "船が満員になったら出航しよう。次の乗客の席が空きます。"
-
-msgid "Set sail with the passengers"
-msgstr "乗客を乗せて出航"
 
 msgid "Set traps in the forest's lake or cave, or chase animals in the woods."
 msgstr "森の湖や洞窟に罠を仕掛けるか、森で動物を追いかけます。"
@@ -8694,14 +8580,8 @@ msgstr "しめ縄の門"
 msgid "Shio"
 msgstr "汐"
 
-msgid "Ship capacity"
-msgstr "船の定員"
-
 msgid "Ship crate"
 msgstr "商船の木箱"
-
-msgid "Ship ticket office"
-msgstr "船の切符売り場"
 
 msgid "Shipper"
 msgstr "廻船問屋"
@@ -8741,6 +8621,9 @@ msgstr "カードを表示 (H)"
 
 msgid "Show the interface"
 msgstr "画面の表示を出す"
+
+msgid "Show the mothership"
+msgstr "母船を見る"
 
 msgid "Show the plots"
 msgstr "区画を見せる"
@@ -8810,9 +8693,6 @@ msgstr "スキルの木"
 
 msgid "Skills"
 msgstr "スキル"
-
-msgid "Skip"
-msgstr "スキップ"
 
 msgid "Skipjack tuna"
 msgstr "カツオ"
@@ -9117,6 +8997,9 @@ msgstr "安定した振り"
 msgid "Steeps hydrangeas into a deep blue dye."
 msgstr "アジサイを浸して深い青の染料にします。"
 
+msgid "Steers the mothership to Hoshimi-jima."
+msgstr "母船を星見島へ導きます。"
+
 msgid "Step %d/%d"
 msgstr "段階 %d/%d"
 
@@ -9420,9 +9303,6 @@ msgstr "「建てる」（G）で「所持品」を開き、農場の土地の�
 msgid "Tap Build (G), open Owned and plant them on open grass on your farm land."
 msgstr "「建てる」（G）で「所持品」を開き、農場の空いた草地に植えます。"
 
-msgid "Tap Build (G): in Services, build the Ship ticket office at the market."
-msgstr "建築(G)を押し、サービスから市場に船の切符売り場を建てましょう。"
-
 msgid "Tap Build (G): lanterns, gardens, shrines, sets."
 msgstr "「建築 (G)」をタップ：提灯、庭、神社、セット。"
 
@@ -9624,11 +9504,8 @@ msgstr "壊れた桟橋"
 msgid "The busiest moment: %s, %d in line at %s"
 msgstr "一番にぎわった時：%s、%d人の行列（%s）"
 
-msgid "The captain sails full trips by himself."
-msgstr "船長が満員の便を自分で出します。"
-
-msgid "The cargo ship"
-msgstr "貨物船"
+msgid "The captain and the sailors are aboard. The island is a short trip away."
+msgstr "船長と水夫が乗っています。島まではすぐです。"
 
 msgid "The cat"
 msgstr "ネコ"
@@ -9645,17 +9522,8 @@ msgstr "章の本"
 msgid "The craft table makes planks, nails and rope; they also turn up now and then as you work."
 msgstr "工作台で板・釘・縄を作れます。働くうちにときどき見つかることも。"
 
-msgid "The crew is back at work."
-msgstr "船員が仕事に戻った。"
-
-msgid "The crew sailed a full trip to the island: +%d銭"
-msgstr "船員が満員の便で島へ行った：+%d銭"
-
-msgid "The crew stopped: unpaid wages are a debt growing 10% a day (up to double)."
-msgstr "船員が止まった：払えなかった給金は借金になり、1日10%ずつ増えます（最大2倍）。"
-
-msgid "The crew's wage couldn't be paid: they stopped work. Pay the debt at the ticket office."
-msgstr "船員の給金が払えず、仕事を止めました。切符売り場で借金を払いましょう。"
+msgid "The crew is aboard: the mothership can sail to Hoshimi-jima. Click it at the port."
+msgstr "乗組員がそろいました。母船は星見島へ出航できます。港でクリック。"
 
 msgid "The dog"
 msgstr "イヌ"
@@ -9702,8 +9570,8 @@ msgstr "魚は警戒中：%s後にまた。"
 msgid "The fishermen sell part of their catch each day.\nBuy fish here for the dishes that need them; their catch changes through the day."
 msgstr "漁師さんは毎日とれた魚の一部を売っています。\n料理に使う魚はここで買えます。とれる魚は一日の中で変わります。"
 
-msgid "The fishing boats are at sea: they come in when the cargo ship sails, in %s."
-msgstr "漁船は海に出ています。貨物船が出航すると戻ってきます：あと%s。"
+msgid "The fishing boats are at sea: they come back in %s."
+msgstr "漁船は海に出ています。%sで戻ります。"
 
 msgid "The fishing boats are in: fresh sea fish at the port"
 msgstr "漁船が戻りました：港に新鮮な海の魚"
@@ -9837,8 +9705,11 @@ msgstr "気分はゆっくりと「穏やか」に戻ります。"
 msgid "The mothership can now be unlocked: she waits at the port under her tarp."
 msgstr "母船を解放できるようになりました。港で帆布をかぶって待っています。"
 
-msgid "The mothership is full of passengers: set sail from the ticket office."
-msgstr "母船が乗客でいっぱい：切符売り場から出航しましょう。"
+msgid "The mothership is ready, but it needs a crew: hire the captain, then the sailors (Crew tab)."
+msgstr "母船の準備はできましたが、乗組員が必要です。船長、次に水夫を雇いましょう(乗組員タブ)。"
+
+msgid "The mothership's Sea glass exchange: trade sea glass for the island's goods."
+msgstr "母船のシーグラス交換:シーグラスを島の品と交換。"
 
 msgid "The mountain path"
 msgstr "山の道"
@@ -9861,8 +9732,8 @@ msgstr "古い橋"
 msgid "The old fishermen have gone: their hire, %d銭, is paid back."
 msgstr "昔の漁師たちは去りました。雇い賃%d銭は払い戻されました。"
 
-msgid "The old port is in ruins. Mend it and ships from three far ports will call: export contracts, imports, and the tourist liner."
-msgstr "古い港は荒れ果てています。直せば遠い三つの港から船が来ます：輸出の契約、輸入品、観光客船。"
+msgid "The old port is in ruins. Mend it and the fishing boats will call, and Grandmother's mothership can be moored there."
+msgstr "古い港は荒れ果てています。直せば漁船が寄り、祖母の母船もつなげます。"
 
 msgid "The old road"
 msgstr "古い道"
@@ -9876,26 +9747,17 @@ msgstr "ひらけた海"
 msgid "The orders of the day"
 msgstr "本日のお題"
 
-msgid "The passengers' island spending: +%d銭"
-msgstr "乗客が島で使ったお金：+%d銭"
-
 msgid "The pharmacy"
 msgstr "薬屋"
-
-msgid "The pirates sail off sulking. They dropped a chest!"
-msgstr "海賊はすねて去っていった。宝箱を落としていったぞ！"
-
-msgid "The pirates took a little of the trip's takings. Everyone aboard is safe."
-msgstr "海賊が売り上げを少し持っていった。乗っている人はみんな無事です。"
-
-msgid "The pirates took their toll and left."
-msgstr "海賊は通行料を受け取って去った。"
 
 msgid "The port"
 msgstr "港"
 
-msgid "The port stands again! Ships will call."
-msgstr "港がよみがえった！船がやって来ます。"
+msgid "The port is mended: the fishing boats call here (Import, Export, Requests), and Grandmother's mothership is moored by the left jetty."
+msgstr "港は直りました。漁船が寄り(輸入・輸出・注文)、祖母の母船が左の桟橋につながれています。"
+
+msgid "The port stands again! The fishing boats will call."
+msgstr "港がよみがえった!漁船がやって来ます。"
 
 msgid "The queue is full"
 msgstr "列がいっぱいです"
@@ -9903,8 +9765,8 @@ msgstr "列がいっぱいです"
 msgid "The recipe opens at"
 msgstr "レシピの解放"
 
-msgid "The repair takes coins, planks, stone and rope: the Trade tab shows how many."
-msgstr "修理には銭・板・石・縄がいります。数は「交易」タブに出ます。"
+msgid "The repair takes coins, planks, stone and rope: the Harbour tab shows how many."
+msgstr "修理には銭、板、石、縄が必要です。数は「港」タブに。"
 
 msgid "The restoration has begun: come back when it is done."
 msgstr "修復が始まりました：終わったらまた来ましょう。"
@@ -9929,9 +9791,6 @@ msgstr "棚がいっぱいです：先頭に置き、セール中でない最後
 
 msgid "The shelves are empty: click a stall to put goods on it."
 msgstr "棚がからっぽです。屋台をクリックして品を並べましょう。"
-
-msgid "The ship is yours: the Lighthouse Island is open (Map)."
-msgstr "船はあなたのもの：灯台島に行けます（マップ）。"
 
 msgid "The south meadow"
 msgstr "南の野原"
@@ -9966,8 +9825,8 @@ msgstr "物語はおしまい。結末のごほうびが待っています！"
 msgid "The student is coming to visit. Midori-sensei asks for your best tea, and fixes her hair twice."
 msgstr "その教え子が訪ねてくるそうです。翠先生はいちばんいいお茶を頼み、髪を二度直しました。"
 
-msgid "The tarp is off and the sails are up: Grandmother's mothership is yours. Sail to Hoshimi-jima from here."
-msgstr "帆布がはずれ、帆が上がった：おばあさんの母船はあなたのもの。ここから星見島へ出航できます。"
+msgid "The tarp is off: Grandmother's mothership is yours. Now hire a captain and sailors."
+msgstr "覆いが外れました。祖母の母船はあなたのもの。次は船長と水夫を雇いましょう。"
 
 msgid "The tea house"
 msgstr "茶屋"
@@ -9987,9 +9846,6 @@ msgstr "泥棒はもういません。"
 msgid "The thief's bag"
 msgstr "泥棒の袋"
 
-msgid "The ticket office's Sea glass exchange: trade sea glass for the island's goods."
-msgstr "切符売り場の海ガラス交換：海ガラスを島の品と交換します。"
-
 msgid "The time it takes to grow and the seeds to buy are in the price."
 msgstr "育つ時間と種の代金はお代に含みます。"
 
@@ -10001,12 +9857,6 @@ msgstr "最高レベル"
 
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "最高レベル：これからは経験が心付の贈り物になります"
-
-msgid "The tourist liner docks at the repaired port every 48 minutes of play, for 12 minutes."
-msgstr "観光船は直した港に、遊んで48分ごとに12分間着きます。"
-
-msgid "The tourist liner is in port: %d tourists in town!"
-msgstr "観光客船が入港：町に観光客が%d人！"
 
 msgid "The town"
 msgstr "町"
@@ -10025,15 +9875,6 @@ msgstr "町の住人は最大24人。住人はみな客にもなります。"
 
 msgid "The town on the water: stalls, stores and customers by day and night."
 msgstr "水辺の町：屋台やお店、昼も夜もお客さん。"
-
-msgid "The trade ship is at sea: back in %s."
-msgstr "交易船は航海中：%s後に戻ります。"
-
-msgid "The trade ship is in port: it leaves in %s."
-msgstr "交易船は入港中：%s後に出航します。"
-
-msgid "The trader ship"
-msgstr "交易船"
 
 msgid "The trap is filling: %s left."
 msgstr "わなに魚が入るまで：あと%s。"
@@ -10091,6 +9932,9 @@ msgstr "お願い"
 
 msgid "Then click it and open Setup to stock its shelves."
 msgstr "それをクリックして「準備」で棚に品を置きます。"
+
+msgid "Then hire the captain and the sailors in her Crew tab."
+msgstr "それから「乗組員」タブで船長と水夫を雇います。"
 
 msgid "Then press Listen below to meet the lighthouse keeper."
 msgstr "それから下の「話を聞く」を押し、灯台守に会おう。"
@@ -10224,17 +10068,8 @@ msgstr "セット3つ"
 msgid "Thriving"
 msgstr "栄える"
 
-msgid "Ticket office"
-msgstr "切符売り場"
-
 msgid "Ticket passengers can land; the beach opens to them."
 msgstr "切符の客が上陸でき、浜が開かれる。"
-
-msgid "Ticket windows"
-msgstr "切符の窓口"
-
-msgid "Tickets go on sale once the mothership is unlocked."
-msgstr "母船を手に入れたら切符を売り出せます。"
 
 msgid "Tidy workshop"
 msgstr "片付いた工房"
@@ -10413,9 +10248,6 @@ msgstr "合計：%d心付"
 msgid "Total: %d銭"
 msgstr "合計: %d銭"
 
-msgid "Tourist liner in port %s–%s"
-msgstr "観光船が入港 %s–%s"
-
 msgid "Tourists stay overnight: island tickets worth double."
 msgstr "観光客が泊まっていく：島の切符が2倍の値打ちに。"
 
@@ -10466,9 +10298,6 @@ msgstr "町づくりの名人"
 
 msgid "Townhouse"
 msgstr "町家"
-
-msgid "Trade"
-msgstr "交易"
 
 msgid "Trade?"
 msgstr "交換しますか？"
@@ -10656,6 +10485,12 @@ msgstr "元に戻す (Ctrl+Z)"
 msgid "Unlock the mothership"
 msgstr "母船を手に入れる"
 
+msgid "Unlock the mothership at the port and hire her crew"
+msgstr "港の母船を解放し、乗組員を雇う"
+
+msgid "Unlock the mothership first: then hire its crew here."
+msgstr "まず母船を解放し、それからここで乗組員を雇います。"
+
 msgid "Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10)."
 msgstr "表示された銭・心付・品物で母船を手に入れよう(町レベル10)。"
 
@@ -10715,9 +10550,6 @@ msgstr "改良"
 
 msgid "Upgrades and what to make: click the factory on the farm."
 msgstr "強化と作るもの：農場の工房をクリック。"
-
-msgid "Upgrades: more windows, faster sellers, a longer queue, a dearer ticket, a bigger ship."
-msgstr "改良：窓口を増やす、売り子をはやく、行列を長く、切符を値上げ、船を大きく。"
 
 msgid "Upset"
 msgstr "不機嫌"
@@ -10896,9 +10728,6 @@ msgstr "毛を織って布にし、染めます。"
 msgid "Welcome home, keeper."
 msgstr "おかえり、灯守り。"
 
-msgid "Welcome the first tourist liner (serve 10 tourists)"
-msgstr "初めての観光客船を迎える（観光客10人をもてなす）"
-
 msgid "Welcome your first 2 residents"
 msgstr "最初の住人を2人迎える"
 
@@ -10968,8 +10797,17 @@ msgstr "できあがったら作業場をクリックして受け取ります。
 msgid "When the bridge is open (travellers)"
 msgstr "橋が開いたとき（旅人）"
 
-msgid "When the cargo ship is in port, press Open the port below."
-msgstr "貨物船が港にいるとき、下の「港を開く」を押そう。"
+msgid "When the fishing boats are in, buy their goods (Port, Import)."
+msgstr "漁船が来ている間に品物を買いましょう(港、輸入)。"
+
+msgid "When the fishing boats are in, open the port: its Import tab."
+msgstr "漁船が来ている間に港を開き「輸入」タブへ。"
+
+msgid "When the fishing boats are in, press Open the port below: its Export tab."
+msgstr "漁船が来ている間に、下の「港を開く」から「輸出」タブへ。"
+
+msgid "When the fishing boats are in, sell them what they want (Port, Export)."
+msgstr "漁船が来ている間に、欲しがる品を売りましょう(港、輸出)。"
 
 msgid "When the float goes under and \"!\" shows, click (or press Space) at once to strike."
 msgstr "浮きが沈んで「!」が出たら、すぐにクリック（またはスペース）して合わせる。"
@@ -10992,17 +10830,11 @@ msgstr "島の塩屋が修復されたら（船で渡ってくる）"
 msgid "When the keeper's house is restored (comes over on the ship)"
 msgstr "灯台守の家が修復されたら（船で渡ってくる）"
 
-msgid "When the sea opens, ships will call at the port."
-msgstr "海が開けば、港に船がやって来ます。"
+msgid "When the sea opens, fishing boats will call at the port."
+msgstr "海が開けば、漁船が港に寄ります。"
 
 msgid "When the tower stands, the spirits will see its shape from afar. The giants will be calmer."
 msgstr "塔が立てば、精霊たちは遠くからその姿を見つけます。巨人たちも落ち着くでしょう。"
-
-msgid "When the trade ship is in port, buy its goods."
-msgstr "交易船が入港したら、その品を買います。"
-
-msgid "When the trade ship is in port, load its crates (Orders, Ships)."
-msgstr "交易船が入港したら、木箱を積みます（注文・船）。"
 
 msgid "When this post's guards catch a thief, its bag waits here for you."
 msgstr "この番所の警備が泥棒を捕まえると、その袋がここであなたを待っています。"
@@ -11121,9 +10953,6 @@ msgstr "市場の古い寺で願える（1日%d回）"
 msgid "Wishes"
 msgstr "願いごと"
 
-msgid "With the mothership unlocked, tickets sell by themselves at the ship ticket office."
-msgstr "母船を手に入れると、船の切符売り場で切符が自然と売れます。"
-
 msgid "Without shade or a fan they eat faster and leave sooner."
 msgstr "日陰も扇もなければ、急いで食べて早く帰ります。"
 
@@ -11159,6 +10988,9 @@ msgstr "ウールの布"
 
 msgid "Work here"
 msgstr "ここで働く"
+
+msgid "Work the sails and the lines."
+msgstr "帆と綱をあやつります。"
 
 msgid "Working (2 h on, 30 min rest)"
 msgstr "作業中（2時間働き、30分休憩）"
@@ -11334,9 +11166,6 @@ msgstr "あなたの田んぼ"
 msgid "Your places"
 msgstr "あなたの施設"
 
-msgid "Your pre-order came in on the trade ship: %s"
-msgstr "予約の品が交易船で届いた：%s"
-
 msgid "Your sellers free to work"
 msgstr "手のあいている売り子"
 
@@ -11460,8 +11289,8 @@ msgstr "建物は壊されない"
 msgid "buy a part of %s (Tama's store · Waters, or the land office)"
 msgstr "%sの区画を買う（珠の店・水辺、または土地役所）"
 
-msgid "buy it from the trade ships"
-msgstr "交易船から買う"
+msgid "buy it from the fishing boats"
+msgstr "漁船から買う"
 
 msgid "buy_animals"
 msgstr "buy_animals"
@@ -11616,6 +11445,9 @@ msgstr "建築モードに"
 msgid "in line"
 msgstr "並んでいる"
 
+msgid "in port"
+msgstr "入港中"
+
 msgid "it came"
 msgstr "来た"
 
@@ -11634,8 +11466,8 @@ msgstr "湖"
 msgid "lanterns"
 msgstr "提灯"
 
-msgid "leaves in %s"
-msgstr "あと%sで出航"
+msgid "leave in %s"
+msgstr "%sで出航"
 
 msgid "likely"
 msgstr "予想"
@@ -11861,9 +11693,6 @@ msgstr "野菜"
 
 msgid "visitors pay a little, +%d atmosphere"
 msgstr "来客が少しお金を落とし、雰囲気 +%d"
-
-msgid "wage %d銭 a day"
-msgstr "日給 %d銭"
 
 msgid "wages %d銭 a day"
 msgstr "給料 1日%d銭"

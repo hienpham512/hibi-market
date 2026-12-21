@@ -29,9 +29,9 @@ const NEEDS: Dictionary = {
 	# polish-05 (D1245): the mountain path, the open sea, Grandmother's lantern
 	"mountain_visit": ["start"], "clear_mountain": ["mountain_visit"], "got_iron_ore": ["clear_mountain"],
 	"mountain_animal": ["mountain_visit"], "make_rope": ["start"], "rumour": ["mountain_visit"],
-	"sea_water": ["start"], "sea_fishers": ["sea_water"], "port": ["sea_water"], "export_crate": ["port"],
-	"build_imported_goods": ["start"], "tourist_served": ["port"],
-	"letter": ["start"], "mothership": ["port"], "ticket_sold": ["mothership"], "meet_keeper": ["island_visit"],
+	"sea_water": ["start"], "sea_fishers": ["sea_water"], "port": ["sea_water"], "export_line": ["port"],
+	"boat_buy": ["port"],
+	"letter": ["start"], "mothership": ["port"], "crew_ready": ["mothership"], "meet_keeper": ["island_visit"],
 	"island_projects": ["meet_keeper", "island_visit"],
 }
 

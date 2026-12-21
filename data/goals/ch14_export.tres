@@ -6,8 +6,8 @@
 script = ExtResource("1_g")
 id = &"ch14_export"
 order = 109
-text = "Fill your first export crate"
-kind = &"export_crate"
+text = "Fill a fishing boat's export line"
+kind = &"export_line"
 target = 1
 coins = 1200
 fox = 15

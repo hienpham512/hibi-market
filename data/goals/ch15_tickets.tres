@@ -6,11 +6,11 @@
 script = ExtResource("1_g")
 id = &"ch15_tickets"
 order = 115
-text = "Sell 10 island tickets"
-kind = &"ticket_sold"
-target = 10
+text = "Hire the captain and the sailors"
+kind = &"crew_ready"
+target = 1
 coins = 1500
 fox = 20
 xp = 150
 chapter = 15
-state = false
+state = true

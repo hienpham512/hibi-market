@@ -1,16 +1,10 @@
 class_name SeaUi
 extends RefCounted
-## Polish-05 (D1258): the windows of the sea and the island trip, a view only (SeaTrade, Voyages,
-## MarketMood decide): the Port's Trade tab (the port's repair, this ship's partner and friendship, pre-orders), the
-## Import shop's requests, the ticket office (the mothership, tickets and passengers, voyages, upgrades, the crew and
-## its debt), the mood's "Why?", the trip between the mainland and the island (Leave the island? → the voyage card),
-## and the tick that runs the sea's time (sea_tick every few seconds, its news as notifications).
-
-const TICK_SECONDS: float = 4.0
+## Polish-05 (D1258), D1375: the windows of the sea and the island trip, a view only (SeaTrade, Voyages, MarketMood
+## decide): the Port's Harbour tab (the port's repair), the mothership's window (unlock, crew, sail), the mood's "Why?",
+## the trip between the mainland and the island (at once: no voyage screen).
 
 var play: GamePlay
-var _tick_left: float = 2.0
-var _told_requests: Dictionary = {}
 
 
 func _init(p: GamePlay) -> void:
@@ -21,47 +15,7 @@ func _game() -> GameState:
 	return play.game
 
 
-# --- the tick -------------------------------------------------------------------------------------------------------
-
-func tick(delta: float) -> void:
-	_tick_left -= delta
-	if _tick_left > 0.0:
-		return
-	_tick_left = TICK_SECONDS
-	var game: GameState = _game()
-	if not SeaTrade.sea_open(game) and game.sea.is_empty() and game.mood.is_empty():
-		return
-	var r: BackendResult = await Backend.submit(BackendRequest.new(&"sea_tick", {}))
-	if not r.accepted:
-		return
-	var d: Dictionary = r.data
-	for item: Variant in (d.get("delivered", {}) as Dictionary):
-		play.notify("ship", tr("Your pre-order came in on the trade ship: %s") % (Icons.name_of(String(item)) + " ×%d" % int(d.delivered[item])),
-			func() -> void: play.open_storehouse(), "", String(item))
-	if not (d.get("liner", {}) as Dictionary).is_empty():
-		play.notify("ship", tr("The tourist liner is in port: %d tourists in town!") % int(d.liner.tourists), null, "", "ship")
-	var voy: Dictionary = d.get("voyages", {})
-	if int(voy.get("sold", 0)) > 0 and Voyages.waiting(game) >= Voyages.capacity(game) and not Voyages.crew_sails(game):
-		if not bool(game.sea.get("full_told", false)):
-			game.sea["full_told"] = true
-			play.notify("ship", tr("The mothership is full of passengers: set sail from the ticket office."), func() -> void: play.open_ticket_office(), "", "ship")
-	elif Voyages.waiting(game) < Voyages.capacity(game):
-		game.sea.erase("full_told")
-	if int((voy.get("wages", {}) as Dictionary).get("unpaid", 0)) > 0:
-		play.notify("order_expiring", tr("The crew's wage couldn't be paid: they stopped work. Pay the debt at the ticket office."),
-			func() -> void: play.open_ticket_office())
-	if not (voy.get("sailed", {}) as Dictionary).is_empty():
-		play.hud.toast(Money.t(tr("The crew sailed a full trip to the island: +%d銭")) % int(voy.sailed.income))
-
-
-func _goods_words(goods: Dictionary) -> String:
-	var parts: Array[String] = []
-	for k: Variant in goods:
-		parts.append(Icons.name_of(String(k)) + " ×%d" % int(goods[k]))
-	return ", ".join(parts)
-
-
-# --- the Port's Trade tab -------------------------------------------------------------------------------------------
+# --- the Port's Harbour tab -------------------------------------------------------------------------------------------
 
 func fill_trade(w: CatalogWindow) -> void:
 	var game: GameState = _game()
@@ -69,7 +23,7 @@ func fill_trade(w: CatalogWindow) -> void:
 		w.note(tr("Buy a stretch of the sea (Town level %d) and the old port is yours to mend.") % SeaTrade.SEA_LEVEL)
 		return
 	if not SeaTrade.port_ready(game):
-		w.note(tr("The old port is in ruins. Mend it and ships from three far ports will call: export contracts, imports, and the tourist liner."))
+		w.note(tr("The old port is in ruins. Mend it and the fishing boats will call, and Grandmother's mothership can be moored there."))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 16)
 		row.set_meta(&"no_card", true)
@@ -85,46 +39,38 @@ func fill_trade(w: CatalogWindow) -> void:
 			var r: BackendResult = await play.ask(&"repair_port", {})
 			if r.accepted:
 				play._sound(&"fanfare")
-				play.hud.toast(tr("The port stands again! Ships will call."))
+				play.hud.toast(tr("The port stands again! The fishing boats will call."))
 				play._refresh_window())
 		w.row(b)
 		return
-	var p: TradePartnerData = SeaTrade.partner_now(game)
-	var ph: Dictionary = Ships.phase("cargo", game.now())
-	if p != null:
-		w.header(play._wrapped("%s %s  ·  %s" % [tr(p.display_name), p.kanji, tr(p.description)], 11, Color(UiPanel.TEXT, 0.9)))
-		w.note((tr("The trade ship is in port: it leaves in %s.") % play._time(int(ph.left))) if bool(ph.docked)
-			else (tr("The trade ship is at sea: back in %s.") % play._time(int(ph.left))))
-	w.note(tr("Each visit sails for one port in turn. Fill all of a contract's crates for a big bonus and its friendship."))
-	for q: TradePartnerData in SeaTrade.partners():
-		var lv: int = SeaTrade.friend_level(game, String(q.id))
-		w.note("%s %s  ·  %s" % [tr(q.display_name), q.kanji, tr("Friendship %d/5 (%d contracts filled)") % [lv, SeaTrade.friend_count(game, String(q.id))]])
-	w.note(tr("Pre-order: pay now (75% of the price), the goods come when their port's ship docks."))
-	w.click_hint = tr("Click to pre-order")
-	for id: String in SeaTrade.import_goods():
-		var good: String = id
-		var it: ItemData = game.items.get(StringName(good)) as ItemData
-		if it == null:
-			continue
-		var price: int = SeaTrade.preorder_price(game, good, 1)
-		var who: TradePartnerData = SeaTrade.partner(SeaTrade.seller_of(good))
-		w.card(good, Icons.name_of(good), Money.t("%d銭") % price + "  ·  " + (tr(who.display_name) if who != null else ""),
-			game.coins >= price, func() -> void:
-				BuyPopup.ask(play.hud, {"icon": good, "title": Icons.name_of(good), "owned": game.count(StringName(good)), "price": price,
-					"coins": game.coins, "most": SeaTrade.PREORDER_MOST, "unit": Money.t(tr("%d銭 each")) % price,
-					"note": tr("Comes with the next ship from its port.")}, func(n: int) -> void:
-						var r: BackendResult = await play.ask(&"preorder_import", {"item": good, "count": n, "confirmed": true})
-						if r.accepted:
-							play._sound(&"chime")
-							play.hud.toast(tr("Pre-ordered: %s") % (Icons.name_of(good) + " ×%d" % n))))
+	w.note(tr("The port is mended: the fishing boats call here (Import, Export, Requests), and Grandmother's mothership is moored by the left jetty."))
+	var b2: Button = UiStyle.button(tr("Show the mothership"), 12)
+	b2.pressed.connect(func() -> void:
+		play.close_window()
+		play._show_mothership())
+	w.row(b2)
 
 
-# --- the ticket office: the mothership, tickets, voyages, crew -------------------------------------------------------
+# --- the mothership: unlock, crew, sail (D1375) ------------------------------------------------------------------
+
+## D1375 (the owner: "to unlock the ship to the island just click the mothership at the port; first unlock it, then
+## hire the captain and sailors, then it's ready"): the mothership's window, opened by clicking the ship at the port.
+func open_mothership() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Mothership")
+	w.info_for = play.open_info
+	w.tabs = [["ship", tr("Mothership"), fill_mothership], ["person", tr("Crew"), fill_crew]]
+	if IslandRules.ship(_game()):  # (D839: the sea glass exchange stays with the ship)
+		w.tabs.append(["sea_glass", tr("Sea glass exchange"), play._fill_sea_glass_exchange])
+	w.tab = 1 if Voyages.mothership(_game()) and not Voyages.ready(_game()) else 0
+	play.open_window(w)
+
 
 func fill_mothership(w: CatalogWindow) -> void:
 	var game: GameState = _game()
 	if not Voyages.mothership(game):
 		w.note(tr("Grandmother's old ship, the mothership, waits under its tarp at the port. It is the only way to Hoshimi-jima."))
+		w.note(tr("1. Unlock the mothership  ·  2. Hire the captain and the sailors  ·  3. Sail to the island"))
 		var cost: Dictionary = Voyages.MOTHERSHIP_COST
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 14)
@@ -156,95 +102,84 @@ func fill_mothership(w: CatalogWindow) -> void:
 			if r.accepted:
 				play._sound(&"fanfare")
 				PlaceList.island_ship = true
-				play.notify("ship", tr("The tarp is off and the sails are up: Grandmother's mothership is yours. Sail to Hoshimi-jima from here."), null, "", "ship")
+				play.notify("ship", tr("The tarp is off: Grandmother's mothership is yours. Now hire a captain and sailors."), null, "", "ship")
+				w.tab = 1
 				play._refresh_window())
 		w.row(b)
 		return
+	if not Voyages.ready(game):
+		w.note(tr("The mothership is ready, but it needs a crew: hire the captain, then the sailors (Crew tab)."))
+		var c: Button = UiStyle.button(tr("Hire the crew"), 13)
+		UiStyle.kind(c, &"primary")
+		c.pressed.connect(func() -> void:
+			w.tab = 1
+			play._refresh_window())
+		w.row(c)
+		return
 	var on_island: bool = Voyages.on_island(game)
-	var go: Button = UiStyle.button(tr("Return to the mainland") if on_island else tr("Go to the island"), 13)
+	w.note(tr("The captain and the sailors are aboard. The island is a short trip away."))
+	var go: Button = UiStyle.button(tr("Return to the mainland") if on_island else tr("Sail to Hoshimi-jima"), 13)
 	UiStyle.kind(go, &"primary")
 	go.pressed.connect(func() -> void:
 		play.close_window()
 		sail(not on_island))
 	w.row(go)
-	w.note(tr("Passengers waiting: %d/%d  ·  in the queue: %d  ·  a ticket %s") % [Voyages.waiting(game), Voyages.capacity(game),
-		Voyages.queue(game), Money.t("%d銭") % Voyages.ticket_price(game)])
-	if not Voyages.office_built(game):
-		w.note(tr("Build the ship ticket office in the market to sell island tickets."))
-	if Voyages.crew_sails(game):
-		w.note(tr("The captain sails full trips by himself."))
-	if (game.sea.get("voyage", {}) as Dictionary).is_empty() and Voyages.waiting(game) > 0:
-		var s: Button = UiStyle.button(tr("Set sail with the passengers"), 12)
-		s.pressed.connect(func() -> void:
-			play.close_window()
-			sail(not on_island))
-		w.row(s)
-
-
-func fill_office(w: CatalogWindow) -> void:
-	var game: GameState = _game()
-	if not Voyages.mothership(game):
-		w.note(tr("Tickets go on sale once the mothership is unlocked."))
-		return
-	w.note(tr("Upgrades: more windows, faster sellers, a longer queue, a dearer ticket, a bigger ship."))
-	var names: Dictionary = {"windows": tr("Ticket windows"), "speed": tr("Faster sellers"), "queue": tr("A longer queue area"),
-		"price": tr("A higher ticket price"), "capacity": tr("Ship capacity")}
-	for what: String in Voyages.UPGRADES:
-		var lv: int = Voyages.up(game, what)
-		var key: String = what
-		if lv >= 2:
-			w.card("star", "%s  %d/3" % [names[what], lv + 1], tr("Done"), false, func() -> void: pass, UiStyle.GOOD)
-			continue
-		var cost: Array = Voyages.UPGRADES[what][lv]
-		var parts: Array[String] = [Money.t("%d銭") % int(cost[0])]
-		for k: Variant in cost[1]:
-			parts.append(Icons.name_of(String(k)) + " ×%d" % int(cost[1][k]))
-		w.card("star", "%s  %d/3" % [names[what], lv + 1], "  ·  ".join(parts), game.coins >= int(cost[0]) and Materials.has_all(game, cost[1]),
-			func() -> void:
-				var r: BackendResult = await play.ask(&"office_upgrade", {"what": key})
-				if r.accepted:
-					play._sound(&"chime")
-					play._refresh_window())
 
 
 func fill_crew(w: CatalogWindow) -> void:
 	var game: GameState = _game()
 	if not Voyages.mothership(game):
-		w.note(tr("A crew can be hired once the mothership is unlocked."))
+		w.note(tr("Unlock the mothership first: then hire its crew here."))
 		return
-	w.note(tr("Hire once, then a daily wage at midnight. A captain sails full trips by himself; sailors and a lookout keep pirates off; a cook makes passengers happier."))
-	var owed: int = Voyages.debt(game)
-	if owed > 0:
-		w.note(tr("The crew stopped: unpaid wages are a debt growing 10% a day (up to double)."))
-		var pay: Button = UiStyle.button(Money.t(tr("Pay the debt: %d銭")) % owed, 13)
-		UiStyle.kind(pay, &"buy")
-		pay.disabled = game.coins < owed
-		pay.pressed.connect(func() -> void:
-			var r: BackendResult = await play.ask(&"pay_debt", {})
-			if r.accepted:
-				play.hud.toast(tr("The crew is back at work."))
-				play._refresh_window())
-		w.row(pay)
-	var roles: Dictionary = {"captain": tr("Captain"), "sailor": tr("Sailors"), "lookout": tr("Lookout"), "cook": tr("Cook")}
-	for role: String in Voyages.CREW:
-		var spec: Dictionary = Voyages.CREW[role]
+	w.note(tr("Hired once, they stay: the captain first, then the sailors."))
+	var roles: Dictionary = {"captain": [tr("Captain"), tr("Steers the mothership to Hoshimi-jima.")],
+		"sailors": [tr("Sailors"), tr("Work the sails and the lines.")]}
+	for role: String in Voyages.CREW_ORDER:
 		var r_id: String = role
-		var wage: Array = spec.wage
-		var wage_words: String = Money.t(tr("wage %d銭 a day")) % int(wage[0])
-		for k: Variant in wage[1]:
-			wage_words += " + " + Icons.name_of(String(k)) + " ×%d" % int(wage[1][k])
-		if Voyages.crew_hired(game, role):
-			w.card("person", roles[role], tr("Hired") + "  ·  " + wage_words, false, func() -> void: pass, UiStyle.GOOD)
+		var hired: bool = Voyages.crew_hired(game, role)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override(&"separation", 14)
+		row.set_meta(&"no_card", true)
+		row.custom_minimum_size = Vector2(0, 84)
+		var who: Label = play._wrapped("%s\n%s" % [roles[role][0], tr("Aboard") if hired else roles[role][1]], 12,
+			UiStyle.GOOD if hired else Color(UiPanel.TEXT, 0.9))
+		who.custom_minimum_size = Vector2(230, 0)
+		who.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(who)
+		if hired:
+			w.row(row)
 			continue
-		var parts: Array[String] = []
-		for k: Variant in spec.hire:
-			parts.append(Money.t("%d銭") % int(spec.hire[k]) if String(k) == "coins" else Icons.name_of(String(k)) + " ×%d" % int(spec.hire[k]))
-		var can: bool = (role == "captain" or Voyages.crew_hired(game, "captain")) and game.coins >= int(spec.hire.get("coins", 0))
-		w.card("person", roles[role], "  ·  ".join(parts) + "  ·  " + wage_words, can, func() -> void:
+		var cost: Dictionary = Voyages.CREW[role]
+		for k: Variant in cost:
+			if String(k) == "coins":
+				row.add_child(Icons.amount("coin", Money.t("%d銭") % int(cost[k]), 26.0, Color("ffd27a")))
+			else:
+				row.add_child(play._info_amount(String(k), "%d/%d" % [game.count(StringName(String(k))), int(cost[k])]))
+		var why: String = Voyages.can_hire(game, role)
+		var b: Button = UiStyle.button(tr("Hire"), 12)
+		UiStyle.kind(b, &"buy")
+		b.disabled = not why.is_empty()
+		if why == "captain_first":
+			b.tooltip_text = tr("Hire the captain first.")
+		elif why == "not_enough_coins":
+			b.tooltip_text = Money.t(tr("Still short: %d / %d銭")) % [game.coins, int(cost.coins)]
+		elif why == "not_enough_materials":
+			b.tooltip_text = tr("Not enough materials yet.")
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.pressed.connect(func() -> void:
 			var r: BackendResult = await play.ask(&"hire_crew", {"role": r_id})
 			if r.accepted:
 				play._sound(&"chime")
-				play._refresh_window())
+				if bool(r.data.ready):
+					play._sound(&"fanfare")
+					play.notify("ship", tr("The crew is aboard: the mothership can sail to Hoshimi-jima. Click it at the port."), null, "", "ship")
+			else:
+				play.hud.toast(play._reason(r.error))
+			play._refresh_window())
+		row.add_child(b)
+		w.row(row)
+		if not b.tooltip_text.is_empty():
+			w.note(b.tooltip_text)
 
 
 # --- the trip -------------------------------------------------------------------------------------------------------
@@ -252,36 +187,26 @@ func fill_crew(w: CatalogWindow) -> void:
 var _sailing: bool = false
 
 
-## The ship to the island (`to_island`) or back: the waiting passengers aboard, the voyage card, then the place.
+## D1375 (the owner: "remove the loading screen of the ship"): to the island (`to_island`) or back, at once: the
+## mothership seen leaving the harbour the first time only, then the place.
 func sail(to_island: bool) -> void:
 	var game: GameState = _game()
 	if _sailing or not Voyages.mothership(game):
 		return
 	_sailing = true
-	var r: BackendResult = await play.ask(&"set_sail", {"ride": true})
+	var r: BackendResult = await play.ask(&"travel", {"to": "island" if to_island else "mainland"})
 	if not r.accepted:
 		_sailing = false
+		play.hud.toast(play._reason(r.error))
 		return
-	# (D1266: from the market, the mothership is seen leaving the harbour first; skipped after the first voyage)
 	var ship: Node3D = play._island_ship if is_instance_valid(play._island_ship) else null
 	var motion: ShipMotion = ship.get_node_or_null("ShipMotion") as ShipMotion if ship != null else null
-	if motion != null and to_island and ship.is_visible_in_tree() and int(game.sea.get("trips", 0)) <= 1:
+	if motion != null and to_island and bool(r.data.get("first", false)) and ship.is_visible_in_tree():
 		await motion.sail_out()
-	var card := VoyageCard.new()
-	card.play = play
-	card.voyage = r.data
-	card.can_skip = int(game.sea.get("trips", 0)) > 1
-	play.add_child(card)
-	var got: Dictionary = await card.arrived
-	_sailing = false
-	if int(got.get("income", 0)) > 0:
-		play.hud.toast(Money.t(tr("The passengers' island spending: +%d銭")) % int(got.income))
-	if motion != null and is_instance_valid(motion):
 		motion.moored()
-	var target: StringName = &"island" if to_island else &"market"
-	play.places.switch_to(target)
-	if to_island and not bool(game.sea.get("told_island", false)):
-		game.sea["told_island"] = true
+	_sailing = false
+	play.places.switch_to(&"island" if to_island else &"market")
+	if to_island and bool(r.data.get("first", false)):
 		play.notify("ship", tr("You're on Hoshimi-jima. To manage the farm or market, sail back first."), null, "", "ship")
 
 
@@ -311,7 +236,7 @@ func fill_mood(w: CatalogWindow) -> void:
 	w.header(play._wrapped("%s %s  ·  %+d" % [MarketMood.TIER_KANJI[t], tr(MarketMood.TIER_NAMES[t]), roundi(MarketMood.value(game))], 14,
 		GameHud.MOOD_COLOURS[t]))
 	var eff: Dictionary = MarketMood.EFFECTS[t]
-	w.note(tr("Customers ×%.2f  ·  tips ×%.2f  ·  tourists ×%.2f") % [float(eff.customers), float(eff.tips), float(eff.tourists)])
+	w.note(tr("Customers ×%.2f  ·  tips ×%.2f") % [float(eff.customers), float(eff.tips)])
 	w.note(tr("The mood drifts slowly back to Calm."))
 	for e: Variant in MarketMood.history(game):
 		var line: Array = e

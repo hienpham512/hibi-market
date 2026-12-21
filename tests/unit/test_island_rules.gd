@@ -19,7 +19,7 @@ func test_island_restoration() -> void:
 	game.coins = 1000000
 	assert_eq((ask.call(&"island_restore", {"place": "port_beach"}) as BackendResult).error, &"locked", "the mothership first")
 	game.sea["mothership"] = true
-	game.island["ship"] = true
+	game.sea["crew"] = {"captain": {}, "sailors": {}}  # (D1375: the island reached once her crew is aboard)
 	game.fox = 2000
 	for id: String in ["wood", "rope", "stone"]:
 		game.add_item(StringName(id), 500)

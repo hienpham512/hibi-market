@@ -292,7 +292,7 @@ func _market() -> void:
 			shelf[String(item.id)] = int(shelf.get(String(item.id), 0)) + put
 			on += put
 		game.stock[slot] = shelf
-	var rate: float = SALES_PER_SHOP_MIN * shops.size() * MarketMood.effect(game, "customers") * SeaTrade.tourist_crowd(game)
+	var rate: float = SALES_PER_SHOP_MIN * shops.size() * MarketMood.effect(game, "customers")
 	var n: int = int(floor(rate * STEP / 60.0 + fmod(float(t) * 0.618, 1.0)))
 	var sold_any: bool = false
 	var open_shops: Array = shops.filter(func(e: Array) -> bool: return not (game.stock.get(String(e[0]), {}) as Dictionary).is_empty())
@@ -307,8 +307,7 @@ func _market() -> void:
 		var roll: float = fmod(float(t + i * 7919) * 0.6180339, 1.0)
 		var tier: int = 0 if roll < 0.70 else (1 if roll < 0.92 else (2 if roll < 0.99 else 3))
 		var hour: float = fmod(float(game.now() + MarketRules.time_shift * 60) / 60.0, 24.0)
-		var sr: BackendResult = _ask(&"sell", {"store": String(s[0]), "night": not GameState.is_day_hour(hour), "tier": tier,
-			"spend": SeaTrade.tourist_spend(game)})
+		var sr: BackendResult = _ask(&"sell", {"store": String(s[0]), "night": not GameState.is_day_hour(hour), "tier": tier})
 		if sr.accepted:
 			sold_any = true
 		else:
@@ -651,56 +650,38 @@ func _sea() -> void:
 		if _ask(&"repair_port", {"confirmed": true}).accepted:
 			_unlock("port")
 		return
-	_ask(&"sea_tick")
-	if game.built_now("imported_goods") == 0:
-		_build_shop("imported_goods")
-	# export crates
-	if bool(Ships.phase("cargo", game.now()).docked):
-		var crates: Array = Ships.crates(game)
-		for i: int in crates.size():
-			if _ask(&"fill_crate", {"index": i}).accepted:
-				_loop("export_crate", 0)
+	# (D1375: the fishing boats' export lines and imports; the big ships gone)
+	if Ships.boats_in(game):
+		for wv: Variant in Ships.boat_wants(game):
+			var item: String = String((wv as Array)[0])
+			var n: int = mini(int((wv as Array)[1]) - Ships.exported(game, item), game.count(StringName(item)) - int(_wanted_goods().get(item, 0)))
+			if n > 0 and _ask(&"boat_export", {"item": item, "count": n}).accepted:
+				_loop("export_line", 0)
 				_unlock("first_export")
-		# imports for the requests
-		var stock: Array = Ships.trader_stock(game)
 		var want_imp: Dictionary = {}
 		var np: String = IslandRules.next_place(game)
 		if not np.is_empty():
 			want_imp = IslandRules.place(np).items
-		for i: int in stock.size():
-			var e: Dictionary = stock[i]
-			if String(e.kind) == "import" and int(e.left) > 0 and game.coins > 3000 \
-					and game.count(StringName(String(e.id))) < maxi(6, int(want_imp.get(String(e.id), 0))):
-				_ask(&"buy_trader", {"index": i, "count": mini(4, int(e.left)), "confirmed": true})
-	# the mothership at 10
+		for id: String in Ships.IMPORTS:
+			var need: int = maxi(6, int(want_imp.get(id, 0))) - game.count(StringName(id))
+			if need > 0 and game.coins > 3000:
+				_ask(&"buy_boat_fish", {"item": id, "count": mini(need, Ships.boat_left(game, id)), "confirmed": true})
+	# the mothership at 10, then its captain and sailors
 	if game.level >= Voyages.OPEN_LEVEL and not Voyages.mothership(game):
 		_gather_trip(Voyages.MOTHERSHIP_COST.items)
 		if _ask(&"unlock_mothership", {"confirmed": true}).accepted:
 			_unlock("mothership")
-	if Voyages.mothership(game):
-		if not Voyages.office_built(game):
-			game.market_pieces.append({"uid": "bot_office", "id": "ship_ticket_office", "x": 0, "z": 0, "turn": 0, "bp": false, "paid": 0})
-		if Voyages.waiting(game) >= Voyages.capacity(game) and (game.sea.get("voyage", {}) as Dictionary).is_empty():
-			var v: BackendResult = _ask(&"set_sail", {"ride": false})
-			if v.accepted:
-				if String(v.data.event) == "pirates":
-					_ask(&"voyage_pirates", {"cut": 5 if t % 3 != 0 else 3})
-				if String(v.data.event) == "crate":
-					_ask(&"voyage_crate")
-				clock.time += Voyages.VOYAGE_SECONDS  # (the voyage plays: its time passes)
-				t += Voyages.VOYAGE_SECONDS
-				_ask(&"voyage_end")
-				_loop("voyage", Voyages.VOYAGE_SECONDS)
-		if not Voyages.crew_hired(game, "captain") and game.coins > 30000:
-			_ask(&"hire_crew", {"role": "captain", "confirmed": true})
-		if Voyages.debt(game) > 0 and game.coins > Voyages.debt(game) * 2:
-			_ask(&"pay_debt", {"confirmed": true})
+	if Voyages.mothership(game) and not Voyages.ready(game):
+		var role: String = Voyages.next_crew(game)
+		_gather_trip(Voyages.CREW[role])
+		if _ask(&"hire_crew", {"role": role, "confirmed": true}).accepted and Voyages.ready(game):
+			_unlock("crew_ready")
 
 
 # --- the island -----------------------------------------------------------------------------------------------------
 
 func _island() -> void:
-	if not Voyages.mothership(game):
+	if not Voyages.ready(game):
 		return
 	if not unlocks_at.has("island_visit"):
 		_ask(&"travel", {"to": "island"})
