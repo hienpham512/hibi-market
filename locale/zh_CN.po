@@ -7011,6 +7011,9 @@ msgstr "促销：顾客先买它，折扣越大卖得越快"
 msgid "On the island: %s has %s to collect."
 msgstr "岛上：%s有%s可以收取。"
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "岛上：%s卖光了。请重新上货。"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "满月之夜，他给你念了那首诗。写的是你倒映在水面上的灯笼。"
 
@@ -9797,6 +9800,9 @@ msgstr "小岛重获新生。在章节中领取最后一步：故事的结局在
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "这座岛记得被爱的感觉。你每修好一处，它就多呼吸一点。"
+
+msgid "The island town"
+msgstr "岛上小镇"
 
 msgid "The island's places"
 msgstr "岛上的地方"

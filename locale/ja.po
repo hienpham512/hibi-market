@@ -7011,6 +7011,9 @@ msgstr "セール：お客さんがまず手に取り、値引きが大きいほ
 msgid "On the island: %s has %s to collect."
 msgstr "島：%sで%sを受け取れます。"
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "島で：%sが売り切れました。棚にまた品を並べよう。"
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "満月の夜、彼はその詩を読んでくれます。水に映るあなたの提灯の詩でした。"
 
@@ -9797,6 +9800,9 @@ msgstr "島はまた生き返りました。章の最後の一歩を受け取ろ
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "島は愛されていたことを覚えています。直すたびに、少しずつ息を吹き返すの。"
+
+msgid "The island town"
+msgstr "島の町"
 
 msgid "The island's places"
 msgstr "島の場所"

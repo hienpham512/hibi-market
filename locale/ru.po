@@ -7011,6 +7011,9 @@ msgstr "Скидка: берут первым, чем больше скидка,
 msgid "On the island: %s has %s to collect."
 msgstr "На острове: в «%s» можно забрать: %s."
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "На острове: %s — всё распродано. Снова заполни полки."
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "В ночь полнолуния он читает вам стихотворение. Оно о ваших фонарях на воде."
 
@@ -9797,6 +9800,9 @@ msgstr "Остров снова живёт. Получи последний ша
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "Остров помнит, как его любили. С каждым починенным местом он дышит чуть свободнее."
+
+msgid "The island town"
+msgstr "Островной городок"
 
 msgid "The island's places"
 msgstr "Места острова"

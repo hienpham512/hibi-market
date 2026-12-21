@@ -7011,6 +7011,9 @@ msgstr "세일: 손님이 먼저 사고, 많이 깎을수록 빨리 팔립니다
 msgid "On the island: %s has %s to collect."
 msgstr "섬: %s에서 %s을(를) 받을 수 있어요."
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "섬에서: %s이(가) 다 팔렸어요. 선반을 다시 채워요."
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "보름달 밤, 그는 그 시를 읽어 줘요. 물 위에 비친 당신의 등불에 관한 시예요."
 
@@ -9797,6 +9800,9 @@ msgstr "섬이 다시 살아났어요. 챕터에서 마지막 단계를 받으�
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "섬은 사랑받던 걸 기억해요. 고칠 때마다 조금씩 더 숨을 쉬어요."
+
+msgid "The island town"
+msgstr "섬 마을"
 
 msgid "The island's places"
 msgstr "섬의 장소"

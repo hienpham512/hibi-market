@@ -7011,6 +7011,9 @@ msgstr "Im Angebot: Kunden nehmen es zuerst, je mehr Rabatt, desto schneller"
 msgid "On the island: %s has %s to collect."
 msgstr "Auf der Insel: %s hat %s zum Abholen."
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "Auf der Insel: %s ist ausverkauft. Fülle die Regale wieder."
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "In der Vollmondnacht liest er dir das Gedicht vor. Es handelt von deinen Laternen auf dem Wasser."
 
@@ -9797,6 +9800,9 @@ msgstr "Die Insel lebt wieder. Hol dir den letzten Schritt in den Kapiteln: das 
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "Die Insel erinnert sich, geliebt worden zu sein. Mit jedem reparierten Ort atmet sie ein wenig mehr."
+
+msgid "The island town"
+msgstr "Der Inselort"
 
 msgid "The island's places"
 msgstr "Die Orte der Insel"

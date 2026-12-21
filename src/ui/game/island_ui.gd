@@ -5,6 +5,7 @@ extends RefCounted
 
 var play: GamePlay
 var _tick_t: float = 0.0
+var _sold_out: Dictionary = {}  # shop id -> true (told)
 
 
 func _init(p: GamePlay) -> void:
@@ -46,6 +47,20 @@ func tick(delta: float) -> void:
 		return
 	_tick_t = 20.0
 	var r: BackendResult = await play.ask(&"island_tick", {})
+	if r.accepted and int(r.data.get("sold", 0)) > 0:  # (a shop sold out: said once, till it is stocked again)
+		for d: IslandShopData in IslandTown.shops():
+			var sid: String = String(d.id)
+			if d.workshop or not IslandTown.shop_open(_game(), sid):
+				continue
+			var left: int = 0
+			for sh: Variant in IslandTown.shelves(_game(), sid):
+				left += int((sh as Array)[1])
+			if left == 0 and not _sold_out.has(sid):
+				_sold_out[sid] = true
+				play.notify("shop", tr("On the island: the %s is sold out. Stock its shelves again.") % tr(d.display_name),
+					func() -> void: open_shop(sid), "", "shop")
+			elif left > 0:
+				_sold_out.erase(sid)
 	if r.accepted and bool(r.data.get("renown_up", false)):
 		play._sound(&"fanfare")
 		play.notify("star", tr("Hoshimi-jima's renown grew: %d stars. More tourists will come.") % IslandTown.renown(_game()),

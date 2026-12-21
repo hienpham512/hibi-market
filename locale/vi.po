@@ -7011,6 +7011,9 @@ msgstr "Giảm giá: khách lấy trước, giảm càng nhiều bán càng nhan
 msgid "On the island: %s has %s to collect."
 msgstr "Trên đảo: %s có %s để nhận."
 
+msgid "On the island: the %s is sold out. Stock its shelves again."
+msgstr "Trên đảo: %s đã bán hết. Hãy xếp hàng lên kệ lại."
+
 msgid "On the night of the full moon he reads you the poem. It is about your lanterns on the water."
 msgstr "Đêm trăng tròn, anh đọc cho bạn nghe bài thơ. Đó là bài thơ về những chiếc đèn lồng của bạn trên mặt nước."
 
@@ -9797,6 +9800,9 @@ msgstr "Hòn đảo sống lại rồi. Nhận bước cuối trong Chương: k�
 
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "Hòn đảo nhớ mình từng được yêu thương. Mỗi nơi cháu sửa, nó lại thở thêm một chút."
+
+msgid "The island town"
+msgstr "Thị trấn trên đảo"
 
 msgid "The island's places"
 msgstr "Các nơi trên đảo"

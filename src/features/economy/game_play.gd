@@ -11012,6 +11012,8 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 	match IslandRules.status(game, id):
 		"done":
 			b.text(tr("Restored."))
+			if id == "keeper_house" and IslandTown.is_open(game):  # (D1378: the town's window from Isamu's house too)
+				b.action("land", tr("The island town"), func() -> void: island_ui.open_town(0), true, "", &"default", 52.0, true)
 			var yl: int = IslandRules.yield_left(game, id)  # (D836: what it makes)
 			if yl == 0:
 				b.action(d.yield_item, tr("Collect %d %s") % [d.yield_count, _name_of(d.yield_item)],
