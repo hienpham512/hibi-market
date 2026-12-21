@@ -280,17 +280,19 @@ func register(backend: LocalBackend) -> void:
 	backend.register(&"staff_rest", Callable(self, "_staff_rest"))  # (D476)
 	backend.register(&"unlearn_skill", Callable(self, "_unlearn_skill"))  # (D484)
 	backend.register(&"set_keeper_rush", Callable(self, "_set_keeper_rush"))  # (D499)
+	backend.register(&"pause_factory", Callable(self, "_pause_factory"))  # (D1363)
 	backend.register(&"chapter_gift", Callable(self, "_chapter_gift_request"))  # (D1022)
 	backend.register(&"welcome_home", Callable(self, "_welcome_home"))  # (D526)
 	backend.register(&"upgrade_staff", Callable(self, "_upgrade_staff"))  # (D447)
 	backend.register(&"buy_rare", func(r: BackendRequest) -> BackendResult:  # (D417: Tama's rare corner, for kokorozuke)
 		return RareSeeds.buy(game, String(r.payload.get("kind", "seed")), String(r.payload.get("id", "")), int(r.payload.get("qty", 1))))
 	retire_plots(game)  # (polish-04 #25, #28)
-	for extra: Variant in [FarmLandRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game)]:
+	retire_removed(game)  # (D1375)
+	for extra: Variant in [FarmLandRules.new(game), ExchangeRules.new(game), CatchRules.new(game), WildTrapRules.new(game), WishRules.new(game), StallKitchen.new(game), LandRent.new(game), TownServices.new(game), Ships.new(game), HouseRules.new(game), BuildRules.new(game), DailyOrders.new(game), WildsRules.new(game), PriorityRules.new(game), ShopAsks.new(game), MountainClear.new(game), GatherHelper.new(game), LevelTrack.new(game), IslandRules.new(game), IslandTown.new(game), TempleRules.new(game), ThiefRules.new(game), GiantRules.new(game), MarketMood.new(game), SeaTrade.new(game), Voyages.new(game), StoryTalks.new(game), MilestoneStages.new(game), MarketTouches.new(game)]:
 		feature_rules.append(extra)
 		extra.register(backend)
 	for action: StringName in [&"hire_staff", &"assign_staff", &"let_go", &"pay_wages", &"customer_extras", &"open_water",
-			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done", &"pause_takers"]:
+			&"fair_prize", &"earn_achievement", &"claim_achievement", &"fill_order_item", &"open_market", &"close_market", &"end_day", &"buy_rented", &"sell_piece", &"rush", &"remove_tree", &"destroy_piece", &"place_farm_building", &"care_plant", &"learn_skill", &"claim_daily_all", &"change_order", &"setup_stall", &"upgrade_factory", &"set_pond_fish", &"move_tree", &"set_piece_look", &"shift_time", &"buy_water_plot", &"rush_pen", &"sell_farm_building", &"rush_factory", &"chapter_done", &"pause_takers", &"ending_claim"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 	for action: StringName in [&"plant", &"till", &"harvest", &"craft", &"collect", &"stock", &"sell", &"tip", &"upgrade",
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"talk_customer", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
@@ -737,6 +739,8 @@ func _craft(r: BackendRequest) -> BackendResult:
 		return _no(&"bad_request")
 	if FARM_BUILD.has(ws) and not game.farm_built.has(ws):  # (the feed mill, the grill: built first)
 		return _no(&"not_built")
+	if not String(r.payload.get("by", "")).is_empty() and factory_paused(game, ws):
+		return _no(&"paused")  # (D1363: paused for the helpers)
 	var at_level: int = factory_step(game, ws)  # (the factory's own upgrade step: D123)
 	if slots_used(game, ws) >= queue_size(at_level):
 		return _no(&"queue_full")  # (polish-02 #8: every slot is making something)
@@ -806,6 +810,8 @@ static func craft_progress(state: GameState, ws: String) -> float:
 
 func _collect(r: BackendRequest) -> BackendResult:
 	var ws := String(r.payload.get("workshop", ""))
+	if not String(r.payload.get("by", "")).is_empty() and factory_paused(game, ws):
+		return _no(&"paused")  # (D1363)
 	if craft_progress(game, ws) < 1.0:
 		return _no(&"not_ready")
 	var first: RecipeData = game.recipes.get(StringName(game.crafting[ws].recipe)) as RecipeData
@@ -1078,7 +1084,9 @@ func _roll_kokorozuke(tier: int, night: bool, salt: String) -> int:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(salt + str(game.now()) + str(game.sold_today) + str(game.coins))
 	var chance: float = KOKOROZUKE_CHANCE[clampi(tier, 0, KOKOROZUKE_CHANCE.size() - 1)] * (KOKOROZUKE_NIGHT if night else 1.0) \
-		* (1.0 + skill_bonus(game, "tip_bonus"))  # (polish-04 #40)
+		* (1.0 + skill_bonus(game, "tip_bonus")) \
+		* MarketMood.effect(game, "tips") \
+		* (MilestoneStages.BONUS_TIPS if MilestoneStages.bonus(game, "market_waters") else 1.0)  # (polish-04 #40; polish-05 §6; D1375)
 	if rng.randf() >= chance:
 		return 0
 	var n: int = 1 + rng.randi_range(0, 1 + tier / 2)
@@ -2270,7 +2278,7 @@ static func all_plots() -> int:
 ## D870 (the owner: "chapter 13 opens only when the player reaches level 10; then keep showing the challenges and the
 ## chapters, the player switching any time"): the Town level a chapter waits for (the island's chapters: the island's
 ## level), and from which chapter's end the day's challenges are open (marked -2 in story_seen, kept).
-const CHAPTER_LEVELS: Dictionary = {13: 10, 14: 10, 15: 10, 16: 11, 17: 12, 18: 13}  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
+const CHAPTER_LEVELS: Dictionary = {13: 8, 14: 9, 15: 10, 16: 10, 17: 10, 18: 10}  # (polish-05 §2, D1245: the mountain path 8, the open sea 9, Grandmother's lantern 10, the island's chapters after)  # (D939: the island sooner)  # (D926: each island chapter, its first place's level)
 const CHALLENGES_AFTER: int = 12
 
 
@@ -2300,6 +2308,52 @@ func _chapter_goals_done() -> bool:
 		if g != null and g.chapter == game.chapter and not game.goals_done.has(String(g.id)):
 			return false
 	return true
+
+
+## D1309 (the owner: "the end game modal, reward"): the story's end (the last chapter, every goal done) has its own
+## card: the journey in numbers and a reward, once.
+const ENDING_COINS: int = 20000
+const ENDING_KOKORO: int = 200
+const ENDING_XP: int = 2000
+
+
+static func story_over(state: GameState) -> bool:
+	if ResourceLoader.exists("res://data/story/chapter_%d.tres" % (state.chapter + 1)):
+		return false
+	for file: String in ResourceLoader.list_directory("res://data/goals"):
+		var g := load("res://data/goals".path_join(file)) as GoalData
+		if g != null and g.chapter == state.chapter and not state.goals_done.has(String(g.id)):
+			return false
+	return true
+
+
+static func ending_claimed(state: GameState) -> bool:
+	return int(state.lifetime.get("ending", 0)) > 0
+
+
+## The journey in numbers, for the ending card.
+static func journey(game: GameState) -> Dictionary:
+	var lt: Dictionary = game.lifetime
+	return {"days": game_day(game.now()) + 1, "level": game.level, "met": game.met.size(),
+		"sold": int(lt.get("sell", 0)) + int(lt.get("sell_night", 0)), "orders": int(lt.get("order", 0)),
+		"harvest": int(lt.get("harvest", 0)), "fish": int(lt.get("fish", 0)), "talks": int(lt.get("talk", 0)),
+		"thieves": int(lt.get("thief_caught", 0)) + int(lt.get("thief_caught_by_guard", 0))}
+
+
+func _ending_claim(_r: BackendRequest) -> BackendResult:
+	if not story_over(game):
+		return _no(&"not_ready")
+	if ending_claimed(game):
+		return _no(&"already_claimed")
+	game.record(&"ending")
+	game.coins += ENDING_COINS
+	game.fox += ENDING_KOKORO
+	game.earn("story", ENDING_COINS, ENDING_KOKORO)
+	game.add_xp(ENDING_XP)
+	if not game.story_seen.has(-1):
+		game.story_seen.append(-1)
+	game.notify()
+	return BackendResult.accept("", {"coins": ENDING_COINS, "kokoro": ENDING_KOKORO, "xp": ENDING_XP, "journey": journey(game)})
 
 
 func _next_chapter(_r: BackendRequest) -> BackendResult:
@@ -2374,7 +2428,10 @@ func _give_request(r: BackendRequest) -> BackendResult:
 ## D1184 (the owner: "a customer counts in the collection once the player has talked to them, delivered their request
 ## and filled their hearts"): a talk with a customer (the chat). Counted in `lifetime` (talked_<who>); the first ever
 ## talk with someone a little experience.
-const TALK_XP: int = 5
+## D1293 (the owner: "talking to customers earns XP too"): the first talk with someone 10 XP and counts for the "talk"
+## goals (Talk to 3 customers, chapter 3); a talk again 2 XP, once a game day for each customer.
+const TALK_XP: int = 10
+const TALK_XP_AGAIN: int = 2
 
 
 func _talk_customer(r: BackendRequest) -> BackendResult:
@@ -2389,10 +2446,20 @@ func _talk_customer(r: BackendRequest) -> BackendResult:
 		if book.has(who) and not bool((book[who] as Dictionary).get("told", true)):
 			book[who]["told"] = true
 			told = true
+	var xp: int = 0
+	var talked_today: Array = game.today.get("talked", []) as Array
 	if first:
-		game.add_xp(TALK_XP)
+		xp = TALK_XP
+		game.record(&"talk")
+	elif not talked_today.has(who):
+		xp = TALK_XP_AGAIN
+	if not talked_today.has(who):
+		talked_today.append(who)
+		game.today["talked"] = talked_today
+	if xp > 0:
+		game.add_xp(xp)
 	var out := _ok()
-	out.data = {"who": who, "first": first, "told": told}
+	out.data = {"who": who, "first": first, "told": told, "xp": xp}
 	return out
 
 
@@ -2791,6 +2858,8 @@ func _rush(r: BackendRequest) -> BackendResult:
 		return _no(&"not_ready")
 	var price: Vector2i = rush_price(game, kind, key)
 	var by := String(r.payload.get("by", ""))
+	if not by.is_empty() and kind == "craft" and factory_paused(game, key):
+		return _no(&"paused")  # (D1363)
 	if not by.is_empty():  # (D499: the order keeper, allowed to)
 		if not game.staff.has(by) or not bool((game.staff[by] as Dictionary).get("rush", true)):
 			return _no(&"not_allowed")
@@ -2956,6 +3025,9 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 ## never client-only"): the skill tree (data/skills), what the learned skills add up to for an effect, and learning one.
 const SKILLS_DIR: String = "res://data/skills"
 static var _skills: Array[SkillData] = []
+static var _skill_by_id: Dictionary = {}  # (D1374: id -> SkillData, so a lookup is not a search of the whole tree)
+static var _bonus_cache: Dictionary = {}  # (D1374: effect -> total, for _bonus_of)
+static var _bonus_of: Array = []  # (the learned skills the cache was made for)
 
 
 static func skill_tree() -> Array[SkillData]:
@@ -2969,10 +3041,10 @@ static func skill_tree() -> Array[SkillData]:
 
 
 static func skill(id: String) -> SkillData:
-	for s: SkillData in skill_tree():
-		if String(s.id) == id:
-			return s
-	return null
+	if _skill_by_id.is_empty():
+		for s: SkillData in skill_tree():
+			_skill_by_id[String(s.id)] = s
+	return _skill_by_id.get(id) as SkillData
 
 
 ## The sum of the learned skills' amounts for one effect (0.25: 25% more or faster).
@@ -2980,10 +3052,17 @@ static func skill_bonus(state: GameState, effect: String) -> float:
 	var total: float = 0.0
 	if state == null:
 		return total
+	# (D1374: called for every tree, plot and shelf many times a second: the totals kept until the learned skills change)
+	if _bonus_of != state.skills:
+		_bonus_of = state.skills.duplicate()
+		_bonus_cache.clear()
+	if _bonus_cache.has(effect):
+		return float(_bonus_cache[effect])
 	for id: Variant in state.skills:
 		var s: SkillData = skill(String(id))
 		if s != null and String(s.effect) == effect:
 			total += s.amount
+	_bonus_cache[effect] = total
 	return total
 
 
@@ -3008,6 +3087,32 @@ static func retire_plots(state: GameState) -> void:
 			var pid: String = String((p as Dictionary).get("id", ""))
 			state.build_inventory[pid] = int(state.build_inventory.get(pid, 0)) + 1
 	state.rented.clear()
+
+
+## D1375 (the owner, 21 Dec: no ticket office, no import shop in the market: it will be on the island): pieces of
+## buildings taken out of the game are taken down: their price back in coins (a blueprint: nothing), what their
+## shelves held back to the storehouse. The sea's old tickets, passengers and wages dropped (Voyages.migrate).
+const REMOVED_PIECES: Dictionary = {"ship_ticket_office": 800, "imported_goods": 480}
+
+
+static func retire_removed(state: GameState) -> void:
+	Voyages.migrate(state)
+	for p: Variant in state.market_pieces.duplicate():
+		var d: Dictionary = p
+		var id: String = String(d.get("id", ""))
+		if not REMOVED_PIECES.has(id):
+			continue
+		state.market_pieces.erase(p)
+		var uid: String = String(d.get("uid", ""))
+		if not bool(d.get("bp", false)):
+			state.coins += int(REMOVED_PIECES[id])
+		for item: Variant in (state.stock.get(uid, {}) as Dictionary):
+			state.add_item(StringName(String(item)), int(state.stock[uid][item]))
+		state.stock.erase(uid)
+		state.lots.erase(uid)
+		state.damaged.erase(uid)
+	for id: Variant in REMOVED_PIECES:
+		state.build_inventory.erase(String(id))
 
 
 ## Polish-04 #40: a skill's rank (how many points are in it).
@@ -3852,6 +3957,25 @@ func _set_taking(r: BackendRequest) -> BackendResult:
 	return _ok()
 
 
+## D1363 (the owner: "the factory can have a pause button so helpers will not touch it anymore"): pause_factory
+## {workshop, paused}. A paused factory is the player's alone: no helper makes, collects or rushes there.
+func _pause_factory(r: BackendRequest) -> BackendResult:
+	var ws := String(r.payload.get("workshop", ""))
+	if ws.is_empty():
+		return _no(&"bad_request")
+	var list: Array = (game.prefs.get("factories_paused", []) as Array).duplicate()
+	list.erase(ws)
+	if bool(r.payload.get("paused", false)):
+		list.append(ws)
+	game.prefs["factories_paused"] = list
+	game.notify()
+	return BackendResult.accept("", {"paused": list.has(ws)})
+
+
+static func factory_paused(state: GameState, ws: String) -> bool:
+	return (state.prefs.get("factories_paused", []) as Array).has(ws)
+
+
 ## D1220 (the owner: "in Taken orders, a pause button: the order takers take no more orders"): pause_takers {paused}.
 func _pause_takers(r: BackendRequest) -> BackendResult:
 	game.prefs["takers_paused"] = bool(r.payload.get("paused", false))
@@ -4034,6 +4158,7 @@ func _expire_orders(_r: BackendRequest) -> BackendResult:
 				game.tally("hearts_lost")
 			game.hearts[who] = maxi(0, int(game.hearts.get(who, 0)) - 1)
 		game.tally("expired")
+		game.record(&"order_missed")  # (polish-05 §6, D1246: the market mood)
 		game.away_until[who] = game.now() + OrderRules.AWAY_SECONDS
 		if int(order.get("tier", 0)) >= RarityTier.Tier.RARE:
 			game.rare_dip_until = game.now() + OrderRules.RARE_DIP_SECONDS
@@ -4082,6 +4207,8 @@ static func use_tool(state: GameState, tool: String) -> bool:
 	var data: FarmItemData = state.farm_item_types.get(StringName(tool)) as FarmItemData
 	var full: int = maxi(1, data.uses if data != null else 1)
 	state.tool_save_carry += skill_bonus(state, "tool_save")  # (polish-03 #24: Careful hands: now and then a use is spared)
+	if MilestoneStages.bonus(state, "mountain_cleared"):  # (D1302: Mountain cleared: tools last a little longer)
+		state.tool_save_carry += MilestoneStages.BONUS_TOOLS
 	if state.tool_save_carry >= 1.0:
 		state.tool_save_carry -= 1.0
 		return true
@@ -4361,7 +4488,7 @@ static func gather_left(state: GameState, spot: String) -> int:
 
 const FINDS_DIR: String = "res://data/forest/finds"
 ## Polish-03 #39: the Mountain's first floor opens at this Town level (docs/mountain.md).
-const MOUNTAIN_LEVEL: int = 4
+const MOUNTAIN_LEVEL: int = 8  # (polish-05 §2, D1244: the mountain at level 8, its chapter "The mountain path"; was 4)
 ## Polish-03 #38–39: the places where things are gathered with tools: [their layout, their finds]. A spot is
 ## "gather:<place>:<piece index>".
 const GATHER_PLACES: Dictionary = {"forest": ["res://data/forest/forest_base.tres", "res://data/forest/finds"],
@@ -4549,6 +4676,8 @@ func _gather_forest(spot: String, r: BackendRequest) -> BackendResult:
 		if game.count(find.tool) < 1:
 			return _no(StringName("needs_food_" + String(find.tool)))
 		game.add_item(find.tool, -1)
+		if gather_place(spot) == "mountain":  # (polish-05 Chapter 13: "Catch or calm a wild mountain animal")
+			game.record(&"mountain_animal")
 	elif not use_tool(game, String(find.tool)):  # (polish-03 #15: one use of its tool)
 		return _no(StringName("needs_" + String(find.tool)))
 	var by: String = String(r.payload.get("by", ""))  # (D1179: where a gatherer last worked: seen there next time)
@@ -4715,7 +4844,7 @@ func _hire_staff(r: BackendRequest) -> BackendResult:
 		return _no(&"too_many_takers")  # (D449)
 	var first_job: String = d.fixed_job
 	if d.role == StaffData.Role.GUARD:  # (D1118, D1122: a guard starts at a post with room, the bansho first)
-		first_job = ThiefRules.post_with_room(game)
+		first_job = ThiefRules.post_with_room(game, "night" if d.shift == "night" else "day")
 		if first_job.is_empty():
 			return _no(&"too_many_guards")
 	if game.coins < d.hire_cost:
@@ -4744,10 +4873,8 @@ func _assign_staff(r: BackendRequest) -> BackendResult:
 		var uid: String = ThiefRules.post_of(game, job)
 		if ThiefRules.job_for_post(game, uid) != job:
 			return _no(&"bad_request")
-		var there: Array[String] = ThiefRules.guards_at(game, uid)
-		there.erase(who)
-		if there.size() >= ThiefRules.config().guards_per_post:
-			return _no(&"post_full")
+		if ThiefRules.watch_count(game, uid, ThiefRules.watch_of(game, who), who) >= ThiefRules.config().guards_per_post:
+			return _no(&"post_full")  # (D1325: four of each watch)
 		game.staff[who]["job"] = job
 		return _ok()
 	if d.role == StaffData.Role.SELLER and job == "take_orders":
@@ -4904,7 +5031,7 @@ func _customer_extras(r: BackendRequest) -> BackendResult:
 # --- the waters (game-flow.md v3 sections 8–9; D92) ---------------------------------------------------------------------
 
 ## river, lake, sea: [level, coins], each after the one before.
-const WATERS: Dictionary = {"river": [4, 1500], "lake": [8, 4500], "sea": [12, 10000]}  # (D856, the owner: "water x5, farm and market")
+const WATERS: Dictionary = {"river": [4, 1500], "lake": [8, 4500], "sea": [9, 10000]}  # (polish-05 §2, D1244: the sea at 9, was 12)  # (D856, the owner: "water x5, farm and market")
 const WATER_ORDER: Array[String] = ["river", "lake", "sea"]
 ## How long a fishing spot rests after a catch (seconds).
 const FISH_SECONDS: Dictionary = {"river": 180, "lake": 300, "sea": 420}
@@ -5007,7 +5134,8 @@ func _fish(r: BackendRequest) -> BackendResult:
 	if by.is_empty() or part.is_valid_int():
 		game.fished[spot] = game.now()
 	elif game.staff.has(by):
-		game.staff[by]["fish_next"] = game.now() + helper_fish_seconds(int(game.staff[by].get("level", 1)))
+		game.staff[by]["fish_next"] = game.now() + roundi(helper_fish_seconds(int(game.staff[by].get("level", 1))) \
+			* (MilestoneStages.BONUS_FISHERS if MilestoneStages.bonus(game, "farm_waters") else 1.0))  # (D1302)
 	if bool(r.payload.get("rod", false)) or helper_rod:
 		use_tool(game, "tool_rod")
 	game.add_xp(catch.xp * n)
@@ -5047,10 +5175,15 @@ func _cast_line(r: BackendRequest) -> BackendResult:
 	return out
 
 
-## A fish trap (D99, Hay Day's way of fishing while away): set at an open water's spot (one a spot), it fills while
-## the player does other things; emptied after its wait, it gives 3 of that water's catch (a finer one a third of the
-## time) and is used up.
-const TRAP_CATCH: int = 3
+## A fish trap (D99, Hay Day's way of fishing while away): set on the farm's water, it fills while the player does
+## other things; emptied after its wait (the trap's `amount`, 20 minutes), it gives its catch and is used up.
+## D1370 (the owner: "click a bought water part on the farm: two options, a fish trap here or fishing; a trap catches
+## 12 fish in 20 minutes; at most 12 on the farm; the player collects, or the fisher helper"): a trap goes on any
+## point of a farm water part the player owns ("trap:<x10>:<z10>", its place kept), or on an old fishing spot
+## ("fishing:<index>"); TRAP_MOST at once; each holds TRAP_CATCH fish, rolled one by one (mostly the common ones).
+const TRAP_CATCH: int = 12
+const TRAP_MOST: int = 12
+const TRAP_APART: float = 1.2  # (metres between two traps on the water)
 
 
 static func trap_left(state: GameState, spot: String) -> int:
@@ -5059,22 +5192,53 @@ static func trap_left(state: GameState, spot: String) -> int:
 	return maxi(0, int(state.traps[spot].ready) - state.now())
 
 
+## The traps out on the farm's water now.
+static func traps_out(state: GameState) -> int:
+	return state.traps.size()
+
+
+## A trap's place on the water (Vector3.INF for one on an old fishing spot: its spot's place).
+static func trap_at(state: GameState, spot: String) -> Vector3:
+	var t: Dictionary = state.traps.get(spot, {})
+	if not t.has("x"):
+		return Vector3.INF
+	return Vector3(float(t.x), 0.0, float(t.z))
+
+
 func _set_trap(r: BackendRequest) -> BackendResult:
 	var spot := String(r.payload.get("spot", ""))
 	var water := String(r.payload.get("water", ""))
-	if not spot.begins_with("fishing:") or not WATERS.has(water):
+	var part := String(r.payload.get("part", ""))
+	var x: float = float(r.payload.get("x", 0.0))
+	var z: float = float(r.payload.get("z", 0.0))
+	if not part.is_empty():  # (D1370: a point on a farm water part the player owns)
+		if not part.begins_with("farm_") or not game.water_plots.has(part):
+			return _no(&"bad_request")
+		spot = "trap:%d:%d" % [roundi(x * 10.0), roundi(z * 10.0)]
+		for k: Variant in game.traps:
+			var at: Vector3 = trap_at(game, String(k))
+			if at != Vector3.INF and Vector2(at.x, at.z).distance_to(Vector2(x, z)) < TRAP_APART:
+				return _no(&"trap_set")  # (one there already)
+	elif not spot.begins_with("fishing:"):
+		return _no(&"bad_request")
+	if not WATERS.has(water):
 		return _no(&"bad_request")
 	if not game.waters_open.has(water):
 		return _no(&"water_closed")
 	if game.traps.has(spot):
 		return _no(&"trap_set")
+	if traps_out(game) >= TRAP_MOST:
+		return _no(&"traps_most")
 	var trap: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
 	if trap == null or int(game.farm_items.get("fish_trap", 0)) <= 0:
 		return _no(&"no_trap")
 	game.farm_items["fish_trap"] = int(game.farm_items["fish_trap"]) - 1
-	game.traps[spot] = {"water": water, "ready": game.now() + int(trap.amount * 60.0)}
+	var t: Dictionary = {"water": water, "ready": game.now() + int(trap.amount * 60.0)}
+	if not part.is_empty():
+		t.merge({"x": x, "z": z, "part": part})
+	game.traps[spot] = t
 	var out := _ok()
-	out.data = {"have": int(game.farm_items["fish_trap"])}
+	out.data = {"have": int(game.farm_items["fish_trap"]), "spot": spot}
 	return out
 
 
@@ -5085,19 +5249,31 @@ func _empty_trap(r: BackendRequest) -> BackendResult:
 	var water := String(game.traps[spot].water)
 	if not has_room(TRAP_CATCH):
 		return _no(&"storehouse_full")
-	# (D662: a trap catches as the helpers do, mostly the common fish: three of one, or a single rarer thing)
-	var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready)))
-	if catch == null:
+	# (D1370: TRAP_CATCH fish, each rolled as the helpers catch: mostly the common ones, now and then a finer one)
+	var got: Dictionary = {}
+	var first: String = ""
+	for i: int in TRAP_CATCH:
+		var catch: ItemData = CatchRoll.roll(game, water, CatchRoll.HELPER, hash("trap" + spot + str(game.traps[spot].ready) + str(i)))
+		if catch == null:
+			continue
+		got[String(catch.id)] = int(got.get(String(catch.id), 0)) + 1
+		if first.is_empty():
+			first = String(catch.id)
+	if got.is_empty():
 		return _no(&"bad_request")
-	var n: int = TRAP_CATCH if CatchRoll.rank(catch) == 0 and catch.catch_kind != &"junk" else 1
 	game.traps.erase(spot)
-	game.add_item(catch.id, n)
-	game.record(StringName("catch_" + String(catch.id)), n)
+	var total: int = 0
+	for id: Variant in got:
+		var it: ItemData = game.items.get(StringName(String(id))) as ItemData
+		var n: int = int(got[id])
+		game.add_item(StringName(String(id)), n)
+		game.record(StringName("catch_" + String(id)), n)
+		game.add_xp((it.xp if it != null else 1) * n)
+		total += n
 	game.record(&"fish")
-	game.add_xp(catch.xp * n)
-	game.tally("harvests", n)
+	game.tally("harvests", total)
 	var out := _ok()
-	out.data = {"item": String(catch.id), "count": n}
+	out.data = {"item": first, "count": total, "items": got}
 	return out
 
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch18_cave"
+order = 127
+text = "Open the sea cave and the hilltop forest"
+kind = &"island_places:sea_cave"
+target = 1
+coins = 8000
+fox = 80
+xp = 0
+chapter = 18
+state = true

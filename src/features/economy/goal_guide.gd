@@ -9,16 +9,23 @@ extends RefCounted
 static func where(g: GoalData) -> String:
 	var kind := String(g.kind)
 	if kind in ["till", "plant", "plant_rice", "harvest", "build_chicken_coop", "plant_tree", "pens", "farm_plots", "waters", "fish",
-			"rush_field", "rush_make"] \
+			"rush_field", "rush_make", "beauty_farm", "beauty_house"] \
 			or kind.begins_with("plant_") or kind.begins_with("grow_") \
 			or kind.begins_with("make_") or kind.begins_with("made_at_"):  # (D854)
 		return "farm"
 	if kind in ["feed", "gather"] or is_farm_building(kind.trim_prefix("build_")):  # (D810)
 		return "farm" if kind != "gather" else "forest"
-	if kind in ["level", "helpers_day", "helpers_night", "fishers"] or kind.begins_with("job_"):  # (D903)
+	if kind in ["level", "helpers_day", "helpers_night", "fishers", "sellers"] or kind.begins_with("job_"):  # (D903)
 		return ""
-	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore"] or kind.begins_with("island_places:"):  # (D915; D926)
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore", "island_projects", "meet_keeper",
+			"island_craft", "island_till", "island_wish", "island_festival"] or kind.begins_with("island_places:"):  # (D915; D926; D1378)
 		return "island"
+	if kind in ["mountain_visit", "clear_mountain", "got_iron_ore", "mountain_animal"]:  # (polish-05 Chapter 13)
+		return "mountain"
+	if kind in ["letter"]:
+		return "farm"
+	if kind in ["make_rope", "rumour", "mothership", "crew_ready", "port", "export_line", "boat_buy", "sea_water", "sea_fishers"]:
+		return ""  # (polish-05: their own buttons, or anywhere)
 	return "market"
 
 
@@ -76,15 +83,25 @@ static func steps(g: GoalData) -> Array:
 			["star", GoalGuide._t("Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level.")],
 			["clock", GoalGuide._t("Come back when it is done and Finish it: its person comes home.")]]
 	if kind in ["island_visit", "island_collect", "island_trade", "gather_island"]:  # (D915: the island chapters)
-		var sail: Array = ["ship", GoalGuide._t("Sail to the island: the ticket office at the market's port, or the Map.")]
+		var sail: Array = ["ship", GoalGuide._t("Sail to the island: click the mothership at the market's port, or the Map.")]
 		match kind:
 			"island_collect":
 				return [sail, ["star", GoalGuide._t("Click a restored place: when its basket is full, Collect.")]]
 			"island_trade":
-				return [sail, ["coin", GoalGuide._t("The ticket office's Sea glass exchange: trade sea glass for the island's goods.")]]
+				return [sail, ["coin", GoalGuide._t("The mothership's Sea glass exchange: trade sea glass for the island's goods.")]]
 			"gather_island":
 				return [sail, ["basket", GoalGuide._t("Click the island's plants, rocks and fishing rocks with the right tool.")]]
 		return [sail]
+	if kind in ["island_craft", "island_till", "island_wish", "island_festival"]:  # (D1378: Hoshimi-jima's town)
+		var sail2: Array = ["ship", GoalGuide._t("Sail to the island: click the mothership at the market's port, or the Map.")]
+		match kind:
+			"island_craft":
+				return [sail2, ["build", GoalGuide._t("Click the souvenir workshop on the shopping street (or the notice board by the quay, Workshop tab) and make souvenirs from island goods.")]]
+			"island_till":
+				return [sail2, ["shop", GoalGuide._t("Click an island shop: stock its shelves from the storehouse. Tourists buy from them; collect the till.")]]
+			"island_wish":
+				return [sail2, ["orders", GoalGuide._t("The notice board by the quay: give a tourist what they wish for.")]]
+		return [sail2, ["star", GoalGuide._t("Restore every place and make the island famous (4 stars of renown), then hold the festival from the notice board's Town tab.")]]
 	if kind.begins_with("job_"):  # (D903: a helper on a job)
 		return [["person", GoalGuide._t("Open Staff (the Toolkit): hire a farm helper, or pick one you have.")],
 			["star", GoalGuide._t("Give them this job: they do it by themselves from then on.")]]
@@ -188,6 +205,18 @@ static func steps(g: GoalData) -> Array:
 			return [["home", GoalGuide._t("Build homes: each gives room for citizens (24 at most).")],
 				["person", GoalGuide._t("New residents move in by themselves when there is room.")],
 				["lantern", GoalGuide._t("A nicer town (atmosphere) draws them sooner.")]]
+		"beauty_market":  # (D1306)
+			return [["lantern", GoalGuide._t("Market beauty grows with the market's atmosphere: decorations, lanterns, trees, benches.")],
+				["build", GoalGuide._t("Tap Build (G) at the market and place decorations; the first ones count most.")],
+				["star", GoalGuide._t("See every score in Market mood: Why?")]]
+		"beauty_farm":
+			return [["build", GoalGuide._t("Farm tidiness grows with what you place on the farm: fences, paths, decorations.")],
+				["fac_chicken_coop", GoalGuide._t("Farm buildings and pens count double; bought fields count too.")],
+				["star", GoalGuide._t("A tidy farm makes the farm helpers a little faster.")]]
+		"beauty_house":
+			return [["home", GoalGuide._t("Farmhouse coziness grows with furniture in the farmhouse.")],
+				["lantern", GoalGuide._t("Lamps, lanterns, plants, flowers and rugs count double.")],
+				["star", GoalGuide._t("Each furnished room adds more.")]]
 		"atmosphere":
 			return [["lantern", GoalGuide._t("Every decoration and attraction adds atmosphere.")],
 				["build", GoalGuide._t("Tap Build (G): lanterns, gardens, shrines, sets.")],
@@ -199,6 +228,10 @@ static func steps(g: GoalData) -> Array:
 				["coin", GoalGuide._t("Tap Fill: you get coins and experience. Customers' orders you deliver count too.")],
 				# (D986, the owner: "add a section: hiring an order keeper helps")
 				["person", GoalGuide._t("Hire a farm helper in Staff and give them the Order keeper job: they make, gather and deliver what orders ask for, and may rush when you allow it.")]]
+		"talk":  # (D1293)
+			return [["person", GoalGuide._t("Click the people count at the top right: Customers in town now.")],
+				["talk", GoalGuide._t("Click Talk by someone you haven't talked to yet, or click a customer in the market.")],
+				["star", GoalGuide._t("Each first talk gives experience, and they tell you their order or wish.")]]
 		"meet":
 			return [["person", GoalGuide._t("Keep the market open and stocked.")],
 				["lantern", GoalGuide._t("Customers come more often for the decorations they like.")]]
@@ -218,6 +251,10 @@ static func steps(g: GoalData) -> Array:
 				["land", GoalGuide._t("Click a greyed-out (locked) plot next to your field: Land for sale opens; buy the next plot (each one makes the next dearer).")],
 				["seed_bag", GoalGuide._t("It joins your field at once: till it and plant it.")],
 				["plus", GoalGuide._t("Once the whole field is yours, Land for sale has Place plots: more plots anywhere on your farm land.")]]
+		"sellers":  # (D1296)
+			return [["person", GoalGuide._t("Tap Staff in the Toolkit and open Sellers.")],
+				["moon", GoalGuide._t("By day or By night: the tsukumo sellers open first and work from 7 pm to 5 am.")],
+				["shop", GoalGuide._t("Hire one and give them a stall: they sell there while you are away.")]]
 		"helpers_day", "helpers_night":
 			return [["person", GoalGuide._t("Tap Staff in the Toolkit and open Farm helpers.")],
 				["moon" if kind == "helpers_night" else "day", GoalGuide._t("Choose By night: the tsukumo work from 7 pm to 5 am.") if kind == "helpers_night"
@@ -237,8 +274,8 @@ static func steps(g: GoalData) -> Array:
 				["ayu", GoalGuide._t("Or hire Old Tetsu at the market's water: with nothing chosen to catch, he fishes slowly (one fish about every 1.5 minutes) and rarely lands a rare one.")]]
 		"island_ship":  # (D835)
 			return [to_market,
-				["build", GoalGuide._t("Tap Build (G): in Services, build the Ship ticket office at the market.")],
-				["ship", GoalGuide._t("Click the ticket office and charter the island's ship (from Town level 10).")]]
+				["ship", GoalGuide._t("Click the mothership at the port: unlock her (from Town level 10).")],
+				["person", GoalGuide._t("Then hire the captain and the sailors in her Crew tab.")]]
 		"island_restore":  # (D835)
 			return [["ship", GoalGuide._t("Press M (or the Map button) and sail to the Lighthouse Island.")],
 				["build", GoalGuide._t("Click the next ruined place on the island: pay what it takes and Restore.")],
@@ -262,6 +299,56 @@ static func steps(g: GoalData) -> Array:
 			return [to_market,
 				["land", GoalGuide._t("Click the land office, or a For sale sign on the land around the town.")],
 				["storehouse", GoalGuide._t("Land takes coins and land deeds: deeds turn up now and then as you work.")]]
+		"mountain_animal":  # (D1338, the owner's screenshot: it said only "keep playing")
+			return [["mountain_permit", GoalGuide._t("Press M (or the Map button) and travel to the mountain. Take traps: Iwao's shop.")],
+				["net", GoalGuide._t("Click a wild animal: each click uses one trap and may catch it. Missed, it runs for its cave.")],
+				["star", GoalGuide._t("Follow it and click again before it reaches the cave: once inside, it is gone for now.")],
+				["land", GoalGuide._t("Each area has its own animals: they come out once that area is opened.")]]
+		# (the owner, 20 Dec: "no specific instruction": the sea's, the mountain's and the island's chapters, each step)
+		"letter":
+			return [["scroll", GoalGuide._t("Press Read the letter below.")]]
+		"rumour":
+			return [["talk", GoalGuide._t("Press Listen below: a traveller from the mountain tells what he saw at sea.")]]
+		"meet_keeper":
+			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership (click her at the port).")],
+				["talk", GoalGuide._t("Then press Listen below to meet the lighthouse keeper.")]]
+		"mountain_visit":
+			return [["mountain_permit", GoalGuide._t("Press M (or the Map button, bottom right) and click the mountain to travel there.")],
+				["land", GoalGuide._t("More of it opens with mountain permits: click a gold area on its map.")]]
+		"clear_mountain":
+			return [["pickaxe", GoalGuide._t("At the mountain, buy a pickaxe at Iwao's shop.")],
+				["pickaxe", GoalGuide._t("Click a rock and keep the mouse button down: each swing uses the pickaxe once.")],
+				["star", GoalGuide._t("When it breaks, its stone and ore go to your storehouse.")]]
+		"got_iron_ore":
+			return [["pickaxe", GoalGuide._t("At the mountain, break rocks with a pickaxe (Iwao's shop sells them).")],
+				["iron_ore", GoalGuide._t("Rocks often hold iron ore; caves hold the most.")]]
+		"sea_water":
+			return [to_market,
+				["land", GoalGuide._t("Click a For sale board on the sea, or open the land office and its Waters tab.")],
+				["coin", GoalGuide._t("Pay its price: the sea's fish and the port come with it.")]]
+		"sea_fishers":
+			return [to_market,
+				["person", GoalGuide._t("Old Tetsu stands on the shore of each sea water you own: click him.")],
+				["coin", GoalGuide._t("Press Hire for 30 days: he fishes that water for you.")]]
+		"port":
+			return [["ship", GoalGuide._t("Press Open the port below, then its Harbour tab.")],
+				["plank", GoalGuide._t("The repair takes coins, planks, stone and rope: the Harbour tab shows how many.")],
+				["ship", GoalGuide._t("Once repaired, the fishing boats call there and Grandmother's mothership is moored by the jetty.")]]
+		"export_line":
+			return [["ship", GoalGuide._t("When the fishing boats are in, press Open the port below: its Export tab.")],
+				["orders", GoalGuide._t("Sell a good up to what the boats want: a filled line pays night coins too.")]]
+		"boat_buy":
+			return [["ship", GoalGuide._t("When the fishing boats are in, open the port: its Import tab.")],
+				["coin", GoalGuide._t("Buy their sea fish or the goods from other lands.")]]
+		"mothership":
+			return [["ship", GoalGuide._t("Press Show the mothership below and click her, moored at the port.")],
+				["coin", GoalGuide._t("Unlock the mothership with the coins, kokorozuke and goods it shows (Town level 10).")]]
+		"crew_ready":
+			return [["ship", GoalGuide._t("Click the mothership at the port: its Crew tab.")],
+				["person", GoalGuide._t("Hire the captain first, then the sailors. They stay for good.")]]
+		"island_projects":
+			return [["ship", GoalGuide._t("Sail to Hoshimi-jima on the mothership.")],
+				["build", GoalGuide._t("Click Clear the island port and beach there and pay its first stage.")]]
 		"level":
 			return [["star", GoalGuide._t("Everything you do gives experience: growing, making, selling, orders.")],
 				["orders", GoalGuide._t("Merchant boat orders give the most.")],

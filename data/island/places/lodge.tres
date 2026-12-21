@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lodge"
+display_name = "Island lodge (ryokan)"
+order = 7
+unlock_level = 10
+coins = 30000
+kokoro = 40
+items = {"plank": 120, "dyed_cloth": 10, "porcelain": 10, "wood": 90}
+seconds = 5400
+resident = "i03_ami"
+description = "Tourists stay the night: half again as many come, and fireworks nights begin."
+ruin_model = "res://assets/models/world/island_lodge_ruin.glb"
+model = "res://assets/models/world/island_lodge.glb"
+xp = 500
+yield_item = "shikwasa"
+yield_count = 8
+yield_hours = 4.0
+stages = 3

@@ -37,6 +37,8 @@ func sync(market: MarketBase, game: GameState, at_market: bool) -> void:
 	if at_market and market != null and market.layout != null:
 		want = ThiefRules.guards(game)
 		_find_posts(market)
+		for who: String in want:  # (D1290: a spirit on its watch is never also a customer)
+			market.busy_ids[StringName(GameState.staff_base(who))] = true
 	for who: Variant in guards.keys():
 		var gone: bool = not want.has(String(who))
 		var moved: bool = not gone and String(post_of.get(who, "")) != ThiefRules.post_of(game, String(game.staff[who].job))

@@ -20,6 +20,7 @@ const DOWN: Color = Color("ff8a6a")
 
 static var settings_path: String = DeviceSettings.DEFAULT_PATH
 
+var _x: Button  # (D1295: its ✕, for the Esc countdown)
 var record: Dictionary = {}
 var yesterday: Dictionary = {}
 var week: Array[int] = []           # the week's profits when this day ends a week
@@ -180,6 +181,8 @@ func _contents() -> Control:
 	var x: HBoxContainer = Icons.close_row(_close)  # (11 Dec: every pop-up has its ✕)
 	col.add_child(x)
 	col.move_child(x, 0)
+	_x = x.get_node("Close") as Button
+	CloseCountdown.lock(_x, 3.0)  # (D1295: ✕ any time, Esc after 3 s)
 	return col
 
 
@@ -358,7 +361,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
-		_close()
+		if _x == null or CloseCountdown.open(_x):  # (D1295)
+			_close()
 
 
 func _close() -> void:

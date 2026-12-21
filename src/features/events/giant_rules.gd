@@ -35,7 +35,7 @@ func _init(state: GameState) -> void:
 
 func register(backend: LocalBackend) -> void:
 	for action: StringName in [&"giant_plan", &"giant_come", &"giant_end", &"giant_tidy", &"giant_freeze", &"giant_bell",
-			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up"]:
+			&"giant_smash", &"giant_smash_start", &"giant_repair", &"shrine_upgrade", &"giant_debug_items", &"giant_debug_time_up", &"festival_claim", &"giant_pause", &"giant_resume", &"giant_debug_festival"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
 
@@ -139,6 +139,11 @@ static func week_order(state: GameState) -> Array[GiantData]:
 ## night keeps it): {day, giant, from, to, strength}; {} none (no giant at all).
 static func plan_for(state: GameState, day: int) -> Dictionary:
 	var cfg: EventsConfig = ThiefRules.config()
+	# (D1283, the owner: "the first night of the level, don't let the giant out: wait till the next night"): no giant on
+	# the game day the giants' level was reached; the next night is the first
+	var reached: int = int(state.lifetime.get("level_day_%d" % cfg.giant_level, 0)) - 1
+	if reached >= 0 and day <= reached:
+		return {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("giant:%d:%s" % [day, state.town_name])
 	var start: int = MarketRules.day_start(day)
@@ -154,15 +159,58 @@ static func plan_for(state: GameState, day: int) -> Dictionary:
 	# moons…), so most nights fell back to Daidarabotchi. Now a week of WEEK nights: each giant the town can have (the
 	# sea open for Umibōzu) once, in an order of the town's own, the rest quiet nights; the same giant comes back only
 	# a week later.
+	# polish-05 §1, D1303 (the island's Lantern Shrine): relit (stage 2), a full-moon night is the Lantern Festival: the
+	# giants come in peace, no visit to feed or fend off, a festival reward instead
+	if lantern_festival_on(state, day):
+		return {"day": day, "giant": "", "from": from, "to": to, "strength": 0, "festival": true}
 	var order: Array[GiantData] = week_order(state)
 	var slot: int = posmod(day, WEEK)
 	var chosen: GiantData = order[slot] if slot < order.size() else null
+	# (D1303: the stone tower rebuilt (stage 1): calm nights more common, one giant night in four stays quiet)
+	if chosen != null and IslandRules.restored(state, "lantern_tower") and rng.randf() < CALM_TOWER:
+		chosen = null
 	if chosen == null:  # (a quiet night: no giant; the plan says so, so the night isn't asked again)
 		return {"day": day, "giant": "", "from": from, "to": to, "strength": 0}
 	var w: Vector3 = cfg.giant_strength_weights
+	if IslandRules.restored(state, "lantern_flame"):  # (D1303: strong giant nights become rare)
+		w.z *= STRONG_AFTER_FLAME
 	var s_roll: float = rng.randf() * (w.x + w.y + w.z)
 	var strength: int = 0 if s_roll < w.x else (1 if s_roll < w.x + w.y else 2)
 	return {"day": day, "giant": String(chosen.id), "from": from, "to": to, "strength": strength}
+
+
+## D1303: the Lantern Shrine's effects on the giants' nights.
+const CALM_TOWER: float = 0.25
+const STRONG_AFTER_FLAME: float = 0.2
+## The Lantern Festival's reward, once each festival night: coins, kokorozuke, the market's mood (+10, "festival").
+const FESTIVAL_COINS: int = 3000
+const FESTIVAL_KOKORO: int = 30
+
+
+## Whether this game day's night is the Lantern Festival: the flame relit and a full moon.
+static func lantern_festival_on(state: GameState, day: int) -> bool:
+	return IslandRules.restored(state, "lantern_flame") and MarketRules.full_moon(day)
+
+
+## The festival is on now: tonight's plan says so and its night has begun.
+static func festival_now(state: GameState) -> bool:
+	var plan: Dictionary = tonight(state)
+	return bool(plan.get("festival", false)) and state.now() >= int(plan.get("from", 0))
+
+
+func _festival_claim(_r: BackendRequest) -> BackendResult:
+	var plan: Dictionary = tonight(game)
+	if not festival_now(game):
+		return BackendResult.refuse("", &"not_ready")
+	if bool(plan.get("festival_claimed", false)):
+		return BackendResult.refuse("", &"already_claimed")
+	game.giant_night["festival_claimed"] = true
+	game.coins += FESTIVAL_COINS
+	game.kokorozuke += FESTIVAL_KOKORO
+	game.earn("festival", FESTIVAL_COINS, FESTIVAL_KOKORO)
+	game.record(&"festival")  # (the mood: +10)
+	game.notify()
+	return BackendResult.accept("", {"coins": FESTIVAL_COINS, "kokoro": FESTIVAL_KOKORO})
 
 
 func _giant_plan(_r: BackendRequest) -> BackendResult:
@@ -196,6 +244,16 @@ func _giant_come(_r: BackendRequest) -> BackendResult:
 		"need": need_of(g, int(plan.strength)), "until": game.now() + limit, "smashed": []}  # (D1139: its time)
 	game.record(StringName("giant_met_" + String(g.id)))
 	return BackendResult.accept("", game.giant.duplicate(true))
+
+
+## D1355: the experience of a giant's night, by how it went (a share of what the player's level needs): fed in time,
+## almost full, sent home by the defences.
+const XP_SHARE: Dictionary = {"grand": 0.10, "fine": 0.05, "defended": 0.06}
+
+
+## A share of the level's need as experience, in fives, at least 20.
+static func event_xp(state: GameState, share: float) -> int:
+	return maxi(20, int(round(state.xp_for(state.level) * share / 5.0)) * 5)
 
 
 func _giant_end(r: BackendRequest) -> BackendResult:
@@ -265,6 +323,13 @@ func _giant_end(r: BackendRequest) -> BackendResult:
 		game.lifetime[given_key] = int(game.lifetime.get(given_key, 0)) + int(items[k])
 	if int(game.giant.get("bell_at", -1)) >= 0:
 		game.record(StringName("giant_pushed_" + String(g.id)))
+	# D1355 (the owner: "defeating the thief and the giant gives XP too"): a share of what the player's level needs
+	var xp_share: float = float(XP_SHARE.get(String(out.get("pack", "")) if how != "defended" else "defended", 0.0))
+	if how == "timeout" and String(out.get("pack", "")) == "normal":
+		xp_share = 0.0  # (still hungry: no win)
+	if xp_share > 0.0:
+		out["xp"] = event_xp(game, xp_share)
+		game.add_xp(int(out.xp))
 	if how == "left":
 		_reopen_night()  # (D1195)
 	game.giant = {}
@@ -297,6 +362,28 @@ func _pack_reward(g: GiantData, pack: String, strength: int, fav_share: float) -
 			rolls = g.reward_rolls + 1 + (1 if fav_share >= 0.5 else 0) + (1 if strength == 2 else 0)
 	got.append_array(_reward(g, strength, 0.0, rolls * 2, 0.6 if pack == "normal" else 1.0))  # (D1195: twice the rolls)
 	return ThiefRules._merge(got)
+
+
+## D1307: the player left the market mid-visit: its time stops (paused_at) until they are back.
+func _giant_pause(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	if not game.giant.has("paused_at"):
+		game.giant["paused_at"] = game.now()
+	return _ok_empty()
+
+
+## D1307: back at the market: the time away is added to its time; everything else is as it was.
+func _giant_resume(_r: BackendRequest) -> BackendResult:
+	if game.giant.is_empty() or not game.giant.has("paused_at"):
+		return BackendResult.refuse("", &"bad_request")
+	var away: int = maxi(0, game.now() - int(game.giant.paused_at))
+	game.giant["until"] = int(game.giant.get("until", game.now())) + away
+	var bells: Dictionary = game.giant.get("bells", {})
+	for uid: Variant in bells:  # (the bells' rests wait too)
+		bells[uid] = int(bells[uid]) + away
+	game.giant.erase("paused_at")
+	return _ok_empty()
 
 
 func _giant_tidy(_r: BackendRequest) -> BackendResult:
@@ -355,6 +442,7 @@ func _giant_bell(r: BackendRequest) -> BackendResult:
 	bells[at] = game.now()
 	game.giant["bells"] = bells
 	game.giant["bell_at"] = game.now()
+	game.giant["smashing"] = {}  # (D1376: its countdown at a building reset: it must walk back and start again)
 	return BackendResult.accept("", {"push": cfg.bell_push, "stun": cfg.bell_stun, "next": game.now() + cfg.bell_cooldown})
 
 
@@ -650,6 +738,15 @@ func _giant_debug_time_up(_r: BackendRequest) -> BackendResult:
 	if not OS.is_debug_build() or game.giant.is_empty():
 		return BackendResult.refuse("", &"bad_request")
 	game.giant["until"] = game.now()
+	return _ok_empty()
+
+
+## D1310: debug builds only: tonight is the Lantern Festival, from now for 10 minutes (to see its scene).
+func _giant_debug_festival(_r: BackendRequest) -> BackendResult:
+	if not OS.is_debug_build() or not game.giant.is_empty():
+		return BackendResult.refuse("", &"bad_request")
+	game.giant_night = {"day": MarketRules.game_day(game.now()), "giant": "", "from": game.now(), "to": game.now() + 600,
+		"strength": 0, "festival": true}
 	return _ok_empty()
 
 

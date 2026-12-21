@@ -1,5 +1,149 @@
 # HANDOFF — start here
 
+## Now (21 Dec 2026 evening): polish-05 merged into `main` and pushed; next session starts from `main`
+- Branch from `main` for new work. Not merged, kept as they are: `feature/shop-pause` (D1108, a shop paused from Setup,
+  held back earlier) and `wip/m1-cc0-characters` (parked, unfinished).
+- Since the overnight report (D1380–D1382):
+  - The sailors take 10 mochi (sweets kitchen, rice) instead of nori onigiri: the whole crew is farm-made (D1380).
+  - Sail to Hoshimi-jima from any place, back to the place picked on the Map; the Map closes before "Leave the
+    island?" (it hid the question) (D1381). Every trip: Places.switch_to → SeaUi.sail(to_island, dest) → travel rule →
+    Places.voyage(place) behind VoyageCurtain.
+  - The crossing's own screen, painted like the world map (D1382): assets/ui/art/map/voyage_sea.png + voyage_ship_r/l.png,
+    from tools/paint/paint_voyage.py (uses paint_ezu_map.py's brushes; ship pictures rendered from
+    assets/models/world/ship_mothership.glb with render_icon.py at ICON_YAW 15/165, ICON_PITCH 12, ICON_SIZE 900).
+- Checks: 596 unit tests pass; probe tools/smoke/d1381_sail_anywhere.gd (farm → Map → island → Map → farm, --no-save).
+- Open with the owner: GodotSteam download; full-moon festival length; Tripo models for the Amami rabbit and gull; a
+  play-through from Chapter 15 to the Grand Festival; tourist income balance (balance bot).
+
+## Latest (21 Dec 2026 night, polish-05, not pushed): D1371–D1379 — read `docs/progress/2026-12-21-overnight-island-v2.md`
+- Island trip simplified (D1375): mothership at the port → unlock → captain → sailors → sail at once; no tickets,
+  tourists' liner, voyage screen, big ships or market Import shop (placed ones refunded).
+- Giant (D1376): to the wall, smash and stagger clips (tools/blender/giant_clips.py), the bell resets the countdown,
+  strolls once fed into the blue.
+- Hoshimi-jima v2 (D1377–D1379, docs/island.md): the village redrawn (tools/data/island_layout.py), overgrown until
+  restored; IslandTown (tourists, 3 shops, souvenir workshop, wishes, helpers, renown), fireworks nights, the Hoshimi
+  Grand Festival ends the story. Windows: IslandUi (src/ui/game/island_ui.gd); world: IslandTownView.
+- Also tonight: performance (D1374), import requests removed (D1373), Tetsu's junk (D1372).
+- Checks: 596 unit tests pass; probes d1376_giant, d1378_island_town, d1379_grand_festival, island_look (--no-save).
+
+## Latest (20 Dec 2026 night, polish-05, not pushed): D1355–D1370
+- Lag and load: the festival batched (D1359); Old Tetsu's seat search was 8–26 s a tick on the owner's save: searched
+  along his own water now, failures remembered (D1360); the market back at 60 fps, the loading screen 5–7 s after
+  "Lighting the lanterns" (was 25 s).
+- Mountain: worn-down objects clear with no tool (the stuck 98% area, D1362).
+- Goals: every chapter goal has steps (D1361, test_guides fails on a bare one); the import requests say when the next
+  comes and show their goods as pictures (D1361, D1368).
+- Factories can be paused for the helpers (D1363). Koban for night coins at the temples, a Junk dealer service
+  (30 junk a night coin, D1366); filled export lines pay night coins (D1369); the mothership costs no koban and says
+  what is short (D1365, D1367).
+- Fish traps: set from the fishing card on any bought farm water part, 12 fish in 20 min, 12 at most, the fisher
+  empties them (D1364, D1370).
+- Not seen in the game yet: the factory pause row, the junk dealer placed in the market, the temple's Exchange tab.
+
+## Earlier (20 Dec 2026 evening, polish-05, not pushed): D1332–D1354
+- Level 7 festival decorations over all owned land, on the tiles (D1332–D1336); level 7→8 XP a third (D1337).
+- Wild animals: forest and mountain animals run non-stop for their caves from tree to tree (forest: gone in the cave
+  after 14 s; mountain: hide under objects not cleared, never lost), a cage on each click, the net for bugs only
+  (D1346); mountain animals 1–2 per area, out once their area opens, caught with traps (the serow too) (D1347).
+- Clearing: one forest job at a time (D1348); on the mountain a swing is a tool use, held it strikes on until let
+  go, a tenth of the old swings (D1343, D1349); hover picks the exact object (D1344); forest hover shows tool uses (D1345).
+- Giant's time runs while away (D1350); challenges' Claim all row gone (D1351); challenges give XP, shown (D1352);
+  a pet's wish follows it (D1353); the order keeper makes a hungry pen's feed (D1354).
+- Checks: 587 unit tests pass; windowed probes on the owner's save (--no-save): d1342_forest_mountain,
+  d1346_chase_run, d1350_giant_away. Open with the owner: GodotSteam download; full-moon festival length.
+
+## Morning report, 21 Dec 2026 (overnight on polish-05; branch `feature/polish-05`, not merged, not pushed)
+Read with: `docs/progress/2026-12-20-overnight.md` (the log), `docs/progress/2026-12-20-balance-report.md` (§12.4),
+`docs/requests/art-to-generate.md` (Tripo prompts), decisions **D1242–D1264** in `docs/decisions.md`.
+Checks at the end: **543 unit tests pass** (tools/run_tests.sh, translations and fonts included); smoke play (new game,
+window, test copy) **no errors**; probes on your save with `--no-save` (nothing written): Tetsu, the sea's windows.
+
+### Done (tested)
+- **§0 Tetsu**: one per owned water part, each at his own water, at least 9 m apart (a sliver of water: beside it).
+  Your save: 13 parts → 13 fishermen, closest 13 m (was: all in one group). D1242, probe d1242.
+- **§2 Levels 8–10**: mountain at 8, sea at 9, island at 10; **chapters 13–18 rewritten** (The mountain path, The open
+  sea, Grandmother's lantern, then Hoshimi-jima, The stone tower, Relight the flame) with every step's goal; the
+  "listen" steps (the rumour, the letter, the keeper) play their lines from the goal's Listen/Read button. D1244–D1245,
+  D1259; test_chapter_order knows the new steps.
+- **§3 Sea trade**: the port to repair; three made-up partners in turn; contracts of 3–6 big crates, a full-contract
+  bonus and friendship; pre-orders; **Import shop requests** (5 per 48 min, 5 open, fair goods, can't refuse, 30%
+  payback + a heart when missed). D1250–D1251. Port window: Trade and Import requests tabs.
+- **§6 Market mood**: listed sources only, drift to Calm, tier effects on customers/tips/rare/tourists; HUD chip under
+  the town level, "Why?" window. D1246.
+- **§4 Tourist liner** schedule and its crowd/tips effects (rules); **§5 mothership** (88,888 coins, 666 心付, materials,
+  koban 10), travel, "Leave the island?", tickets, passengers, voyages with events and the **pirates' hooks**
+  mini-game (≤10% taken, nobody harmed), the **crew** with daily wages and debt (+10%/day, capped +100%). D1252–D1255,
+  D1258. Ticket office: Mothership / Ticket office / Crew tabs.
+- **§1 Hoshimi-jima**: nine projects with stages replace the Lighthouse Island's places (old saves mapped, nothing
+  lost); docs/island.md rewritten (the old one kept as island-lighthouse-old.md). D1257.
+- **§11 Beauty scores** (market, farm, house) computed and shown in "Why?"; they scale the liner. D1247.
+- **§12 Balance bot** (tools/playtest/run_bot.sh) and three 110 h runs; **the XP curve and island costs rebalanced**
+  to the targets (D1260–D1262). All new texts in 10 languages; fonts re-subset.
+
+### Since the morning (21 Dec, with the owner; D1265–D1306, all committed, 554 tests pass)
+- Art in Blender (ships, island projects, milestone decorations, new goods, icons); level pacing halved (D1279);
+  pop-up fixes: Hide tips (D1280), Esc countdowns (level-up 3 s; day report 3 s; reward card none: D1281–D1283,
+  D1295), red notices close everything (D1284), Esc never opens the menu behind a pop-up (D1288), clicks on cards
+  never reach the world (D1287), every window comes back after what was opened over it (D1286, D1289, D1292).
+- Gameplay: no giant on the night a level comes (D1283); chapter 6 order and hires (D1285, D1296); night guards
+  Komainu and Tengu, each guard on its own watch (D1290); seats go with their shop (D1291); talks earn XP and chapter 3
+  asks for 3 (D1293); Build steps count only what is kept (D1294); helpers a level sooner (D1296).
+- polish-05 leftovers: tourists' spending paid (D1297); the market feeds the mood (D1298); the liner and the Lantern
+  Festival in the forecast (D1299, D1303); beauty daily tasks, tidy-farm helpers (D1300) and chapter steps (D1306);
+  challenge status markers + Claim all (D1301); milestones tab, % in the Town overview and land office, 100% bonuses
+  (D1302); the Lantern Festival and the shrine calming giants (D1303); the level-10 card's Show me (D1304).
+
+### Still open (honest)
+- Not seen in a window yet: everything since the morning was tested headless only (owner at the Mac). To check when
+  windowed runs are allowed: markers on the Challenges button, the Milestones tab, Show me at level 10, the talk →
+  window return, night guards patrolling.
+- Liner: tourists carry a camera and take photos (D1317) and look for souvenirs, four gift packs from the craft table (D1318). Level-10 card: the worn mothership turns in it (D1316; not yet seen in a window).
+- Lantern Festival: scene added (D1310); market touches and their models D1311–D1315 (headless only, not seen in a window).
+- Island: the scene shows the old models at the old spots for the new projects (art list); build mode with the keeper's house (D1319, not seen in a window); no separate
+  storehouse (the shared one serves). Steam achievements: no GodotSteam wiring in the project yet (milestones record milestone_<id>).
+- Partner goods and island crops have their art (D1275–D1276); six recipes use them (D1320).
+
+### Pacing vs the targets (balance bot, efficient player; a person lands a little later)
+| Milestone | Target | farm | market | decorator |
+| --- | --- | --- | --- | --- |
+| Level 2 | 20–30 min | 18 min | 18 min | 18 min |
+| Level 3 | ~1 h | 0.8 h | 0.8 h | 1.0 h |
+| Level 5 | 3–4 h | 2.7 h | 2.7 h | 3.4 h |
+| Level 8 | 12–15 h | 10.6 h | 11.3 h | 14.8 h |
+| Level 9 | 18–22 h | 15.8 h | 16.9 h | 21.6 h |
+| Level 10 | 25–35 h | 22.5 h | 24.5 h | 31.1 h |
+| Mothership | with level 10 | 29.3 h | 32.3 h | 38.5 h |
+| Lantern relit | 60–80 h | not reached by 110 h: the lodge's dyed cloth/porcelain never sourced by the bot (projection ~75–90 h) |
+**Big change for you to confirm (D1261):** the XP needed per level is now a table set from the bot (level 2: 420 XP,
+was 150; level 10→11: 47,000, was 3,160). Before it, the bot reached level 10 in under 3 h. This reverses the feel of
+D427 ("still so slow"); it follows polish-05's newer targets. One table (GameState.LEVEL_XP) to change back.
+
+### FPS on the Mac (1600×900 / 1280×720, uncapped probes)
+| Place | Median | p99 | Worst | Source |
+| --- | --- | --- | --- | --- |
+| Market + farm (new game) | 9.7 ms | 12.4 ms | 22 ms | smoke play |
+| Forest (new game) | 10.0 ms | 12.0 ms | 24 ms | smoke play |
+| Island (your save) | 8.6 ms | 15.0 ms | 40 ms | perf_spikes |
+| Market (your save, night, a thief out) | 12.6 ms | 30.5 ms | 323 ms | perf_spikes: regular ~120 ms hitches about once a second, **not attributed** (not the fishermen: 0.02–0.08 ms; the periodic jobs ≤12 ms); compare with main |
+| Giant night | — | — | — | not measured (needs a giant scheduled: on the list) |
+
+### Decisions made overnight (docs/decisions.md)
+D1242 Tetsu apart · D1243 working rules (headless while you were up) · D1244 levels · D1245 chapters 13–18 · D1246 mood ·
+D1247 beauty · D1250 sea trade · D1251 import requests · D1252 mothership · D1253 tickets and voyages · D1254 crew ·
+D1255 liner · D1257 Hoshimi-jima · D1258 the sea's windows · D1259 listening steps, Import shop at 9 · D1260 the bot ·
+D1261 XP table · D1262 koban 10, island costs · D1263 window checks · D1264 milestone stages. Readings for you: Haru as the mountain traveller, Isamu as the
+lighthouse keeper, Lady Byakko as the fox shrine maiden; the three partners' goods (existing items only).
+
+### Art you still need to generate
+`docs/requests/art-to-generate.md`: the mothership (worn + repaired), the cat pirates' boat, island onsen (+ruin), lodge,
+Lantern Shrine tower and lit, reef pier, sea cave, sugar cane field, five milestone decorations, crew (sailor, lookout,
+cook), three cat pirates, tourist props (hat, camera, suitcase), nine new goods' icons. No in-repo art was redrawn tonight
+(§12.5 not done beyond the list).
+
+### Window checks still to run
+A giant night's FPS; the market hitch against main; screenshots per chapter step (§12.2) — the bot can't take them.
+
+
 ## 20 Dec — merged to main (D1182–D1241); next session: a new branch from main
 **Workflow change (the owner, 20 Dec):** tests and probes run **directly in the project** from Godot; the synced copy
 is no longer needed. `tools/run_tests.sh` runs in the project now (535 passing); `HIBI_USE_COPY=1` keeps the old copy

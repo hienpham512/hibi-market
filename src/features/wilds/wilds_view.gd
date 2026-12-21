@@ -71,6 +71,24 @@ func _tip(key: String, e: Dictionary) -> String:
 
 
 ## What is under a click (on the ground's point): [kind ("forage", "dig", "chest", "kodama"), id] or [].
+## D1344: the find the mouse's ray meets first by its own shape: [kind, key, distance], or [].
+func hit_ray(from: Vector3, dir: Vector3) -> Array:
+	var best: Array = []
+	var best_d: float = INF
+	for key: Variant in _nodes:
+		var n := _nodes[key] as Node3D
+		if n == null or not is_instance_valid(n):
+			continue
+		var d: float = RayPick.distance(n, from, dir)
+		if d < best_d:
+			best_d = d
+			var k: String = String(key)
+			best = ["chest", k] if k == "chest" else (["kodama", k] if k == "kodama" else (["dig", k] if k.begins_with("d") else ["forage", k]))
+	if not best.is_empty():
+		best.append(best_d)
+	return best
+
+
 func hit(point: Vector3) -> Array:
 	var best: Array = []
 	var best_d: float = REACH

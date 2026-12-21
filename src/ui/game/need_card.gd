@@ -12,6 +12,8 @@ var title_text: String = ""
 var body: String = ""
 var go_words: String = ""
 var on_go: Callable
+## D1329: the closing button's words ("" "Not now"): a card that only tells something says "Lovely" instead.
+var later_words: String = ""
 
 
 func _ready() -> void:
@@ -67,7 +69,9 @@ func _ready() -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override(&"separation", 12)
-	var later: Button = UiStyle.button(tr("Not now"), 12)
+	var later: Button = UiStyle.button(later_words if not later_words.is_empty() else tr("Not now"), 12)
+	if not on_go.is_valid() and not later_words.is_empty():
+		UiStyle.kind(later, &"primary")
 	later.pressed.connect(close)
 	row.add_child(later)
 	if on_go.is_valid():

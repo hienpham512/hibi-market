@@ -29,6 +29,8 @@ func _ready() -> void:
 	if ground_material != null:  # (sea air: sandier earth, a fresher green)
 		ground_material.set_shader_parameter(&"earth", Color(0.82, 0.76, 0.62))
 		ground_material.set_shader_parameter(&"earth_dark", Color(0.72, 0.66, 0.54))
+	if layout != null and layout.plaza != Vector4.ZERO:  # (D1377: the village square, flagstones)
+		ground_material.set_shader_parameter(&"plaza", layout.plaza)
 	view = IslandView.new()
 	view.name = "IslandView"
 	view.place = self

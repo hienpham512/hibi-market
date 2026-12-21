@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 15
-title = "Salt and seaweed"
-intro = PackedStringArray("i02_shio|My grandmother boiled salt here. If the salt house stood again, I would come home.", "i03_ami|And the racks for the seaweed. The whole bay smelled of kombu in summer.")
-outro = PackedStringArray("i02_shio|Sea salt, white as snow. Take some to the market: they will love it.")
-people = PackedStringArray("i02_shio", "i03_ami")
-pictures = PackedStringArray("sea_salt", "kombu")
+title = "Grandmother's lantern"
+intro = PackedStringArray("c08_tetsu|There's a letter for you at the farmhouse, in your grandmother's hand. I kept it until the sea was yours.", "x02_funaki|And her ship still waits at the port under its old tarp. Grandmother's mothership.")
+outro = PackedStringArray("i01_isamu|You came on her ship. Then you are her grandchild. I kept the lighthouse with her, long ago.", "i01_isamu|The Lantern Shrine went dark when she left, and the spirits lost their way. That is why the giants wander into your market at night.", "y01_kitsune_lady|...I tended the shrine's little flame as long as I could. Will you help us light the great one again?")
+people = PackedStringArray("c08_tetsu", "x02_funaki", "i01_isamu", "y01_kitsune_lady")
+pictures = PackedStringArray("ship", "lantern")

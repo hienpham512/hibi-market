@@ -85,11 +85,31 @@ static func at_store(state: GameState, store: String, skill: String) -> bool:
 static func working(state: GameState, skill: String, jobs: Array) -> bool:
 	if state == null:
 		return false
-	for who: Variant in state.staff:
-		if of(state, String(who)) == skill and jobs.has(String((state.staff[who] as Dictionary).get("job", ""))) \
-				and state.on_shift(String(who)):  # (D527: only while on their shift)
+	for who: String in _with_skill(state, skill):
+		if state.staff.has(who) and jobs.has(String((state.staff[who] as Dictionary).get("job", ""))) \
+				and state.on_shift(who):  # (D527: only while on their shift)
 			return true
 	return false
+
+
+## D1374 (the owner's market lagging): who on the staff has each skill, worked out again only when the staff change
+## (working() is asked for every tree and plot several times a second; 49 staff each looked up every time).
+static var _skill_staff: Dictionary = {}
+static var _skill_staff_of: int = 0
+
+
+static func _with_skill(state: GameState, skill: String) -> Array:
+	var stamp: int = hash([state.get_instance_id(), state.staff.keys()])
+	if stamp != _skill_staff_of:
+		_skill_staff_of = stamp
+		_skill_staff.clear()
+		for who: Variant in state.staff:
+			var k: String = of(state, String(who))
+			if not k.is_empty():
+				if not _skill_staff.has(k):
+					_skill_staff[k] = []
+				(_skill_staff[k] as Array).append(String(who))
+	return _skill_staff.get(skill, [])
 
 
 ## A skill's name and what it does, translated: [name, words] (["", ""] for none).

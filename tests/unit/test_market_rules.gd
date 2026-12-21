@@ -342,6 +342,9 @@ func test_chapter_pack_before_the_next_chapter() -> void:
 		game.goals_done.append(id)
 	assert_true(_ask(&"chapter_done", {}).accepted, "every goal claimed")
 	assert_eq(String(game.chapter_packs.get("12", "")), "waiting", "chapter 12's pack waits to be opened, at level 8")
-	assert_eq(_ask(&"next_chapter", {}).error, &"locked", "chapter 13 still waits for Town level 10")
+	var lv: int = game.level
+	game.level = MarketRules.chapter_level(13) - 1
+	assert_eq(_ask(&"next_chapter", {}).error, &"locked", "chapter 13 still waits for its Town level (polish-05: 8)")
+	game.level = lv
 	assert_eq(String(game.chapter_packs.get("12", "")), "waiting", "still waiting, not given twice")
 	_teardown_if_any()

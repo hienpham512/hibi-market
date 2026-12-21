@@ -79,9 +79,11 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * (MODEL_MATRIX * vec4(bumped, 0.0))).xyz);
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	base = snow_on_part(wet_on(base, wp), wn, wp, snow_take);  // (D212: the weather on it)
+	if (snow_take > 0.0) {  // (D212: the weather on it; D1336: none at all on what takes no snow, as in toon)
+		base = snow_on_part(wet_on(base, wp), wn, wp, snow_take);
+	}
 	ALBEDO = base;
-	ROUGHNESS = wet_roughness(roughness_value, wn, wp);
+	ROUGHNESS = snow_take > 0.0 ? wet_roughness(roughness_value, wn, wp) : roughness_value;
 	SPECULAR = specular_value;
 	EMISSION = mix(base, glow_colour, 0.5) * glow_amount * night_glow;
 }

@@ -52,10 +52,14 @@ func test_plots_start_bare_and_fifteen_are_open() -> void:
 
 func test_levelling_is_slower() -> void:
 	_setup()
-	assert_eq(GameState.xp_for(1), 150, "level 2 takes 150 XP (D427: the first curve, levels 1-3 ×1.5)")
-	assert_eq(GameState.xp_for(3), 780, "level 3 to 4: 1.5 × 100 × 3^1.5")
-	assert_eq(GameState.xp_for(10), 3160, "level 10 to 11: 100 × 10^1.5")
+	# (polish-05 §12.3, D1261: the table the balance bot set for the pacing targets)
+	assert_eq(GameState.xp_for(1), 210, "level 2 takes 210 XP (D1279: halved)")
+	assert_eq(GameState.xp_for(3), 890, "level 3 to 4 (D1278: shorter)")
+	assert_eq(GameState.xp_for(9), 6810, "level 9 to 10 (D1278)")
+	assert_eq(GameState.xp_for(7), 1190, "level 7 to 8: a third (D1337)")
 	for lv: int in range(1, 20):
+		if lv == 6 or lv == 7:
+			continue  # (D1337: level 7 to 8 cut to a third on purpose, below 6 to 7)
 		assert_true(GameState.xp_for(lv + 1) > GameState.xp_for(lv), "each level takes longer than the last (%d)" % lv)
 	# fifteen plots of daikon, tilled, planted and harvested: far from level 2
 	game.seeds = {"daikon": 15}
@@ -66,7 +70,7 @@ func test_levelling_is_slower() -> void:
 	for i: int in 15:
 		_ask(&"harvest", {"field": "farm:%d" % i})
 	assert_eq(game.level, 1, "a full field's harvest alone is not level 2 (XP %d)" % game.xp)
-	assert_true(game.xp < GameState.xp_for(1) / 4, "a quarter of the way at most")
+	assert_true(game.xp < GameState.xp_for(1) / 2, "half the way at most (D1279)")
 	_teardown()
 
 

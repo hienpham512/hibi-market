@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"onsen"
+display_name = "Restore the onsen"
+order = 4
+unlock_level = 10
+coins = 15000
+kokoro = 20
+items = {"stone": 90, "plank": 60, "charcoal": 25, "wood": 50}
+seconds = 3600
+resident = "i05_nagi"
+description = "A rest place for tourists: a quarter more of them come."
+ruin_model = "res://assets/models/world/island_onsen_ruin.glb"
+model = "res://assets/models/world/island_onsen.glb"
+xp = 350
+yield_item = "pineapple"
+yield_count = 3
+yield_hours = 6.0
+stages = 3

@@ -32,6 +32,8 @@ enum Kind { CROP, PRODUCT, FRUIT, MATERIAL, FISH }  # (FRUIT from the orchard, M
 @export var rarity: StringName = &"common"
 @export var catch_kind: StringName = &"fish"
 @export var shadow: StringName = &"small"
+## D1318: a gift pack (a souvenir) from the craft table; D1375: what the island's tourists look for.
+@export var souvenir: bool = false
 
 
 ## What a spirit pays at night.

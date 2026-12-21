@@ -20,25 +20,30 @@ STAFF = [
     ("s06_masa", "Masa", "SELLER", "", "vegetable", 420, 32, 7, "Booming voice, best fish on the river."),
     ("s07_benji", "Benji", "SELLER", "", "tea", 480, 35, 8, "Old man who fans the charcoal and hums."),
     ("s12_ishida", "Ishida", "SELLER", "", "tofu", 480, 35, 8, "Careful bookkeeper who counts everything twice."),
-    ("f01_hiro", "Hiro", "HELPER", "", "fields", 400, 30, 6, "Hard-working young man who sings while hoeing."),
-    ("f02_ume", "Ume", "HELPER", "", "fields", 400, 30, 6, "Steady and patient, plants rice in perfect rows."),
-    ("f03_kazu", "Kazu", "HELPER", "", "orchard", 450, 32, 7, "Old man who talks to the persimmon trees."),
-    ("f04_nana", "Nana", "HELPER", "", "animals", 450, 32, 7, "Girl who names every chicken."),
-    ("f06_iwao", "Iwao", "HELPER", "", "gather", 450, 32, 7, "Big, silent, gentle giant of the woodlot."),
-    ("h01_broom", "Hōki", "HELPER", "", "orchard", 120, 8, 3, "A broom that sweeps under the fruit trees all night."),
+    ("f01_hiro", "Hiro", "HELPER", "", "fields", 400, 30, 5, "Hard-working young man who sings while hoeing."),
+    ("f02_ume", "Ume", "HELPER", "", "fields", 400, 30, 5, "Steady and patient, plants rice in perfect rows."),
+    ("f03_kazu", "Kazu", "HELPER", "", "orchard", 450, 32, 6, "Old man who talks to the persimmon trees."),
+    ("f04_nana", "Nana", "HELPER", "", "animals", 450, 32, 6, "Girl who names every chicken."),
+    ("f06_iwao", "Iwao", "HELPER", "", "gather", 450, 32, 6, "Big, silent, gentle giant of the woodlot."),
+    ("h01_broom", "Hōki", "HELPER", "", "orchard", 120, 8, 2, "A broom that sweeps under the fruit trees all night."),
     ("h05_lantern", "Tōrō", "SELLER", "", "sweets", 150, 10, 4, "A stone lantern who lights the counter and keeps the night customers."),
-    ("h07_wateringcan", "Jōro", "HELPER", "", "fields", 160, 10, 3, "A watering can who keeps the fields wet all night."),
-    ("h03_basket", "Kago", "HELPER", "", "gather", 140, 8, 3, "A basket who gathers wood, bamboo and stone by moonlight."),
+    ("h07_wateringcan", "Jōro", "HELPER", "", "fields", 160, 10, 2, "A watering can who keeps the fields wet all night."),
+    ("h03_basket", "Kago", "HELPER", "", "gather", 140, 8, 2, "A basket who gathers wood, bamboo and stone by moonlight."),
     ("h08_ricetub", "Ohitsu", "SELLER", "", "tofu", 180, 12, 4, "A rice tub who serves a full measure, always."),
     ("h02_teapot", "Kyūsu", "SELLER", "", "tea", 180, 12, 4, "A teapot who pours and serves in a blink."),
-    ("h06_ricebale", "Tawara", "HELPER", "", "animals", 200, 12, 5, "A rice bale who keeps the animals company at night."),
-    ("h04_geta", "Geta", "HELPER", "", "orders", 200, 14, 5, "A pair of sandals who run the night's orders."),
+    ("h06_ricebale", "Tawara", "HELPER", "", "animals", 200, 12, 4, "A rice bale who keeps the animals company at night."),
+    ("h04_geta", "Geta", "HELPER", "", "orders", 200, 14, 4, "A pair of sandals who run the night's orders."),
     ("h09_chochin", "Chōchin", "SELLER", "", "vegetable", 180, 12, 5, "A paper lantern who calls the night's spirits to the stall."),
     # D1118: the market events' guards (docs/events.md); D1122: each placed at a guard post (no fixed job)
     ("e02_guard_b", "Kaze", "GUARD", "", "", 160, 22, 5, "A quick young ninja who never loses sight of a thief."),
     ("e01_guard_a", "Captain Gonzaemon", "GUARD", "", "", 240, 30, 6, "A calm samurai captain; his net never misses."),
+    # D1290 (the owner: "add guards by night too"): two spirits keep the night watch
+    ("y12_komainu", "Komainu", "GUARD", "", "", 168, 24, 5, "A stone guardian lion-dog spirit who keeps the market safe all night."),
+    ("y07_tengu", "Tengu", "GUARD", "", "", 248, 32, 6, "A long-nosed mountain spirit; nothing escapes its eyes in the dark."),
 ]
 
+
+NIGHT_GUARDS = {"y12_komainu", "y07_tengu"}  # (D1290)
 
 ## D501: each seller's and farm helper's special skill (StaffSkills.SKILLS)
 SPECIAL = {"s01_okane": "generous", "s02_momo": "sweet_tooth", "s03_shizu": "calm", "s04_jiro": "early_riser",
@@ -83,7 +88,7 @@ favourite = "{fav}"
 hire_cost = {int(round(hire * 2.5 / 10)) * 10}
 start_level = {start_level(role, hire)}
 special = "{SPECIAL.get(sid, "")}"
-shift = "{'night' if sid.startswith('h') else 'day'}"{(chr(10) + 'size = %s' % SELLER_SIZE[sid]) if sid in SELLER_SIZE else ''}
+shift = "{'night' if sid.startswith('h') or sid in NIGHT_GUARDS else 'day'}"{(chr(10) + 'size = %s' % SELLER_SIZE[sid]) if sid in SELLER_SIZE else ''}
 wage = {wage}
 unlock_level = {unlock}
 description = "{desc}"

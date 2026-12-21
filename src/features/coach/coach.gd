@@ -53,7 +53,10 @@ func _ready() -> void:
 	hide_b.pressed.connect(func() -> void:
 		if not game().guides_seen.has("coach_off"):
 			game().guides_seen.append("coach_off")
-		_say(""))
+		_learned()  # (the ? tip too: nothing comes by itself again)
+		_guided = null  # (this guide stops; a new ? starts another)
+		_window_hint = false
+		_hide())
 	row.add_child(hide_b)
 	_bubble.visible = false
 	_layer = CanvasLayer.new()
@@ -72,7 +75,10 @@ func _process(delta: float) -> void:
 		_hide()
 		return
 	var menu_open: bool = play.places.title != null or (play.places._menu != null and is_instance_valid(play.places._menu))
-	if game().guides_seen.has("coach_off") or play._story_busy or play._overlay_busy or menu_open:  # (D974: never over the menu)
+	# (D1280, the owner: "after Hide tips on the last one, the ? button doesn't work any more": Hide tips stops the tips that
+	# come by themselves; a ? the player presses is still guided)
+	var asked: bool = _guided != null or _window_hint
+	if (game().guides_seen.has("coach_off") and not asked) or play._story_busy or play._overlay_busy or menu_open:  # (D974: never over the menu)
 		_hide()
 		return
 	if play.places._switching or play.places.place_list != null and is_instance_valid(play.places.place_list) and _guided == null:

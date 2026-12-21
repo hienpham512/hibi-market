@@ -21,3 +21,5 @@ extends Resource
 @export var yield_item: String = ""
 @export var yield_count: int = 0
 @export var yield_hours: float = 4.0
+## Polish-05 §1 (D1257): a project is restored in this many stages, each paying the cost above and waiting its time.
+@export var stages: int = 1

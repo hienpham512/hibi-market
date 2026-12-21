@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"kokuto_candy"
+display_name = "Kokuto candy"
+kind = 1
+price = 190
+colour = Color(0.42, 0.26, 0.16, 1)
+unlock_level = 10
+xp = 6
+souvenir = true

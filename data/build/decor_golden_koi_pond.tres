@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_golden_koi_pond"
+display_name = "Golden koi pond"
+category = 9
+size = Vector2i(3, 3)
+models = PackedStringArray("res://assets/models/world/decor_golden_koi_pond.glb")
+cost = 0
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 12
+icon = "catalog_decor_golden_koi_pond"
+on_water = false
+sits_on = PackedStringArray("ground", "path")
+base = Vector2(2.8, 2.8)
+tags = PackedStringArray("water", "calm", "gift", "milestone")

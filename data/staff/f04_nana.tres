@@ -14,5 +14,5 @@ start_level = 1
 special = "animal_friend"
 shift = "day"
 wage = 32
-unlock_level = 7
+unlock_level = 6
 description = "Girl who names every chicken."

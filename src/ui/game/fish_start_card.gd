@@ -5,11 +5,18 @@ extends CanvasLayer
 ## or ✕. decided(true) to start.
 
 signal decided(start: bool)
+## D1364 (the owner: "how to use the fish trap? clicking the water asks for fishing only"): Set a trap here pressed.
+signal trap_chosen
 
 var water_name: String = ""
 var found: int = 0
 var of: int = 0
 var rod_uses: int = 0
+## Fish traps in hand (D1364): above 0, a "Set a trap here" button beside Start fishing.
+var traps: int = 0
+var trap_minutes: int = 0
+var traps_out: int = 0  # (D1370: traps on the water now, of traps_most at most)
+var traps_most: int = 12
 var picture: Texture2D
 
 var _done: bool = false
@@ -65,6 +72,20 @@ func _ready() -> void:
 	go.custom_minimum_size = Vector2(0, 42)
 	go.pressed.connect(_decide.bind(true))
 	col.add_child(go)
+	if traps > 0:
+		var tb: Button = UiStyle.button(tr("Set a trap here (%d in hand)") % traps if traps_out < traps_most
+			else tr("All %d traps are out") % traps_most, 12)
+		tb.disabled = traps_out >= traps_most
+		tb.icon = Icons.best("fish_trap")
+		tb.add_theme_constant_override(&"icon_max_width", 24)
+		tb.custom_minimum_size = Vector2(0, 38)
+		tb.tooltip_text = tr("It catches %d fish by itself in %d minutes: click it then to empty it, or your fisher will.") % [12, trap_minutes]
+		tb.pressed.connect(func() -> void:
+			if _done:
+				return
+			trap_chosen.emit()
+			_decide(false))
+		col.add_child(tb)
 	UiMotion.pop_in(panel, 0.94)
 
 

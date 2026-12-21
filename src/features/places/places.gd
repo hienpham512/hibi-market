@@ -414,6 +414,47 @@ func switch_to(place: StringName) -> void:
 	if place == current or _switching or not places.has(place):
 		switch_ui.show_place(current)
 		return
+	# (polish-05 §5, D1258: Hoshimi-jima is reached only on the mothership, and left only on it: leaving asks first)
+	if play != null and game != null and play.sea_ui != null and Voyages.mothership(game):
+		if place == &"island" and not Voyages.on_island(game):
+			switch_ui.show_place(current)
+			if Voyages.ready(game):
+				play.sea_ui.sail(true)  # (D1381: from wherever the player is: the sea crossing's own screen)
+			else:
+				play.sea_ui.open_mothership()  # (D1375: the crew to hire first)
+			return
+		if place != &"island" and Voyages.on_island(game):
+			switch_ui.show_place(current)
+			if place_list != null and is_instance_valid(place_list):  # (D1381: the Map closed first: the question on top)
+				place_list.queue_free()
+				place_list = null
+			if await play.sea_ui.ask_leave():
+				play.sea_ui.sail(false, place)  # (back to the place chosen, not always the market)
+			return
+	await _go(place, curtain)
+
+
+## D1381: the sea crossing to Hoshimi-jima or back (the rules already agreed: Voyages' travel), from wherever the
+## player is, to `place`, behind the voyage's own screen (VoyageCurtain), not the land's noren.
+func voyage(place: StringName, to_island: bool) -> void:
+	if _switching or not places.has(place):
+		return
+	if voyage_curtain == null:
+		voyage_curtain = VoyageCurtain.new()
+		add_child(voyage_curtain)
+	voyage_curtain.to_island = to_island
+	if place == current:  # (already there: the crossing shown all the same)
+		voyage_curtain.play()
+		await voyage_curtain.finished
+		return
+	await _go(place, voyage_curtain)
+
+
+var voyage_curtain: VoyageCurtain
+
+
+## A place change behind a curtain (the noren, or the voyage's).
+func _go(place: StringName, by: Node) -> void:
 	_switching = true
 	hud.close_popups()
 	if play != null:
@@ -423,12 +464,12 @@ func switch_to(place: StringName) -> void:
 			await play.builder.finish(true, false)
 		if play.build != null and play.build.active:
 			await play.build.finish(true, false)
-	curtain.hold = true  # (D961: across until the place is built and shown)
-	curtain.covered.connect(func() -> void:
+	by.set(&"hold", true)  # (D961: across until the place is built and shown)
+	by.connect(&"covered", func() -> void:
 		await _show(place)
-		curtain.hold = false, CONNECT_ONE_SHOT)
-	curtain.play()
-	await curtain.finished
+		by.set(&"hold", false), CONNECT_ONE_SHOT)
+	by.call(&"play")
+	await Signal(by, &"finished")
 	_switching = false
 
 
@@ -450,6 +491,8 @@ func _show(place: StringName) -> void:
 		play.guide("forest")  # (its first visit: what grows here)
 	if place == &"island" and game != null:  # (D915: "Sail to the island", a chapter's goal)
 		game.record(&"island_visit")
+	if place == &"mountain" and game != null:  # (polish-05 Chapter 13: "Open the mountain on the World Map")
+		game.record(&"mountain_visit")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -471,6 +514,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif key.keycode == KEY_TAB:  # (the Toolkit takes Tab first when it is shown; else Tab swaps the farm and the market)
 		switch_to(&"market" if current != &"market" else &"farm")
 	elif key.keycode == KEY_ESCAPE:
+		# (D1288, the owner: "Esc during a reward card's countdown opened the Settings menu"): the menu never opens while a
+		# pop-up is on screen; Esc belongs to the pop-up
+		for n: Node in get_tree().get_nodes_in_group(ModalGate.GROUP):
+			if n.is_inside_tree() and not n.is_queued_for_deletion() and ModalGate._shown(n) and not n.has_meta(&"modal_aside"):
+				return
 		_open_menu()
 
 

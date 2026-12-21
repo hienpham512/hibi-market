@@ -14,5 +14,5 @@ start_level = 1
 special = "strong_arms"
 shift = "night"
 wage = 8
-unlock_level = 3
+unlock_level = 2
 description = "A basket who gathers wood, bamboo and stone by moonlight."

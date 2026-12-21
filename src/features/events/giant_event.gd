@@ -65,9 +65,13 @@ var _fresh: Dictionary = {}  # (D1159: smashed just now: its fall is animated)
 var _smashed_now: Array = []  # (D1174: [uid, name] smashed this visit)
 
 
+var _away: bool = false  # (D1307: the player is away from the market mid-visit: it waits)
+
+
 func _process(delta: float) -> void:
 	_time += delta
-	_animate(delta)
+	if not _away and (giant == null or giant.is_inside_tree()):  # (D1307: nothing moves while the market is away)
+		_animate(delta)
 	_tick -= delta
 	if _tick > 0.0 or _busy or play == null or play.game == null:
 		return
@@ -100,6 +104,16 @@ func _step() -> void:
 		await Backend.submit(BackendRequest.new(&"giant_plan", {}))
 		_busy = false
 		return
+	_festival_view(plan)  # (D1310: its scene while it is on and the player is at the market)
+	if bool(plan.get("festival", false)):  # (D1303: the Lantern Festival: no giant to face; its reward once)
+		if GiantRules.festival_now(game) and not bool(plan.get("festival_claimed", false)) and not _busy:
+			_busy = true
+			var fr: BackendResult = await Backend.submit(BackendRequest.new(&"festival_claim", {}))
+			_busy = false
+			if fr.accepted and play != null and play.hud != null:
+				play.hud.toast(tr("The Lantern Festival! Under the full moon the giant spirits come in peace.") + "  " \
+					+ Money.t("+%d銭  +%d心付") % [int(fr.data.coins), int(fr.data.kokoro)], Color("ffb347"))
+		return
 	var g: GiantData = GiantRules.giant_of(String(plan.giant))
 	if g == null:
 		return
@@ -121,9 +135,30 @@ func _step() -> void:
 		_near_notice(g)
 	var market := _market()
 	var at_market: bool = market != null and play.places.current == &"market"
-	if giant != null and not at_market:  # (the player left: it goes, no loss, no reward)
-		await _end("left")
+	# D1307 (the owner: "the giant's bar resets when I go to another area and come back; the shrine bell too, and its
+	# place"): the player leaving the market no longer ends the visit (it came back fresh: a full bar, the bells anew,
+	# from the gate). The visit waits, as it is: its meter, what it ate, the bells' rests, where it stands.
+	# D1350 (the owner: "away from the market, the giant's time-out should keep running; now it stops"): its time goes on
+	# while the player is away (no giant_pause now; a visit paused before is resumed once); its time up while away, it
+	# goes as it would with the player there
+	if giant != null and game.giant.has("paused_at"):
+		_busy = true
+		await Backend.submit(BackendRequest.new(&"giant_resume", {}))
+		_busy = false
+	if giant != null and not at_market:
+		if not _away:
+			_away = true
+			if bar != null and is_instance_valid(bar):
+				bar.set(&"visible", false)  # (its goods bar waits with it)
+		if (phase == Phase.WALK or phase == Phase.CENTRE) and not game.giant.is_empty() \
+				and game.now() >= int(game.giant.get("until", 0)):
+			await _time_up()
 		return
+	if giant != null and _away:
+		_away = false
+		if bar != null and is_instance_valid(bar):
+			bar.set(&"visible", true)
+		_refresh_bar()
 	if giant == null and game.giant.is_empty() and at_market and market.layout != null \
 			and game.now() >= int(plan.from) and game.now() <= int(plan.to) and not bool(plan.get("came", false)):
 		await _arrive(market, g)
@@ -138,6 +173,25 @@ func _step() -> void:
 	if giant != null and market != null and not game.giant.is_empty():
 		_roam(market)  # (D1150: hungry, it goes building to building)
 		_flee(market)  # (D1151: everyone near it runs away)
+
+
+## D1310: the Lantern Festival's scene (sky lanterns, giants strolling in peace) at the market while it is on.
+var _festival: FestivalScene
+
+
+func _festival_view(plan: Dictionary) -> void:
+	var market := _market()
+	var on: bool = bool(plan.get("festival", false)) and GiantRules.festival_now(play.game) \
+		and play.game.now() <= int(plan.get("to", 0)) and market != null and market.layout != null
+	if on and (_festival == null or not is_instance_valid(_festival)):
+		_festival = FestivalScene.new()
+		_festival.name = "LanternFestival"
+		_festival.market = market
+		_festival.day = int(plan.get("day", 0))
+		market.add_child(_festival)
+	elif not on and _festival != null and is_instance_valid(_festival):
+		_festival.queue_free()
+		_festival = null
 
 
 ## The liked items tonight as words with what the player has: "rice (6), pumpkins (0)".
@@ -270,6 +324,7 @@ func _arrive(market: MarketBase, g: GiantData) -> void:
 	meter.set(&"base_float", g.float_m)  # (D1207: it follows the giant's float)
 	meter.set(&"strength", int(r.data.get("strength", 1)))
 	meter.set(&"almost", ThiefRules.config().giant_almost)
+	meter.set(&"show_sprite", false)  # (D1321: the card over its head is GiantBar's: name, time, bar and goods in one)
 	c.add_child(meter)
 	meter.call(&"set_time_left", int(r.data.get("until", play.game.now())) - play.game.now())
 	giant = c
@@ -338,7 +393,7 @@ const FOCUS_ZOOM: float = 0.3
 
 func _look(from_notice: bool = false) -> void:
 	if from_notice and play != null:
-		play.close_all_modals()  # (D1188: from its notice: nothing in front of it)
+		play.close_all_modals(true)  # (D1188: from its notice: nothing in front of it; D1284: every card)
 	var m := _market()
 	if giant != null and is_instance_valid(giant) and m != null and play.places.current == &"market":
 		m.camera.target_position = Vector3(giant.global_position.x, m.camera.target_position.y, giant.global_position.z)
@@ -366,6 +421,8 @@ func _animate(delta: float) -> void:
 	_eat(delta)
 	if meter != null and is_instance_valid(meter) and not play.game.giant.is_empty():
 		meter.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
+	if bar != null and is_instance_valid(bar) and not play.game.giant.is_empty():
+		bar.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
 	if _cd_store != "" and (phase == Phase.WALK or phase == Phase.CENTRE):
 		_pound(delta)  # (D1169: at a building, pounding it while its countdown runs)
 	if phase == Phase.WALK:
@@ -373,6 +430,7 @@ func _animate(delta: float) -> void:
 			return
 		if _stunned_until > 0.0:  # (the stop is over: on it goes)
 			_stunned_until = -1.0
+			giant.stop_action()  # (D1376: its stagger over)
 			if _landed.is_empty():
 				_walk_to(_centre)
 		if _defences_stop():
@@ -405,7 +463,11 @@ func _show_bar() -> void:
 	add_child(bar)
 	var plan: Dictionary = GiantRules.tonight(play.game)
 	bar.call(&"set_giant", tr(data.display_name), tr(String(GiantRules.STRENGTH_WORDS[int(plan.get("strength", 1))])),
-		CustomerBook.portrait(StringName(String(data.character))))
+		CustomerBook.portrait(StringName(String(data.character))), int(plan.get("strength", 1)))
+	bar.set(&"anchor", meter)  # (D1321: the card follows the point over its head)
+	bar.call(&"set_almost", ThiefRules.config().giant_almost)
+	if not play.game.giant.is_empty():
+		bar.call(&"set_time_left", int(play.game.giant.get("until", 0)) - play.game.now())
 	bar.connect(&"picked", func(id: String) -> void:  # (D1152: a click on a good throws it to the giant)
 		if giant != null and (phase == Phase.WALK or phase == Phase.CENTRE) and _left(id) > 0:
 			_throw(id))
@@ -426,6 +488,7 @@ func _refresh_bar() -> void:
 	bar.call(&"set_items", list)
 	if meter != null and is_instance_valid(meter):
 		meter.call(&"set_value", _meter, float(play.game.giant.get("need", 1.0)))
+	bar.call(&"set_value", _meter, float(play.game.giant.get("need", 1.0)))
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -536,6 +599,8 @@ func _end(how: String) -> void:
 		_leave()
 		return
 	var g_name: String = tr(data.display_name) if data != null else ""
+	if int(r.data.get("xp", 0)) > 0:  # (D1355)
+		Later.after(self, 3.0).connect(func() -> void: play.hud.toast(tr("+%d XP") % int(r.data.xp)))
 	match how:
 		"full":
 			phase = Phase.HAPPY
@@ -842,11 +907,21 @@ func _ring_bell(at: String = "") -> void:
 	away.y = 0.0
 	if away.length() < 0.1:
 		away = _edge - _centre
+	# (D1376, the owner: "near the building, the bell pushes it away, the countdown resets, it must walk back"): thrown
+	# back from the building it was at, its countdown gone; once the stun is over it walks up to it again and starts anew
+	if not _cd_store.is_empty() or not _target.is_empty():
+		for sp: Array in _targets(_market()):
+			if String(sp[0]) == _target:
+				away = giant.position - (sp[1] as Vector3)
+				away.y = 0.0
+		_end_countdown()
+		if not _target.is_empty():
+			play.hud.toast(tr("%s is thrown back: the building is safe for now.") % tr(data.display_name), GIANT_TOAST)
 	giant.walk(PackedVector3Array())
 	giant.float_height = data.float_m
 	var to: Vector3 = giant.position + away.normalized() * float(r.data.push)
 	giant.create_tween().tween_property(giant, "position", to, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	giant.play_action(&"pushed_back")
+	giant.play_action(&"stagger" if giant.player != null and giant.player.has_animation(&"stagger") else &"pushed_back")
 	_hopping = false
 	phase = Phase.WALK
 	_stunned_until = _time + float(r.data.stun) + 0.6
@@ -1379,9 +1454,9 @@ func _pat() -> void:
 	play._sound(&"click")
 	if meter != null and is_instance_valid(meter):
 		meter.call(&"set_value", _meter, need)
-		var tw := meter.create_tween()
-		tw.tween_property(meter, "scale", Vector3.ONE * 1.06, 0.06)
-		tw.tween_property(meter, "scale", Vector3.ONE, 0.1)
+	if bar != null and is_instance_valid(bar):
+		bar.call(&"set_value", _meter, need)
+		bar.call(&"bounce")
 	if _meter >= need and _queue.is_empty():
 		_end("full")
 
@@ -1397,13 +1472,14 @@ func _piece_id(uid: String) -> String:
 ## D1148: what it can still smash, anywhere in the market: [[uid, position, name]] (every building on a lot and every
 ## service piece: shops, homes, the bansho, the temple…; not one smashed already, not one in a shrine's circle).
 func _targets(market: MarketBase) -> Array:
-	var spots: Array = []
+	var spots: Array = []  # ([id, middle, name, half its width (metres)])
 	for b: BuildingSlot in market.layout.buildings:
-		spots.append([String(b.id), b.position, b.display_name])
+		spots.append([String(b.id), b.position, b.display_name, 2.0])
 	for piece: PlacePiece in market.layout.pieces:
 		if piece.has_meta(&"uid"):
 			var pd: BuildPieceData = MarketGrid.piece_data(StringName(_piece_id(String(piece.get_meta(&"uid")))))
-			spots.append([String(piece.get_meta(&"uid")), piece.position, pd.display_name if pd != null else ""])
+			var half: float = float(mini(pd.size.x, pd.size.y)) * MarketGrid.CELL * 0.5 if pd != null else 2.0
+			spots.append([String(piece.get_meta(&"uid")), piece.position, pd.display_name if pd != null else "", half])
 	return spots.filter(func(sp: Array) -> bool:
 		var id := String(sp[0])
 		return not play.game.damaged.has(id) and GiantRules.smashable(play.game, id) and GiantRules.hits_needed(play.game, id) > 0)
@@ -1422,8 +1498,12 @@ func _roam(market: MarketBase) -> void:
 		return
 	var need: float = maxf(float(play.game.giant.get("need", 1.0)), 0.001)
 	if _meter / need >= ThiefRules.config().giant_almost:
-		_target = ""  # (content enough: no more smashing)
-		_end_countdown()
+		if not _target.is_empty() or not _cd_store.is_empty():
+			_target = ""  # (content enough: no more smashing)
+			_end_countdown()
+		_stroll(market)  # (D1376: it keeps strolling about the market, not standing still)
+		return
+	if _unstick():
 		return
 	if not _target.is_empty() and not play.game.damaged.has(_target):
 		await _at_target(market)  # (D1169: on its way there, or at it: its countdown)
@@ -1445,11 +1525,38 @@ func _roam(market: MarketBase) -> void:
 		_landed = _target
 		_centre = at2
 		giant.float_height = 0.0
-	else:  # (walks up to it: a few metres short of its middle)
+	else:  # (D1376, the owner: "the giant needs to go close to the building": right up to its wall)
 		var from := Vector3(giant.position.x, 0, giant.position.z)
-		_centre = at2 + (from - at2).normalized() * 3.0 if from.distance_to(at2) > 3.0 else at2
+		var stand: float = float(best[3]) + STAND_OFF * _grow
+		_centre = at2 + (from - at2).normalized() * stand if from.distance_to(at2) > stand else from
 		_walk_to(_centre)
 	phase = Phase.WALK
+
+
+## D1322 (the owner's screenshot: "Yuki is stuck here"): a stun, or a frost breath that ended during a stun, stopped
+## its walk and nothing sent it on again: it stood among the stalls till its time ran out. Each second, if it should be
+## walking (not at its stop, not counting down at a building, not stunned, not hopping) but stands still, it sets off
+## again; still not moving after STUCK_GIVE_UP seconds, it lets that target go and picks another. True: it was sent on.
+const STUCK_GIVE_UP: int = 6
+var _still: int = 0
+
+
+func _unstick() -> bool:
+	if giant == null or phase != Phase.WALK or not _landed.is_empty() or _hopping or _time < _stunned_until \
+			or (not _target.is_empty() and _cd_store == _target) or bool(giant.get(&"_moving_now")) or _arrived(_centre):
+		_still = 0
+		return false
+	_still += 1
+	if _still < 2:
+		return false
+	if _still >= STUCK_GIVE_UP:
+		_still = 0
+		_target = ""
+		_end_countdown()
+		return false  # (a new target this same second)
+	giant.stop_action()
+	_walk_to(_centre)
+	return true
 
 
 ## D1151 (the owner: "the customers run away from the giant"): every second, the customers and the strolling
@@ -1579,18 +1686,26 @@ var _pound_in: float = 0.0
 func _at_target(market: MarketBase) -> void:
 	var at: Vector3 = Vector3.INF
 	var name_text: String = ""
+	var half: float = 2.0
 	for sp: Array in _targets(market):
 		if String(sp[0]) == _target:
 			at = sp[1]
 			name_text = String(sp[2])
+			half = float(sp[3])
 	if at == Vector3.INF:
 		_target = ""
 		_end_countdown()
 		return
-	var near: bool = Vector2(at.x, at.z).distance_to(Vector2(giant.position.x, giant.position.z)) <= 6.5 * _grow
+	# (D1376: the countdown starts only once it stands at the wall, not as it passes a few metres off)
+	var near: bool = Vector2(at.x, at.z).distance_to(Vector2(giant.position.x, giant.position.z)) <= half + (STAND_OFF + 1.6) * _grow
 	if not near:
 		if _cd_store == _target:
 			_end_countdown()  # (pushed off: it begins again when it is back)
+		# (D1376: thrown back and its stun over, standing: it walks up to the wall again)
+		if _time >= _stunned_until and not _hopping and _landed.is_empty() and not bool(giant.get(&"_moving_now")):
+			phase = Phase.WALK
+			giant.stop_action()
+			_walk_to(_centre)
 		return
 	if _cd_store != _target:
 		_smashing = true
@@ -1604,6 +1719,9 @@ func _at_target(market: MarketBase) -> void:
 		giant.walk(PackedVector3Array())
 		giant.face_point = at
 		_countdown_sign(market, at)
+		_smash_t0 = _time  # (D1376: the smash clip from its start: the blows land in time with it)
+		_hit_done = false
+		giant.play_action(_smash_clip())
 		return
 	if play.game.now() >= _cd_end:
 		var store: String = _cd_store
@@ -1616,19 +1734,38 @@ func _at_target(market: MarketBase) -> void:
 		_target = ""
 
 
-## While it pounds: a blow every 1.5 s (a jolt, a knock, the building shudders), the seconds over the building.
-func _pound(delta: float) -> void:
+## D1376 (the owner: "the destroy animation"): while it counts down at a building it plays its smash clip (fists up,
+## slammed down: SMASH_SECONDS a blow); as each blow lands (SMASH_HIT into it) a jolt, a knock, dust at the wall and
+## the building shudders. A giant without the clip pounds with its pushed_back one, as before.
+const SMASH_SECONDS: float = 40.0 / 24.0
+const SMASH_HIT: float = 18.0 / 24.0
+const STAND_OFF: float = 1.4  # (metres from a building's wall where it stands to smash it, times its growth)
+var _smash_t0: float = 0.0
+var _hit_done: bool = false
+
+
+func _smash_clip() -> StringName:
+	return &"smash" if giant != null and giant.player != null and giant.player.has_animation(&"smash") else &"pushed_back"
+
+
+func _pound(_delta: float) -> void:
 	if giant == null or not is_instance_valid(giant):
 		return
-	_pound_in -= delta
 	if _cd_sign != null and is_instance_valid(_cd_sign):
 		var left: int = maxi(0, _cd_end - play.game.now())
 		(_cd_sign.get_node(^"Words") as Label3D).text = "%d:%02d" % [left / 60, left % 60]
-	if _pound_in > 0.0:
+	if giant.action != _smash_clip():
+		giant.play_action(_smash_clip())
+		_smash_t0 = _time
+		_hit_done = false
+	var into: float = fmod(_time - _smash_t0, SMASH_SECONDS)
+	if into < SMASH_HIT:
+		_hit_done = false
 		return
-	_pound_in = 1.5
-	giant.play_action(&"pushed_back")
-	_shake(0.05)
+	if _hit_done:
+		return
+	_hit_done = true
+	_shake(0.09)
 	play._sound(&"knock")
 	var market := _market()
 	var house := market.world.nodes.get(_cd_store) as Node3D if market != null and market.world != null else null
@@ -1636,8 +1773,74 @@ func _pound(delta: float) -> void:
 		var b0: Basis = house.basis
 		var tw := house.create_tween()
 		for k: int in 4:
-			tw.tween_property(house, "basis", b0 * Basis(Vector3(0, 0, 1), deg_to_rad(2.0 * (1.0 if k % 2 == 0 else -1.0))), 0.05)
+			tw.tween_property(house, "basis", b0 * Basis(Vector3(0, 0, 1), deg_to_rad(2.5 * (1.0 if k % 2 == 0 else -1.0))), 0.05)
 		tw.tween_property(house, "basis", b0, 0.06)
+		_blow_dust(house.global_position.lerp(Vector3(giant.global_position.x, house.global_position.y, giant.global_position.z), 0.45))
+
+
+## A small puff of dust where a blow lands.
+func _blow_dust(at: Vector3) -> void:
+	var market := _market()
+	if market == null:
+		return
+	var puff := CPUParticles3D.new()
+	puff.one_shot = true
+	puff.amount = 14
+	puff.lifetime = 0.9
+	puff.explosiveness = 1.0
+	puff.direction = Vector3.UP
+	puff.spread = 70.0
+	puff.initial_velocity_min = 1.0
+	puff.initial_velocity_max = 2.6
+	puff.gravity = Vector3(0, -2.0, 0)
+	puff.scale_amount_min = 0.4
+	puff.scale_amount_max = 0.9
+	var m := SphereMesh.new()
+	m.radius = 0.35
+	m.height = 0.7
+	var pm := StandardMaterial3D.new()
+	pm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pm.albedo_color = Color(0.66, 0.6, 0.52, 0.45)
+	m.material = pm
+	puff.mesh = m
+	market.add_child(puff)
+	puff.global_position = at + Vector3(0, 0.4, 0)
+	puff.emitting = true
+	Later.after(puff, 1.6).connect(puff.queue_free)
+
+
+# --- D1376 (the owner: "after it passes the blue safe bar, the giant keeps moving around the market, not standing") -
+var _stroll_wait: float = 0.0
+
+
+## Fed into the blue: no more smashing; it strolls from street point to street point over the market (8–30 m a walk),
+## stopping a few seconds at each to look about, until its time is up or it is full. Not while it eats.
+func _stroll(market: MarketBase) -> void:
+	if giant == null or not _queue.is_empty() or not _landed.is_empty() or _hopping or market.layout == null:
+		return
+	if bool(giant.get(&"_moving_now")) and not _arrived(_centre):
+		return
+	if _stroll_wait <= 0.0:
+		_stroll_wait = _time + randf_range(2.5, 5.0)  # (arrived: a look about first)
+		giant.play_action(&"look_around")
+		return
+	if _time < _stroll_wait:
+		return
+	_stroll_wait = 0.0
+	var gp := Vector2(giant.position.x, giant.position.z)
+	var picks: Array[Vector2] = []
+	for w: Vector2 in market.layout.walk_points:
+		var d: float = w.distance_to(gp)
+		if d >= 8.0 and d <= 30.0:
+			picks.append(w)
+	if picks.is_empty():
+		return
+	var to: Vector2 = picks[randi() % picks.size()]
+	_centre = Vector3(to.x, 0, to.y)
+	giant.stop_action()
+	phase = Phase.WALK
+	_walk_to(_centre)
 
 
 ## Over the building: a red warning disc with "!", pulsing, and the seconds until it falls.

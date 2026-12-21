@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"junk_dealer"
+display_name = "Junk dealer"
+category = 8
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/store_beach_stall_lv2.glb")
+cost = 600
+unlock_level = 6
+cells = PackedStringArray("land")
+needs_path = true
+atmosphere = 2
+icon = "old_geta"
+sits_on = PackedStringArray("ground")
+base = Vector2(3.4, 2.8)

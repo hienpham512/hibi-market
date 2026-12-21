@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildPieceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/market_build/build_piece_data.gd" id="1_b"]
+
+[resource]
+script = ExtResource("1_b")
+id = &"decor_mountain_shrine"
+display_name = "Mountain shrine"
+category = 9
+size = Vector2i(2, 2)
+models = PackedStringArray("res://assets/models/world/decor_mountain_shrine.glb")
+cost = 0
+unlock_level = 1
+cells = PackedStringArray("land", "shore")
+atmosphere = 10
+icon = "catalog_decor_mountain_shrine"
+on_water = false
+sits_on = PackedStringArray("ground", "path")
+base = Vector2(1.8, 1.8)
+tags = PackedStringArray("shrine", "nature", "gift", "milestone")

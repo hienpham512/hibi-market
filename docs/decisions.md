@@ -12427,3 +12427,1116 @@ stands out from its door (D216), in the hall. Town extras step 11 (_pharmacy_awa
 (12) cells of the hall moves (uid kept) to the nearest place to PHARMACY_AT (31, 37) at least that far, that the grid
 takes, the player's own land first; a new game seeds it there. The owner's save: (22, 24) → (35, 41), the sensei at its
 door by the bridge. Probe tools/smoke/d1241_pharmacy.gd.
+
+## D1242 — Tetsu: one fisherman per owned water part, at his own water, apart (20 Dec 2026, overnight)
+Polish-05 §0 (the owner: "all the fishermen stand together in one place"). D1209–D1211 seated each Old Tetsu on the
+nearest *owned* free cell within 200 m of his part: with the player's land in one place, every part's nearest owned
+cell was the same plot. `_shore_seat` no longer needs owned land (§0: "owning the water is enough"), the line must
+reach his own part's water, and no two seats are closer than TETSU_APART (9 m); a free cell (nothing on it) still
+comes first (D1209). Farm water keeps its farm helpers (D1032), not Tetsu. Probe tools/smoke/d1242_tetsu_apart.gd
+needs a window (the game crashes headless while loading scenes): not run yet, on the window list.
+
+## D1243 — Overnight working rules (20 Dec 2026)
+The owner (at the Mac late evening): Godot headless while they're up, windowed runs once they're asleep. The full
+game segfaults headless while loading its scenes, so scene probes, screenshots and FPS wait for a window; rules are
+checked by unit tests and the headless rules bot. Tests run directly in the project (CLAUDE.md, 20 Dec; the request's
+"synced copy" is the older rule). polish-01–04 and market-events-01 are built (their progress files list only art
+left); the night goes to polish-05. "market-events-01.md" is `docs/requests/market-event-01.md`.
+
+## D1244 — Levels 8–10: the mountain at 8, the sea at 9, the island at 10 (polish-05 §2)
+MarketRules.MOUNTAIN_LEVEL 4 → 8 (the mountain's further areas 8–12: AREA_LEVELS [0, 8, 9, 9, 10, 10, 11, 11, 12]);
+WATERS sea 12 → 9. Iron ore, stone and clay still come from the woods before 8 (the craft table's tools need them
+from level 2). The island stays at 10, now only through the mothership (D1252).
+
+## D1245 — Chapters 13–18 rewritten: the mountain path, the open sea, Grandmother's lantern, then the island
+Reading: polish-05 names them "Chapter 8/9/10" by their level, and §13 says new chapters come after chapter 12; so
+they are chapters 13 (level 8), 14 (9) and 15 (10), replacing the old island chapters 13–18 (D835, D915, D926), and
+the island's own chapters follow: 16 Hoshimi-jima (Projects 1–3), 17 The stone tower (4–6), 18 Relight the flame
+(7–8; Project 9 is a free side goal). CHAPTER_LEVELS {13: 8, 14: 9, 15: 10, 16–18: 10}. New goal kinds:
+mountain_visit, clear_mountain, got_iron_ore (GameState.add_item records iron gained), mountain_animal (caught or
+calmed on the mountain), make_rope, rumour/letter/meet_keeper (StoryTalks: data/story/talk_<id>.tres, a request
+story_talk once its chapter is open), sea_water, sea_fishers, port, export_crate, build_imported_goods,
+import_request_done, tourist_served, mothership, ticket_sold, island_projects. From chapter 13 a step already done
+counts at once (polish-02 #9: the lifetime count). The mountain traveller is Haru (c16, the pilgrim); the port's
+captain Funaki (x02). test_chapter_order knows the new kinds and their order.
+
+## D1246 — The market mood (polish-05 §6)
+MarketMood: a value −100…100 (Calm 0), tiers Upset < −59, Grumpy < −19, Calm, Happy ≥ 20, Thriving ≥ 60. Moved only by
+SOURCES, read from what the game records (orders delivered +1, missed −4 (new record order_missed in
+_expire_orders), import requests ±, thieves caught/escaped, giants fed/defended/left hungry/smashing, a customer left,
+queues, port waits, stalls empty, tourists happy, festivals); a batch counts at most ×5. Drifts back to Calm 0.5
+points a real minute, read lazily (no per-frame work). Effects (per tier): customers ×0.7/0.85/1/1/1 (MarketVisitors
+._crowd), tips ×0.8/0.9/1/1.05/1.2 (_roll_kokorozuke and import tips), rare customers ×0/1/1/1/1.5, tourists
+×0/0.8/1/1/1.25 (Upset: the liner skips). "Why?" keeps the last 20 changes. Debug: mood_debug_set {value}.
+Not wired yet: "customer_left", "queue_long" from the market scene and "stall_empty_long" (sources exist, the
+scene hooks are listed as half-done).
+
+## D1247 — Beauty scores (polish-05 §11)
+Beauty: market (the atmosphere eased: 100·(1−e^(−atm/220))), farm tidiness (farm decorations placed + 2 a farm
+building + ½ a bought plot, eased at 40), farmhouse coziness (furniture, lamps/plants/rugs double, +2 a furnished
+room, eased at 30), each 0–100, computed when asked. They scale the liner's tourists (×0.8–1.2) and helpers'
+speed on a tidy farm (≤ +10%, not wired yet). Tasks using them: later in the night.
+
+## D1250 — Sea trade: the port, three partners, export contracts, imports (polish-05 §3)
+- The sea (level 9) brings the port as a ruin: repair_port (3,000 coins, 40 planks, 30 stone, 10 rope); the trade
+  ship and the liner dock only at a repaired port; fill_crate needs it.
+- The cargo and trader ships are the trade ship's two halves on one schedule: a game day in port, a game day away
+  (was 20/40 min and 15/45 min). Each visit sails for one partner in turn (data/sea/partners: Port Kohaku 琥珀港,
+  Shirayuki 白雪港, Seiran 青嵐港), its contract 3–6 crates of one good it wants (unlocked, in season), each about
+  1,500 coins' worth at level 9 (+35% a level), 30–150 units; a crate pays its goods × 1.35; all filled: half the
+  crates' pay more, 10 kokorozuke (+2 a friendship level), a rare seed, friendship +1 (levels at 2, 5, 9, 14 full
+  contracts). The trader brings the partner's goods, 4 + 2·friendship of each, cheaper with friendship.
+- Partners' goods use items the game has (no new icons tonight): Kohaku wants rice, tsukemono, tea leaves, green tea,
+  candles, sells kokuto (sugar), banana (tropical fruit), silk; Shirayuki wants jam, honey, dyed cloth, dye, charcoal,
+  sells wool, smoked carp (smoked fish), blueberries, milk; Seiran wants cloth, yunomi (pottery), sake bottles, rice,
+  and pearls after the reef pier, sells porcelain and glassware. Spices, coconut, cocoa, coffee and books need new
+  items with art: on the art list.
+- Pre-orders: preorder_import {item, count} pays 75% of the price now; the goods come when that partner's ship docks.
+- sea_tick (run by the game every few seconds and by the bot): pre-orders delivered, the liner's arrival, import
+  requests, ticket sales and wages. Debug: sea_debug_ship {ship: trade|liner} moves the clock to its arrival.
+
+## D1251 — The Import shop's requests (polish-05 §3)
+ImportRequests: once the port is repaired and an Import shop stands; at most 5 in any 48 real minutes and 5 open;
+4–12 min between chances; 1–3 imported goods each (how many by price), a deadline of one game day; fair rule: a good
+is asked only if the storehouse has it or its partner's ship docks before the deadline (the request names the ship);
+can't be refused. Delivered: its goods × 1.4 in coins, 1–3 kokorozuke (× the mood's tips), a heart with the customer
+(a full one stays full). Missed: 30% of its value paid back (never below 0 coins), a heart lost, once, the mood −6.
+Who asks: a customer the player has talked with or a resident. Debug: import_debug_request.
+
+## D1252 — The mothership replaces the island's charter (polish-05 §5)
+unlock_mothership at level 10 with the port repaired: 88,888 coins, 666 kokorozuke, 300 wood, 200 stone, 100 bamboo,
+80 rope, 50 iron ore and 20 koban (the "rare materials": gold coins from the mountain's caves and chests). The old
+island_charter refuses ("replaced"); an older save whose ship was chartered keeps it as the mothership (D1257's
+migration). travel {to: island|mainland} (the first arrival told); while on the island the game asks to sail back
+before any mainland action (UI: see the progress file for what is wired).
+
+## D1253 — Island tickets and voyages (polish-05 §5)
+The ship ticket office (D832's building) sells island tickets once the mothership is unlocked: a sale every 40 s
+(28, 18 with the speed upgrade) per window (1–3), twice as fast while the liner is in port; tourists from the liner
+join the queue (half of them, from level 10). Ticket 60/90/130 coins by the price upgrade, doubled once the lodge is
+restored. Passengers wait at the port up to the ship's capacity (12/24/40); more queue (8/14/22 at most, the rest
+leave: "queue_long" −2); passengers waiting over 10 min with no captain: "port_wait_long" −2. set_sail carries them
+(the first voyage calm; then calm 50, dolphins 15 (tips), a floating crate 15, fog 10 (×1.5 time), pirates 10 (×0.5
+with a lookout, ×0.8 with sailors)); their island spending (40 coins each, ×1.5 with the onsen, ×1.1 with a cook)
+paid on arrival. Pirates: cut all 5 hooks → a chest; a toll → 5% of the trip; failing or ignoring → 10% (never more;
+passengers never harmed). voyage_end {skip} skips after the first voyage.
+
+## D1254 — The crew, wages and debt (polish-05 §5)
+hire_crew {captain | sailor | lookout | cook} (the captain first): coins and goods once; a daily wage at each game
+midnight (captain 600 + 10 rice, sailor 250 + 3 onigiri, lookout 250 + 2 green tea, cook 300 + 10 rice + 2 miso).
+Unpaid: the crew stops and the wage (goods at their price) becomes a debt growing 10% a game day, capped at +100%
+(the request's suggestion, taken); pay_debt brings the crew back. With a captain, full trips sail by themselves
+(resolved at once: pirates take 10% unless a lookout). Debug: voyage_debug {debt} / {event}.
+
+## D1255 — The tourist liner (polish-05 §4)
+The luxury ship already at sea (polish-04 #27) is the liner: every 2 game days (offset 18 min from the trade ship),
+in port 12 min (half a game day), 20–40 tourists × the mood's tourist factor × beauty's (0 when Upset). While in port:
+customers ×(1 + 0.35·tourists/30), tips ×1.5. "Serve 10 tourists" counts the visit's tourists on arrival. Not built
+tonight: tourists' own look (hat, camera, suitcase) and souvenirs as a separate good; sales ×1.5 on the tourists'
+share (SeaTrade.tourist_spend exists, not yet applied to sales).
+
+## D1256 — Beauty → see D1247 (number kept free for the beauty tasks)
+
+## D1257 — Hoshimi-jima's nine projects replace the Lighthouse Island's places (polish-05 §1)
+docs/island.md's Lighthouse Island (D823) is replaced by polish-05's Hoshimi-jima: projects in order, each in 2–3
+stages (IslandPlaceData.stages; each stage pays the listed cost and waits its time): 1 port and beach (yields isaki),
+2 keeper's house (the old lighthouse keeper, Isamu, i01), 3 island fields (kokuto: sugar cane), 4 onsen (tourist
+income ×1.5), 5 Lantern Shrine stone tower (the fox shrine maiden: Lady Byakko, y01, the cast's Inari messenger, written
+shy), 6 reef pier (pearls; Seiran asks for pearls), 7 lodge (tickets ×2), 8 the flame (the finale: "lantern_relit",
+the Lantern Festival), 9 sea cave and hilltop forest (sea glass). Costs 8k–80k coins, 20–200 kokorozuke and the
+whole game's materials. The places reuse the old models and spots (onsen on the salt house, lodge on the kitchen,
+the shrine on the lighthouse): new art on the art list. Older saves: restored places mapped onto the projects
+(nothing lost; the next is the first not restored).
+
+## D1258 — The sea's and island trip's windows (polish-05 §3–§7)
+SeaUi (src/ui/game/sea_ui.gd), a view only: the Port gets a **Trade** tab (the port's repair with its cost, this
+visit's partner, the three partners' friendship, pre-orders by BuyPopup) and an **Import requests** tab (its notice dot
+when one can be delivered; also SeaUi.open_requests); the ship ticket office's tabs are **Mothership** (its cost and
+Unlock; then Go to the island / Return, passengers, Set sail), **Ticket office** (five upgrades) and **Crew** (hire,
+wages, the debt and Pay). VoyageCard plays the crossing (skippable after the first) with its event: dolphins, fog, a
+crate to click, pirates' hooks to cut in 8 s or a toll. Places.switch_to: with the mothership, going to the island sails
+there, and leaving it asks "Leave the island?" (AskCard) then sails back. The HUD's level card shows the mood (its
+kanji and name, coloured) under the XP bar; a click opens "Why?" (the last changes, the effects, tips, the beauty
+scores). A tick every 4 s runs sea_tick and turns its news into notifications (liner in port, a new import request,
+one missed, pre-orders in, the ship full, wages unpaid). Confirmations: repair_port, unlock_mothership,
+office_upgrade, hire_crew, pay_debt go through the trade card (polish-01 #6). Not done: the level-10 card's 3D
+mothership preview and its "Show me" camera move to the port; the mothership's own tarp/repaired models.
+
+## D1259 — Chapter steps by listening; the sea's goals open their windows
+The goal's details show **Listen** (the rumour, the keeper; on the island) or **Read the letter** (StoryTalks): the
+lines play as a story scene, then story_talk records the step. The port, export crate, import requests, mothership
+and tickets goals get a button to their window; GoalGuide.where knows the mountain's and island's new kinds (Go to the
+mountain / island). The Import shop opens at level 9 (was 10: Chapter 14 asks for it at 9; data and generators).
+
+## D1260 — The balance bot is a pacing simulator on the real rules
+A full playthrough of the scenes can't run headless (D1243) and the market's buildings need the real terrain grid,
+so the bot (tools/playtest/balance_bot.gd, debug only, run with tools/playtest/run_bot.sh) plays a new game through
+the rules: fields planted, harvested and re-sown (real plant/harvest/buy_seeds), workshops crafting and collecting
+(real craft/collect), board orders (OrderRules.make_board_order + fill_order), chapter goals counted as GamePlay does
+and claimed (claim_goal, chapter_done, next_chapter), farm buildings bought (build_farm), land, waters and the
+polish-05 systems through their requests. Modeled, not played: the market's shops are lots set directly (paid at
+their price), customers come at a rate by the shops built and the mood (each a real `sell`), the player acts every
+SIM_STEP seconds with a style (farm, market, decorator: what they buy first). It measures XP, coins and time to each
+level and unlock; it can't judge feel, UI or FPS (window checks).
+
+## D1261 — The XP curve set by the balance bot for the pacing targets (polish-05 §12.3)
+The bot (D1260) on the old curve (100 × level^1.5, levels 1–3 ×1.5) reached level 2 in 8 min, 5 in 1.5 h, 8 in 3.5 h
+and 10 in under 3 h: about ten times faster than the targets. GameState.LEVEL_XP is now a table: each level's XP is the
+bot's measured XP a minute at that level (average of its three styles) × the minutes the targets give that level,
+aimed so this efficient bot lands at the low end of each target (a person, who reads, looks round and decorates, a
+little later). Levels 10–19 rise a little each (the reward levels' long tail). After: level 2 at 0.3 h, 3 at 0.8–1.0 h,
+5 at 2.7–3.4 h, 8 at 10.6–14.8 h, 9 at 15.8–21.6 h, 10 at 22.5–31.1 h (three styles). **For the owner:** this reverses
+the feel of D427 ("still so slow: put it back"); the newer polish-05 targets were followed. One table to change back.
+
+## D1262 — The mothership's koban and the island's costs, from the bot's runs
+- The mothership asks 10 koban (was 20, "tunable" in the request): koban come only from mountain caves (8%) and chests
+  (25%); at 20 the ship waited ~14 h after level 10 for gold alone.
+- Hoshimi-jima's nine projects cost 60% of their coins and materials and a third of their kokorozuke: at the first costs
+  the bots raised the stone tower at 100 h (the target relights the flame at 60–80 h). Now ports to reef pier land at
+  32–69 h. The bots never source the lodge's dyed cloth and porcelain (a bot limit: a loom and dye house chain, Seiran's
+  porcelain every third ship), so the relight is a projection (~75–90 h), not a measurement.
+
+## D1263 — Overnight checks in a window (21 Dec 2026, after 02:13)
+Smoke play clean (median 9.7 ms market+farm, 10.0 forest). d1258_sea_windows: nine screenshots on the owner's save
+(--no-save): the voyage card's ship spilled out of its sea and its hook buttons drew the rope at full size (fixed: the
+sea clips, the ship 48 px, hook buttons 96×48 with 32 px icons); the crew tab had no icon ("person"). perf_spikes on
+the owner's save: the island 8.6 ms median; the market 12.6 ms with ~120 ms hitches about once a second — not the
+fishermen (d1263: 0.02–0.08 ms) nor the periodic jobs timed by d953 (≤12 ms); to compare with main on the same save.
+
+## D1264 — Milestone stages (polish-05 §14, rules)
+MilestoneStages (src/features/milestones) and six data files (data/milestones): Farm landowner (the farm's land
+areas), Farm waters, Market landowner (the market's plots), Market waters, Mountain explorer (areas open) and
+Mountain cleared (areas complete), counted from the D819 totals when asked. Stages 25/50/75 pay 800 coins and 8 心付,
+100% pays 8,000 and 80, a title, its unique decoration when that piece exists (the art list) and
+`milestone_<id>` recorded once (for its Steam achievement). claim_milestone {id, stage}: each stage once; saved in
+GameState.milestones (a JSON reload's floats read as stages: the bug the test caught). Test test_milestone_stages.
+Not built: the Milestones tab of the collection book, the % bars in the Town overview and land office, the gold ✓
+marker, the bonuses' effects (fishermen faster, more tourists, tools last longer) and the Steam hook itself.
+
+## D1265 — Grandmother's mothership in the realistic style (21 Dec 2026)
+The owner (morning): "for the art to generate, you try to generate first and show me the preview; detailed, respect
+the realistic like the crops, trees". tools/blender/sea_ships.py: ship_mothership (planked hull of single strakes with
+seams, nail heads and a vermilion sheer strake; a planked deck; lattice bulwarks; a board-walled stern house with shoji,
+an indigo noren and a tiled roof; chochin on cords along the rails; rice bales, barrels, crates, coiled ropes, a bucket,
+rope fenders; a shimenawa with paper shide; a sail of single cloth panels, seams, indigo bands and a bolt rope) and
+ship_mothership_worn (sun-greyed strakes, flaking vermilion, barnacles and weed, moss in the seams and on the roof,
+the yard lowered and the sail furled and lashed, a patched indigo tarp roped over the waist, a torn lantern, a slack
+line). tools/blender/preview_lit.py renders a lit preview (EEVEE). The owner approved the look ("ok look good").
+
+## D1266 — The mothership moves: moored, repaired, sailing out
+The owner: "don't forget the animation". ShipMotion (src/features/sea/ship_motion.gd), a child of the ship's model:
+each frame on screen it bobs, rolls and pitches on the swell; each chochin (its body and caps) swings from its cord
+(a pivot per lantern); the sail breathes from a pivot at its yard. The market shows the worn mothership at the ticket
+office's water from level 10 with the port repaired, the repaired one once unlocked: on that change the sail drops from
+its yard and fills (unfurl, 2.4 s) with a fanfare. Going to the island from the market, the first voyage shows the ship
+gliding out of the harbour (3 s) before the voyage card; it is moored again on arrival. Its ~700 static parts are
+merged (MeshMerge), the lanterns and sail kept apart. Test test_ship_motion. Window check (not yet: the owner is up):
+the motion in the market.
+
+## D1267 — The Kaizoku-neko's boat (21 Dec 2026)
+tools/blender/sea_ships.py ship_pirate_neko: a chubby planked hull tarred dark with a nailed patch, a carved cat
+figurehead (soft head, cone ears pink inside, round glossy eyes with a highlight, a "w" mouth, whiskers, a red rope
+collar with a brass bell), a crow's nest, a patched sail with a paw sewn on both faces, grappling hooks on coiled
+lines, a barrel, a fish-bone pennant. Comic, never scary (polish-05 §5).
+
+## D1268 — The voyage seen in 3D
+VoyageCard's band is a small 3D view (its own world): the mothership with ShipMotion on a sea whose noise texture
+slides past, fog thicker in a fog event; pirates: their boat closes in from the far side while the hooks are out,
+then turns away. Window check pending.
+
+## D1269–D1270 — Hoshimi-jima's onsen and the Lantern Shrine; the soft style
+tools/blender/island_p5.py: island_onsen(_ruin) and island_lantern_shrine_ruin/_tower/_lit, shown by the island for
+the onsen and the shrine's stages. The owner on the first versions: "the join does not look smooth, and not cute
+round, redraw, more details". The soft style (shown first on the shrine, approved: "ok continue for the ship as
+well"): every part soft-edged (three bevel segments) and shaded smooth; rails, ribs, wales and ropes fully round;
+stones plump in pale mortar instead of dark gaps; roofs one curved surface (rolled ribs over the joins) or rows of round
+tiles; and more friendly details (steps, a studded door, a fat twisted shimenawa with tassels, stone lanterns, ema, an
+offering box, ferns and flowers).
+
+## D1271 — The ships and the onsen in the soft style
+sea_ships.py routes its parts through soft wrappers (box, sweep, loft, cyl; round nail studs; tile_roof_soft), shared
+with island_p5.py: warmer, tighter hull seams; the stern house's roof of round tiles; the cat's face made friendly.
+
+## D1272 — The pirates' boat carries the game's own cat
+The owner: "the cat on the ship looks weird; take ref from the cat model we have and redraw". The hand-built carved head
+is gone: the bow carries the game's ginger cat itself (assets/models/animals/pet_ginger_cat.glb: its rest pose baked,
+its rig and a stray helper sphere dropped by sea_ships.place_model), 0.62 m tall on a round plinth, facing out to sea,
+a little black pirate cap with a white spot on its head. Same fur, eyes, collar and bell as the pet in the game.
+
+## D1273 — The lodge, the reef pier, the sea cave and the island fields (soft style)
+island_p5.py: island_lodge(_ruin) (a two-storey ryokan: lit shoji on both floors, a veranda, a balcony with a rail and
+chochin, a pent roof and a main roof of round tiles, a noren, a kanban, a stone path, a potted pine of real needles;
+ruined: grey boards, torn shoji, tiles gone, a sagging rail, the sign fallen, creepers, leaves), island_reef_pier(_ruin)
+(planks on roped piles over a bed of staghorn, brain and fan corals and sea grass, a diving platform with a ladder and a
+rope rail with a shell garland, pearl baskets, oysters, a glass float; ruined: rotten planks gone, piles leaning, nets
+tangled, pale corals), island_sea_cave(_closed) (a cliff of smooth natural rocks round the dark mouth, ferns, a rope
+fence, a lantern, a sign, sea glass and shells, a tide pool with a starfish; closed: rocks fallen in the mouth) and
+island_fields(_overgrown) (ridged rows of jointed sugar cane, a roller press, cut cane bundles, a basket of kokuto;
+overgrown: weeds, fallen canes, the press broken). The island's projects show them.
+
+## D1274 — The milestones' unique decorations (polish-05 §14)
+tools/blender/milestone_decor.py in the soft style: decor_farm_monument (a stone farmer spirit in a layered straw
+raincoat with a rice sheaf, carved rice ears on the plinth, offerings, flowers), decor_golden_koi_pond (a stone rim,
+golden koi, lotus pads, a bud and an open flower, a red arched bridge), decor_market_gate_arch (a timber gate with a
+tiled cap, a name board, two rows of red and white chochin, paper streamers), decor_festival_boat (a vermilion-edged
+boat, a red tasselled canopy, a drum, lanterns, streamers in five colours), decor_mountain_shrine (a hokora with a bark
+roof and chigi, a bell rope, a torii, a stone lantern, a mossy boulder, ferns) and decor_mountain_pet (the game's
+white hare on a coiled straw cushion). Each is a build piece tagged "gift" and "milestone": never in the shop, given by
+its milestone's 100% (MilestoneStages). Catalogue icons rendered from the models in Blender (lit, transparent); the
+game's own icon capture needs a window and can redo them later.
+
+## D1275 — Nine new goods: the partners' imports and the island's own
+Items (data/items): spices, coconut (Port Kohaku sells them now), cocoa, coffee beans, old books (Port Seiran), all
+imported goods from level 9 (so the Import shop's requests can ask for them); shikwasa, pineapple, island goya (fruit,
+the vegetable store) and parrotfish (reef_fish, an island fish) from level 10. Hoshimi-jima's projects now yield them:
+the port and beach parrotfish (was isaki), the keeper's house goya (was ashitaba), the onsen pineapple, the lodge
+shikwasa. Pictures: tools/blender/new_goods.py in the soft realistic style (each grain, bean, wart, scale and fruitlet a
+part of its own), rendered lit and transparent into assets/ui/art/items; hand-drawn line icons (64 grid, white strokes,
+svg scale 2). No recipes use them yet.
+
+## D1276 — The new goods' pictures redrawn more realistic
+The owner: "make it look more realistic style, it still looks AI generated". tools/blender/icon_render.py renders a
+good straight from Blender (Cycles, denoised) instead of through a glb's flat colours: every material gets a surface of
+its kind (cloth weave, husk fibre, peel pores, bean and grain speckle, wood and bark grain, paper, leaf veins, fish
+scales) driving both its colour (a broad drift and finer shading in the hollows) and a bump, its own roughness, a little
+light through fruit skins; a warm key, a cool fill and a rim light, full colour (no film desaturation), no ground.
+The models lost what read as generated: the peels' rows of identical dots (pores are in the surface now), the fish's
+studded scales and stick fins (scales in the surface, a darker back, fins as membranes with rays, a crescent tail), the
+goya's identical wart balls (low ridges) and a floating cut end. RENDER_TO=<dir> blender -b --python
+tools/blender/new_goods.py renders them.
+The milestone decorations' six icons rendered the same way (stone, wood, tile, straw, water, cloth and plant surfaces
+added to icon_render's kinds; a painted model, the hare, keeps its own texture).
+
+## D1277 — Milestone decorations redrawn from real things, not assembled shapes
+The owner: "these also need redrawing more realistic, not AI generated". The farm monument is now a roadside stone
+farmer deity as carved in rice country: one rough upright field stone on a low natural slab, the figure carved shallowly
+in its face (head under a kasa, a bowl and a rice paddle, robe lines), a faded red cloth bib tied on, lichen and stains,
+moss, a stone cup of rice grains, a bamboo vase of wild flowers, a sheaf leaning on it. The koi pond: an uneven shore of
+big flat stones and small ones, moss in the gaps, a dark bed with pebbles, green water, koi of real length and curve,
+notched lily pads, a layered water lily, irises, a two-plank bridge on stone posts (the red toy bridge gone). The
+mountain shrine's torii built at full size and scaled, so its posts and beam keep a real torii's proportions.
+
+## D1278 — No level much longer than the one before (the owner overrides §12.3's later targets)
+The owner (21 Dec): "level 3 to 4 takes too long, reduce it; what about other levels; it is boring doing the same
+thing again and again". The bot measured each level on D1261's table: 16, 33, 52, 63, 111, 125, 238, 311, 404 minutes
+for levels 1→2 … 9→10 (and 7 h a level after): each step from level 5 on nearly doubled. GameState.LEVEL_XP now aims
+at about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes, then 2½–4½ h for the reward levels. Bot after (farm / market /
+decorator): 3→4 34 / 33 / 42 min; level 5 at 2.0 / 2.0 / 2.5 h; level 8 at 4.9 / 5.2 / 6.7 h; level 10 at 8.4 / 9.2 /
+11.4 h; the port at 7–9 h, the mothership at 15–19 h. This is faster than polish-05 §12.3 for levels 8–10 (12–15 h,
+25–35 h): the owner's newer word wins; the long goals stay in the mothership's cost and the island's projects.
+
+## D1279 — Every level's XP halved
+The owner: "still too long, reduce it by half". GameState.LEVEL_XP halved (level 2 210 XP, 3→4 890, 9→10 6,810).
+Bot (farm): 9, 14, 16, 20, 27, 28, 38, 46, 57 minutes for levels 1→2 … 9→10, then 66–98 min; level 5 at 1.0 h, level 8
+at 2.5 h, level 10 at 4.2 h; the port at 3.8 h, the mothership at 11.2 h (its 88,888 coins are now the long wait).
+
+## D1280 — "Hide tips" no longer turns off the ? button
+The owner: "after Hide tips on the last one, the question mark button doesn't work any more". Hide tips set
+guides_seen "coach_off", and the coach then hid everything, including the guide a ? press starts (chapters 1–2 point
+their steps out through the coach). Now Hide tips stops only the tips that come by themselves (and the guide on screen);
+a ? pressed afterwards is still guided step by step.
+
+## D1281 — Close countdowns on the level-up card (5 s) and the picked reward pack (3 s)
+The owner: "a countdown on the level-up modal: after it the player can click ✕ or press Esc to close; the reward card
+after it is selected can be closed by Esc too, with about 3 s; the level-up modal 5 s". CloseCountdown (a child of a ✕
+button) holds the ✕ shut and dimmed for its seconds, the seconds left written on it, then opens it; the card's Esc
+waits for it too. LevelUpCard: 5 s from when it opens (its Open the skill tree / Hire one now buttons still work at
+once). PackPick: after a card is picked and the packs have turned, its ✕ and Esc after 3 s (before a pick the ✕
+closes at once: nothing claimed, D997). Test test_close_countdown.
+
+## D1282 — The level-up card's countdown is 3 s too
+The owner: "reduce level up to 3 s as well". LevelUpCard.CLOSE_AFTER 5 → 3 s, the same as the picked reward pack.
+
+## D1283 — The ✕ closes any time (only Esc waits); no giant on the night the giants' level comes
+- The owner: "the countdown is for Esc to close only; clicking ✕ can still close any time". CloseCountdown no longer
+  disables or dims the ✕: it shows "Esc 3… 2… 1" small under it, and only the card's Esc waits for it (the level-up
+  card and the picked reward pack).
+- The owner: "the first night of the level, don't let the giant out: wait till the next night". GameState.add_xp keeps
+  the game day each level came (lifetime level_day_<n>, +1); GiantRules.plan_for gives no giant on or before the day
+  the giants' level (3) was reached, so the next night is the first. Older saves (no day kept) are unchanged. Test
+  test_giants.test_no_giant_on_the_night_the_level_came.
+
+## D1284 — The thief's and the giant's red notice close every card in front
+The owner: "clicking the red notice of the giant and the thief, all modals need to close, even the level-up and the
+reward card". GamePlay.close_all_modals(everything) also closes the cards D1188 kept (the level-up card, reward packs
+and the pack picker, milestone and day-report cards, through their own close so the next queued card still follows)
+and answers No to any trade/reward card on screen; the title and the farmhouse inside stay. The thief's and the
+giant's notices call it with everything.
+
+## D1285 — Chapter 6 starts with "Reach town level 4"; the feed mill opens at level 3
+The owner: "chapter 6: put reach town level 4 first, and the feed mill opens at level 3". Chapter 6's goals in order:
+Reach town level 4, Fill 2 orders, Build a feed mill, Build a duck house, Plant a yuzu tree, Harvest 20 times. The feed
+mill's unlock level 4 → 3 (data and tools/data/farm_buildings.py); its duck feed was already level 3, the other feeds
+keep their levels.
+
+## D1286 — The staff's welcome card closes with Esc; the staff window comes back after it
+The owner: "the hired staff's role card needs to close by Esc too; after Hire one now on the level-up card, closing it
+should reopen the staff window". A CatalogWindow stepped aside under a card (hidden by ModalGate) still answered Esc and
+closed itself, taking the card's Esc: now only a window on screen answers Esc. GamePlay._welcome remembers the staff
+window (its tab, day or night) open when someone was hired and reopens it if it is gone once the card closes.
+
+## D1287 — A click on a card never reaches the world under it
+The owner: "clicking a task on the chapter or challenge card also opened the shrine under it". A press that starts on
+the interface (GamePlay._input, ModalGate.pointer_over_ui) now never turns into a world click, even when its release
+reaches the world because the press redrew or closed the card it was on.
+
+## D1288 — Esc never opens the menu behind a pop-up
+The owner: "during the reward card's countdown, Esc on the level-up card opened the Settings menu". The level-up card
+and the pack picker take Esc even while their countdown runs, and Places opens its menu on Esc only when no pop-up is on
+screen (the pack card's first 0.6 s too).
+
+## D1289 — The previous window comes back when any pop-up over it closes
+The owner (a picture of Customers in town now): "closing the talk opened from this should open this again; make sure
+the previous modal reopens for every modal closed".
+- Talks (CustomerChat) opened from a window (Customers in town, the customers lists, the Customer Book, a profile) no
+  longer close it: ModalGate sets it aside under the talk and brings it back when the talk closes.
+- Windows opened from a window's button (a profile, the staff, the storehouse, orders, books, Your places, from guides
+  and stores) keep it as their parent (_open_from) instead of closing it: closing them shows it again.
+- open_window keeps any window already open (on screen or set aside) under a new one with another title, wherever the
+  click came from (D426 needed a click inside it): closing the new one always returns to it. The same window opened
+  again still replaces itself; travelling to another place still closes windows.
+
+## D1290 — Guards by night too
+The owner: "add guards by night too". Two night guards on the Guards tab's By night side: Komainu (the stone
+guardian lion-dog spirit, y12, level 5, 420 coins, wage 24) and Tengu (y07, level 6, 620 coins, wage 32), the cast's
+own models and portraits. Each guard keeps its watch by the market's clock (ThiefRules.on_watch): the day guards 5 am to
+7 pm, the night guards 7 pm to 5 am; only guards on watch patrol and catch (thieves come at any hour, events.tres).
+A spirit on watch is never also a customer (busy_ids). Before this, the day guards worked day and night: an older save
+now needs a night guard for the night. Tests test_staff_skills.test_night_guards_keep_the_night_watch.
+
+## D1291 — A shop's seats go with it
+The owner (a picture of stools and tray tables left on the grass): "after placing the dango café and clicking ✕, its
+seats were left on the ground; check all the others". The seats (eating stools, tray tables, the waiting bench and its
+待 plaque) are drawn in their own holder (Seats_<lot>) beside the shop, and nothing removed it when the shop went. Each
+view refresh (also in build mode) now drops the holders of shops no longer standing: taken back with ✕, sold, stored,
+moved to another lot. It was the only drawing of a shop's kept outside its own model.
+
+## D1292 — A talk opened from a window returns to it
+The owner (Customers in town now): "Talk here, close the talk: this window doesn't come back". Opening the talk ran the
+HUD's pop-up closers, the window's own among them. The open window's closer is now kept through it: ModalGate sets the
+window aside under the talk and shows it again after. A customer's order or wish, told in the talk, opens once that
+window is closed (its bubble sits in the world, under any window).
+
+## D1293 — Talk to 3 customers (chapter 3); talks earn experience
+The owner: "add a talk to customers task to chapter 3; talking to customers also earns XP". c3_talk (Talk to 3
+customers, 30 coins, 10 XP; kind talk: each first talk with someone, earlier talks count). A first talk 10 XP (was 5),
+a talk again 2 XP once a game day for each customer; a toast says it. Its guide opens Customers in town now.
+
+## D1294 — A Build task counts only what is placed and kept
+The owner: "a build task should count only once the player places and saves it; placed then removed, it still counted".
+Build tasks (build_*) now count what stands now (built_now: paid pieces, lots, farm buildings, any copy), not every
+placement ever made; while build mode is open a Build task is never done or claimable: what was just placed counts once
+kept with Done. Taken back with ✕, sold or stored: no longer counted.
+
+## D1295 — The Esc countdown moves from the reward card to the day's report
+The owner: "remove the Esc countdown from the reward card, add it to the daily report". The pack picker's Esc closes it
+at once again; the day-over card and the market report scroll wait 3 s for Esc (their ✕ any time), as the level-up card.
+
+## D1296 — Farm helpers a level sooner; chapter 6 hires staff
+The owner: "helpers unlock a level sooner; add hiring staff, specific roles, from chapter 6". Every farm helper's
+unlock level −1 (night tsukumo 2 and 4, day helpers 4 and 6). Chapter 6 adds Hire a farm helper by day (helpers_day) and
+Hire a seller (sellers: a new kind, any seller by day or night; its guide opens Staff's Sellers tab; locked until the
+first seller's level). Both 60 coins, 15 XP, after Reach town level 4.
+
+## D1297 — The liner's tourists spend more
+polish-05 §4: SeaTrade.tourist_spend (×1.5 for the tourists' share of the crowd) was computed but never paid. Each sale
+while the liner is in port now pays it (MarketRules._sell, after specials, skills and discounts).
+
+## D1298 — The market scene feeds the mood
+polish-05 §6: "customer left" (a customer gives up on a line), "queue long" (6 or more waiting at a store) and "stall
+empty long" (a shelf empty 2 game hours while the market is open) now lower the mood from the market itself. Each
+store's queue and empty-shelf drops count once per 5 minutes, so a long line costs a little, not every second.
+
+## D1299 — The forecast shows the liner
+polish-05 §4: each forecast day lists "Tourist liner in port 06:00–18:00" when it docks that day (port repaired, a
+visit with tourists).
+
+## D1300 — Beauty: daily tasks and the tidy-farm bonus
+polish-05 §11: two daily tasks from level 3, Place 1–3 lanterns and Put 1–2 pieces of furniture in your farmhouse (they
+raise market beauty and coziness, buyable at that level). Farm helpers' rounds run up to 10% faster on a tidy farm
+(Beauty.helper_speed). "Reach beauty N" tasks wait: a score has no counter for "since the task came".
+
+## D1301 — Challenge status markers and Claim all
+polish-05 §13: StatusMarker, one shape each (white dot: new; orange pulsing diamond with the time left: its last 10% or
+under 5 minutes; gold round ✓: a reward to claim; ongoing: nothing, its row has its count). On each challenge row's
+picture, and the most urgent on the Challenges button (✓ > orange > white). New clears once the challenges card has
+been shown; ✓ clears once claimed. Claim all (2 or more ready): one request (daily_task_claim_all), one toast.
+
+## D1302 — Milestones: their book tab, % everywhere, and their bonuses
+polish-05 §14: Books has a Milestones tab (a dot while a stage waits): each milestone's name, a % bar with its count,
+what its 100% gives and its title, and four stage buttons (25/50/75: coins + kokorozuke; 100: the big reward and the
+unique decoration into Build's Owned), a gold ✓ marker on each ready one; claimed ones ticked. The Town overview lists
+every milestone's % (✓ when a stage waits); the land office shows Market landowner % on its land tab and Market waters %
+on its waters tab. The 100% bonuses now work: farm waters, helpers' fishing rest ×0.9; market waters, the liner's
+tourists ×1.1; mountain cleared, one tool use in ten spared. Steam: no GodotSteam wiring exists in the project yet; the
+100% records milestone_<id> for when it does.
+
+## D1303 — The Lantern Festival, and the shrine calming the giants
+polish-05 §1 (projects 5 and 8): with the Lantern Shrine's stone tower rebuilt, one giant night in four stays quiet;
+with the flame relit, strong giant nights are a fifth as likely, and every full-moon night is the Lantern Festival: no
+giant to feed or fend off, the giants "come in peace", and a reward once that night (3,000 coins, 30 kokorozuke, the
+market's mood +10 through its "festival" source). The forecast says "Lantern Festival tonight". No festival scene yet
+(lanterns rising, giants strolling): the art list has it; the rules and the reward are tested.
+
+## D1304 — The level-10 card shows the mothership
+polish-05 §5: the level-10 card (mothership not yet unlocked) says she can now be unlocked and has Show me; Show me or
+closing the card goes to the market and brings the camera over the mothership at the port, zoomed in. No 3D preview in
+the card itself (a picture-in-card viewport costs frames on the level-up moment; the camera move shows the real ship).
+
+## D1305 — Market events while on the island stay as they are
+polish-05 §5 "while away": thieves already resolve without the player (D1123: guards round the stall catch them, else
+they get away with the usual capped loss). Giants only come while the player is at the market, so a night spent on the
+island or at sea passes with no giant: kinder than "defences only", in line with D96 (no friction). Kept.
+
+## D1306 — Beauty chapter steps
+polish-05 §11 ("add a few chapter steps"): Reach market beauty 50 (chapter 14), Reach farm tidiness 40 (chapter 15),
+Reach farmhouse coziness 30 (chapter 16), each read as it stands (state goals), 1,500 coins, 20 kokorozuke, 150 XP, with
+their guides. Targets sit mid-curve on Beauty's eased scales (about 150 atmosphere, 20 farm pieces, 11 cozy points).
+
+## D1307 — A giant's visit waits while the player is away from the market
+The owner: "the giant's bar resets when I go to another area and come back; the shrine bell too, and its position".
+Leaving the market ended the visit as "left" and reopened the night (D1195), so on return the giant came again from
+the gate with a full bar and fresh bells. Now the visit waits: the giant stays where it stood (the market scene is
+only set aside), its meter, what it ate and the bells' rests are kept, its goods bar hides; its time stops while away
+(giant_pause / giant_resume move `until` and the bells' rests on by the time away). A game closed mid-visit still
+tidies it away with no loss (D1195).
+
+## D1308 — No crash when a thing goes mid-swing; chopping and picking take half the time
+The owner (21 Dec): the game crashed while catching an animal on the mountain, and "the time to chop and pick everything
+is too long, half it". The crash: an object cleared (or a find caught) was freed while its tool was still knocking, and
+the next knock passed the freed node to `_shake(node: Node3D)`, which fails at the call. `_shake` now takes any value
+and checks it first; `_tool_work` stops knocking once the thing is gone. Every mountain object's swings are halved (big
+tree 150, tree 60, rock 80, bush 20, bees 40, cave 200, pond 75) and a forest find takes 4 knocks (was 7).
+
+## D1309 — The story's ending card and its reward
+The owner: "continue for what's left: the end game modal, reward". Before, finishing chapter 18 only switched the
+Chapters card to "the story is complete". Now the end opens its own card (EndingCard): a glowing lantern, "The lantern
+shines again", a few closing words, the journey in numbers (days, town level, customers met, goods sold, orders,
+harvests, fish, talks, thieves caught) and the ending's reward: 20,000 coins, 200 kokorozuke and 2,000 XP, claimed once
+through `ending_claim` (rule 6; the fanfare only after it is accepted, rule 7). Then "Keep playing" (free play: the
+challenges, milestones, the Lantern Festival). Closed unclaimed, it waits as the first row of the Chapters card; a save
+already past the end gets that row too. Tested headless only; not yet seen in a window.
+
+## D1310 — The Lantern Festival's scene
+D1303 gave the festival its rules and reward only. Now, while it is on and the player is at the market, a
+FestivalScene stands over the market: 40 paper sky lanterns (warm glowing paper, a dark frame ring) rise from round
+the middle, sway in a soft breeze and fade high up, new ones always rising; 5 of them carry real lights. Two giant
+spirits (by the night, from Daidarabotchi, Mikoshi-nyūdō, Yuki-nyūdō, Ōgama) stroll a slow loop of street points round
+the town's edge, stopping to look up: no meter, no smashing, nobody runs. The lanterns are built in code (no new art);
+a modelled sky lantern can replace the mesh later. Debug: F8 → "Lantern Festival now" (10 minutes). Tested headless
+only; not yet seen in a window.
+
+## D1311 — The market's touches: a day look and a night look for each step
+The owner: "finishing level 7, a little upgrade for the market about the lantern festival: goldfish lanterns flying,
+lighting up the market, and something else by day; then something for chapter 12, the mountain chapter, the
+mothership". Four touches (MarketTouches, drawn by MarketTouchesView, built in code):
+- Level 7, Goldfish lanterns: by night 14 glowing kingyo-chōchin swim slow circles over the streets (tails swinging,
+  a few real lights); by day festival flag lines sag across the market.
+- Chapter 12 done, Kites and river lanterns: by day three paper kites bob high on their strings; by night 18 tōrō
+  nagashi drift down the river.
+- Chapter 13 (the mountain path) done, Hawks and fireflies: hawks circling high by day; 60 fireflies by night.
+- The mothership, Gulls and fireworks: gulls circling the ship by day; a firework over the sea every few seconds by night.
+Each is told once at the market ("New for the market: …", `touch_seen`, rule 6). F8 → "Market touches on/off" shows all
+four (look only). Tested headless only; the CJK font subset still needs a rerun (deferred while the game is open).
+
+## D1312 — The touches' and the festival's own models
+The owner: "you generate". tools/blender/market_touches.py makes six models in the milestone decorations' soft
+realistic style, previewed first (docs/screenshots/touches, local): a paper sky lantern (ribbed washi, bamboo hoop and
+cross wires, the fuel cake's flame), a goldfish lantern (ribbed red paper, white belly, bulging eyes, dorsal and side
+fins, a split fan tail as its own part "Tail" that the game swings, a cord loop), a river lantern (a float of three
+boards, battens, washi walls with a painted lotus, a candle), an Edo kite (bamboo spars, a red sheet with a sun crest,
+bridle, a tail of bows), a gliding hawk and a gull. The festival's lanterns and the market touches now use them in
+place of the code shapes; birds glide and bank round their circle. The first goldfish (a ball with sticks) and the
+river lantern's ink mark were redrawn after the first preview.
+
+## D1313 — The touches' models redrawn from the real things, realistic and cute
+The owner: "looks AI generated, make it realistic and cute". tools/blender/market_touches.py rebuilt: washi a little
+crumpled with its fibres showing and glowing from within (icon_render: paper, feather and bamboo surfaces; "__glow"
+materials emit), the sky lantern's four sheets glued at raised seams, a bamboo hoop with nodes and thread bindings, a
+wax-paper fuel cake; the goldfish lantern as made in Yanai: a ribbed body painted red over a white belly with a wandering
+brush edge, big painted eyes with glints and a blush (the cute part), fins and tail of cut paper strips each its own
+length; the river lantern's crumpled walls with a lotus painted flat on each; the kite's sheet bowed over its spars with
+a brushed sun crest laid onto the curve; the hawk and gull built of single feathers (two rows of coverts, secondaries,
+fingered primaries, a tail fan) each its own length and shade, round heads with eye rings. Painted marks are fans of
+clean triangles (the first try rendered black).
+
+## D1314 — The hawk and the gull shaped like the real birds
+The owner: "the birds still look weird, make them look better and real". The birds were a sausage body, a ball head
+and combs of separate feather strips. Now: one smooth body lofted through elliptical sections from the forehead,
+through the neck and chest, to the tail's root (the head a touch big: cute); a wedge beak arching to its tip (the
+kite's hooked); wings lofted as a real airfoil (a thick rounded leading edge, thin behind) over a real outline from
+tables (the elbow forward, the wrist, a broad blunt hand with six spread fingers for the black kite, a long pointed hand
+for the gull, the gull's hand drooping); colours painted where the real birds have them (the kite's dark flight
+feathers and pale slanting bar, the gull's grey mantle, white trailing edge, black tip with a white mirror, white tail
+with a black band); only the feathers' tips free along the trailing edge, overlapping.
+
+## D1315 — Wings without combs
+The owner: "the wings and feathers look weird". The free feather strips along the trailing edge read as a comb, the
+kite's fingers as blobs. Now the trailing edge is the wing's own outline, scalloped softly by its flight feathers' round
+tips (64 stations along the span); each flight feather a slightly lighter or darker tone than its neighbours (±3.5%),
+no raised lines; the kite's six primaries real tapered feathers with round tips, curling up, a shaft on each; the
+flight feathers dark underneath too (the paler underside no longer shows at the edge); the tail's end scalloped,
+forked for the kite, rounded for the gull.
+
+## D1316 — The level-10 card shows the mothership
+HANDOFF listed "no 3D preview in the level-10 card" (D1304). Above its words and "Show me", the card now has a small
+3D window of its own (own world, clear background): the worn mothership under her tarp on a round patch of calm water,
+turning slowly and bobbing. Only the card with show_me_text has it; other level-ups stay as they were.
+
+## D1317 — The liner's tourists look like tourists
+HANDOFF (D1255): "no tourists' own look". While the liner is in port, the extra share of the day's crowd it brings
+((crowd − 1) / crowd, from SeaTrade.tourist_crowd) are tourists: each holds an old rangefinder camera in the left hand
+(tools/blender/market_touches.py tourist_camera_a: black leather between silver plates, a ringed lens, a leather wrist
+strap), and standing still, now and then (5–11 s) takes a photo: a quick white flash from the lens. The right hand stays
+free for what they buy. Day customers with hands only. A hat was left out: the cast's heads and hair differ too much to
+seat one without fitting each. Souvenirs as their own good: still not built.
+
+## D1318 — Souvenirs for the liner's tourists
+polish-05 §4: "tourists want souvenirs: crafted items and farm goods packed as gifts (craft table)". Four gift packs
+from level 9 at the craft table (180 s), sold at the goods store, about a third over their inputs' worth (economy.md):
+a matcha gift tin, a senbei gift box, a honey gift jar, yokan in furoshiki. ItemData.souvenir marks them (content, no
+code per good). Tourists (D1317) go first to a shop with a souvenir on its shelf (70%) and take souvenirs first at the
+counter. Pictures in tools/blender/new_goods.py (rendered lit), hand-drawn line icons; names in 10 languages. The CJK
+font subset was not rerun (the game was open): some of the new names' characters may show as boxes until it is.
+
+## D1319 — Build mode on the island
+polish-05 §1, Project 2 (the keeper's house) unlocks "island storehouse, island build mode". Build (button or B) now
+works on Hoshimi-jima once the keeper's house is restored (before, a toast says to repair it): the catalogue's
+decorations only (no stalls, trees, plots, workshops or pens), set down in the village (IslandBase.VILLAGE) on dry
+land; the island's own rocks, trees and project places can't be chosen, moved or sold. What is placed is kept in the
+island's own edits (PlaceBase applies them on load like the farm's); sell_decor takes a place ("farm" or "island";
+on the island only what the player set down). The storehouse stays the one shared storehouse: a second one would
+only split the same goods. Tested by rules (test_island_build); not yet seen in a window.
+
+## D1320 — The imports and the island's goods go into recipes
+polish-05 §1: island resources "unlock new recipes on the mainland"; HANDOFF: "no recipes use them yet". Six goods in
+the existing workshops, each ~1.5× its inputs' worth like the others there (economy.md): coffee milk, hot cocoa and
+spiced milk tea (tea roaster, level 9), coconut mochi (sweets kitchen, 9), pineapple jam with shikwasa (jam kitchen,
+10), smoked parrotfish (smokehouse, 10); sold at the tea, sweets and fish stores. Pictures in new_goods.py, line icons,
+names in 10 languages. Island goya, books and the pearls stay as they are (goya in the vegetable store; books and
+pearls sold or asked for as they are). test_economy_check now counts the partners' imports and the island's yields as
+sources.
+
+## D1321 — The giant's card: health and goods together over it
+The owner's screenshot: "combine this both health bar and navbar together on top of the giant, make it look good".
+The satisfaction panel over its head (GiantMeter's sprite) and the goods strip at the bottom are one card now
+(GiantBar), on the screen over the giant's head and following it (kept inside the screen and above the bottom bar):
+the round portrait, its name and the night's strength as a coloured chip, the clock and time left (red in the last
+20 s); the bar that fills (the fine and grand packs' marks, the percent inside); the goods as tiles to click; what to
+do and the turning tips, small, under them. Folded: the face, name, time and the bar. GiantMeter stays as the point
+over its head the card follows (it no longer draws itself). A click on the giant bounces the card.
+
+## D1322 — A giant never stands stuck
+The owner's screenshot: "Yuki is stuck here". A stun (a brazier dazzling Yuki-nyūdō), or a frost breath that ended
+while a stun ran, stopped its walk, and nothing sent it on: it stood among the stalls till its time ran out. Each
+second now, a giant that should be walking (not at its stop, not counting down at a building, not stunned, not
+hopping) but stands still sets off again after 2 s; after 6 s still, it lets that target go and picks another.
+
+## D1323 — The order keeper rushes down the whole chain
+The owner: "the order keeper can rush anything: ingredients, recipes' goods, animals, factories, trees, crops". He
+did rush crops, animals, trees and a factory's front batch, but: an ingredient already growing or cooking counted as
+"on its way" and was never rushed (the wheat growing for bread just waited); he looked only two steps down the
+recipes; and in a factory he rushed only the front batch, not the one the order needed further back. Now
+(GamePlay.keeper_rush_tries): what the orders lack, and down KEEPER_RUSH_DEPTH (4) steps what it is made from, each
+short by what is stored and ready to collect (growing or cooking counts as short: it is what a rush is for); a batch
+already cooking needs no ingredients hurried for it; every batch of every factory is looked at, the needed one rushed
+itself; ripe trees count as ready. Still one rush at a time, paid with coins (else kokorozuke), when he is allowed to.
+
+## D1324 — The pharmacy by the school
+The owner: "move the pharmacy somewhere else", then "by the school". It moves (its uid kept, Midori-sensei with it)
+to the school's south-west corner (PHARMACY_AT (29, 50)), its door on the school lane, the quiet side away from the
+shops; the nearest place there that fits on the player's own land first, its door on a path or a short dirt path
+(at most 4 tiles, laid for it like a placed building's, D605) laid to it, the turn needing the fewest tiles. Every
+save once (town_extras 12) and every new game. On the owner's save: (25, 39) → (29, 50), one dirt tile.
+
+## D1325 — Four guards by day and four by night at each post
+The owner: "the guard post can have up to 8: 4 by night, 4 by day". guards_per_post (4) is now each watch's limit:
+the day guards (the two human guards) and the night guards (Komainu, Tengu) are counted apart, every guard placed
+there counted whether on watch now or not (before, only the ones on watch now counted, so the limit moved with the
+clock). Hiring puts a guard at the first post with room on their watch; the post's window shows "By day n/4" and
+"By night n/4", each guard's watch, and greys out hiring or moving one whose watch is full.
+
+## D1326 — A notification's goods open their details
+The owner: "the item on this notification should be clickable to see the details". The goods' pictures in a
+notification (the giant's loved goods, D1189) sit on the notification's own button, so their usual click (D806) was
+off; each now takes the click itself and opens the good's card (pointing hand and "Click to see details").
+
+## D1327 — Level 7's little lantern festival: kites by day, goldfish lanterns by night
+The owner: "when the player reaches level 7, a little lantern festival: in the day the kites, at night the lanterns
+floating". Level 7's touch ("Little lantern festival") now shows the paper kites by day (they were chapter 12's) and
+the glowing goldfish lanterns floating over the streets by night, as before. The festival flag lines it had by day
+go to chapter 12's touch ("Festival flags and river lanterns"), which keeps the river lanterns by night. The touches'
+ids are unchanged (old saves keep what they were told). The full-moon Lantern Festival (D1303) is separate.
+
+## D1328 — The level-7 card tells of the little lantern festival
+The owner: "the level up to 7 should tell the player about the lantern festival". The level-up card has a news row
+(LevelUpCard.news: icon, gold title, words, in a warm framed box over the unlocks); at level 7 it reads "The market
+celebrates: Little lantern festival" with the touch's own words (kites by day, goldfish lanterns by night). The
+market's "New for the market" toast still comes the first time the player is at the market after it.
+
+## D1329 — The other market touches are told on a card
+The owner, after D1328: "what about the others". Chapter 12's touch (festival flags and river lanterns), chapter 13's
+(hawks and fireflies) and the mothership's (gulls and fireworks) were only a line in the notifications. Now each is
+also told once on a card (NeedCard: the touch's icon, "The market celebrates: <name>", its words, one "Lovely" button),
+the first time the player is at the market after it opens (with the notification as before). Level 7's stays on its
+level card (D1328). A touch already told in a save is not told again.
+
+## D1330 — The giant's card fixed at the bottom right
+The owner: "I change my mind: put it fixed at the right bottom". The giant's card (D1321) no longer follows the giant:
+it stands at the bottom right of the screen, just left of the Map and Toolkit buttons, its foot on the screen's bottom
+edge. Everything in it is as before (face, name, strength, time, bar, goods, tips; folding).
+Kites (D1327) seen in a window at midday: at 17–22 m and ×1.4 they flew above the top of the market's view (only
+their strings showed); now ×1.6 at 12–15 m, in sight from the usual camera.
+
+## D1331 — From the windowed screenshots: the alert under windows, warm goldfish lanterns, painted kite backs
+The owner: "yep fix them", after the D1330 screenshots.
+- The giant's (and the thief's) held notice was drawn over every window and card (the toast layer is 80), hiding
+  their titles. A held notice now steps aside while any pop-up or window is open (ModalGate.any_open) and comes back
+  when it closes; short plain notices still show over windows.
+- The level-7 card's "New to try" pictures were not broken: they sat below the card's fold (the card scrolls). Nothing
+  changed there.
+- The goldfish lanterns read pale cream at night: soft.gdshader mixes its warm cream glow_colour half into the
+  emission. Their red paper now glows red-orange (glow_colour (1, 0.3, 0.12), 2.4), the white paper low and warm (0.7).
+- From the market's camera a kite shows its back, which was plain red: the sun crest, ink ring and ink bands are now
+  painted on the back too (as seen through washi against the sky), under the spars. kite_a.glb rebuilt.
+
+## D1332 — Level 7's festival: kites and flags by day, goldfish lanterns and lantern strings by night; a setting
+The owner: "what about the festival flags in the day you added before, it looked good; at night we add the lantern
+strings; also this can be removed in the settings for the player". Level 7's "Little lantern festival" now shows by
+day the kites (D1327) and the festival flags again (five lines over the middle); by night the goldfish lanterns and
+six strings of small round chōchin across the streets, red and warm amber in turn, lit (a light every fourth; first
+cream ones with dark caps read as eyes from above: warmer paper, small brown caps). Chapter 12's touch keeps the flags
+by day, now reaching across the whole market (six lines, wider), and the river lanterns by night. Settings, Graphics:
+"Festival decorations at the market (kites, flags, lanterns, birds, fireworks)", on by default, this device only
+(MarketTouches.shown); off, nothing of the touches is drawn (they still open and are told).
+
+## D1333 — The festival decorations along the market's streets
+The owner: "the strings are not organised: they should be around the market, not just focused at the gate; the same
+for the lanterns and kites". They were chords of a circle round the market's middle. Now (MarketTouchesView) the flags
+by day and the lantern strings by night run along the market's own streets: every straight run of path cells
+(4 cells or more, cut at 7) from the market's grid, 4 m up, the longest first and none within 7 m of another, at most
+16 (level 7's flags: the first 10; chapter 12's: all). The goldfish lanterns float over 14 street spots and the four
+kites fly over 4, each spread as far apart as they go over the market's streets (no grid, as in the tests: the old
+ring). Seen in a window, day and night, close and over the whole market.
+
+## D1334 — More kites and lanterns, of more kinds
+The owner: "too few kites and lanterns; add more kinds of kites and lanterns". Two new kites (tools/blender/
+market_touches.py, painted on both faces like kite_a): kite_b, an indigo six-sided rokkaku with a white seigaiha wave
+crest and a long tail of bows, and kite_c, a yellow diamond with a black tomoe ring, a red border and two tails. Level 7
+now flies 8 kites (was 4), the three designs in turn, spread over the streets. By night 22 goldfish lanterns (was 14) in
+three colourings (red and white, all red, golden), plus 10 paper sky lanterns that rise slowly from over the streets to
+about 19 m, fade, and rise again (a light in every third).
+
+## D1335 — The festival decorations cover all the land the player owns, bought land too
+The owner: "the decorations should be all round the map, and when the player buys more land, there too". The view
+(MarketTouchesView) drew only round the market's streets and was rebuilt only when the touch or day/night changed. Now
+its places are the streets on owned land plus open dry ground every 10 m on every owned plot; kites, goldfish lanterns
+and sky lanterns spread over them, their numbers growing with each plot bought (+3 kites, +7 goldfish, +4 sky lanterns
+a plot), the strings' cap too (+6 a plot), and a plot with no street yet gets strings of its own over its open ground.
+Level 7's flags take two thirds of the strings. Buying land or laying paths redraws them (the land is part of the
+view's key). The farthest-point spread is now k × n (was k² × n).
+
+## D1336 — The kites and lanterns take no weather
+The owner: "the kites and lanterns should not be affected by the weather". The festival models (kites, goldfish, river,
+sky, string and floating lanterns) join ToonMaterials.CLEAN_OF_SNOW, and soft.gdshader now skips the rain's darkening
+and gloss on any material that takes no snow (snow_take 0), as toon.gdshader already did, so the kites, lanterns,
+characters and goods stay clean in rain as in snow. Test: the kites, goldfish and sky lanterns, in the soft look, have
+no part that takes snow.
+
+## D1337 — Level 7 to 8 takes a third
+The owner: "from level 7 to level 8 takes too long, reduce it to a third". LEVEL_XP[7]: 3570 → 1190. It is now below
+level 6 to 7 (2140); the "each level longer" test skips that step. The owner's save (level 7, 3076 XP) reaches level 8
+with the next XP, carrying the rest.
+
+## D1338 — Catching a wild animal: a meter, kept inside its fences
+The owner (on Chapter 13's "Catch or calm a wild mountain animal"): "keep clicking it, each click one net; it keeps
+running and hiding; it should have the percentage bar; it should stay inside its area's fences; the percentage goes
+back down slowly to 0 if the player stops". An animal (not a bug: bugs keep their luck) is now caught by a meter in
+the rules (CatchRules.meter): each try, one use of its tool (the trap), adds 100 / (4 + tier) percent (more with the
+Gathering skills); 100 catches it; 3 s after the last try it falls 2.5 % a second, to 0. It never gets away now: it
+runs and hides until caught. The ring with its percent (the mountain clearing's) follows over it (CatchMeter), sized
+in screen pixels; the next click may come while it runs. On the mountain it runs and wanders only inside the area its
+spot is in (MountainClear's rect, fenced where it meets a closed one; AnimalMotion.bounds), 1.5 m from the edge. The
+goal's "How to do it" now tells this (it said only "keep playing"). Seen in a window on the owner's save: 27.5 %,
+55 %, falling when left, caught at the fifth click, inside its area after every run.
+
+## D1339 — The lantern and flag strings are on the tiles
+The owner: "a rule for the lantern and flag strings: they are on the tiles, so when the player places a building and
+its tiles appear, the string appears on them too". The strings run only over path tiles (D1335's strings over open
+ground are gone), runs of 2 tiles or more (a building's short path too), 5 m apart, up to 24 + 10 a plot bought; the
+flags by day on every street, like the lanterns by night; the view is drawn again when tiles are laid, taken up or
+moved (its key has where the tiles are, not only how many). No tiles, no strings.
+
+## D1340 — The animals run forwards
+The owner: "the animals run backwards: they should run forwards". AnimalMotion turned the model by its own turn
+toward the way it went, in the world; a model on a turned spot (the woods' and the mountain's animals) then faced
+another way, backwards on a spot turned round. Now the way it goes less the turn of what it stands on (_face). In the
+window: its front along its run (0.96–1.0).
+
+## D1341 — The mountain's animals live inside the open area's fences, and stop blinking
+The owner: "when I interact with anything on the mountain, the animal model blinks" (and, D1338: "inside the fences,
+not outside"). The mountain view (MountainView._gather_spots) hid every gathering spot of an area not yet cleared,
+and the game's refresh (_show_orchard) showed the animals there again: they flipped at every interaction (270 times in
+a probe's refreshes). All of them lived in areas not open (0, 1, 2, 7; the owner has area 4). Now a mountain animal
+whose spot is in an area not open lives at a place fixed by its spot's number in an open area (_mountain_home), and
+only the game shows or hides an animal. In the window: 0 flips, all nine in area 4.
+
+## D1342 — The forest keeps its catch chance; its animals run for the caves; three more caves
+The owner: "in the forest don't show the percentage: it has the rate of catching; when the animal runs into a cave
+it got away: place more caves in the forest; let the animal being caught run toward the cave to escape". The meter
+(D1338) is the mountain's only (CatchRules.uses_meter); the forest's animals keep their chance a try and may get away
+into a cave, as before. A forest animal that runs off now runs toward the nearest cave, stopping 2.5 m short (in it,
+it got away). Three more caves in the forest (tools/data/forest_layout.py, added last: every older piece keeps its
+number), 20 m or more from the first three.
+
+## D1343 — Clearing the mountain: a click is a swing, holding no longer goes on
+The owner: "chopping trees, picking rocks: once a click, not continuing"; chose "about 10× fewer". Holding the mouse
+no longer swings on (it did, about 5 a second); each press is one swing, and every object needs a tenth of its swings
+(MountainClear.need_of, at least 1): a bush 2, a small tree 6, a rock 8, a big tree 15, a cave 20 clicks. One tool use
+per object and the same experience as before; a helper's turn 3 swings (was 25). In the window: one press, one hit.
+
+## D1344 — The hover picks the object under the mouse, on the mountain and in the woods
+The owner: "fix the hover to the exact object in the forest and the mountain". The mountain's objects and the woods'
+finds were picked by the ground point nearest them, before anything else: a tall tree's top pointed at the ground
+behind it, and an object near an animal or a plant took its hover and click. Now (RayPick) each is hit by its own
+shape along the mouse's ray, and only if nearer than any spot, field or building under the mouse; the ground point
+only when nothing to use is under the mouse. The mountain's object under the mouse glows alone. In the window, the
+tops of 33 objects: 24 picked as themselves (the ground pick: 3); the rest the probe's point off the object, or one
+standing in front.
+
+## D1345 — The forest's tools on hover: the tool and its uses left
+The owner: "in the forest the chopping, picking and catching use tools: show the tool's animation and how many are
+left on hover". The hover's tool picture (D511) now has its uses left under it ("×1132"; the food in hand for an
+animal calmed with food), red at 0; a bug's tree shows the net too. The tool's own animation at a click was there
+(_tool_work; the net's swing at a chase).
+
+## D1346 — A chased animal runs non-stop for its cave, through the trees; a cage on it, the net for bugs only
+The owner: "the animal keeps running, non-stop, toward the cave, hiding in the trees, so the player needs to follow it
+to catch it; when it reaches the cave it disappears; catching an animal has no net animation, just the cage on it";
+and "the net animation is only for bugs". The meter (D1338) is gone. An animal's first try starts its run
+(CatchRules.RUN_SECONDS 14 s to its cave); every click on it while it runs is a try (a trap use, a chance), the trap's
+cage coming down on it without stopping it. It runs from tree to tree to a cave about its time's run away, never
+stopping on the way; in the cave it is gone (`chase_lost`, from its arrival, or a try after its time). It never gets
+away by luck any more, only by its cave. In the window: 41 m in 16 s, no stall, gone in the cave.
+On the mountain ("it keeps running to the cave or hiding under the trees not cleared, so the player has to clear the
+tree first") it runs about its own area and hides under an object of its area not yet cleared; cleared, it comes out
+and runs on. No cave time there: it is never lost.
+
+## D1347 — The mountain's animals: each area its own, with a trap, no feed
+The owner: "each area has its own animals, and to catch them needs tools, no feed". The mountain's animal spots are
+1–2 to an area (the two areas with three give one each to the two with none: MountainClear.ANIMAL_HOMES); an
+animal is out, and can be chased, only once its own area is open (D1341's moving into an open area is gone). The serow
+is chased and caught with a trap like the others (was calmed with goat feed); the area's rare animal too (was the net).
+
+## D1348 — The forest: one chop, dig or cut at a time
+The owner: "chopping a tree, the player can't click other trees: they wait until the current one is done". A click on
+another find while the player's own work is under way does nothing.
+
+## D1349 — The mountain: a swing a tool use; held, the tool strikes on until let go; no uses on its hover
+The owner: "each click on the object counts as one tool and shows the tool animation; pressing the mouse, the tool
+animation until the player releases"; chose "keeps chopping" and "one use per swing". The press is a swing; held, a
+stroke every 0.45 s, each a swing and a use of its tool; let go, it stops; its tool used up while held, Iwao's
+buying card. Helpers keep one use for an object. The uses left (D1345) show on the forest's hover only. In the
+window: held 2 s, 5 swings, stopped at the release.
+
+## D1350 — The giant's time-out runs while the player is away from the market
+The owner: "when I am away from the market the giant's time-out should keep running; now it stops". D1307's pause is
+gone (a visit paused before is resumed once); its time up while the player is away, it goes as it would.
+
+## D1351 — The challenges' Claim all row is gone
+The owner, pointing at it: "remove this". Each challenge's reward is claimed on its own row.
+
+## D1352 — A challenge gives experience, shown on its row
+The owner: "doing a challenge gives a lot of XP: show how much in the challenge". Each challenge claimed gives 6% of
+what the player's level needs (in fives, at least 20; 310 XP at level 8), "+310 XP" on its row and in the claim's line; six challenges a list come to about a third of a level.
+
+## D1353 — A pet's wish follows the pet
+The owner: "the needed feed on a pet doesn't follow the pet when it moves". A pet from the wild walks its model inside
+a holder that stays put; its wish picture is on the model now.
+
+## D1354 — The order keeper makes a hungry pen's feed, and its crops
+The owner: "other helpers needn't leave plots or slots for the order keeper: he can rush everything … for animals he
+can rush the animals and their feed, and the crops for the feed". Nothing was kept for him any more (D983); he
+already rushed a plot growing what he needs first, then a factory's batch, then made room. New: a good of a pen whose
+animals are hungry with no feed in the storehouse makes the feed short too, so he makes it (or grows its crops), and
+rushes them when he may.
+
+## D1355 — Beating a giant or a thief gives experience
+The owner: "defeating the thief and the giant gives XP too". As the challenges (D1352), a share of what the player's
+level needs (in fives, at least 20): a giant fed full in time 10% (515 XP at level 8), almost full when its time ran
+out 5%, sent home by the defences 6%; still hungry, nothing. A thief caught, by the player or the guards, 4% (205 XP at
+level 8). Told as "+N XP" once the rules accept it.
+
+## D1356 — A find goes only when the tool's animation is done
+The owner: "the object in the forest only disappears when the tool's animation is done". The refresh after the rules
+said yes hid it at once (it was regrowing); it is marked as going before the ask, so it stands while the tool works,
+then shrinks away. In the window: hidden during the work 11 frames of 11 before, 0 after.
+
+## D1357 — The serow's picture is its model's; the island's two wait for new models
+The owner, with the catch card of a serow: "wrong icon in the animal catch modal on the mountain; check and fix all of
+them". The serow's picture was an old realistic render (D908) while the serow seen is the chibi Tripo one: re-rendered
+from it (render_icon.py). Every catch card's picture checked against its model: the forest's and the mountain's all
+match now. The Amami rabbit's and the gull's match their models, but those are the old realistic ones: Tripo prompts
+in docs/animal-prompts.md; once made, models and pictures are redone together.
+
+## D1358 — A chased forest animal dashes for the nearest cave, under the trees, and is gone in it
+The owner: "make the animal run faster toward the cave; as soon as it reaches the cave it disappears; it runs to the
+closest cave; on the way it dodges and hides under the trees". It runs to the nearest cave at 6.5 m a second (was
+about 4, to a cave picked for a 14 s run), passing under each tree near its way on alternate sides (a zig-zag; with no
+trees, a zig-zag of its own), jinking 1.6 m aside at each missed try; the moment it is in, it is gone (`chase_lost`
+takes its arrival at once; RUN_SECONDS is now only the longest a run may last, 30 s). In the window: the nearest cave
+5.2 m off, gone 1.2 s after the first try, two jinks. Near a cave it gets away almost at once: the chase is a dash.
+
+## D1359 — The festival's decorations made light (the lag)
+The owner: "the game stuck several seconds [at Lighting the lanterns] and the game is so laggy now". Measured on the
+owner's save: the loading's steps are as before (the lanterns' step 0.4 s; the market's 9 s was there before today,
+28 s on the code before D1332 with a cold cache), but the level 7 festival (D1332–D1335) put about 4,000 meshes and
+79 real lights (of the market's 122) into the market at night. Now: the strings' flags, paper lanterns, rims and
+cords are each one MultiMesh (were a mesh and a material each); the goldfish lanterns' 40 parts joined by material
+(MeshMerge, the tail kept apart), as the other models were already; at most 12 real lights for all the festival (5 on
+the strings), the paper glowing by itself; the flags drawn once (the level 7 festival's and chapter 12's were drawn
+twice, one on the other). The festival's meshes 3,999 → 1,104, its lights 79 → 12. The mountain's exact hover
+(D1344) now picks when the mouse moves or every 0.25 s (it was 2 ms a frame). At the time, macOS's photo analysis and
+Spotlight were also using about 2.7 cores.
+
+## D1360 — Old Tetsu's seat search no longer freezes the market
+The owner: "stuck on the loading screen… so laggy". Measured on the owner's save: Old Tetsu's seat search
+(_shore_seat, six passes out to 200 m) found no free shore for some owned waters (sea_5_3, sea_6_3), and it ran
+again every second, about 8 s of work per tick: the market at 1–25 fps and the long stop on "Lighting the lanterns".
+A failed search is now remembered per water and tried again only when the market's pieces or the fishermen change
+(_seat_key). The market's check is 3 ms now; the market runs at 60 fps. The waters without a seat show no Tetsu,
+as before.
+D1360, more (the owner: "it is stuck here for at least 10 s", the loading screen's end): the first search was the
+cost, not only its repeats: rings out to 200 m, three to six passes, 5–8 s for each of four parts (lake_3_1, sea_5_3,
+sea_6_2, sea_6_3), 26 s on the owner's save. A seat for his own part lies within 2 m of its water, so after the old
+rings near its middle (up to 20 m) only the part's own bounds are looked through, every metre (_seat_try): all 20
+parts in about 0.4 s, and lake_3_1 and sea_6_2 now get their fisherman. A failed search waits for the market's
+pieces to change (not the fishermen: adding them retried it). The loading screen now goes 5–7 s after "Lighting the
+lanterns" (was 25 s); what is left is the market grid (1 s) and the first frames.
+
+## D1361 — Every chapter goal says how it is done; the import requests say when the next comes
+The owner: "where to get the import request?" and "no specific instruction" (chapter 14). The requests weren't
+broken: on the owner's save the next was due in about 4 minutes of play (the game's clock runs while playing;
+one every 4–12 minutes, at most 5 in 48), but the window said only "No requests right now". It now says when the next
+comes (or that five came lately). Fifteen goals (chapters 12–18: the letter, the rumour, the mountain, rocks and iron
+ore, sea water, sea fishermen, the port, export crates, import requests, the tourist liner, the mothership, tickets,
+the island's first project, the lighthouse keeper) had only "Keep playing": each has its own steps now, written from
+the code as it is, in all ten languages. test_guides fails on any goal left with only "Keep playing".
+
+## D1362 — A mountain object worn down before the clicks were cut clears on the next click
+The owner: "the bee nest shows 100% but tells me to buy a sickle; rocks, clay and caves say clear this area first; the
+town hall says 98%". D1343 cut each object's clicks to a tenth, but hits made before stayed: the owner's bee nest had
+26 hits of the 4 it needs now. Its bar read 100%, and a swing worked out the hits still needed as 4 − 26: no swing
+made, refused as "needs_tool". The area stayed at 44 of 45 (98%), and the gathering spots inside it (rocks, clay,
+caves) open only once it is cleared to the end. Now such an object clears on the next click, with no tool used (the
+rules and the click both). test_mountain_clear covers it.
+
+## D1363 — A factory can be paused for the helpers
+The owner: "the factory can have a pause button so helpers will not touch it anymore". The factory's Make tab has
+"Pause helpers here" / "Let helpers work here" (like the order takers' pause, D1220). A paused factory is the
+player's alone: the rules refuse any helper's craft, collect and rush there (`paused`), and the helpers' rounds pass
+it by (the order keeper, the factory keeper, the keeper's rush). The player's own Make, Collect and Rush work as
+before. Saved in prefs.factories_paused. test_factory_pause covers it.
+
+## D1364 — The fishing card can set a fish trap
+The owner: "how to use the fish trap? clicking the water asks for fishing only". A trap was put in hand on the click,
+but the same click went on to the fishing card, which covered it. Now, on a farm fishing spot with no trap and traps
+in hand, the card shows "Set a trap here (N in hand)" beside Start fishing (its tooltip: it fills in 20 minutes;
+click the spot then to empty it). The trap-in-hand from the farm store stays. The mountain-animal goal's steps, still
+telling of the old catch bar (gone since D1346), say how catching works now: a trap a click, a chance, the run to the
+cave. test_fish_start_trap.
+
+## D1365 — The mothership costs no koban
+The owner: "remove the last item from the list, it is really hard to get". The gold koban coins (10) are off the
+mothership's unlock cost; the rest stays (88,888 coins, 666 kokorozuke, wood 300, stone 200, bamboo 100, rope 80,
+iron ore 50). docs/island.md updated.
+
+## D1366 — Gold koban for night coins at the temples; a junk dealer at the market
+The owner: "the koban can be exchanged for night coins at the temples; add a building at the market where the player
+resells junk for night coins, like 30 for 1 — you decide". ExchangeRules (validated requests):
+- trade_koban {n}: the temple window's new Exchange tab (last, so the wishes' tabs keep their places): 30 night coins
+  a koban (a night coin is worth 30 coins: three times a koban's 300-coin price, for something so rare). Needs a
+  temple or shrine in the market.
+- sell_junk {lots}: the Junk dealer (屑屋), a new market service (Build → Services, level 6, 600 coins, the unused
+  beach stall model store_beach_stall_lv2): any 30 pieces of the fishing's junk, mixed, for one night coin, the
+  commonest kinds first. The pearl, the treasure chest and the koban are not junk.
+test_exchange covers both.
+
+## D1367 — The mothership's Unlock says what is short
+The owner: "why is Unlock the mothership not clickable when I have enough materials?". The save had 107 of the 666
+night coins it takes; the button was greyed with no word why. Now a line under it says what is still short (coins,
+night coins or materials), with the amounts.
+
+## D1368 — Import requests show their goods as pictures
+The owner's screenshot: each request's goods were one cut-off line of text. Now each request is a row: who, its
+price and time left; each good as its picture with have/needed (and "ship in …" under it while a trade ship brings
+it); Deliver, lit when everything is in the storehouse.
+
+## D1369 — A filled export line pays night coins too
+The owner: "export can get night coins too". When an export line reaches what the boats want, it pays night coins on
+top of the coins: about a tenth of the line's value (Ships.EXPORT_KOKORO_PER, 300 coins a night coin), at least 1.
+Each line in the Export tab shows what it pays when filled. test_boats_asks covers it.
+
+## D1370 — Fish traps on the farm's water: the choice, 12 fish in 20 minutes, 12 at most, the fisher empties them
+The owner: "click a bought water part on the farm: two options, a fish trap here or fishing; a trap catches 12 fish in
+20 minutes; at most 12 on the farm; the player collects, or the fisher helper does". A click on a farm water part
+the player owns opens the fishing card with Start fishing and "Set a trap here (N in hand)" (or "All 12 traps are
+out"); with no rod, the card still opens when there are traps. The trap goes where the water was clicked
+("trap:<x10>:<z10>", kept with its place; not within 1.2 m of another), bobs on the water, and shows its catch when
+full; a click on it empties it (12 fish, each rolled as a helper's catch: mostly the common ones). The old fishing
+spots take traps too; all count to the 12. The fisher helper empties full traps first on his round (his card said he
+did; he never had). test_farm_v2 covers the rules.
+
+## D1371 — Each kind of junk at its own rate at the junk dealer
+The owner's screenshot: the dealer's window ran its "pieces for a night coin" line over the pictures, and one rate
+for all junk felt wrong ("the rare one can be expensive"). Now each kind sells at its rarity's rate
+(ExchangeRules.JUNK_RATE): common 30 for 1 night coin (kelp, clogs, sandals, driftwood), uncommon 10 (broken
+umbrella, lost hairpin, glass float), rare 3 (broken lantern, old anchor). The window lists each kind held as a row
+(picture, stored, rate) with its own Sell button, as the Export tab. sell_junk takes {item, lots}.
+
+## D1372 — Old Tetsu takes his bag's junk to the junk dealer
+The owner: "with the junk dealer built, Tetsu, with junk in his bag, goes there after delivering his fish to empty his
+bag". A level-3 Tetsu with a full bag now walks his fish round as before, then, when a junk dealer stands in the
+market, to its front, where all his junk is sold at each kind's rate (tetsu_sell_junk); what is short of a whole
+night coin goes to the storehouse, so his bag is left with fish only. A bag of only junk sends him to the dealer too.
+test_exchange covers the rule; his walk to the dealer has not been watched in the game yet.
+
+## D1373 — Import requests removed
+The owner (21 Dec): "remove the import request feature". Gone: the rules (import_requests.gd, deliver_import_request),
+the Port's "Import requests" tab and its notifications, chapter 14's "Deliver 3 import requests in time" goal and its
+guide steps, the mood's entries, the balance bot's and smoke probe's use. An old save's open requests are dropped on the
+next sea tick (no payback, no lost heart). Import, Export, Requests (the boats'), the ships and Trade stay.
+
+## D1374 — Performance pass (21 Dec night)
+The owner: "the market is so laggy, run a performance check, make it smooth even with a lot of objects". Measured on
+the owner's save (Apple M4, Medium quality, 1600 × 900) with temporary timers round every per-frame call and every
+script's _process, then removed:
+- **Farm: `_show_orchard` 26 ms → 1.1 ms a call** (it runs ~12 times a second: a third of a CPU core). Each of the 107
+  fruit trees searched its whole model for fruit parts every call (now found once, toggled only when bearing changes);
+  `MarketRules.skill_bonus` searched the whole skill tree for each learned skill (now an id index and cached totals
+  until the learned skills change); `StaffSkills.working` looked up all 49 staff's skills each call (now a skill →
+  staff index, rebuilt when the staff change). The last two are used all over the game: the market gains too.
+- **Market: a 2.3 s freeze right after it loaded** (the festival touches: every goldfish lantern loaded, coloured and
+  joined anew, ~30 ms each): each look is made once as a hidden template and copied; 2.3 s → 0.17 s.
+- **Farm grass**: one block of 9,450 tufts (567k triangles) drawn whole every frame; split in 16 m tiles the camera
+  culls, none past 70 m (as the market's, polish-03 #25). Uncapped: 87 → 108 fps; 2.65 M → 1.98 M triangles.
+- Found, not changed yet: the GPU runs at 80–90% for 60 fps on both places; the market's buildings are 844 of its
+  1,635 draw calls (their own and their shadows'), already merged per model; merging across buildings (per area) is
+  the next big win. Occasional 75–140 ms frames with no script cost are GPU-side (a "timeout waiting for fence" once).
+  Running the game inside the editor adds the editor's own drawing: the exported game or a plain run is smoother.
+
+## D1375 — The island trip simplified: the mothership, its crew, no tickets, no tourists, no big ships (21 Dec night)
+The owner: "remove the loading screen of the ship to go to the islands, remove the ticket stalls, remove the tourist
+features… remove the import store (it will be on the island)… remove the big board of import export, keep the small
+one… to go to the island first unlock the mother ship, then hire captain and sailors, then ready."
+- **The mothership** is moored at the port's big berth (by the left jetty, where the cargo ship tied up), worn under
+  its tarp from level 10 with the port repaired. **Clicking her** opens her window: Mothership (unlock once, as before;
+  then "Sail to Hoshimi-jima") and Crew (the captain, then the sailors, each hired once for coins and goods: captain
+  5,000 + 30 rope + 30 planks; sailors 4,000 + 20 rope + 10 onigiri). No wages, no debt: cozy. The island opens only
+  with the whole crew aboard (`Voyages.ready`; `IslandRules.ship` follows it); the map's island button opens her
+  window until then. Chosen so the step is short and clear: two hires, two rows with pictures and a Hire button.
+- **No loading screen**: the trip is the normal place change (VoyageCard deleted); the first time, she is seen sailing
+  out of the harbour first.
+- **Removed**: the ship ticket office (building, window, upgrades, passengers, voyage events, pirates), the tourist
+  liner (its visits, crowd, tips, spending, forecast line, day report, notifications), the tourists' look in the market
+  (TouristLook keeps only its camera model code for the island), the market's Import shop, the lord's pleasure ship
+  (the luxury landmark: it was the liner's look-alike and cost draw calls), and **"the big board" read as the big
+  ships**: the trade ship (cargo crates, contracts, friendship, pre-orders) and the trader ship (its stock). Kept: the
+  fishing boats' Import, Export and Requests (the small one), on the old cargo ship's clock, and the port's repair
+  (the Port's last tab is now "Harbour").
+- **Old saves**: placed ticket offices and Import shops are taken down on load, their price back in coins (a
+  blueprint: nothing), what their shelves held back to the storehouse; old ticket, passenger, wage, debt, contract,
+  pre-order and liner keys dropped; an old sailor, lookout or cook counts as the sailors (`MarketRules.retire_removed`,
+  `Voyages.migrate`). The owner's save: the office at the port refunded 800.
+- **Chapters**: 14 "Fill your first export crate" → "Fill a fishing boat's export line"; "Open the import shop" →
+  "Buy 5 goods from the fishing boats"; "Welcome the first tourist liner" removed; 15 "Sell 10 island tickets" →
+  "Hire the captain and the sailors". The daily Export/Import challenges count the fishing boats. The market-waters
+  milestone's bonus (was more tourists) is now tips ×1.1.
+- The trader ship's rare seeds and saplings for kokorozuke go with it (Tama's rare corner still sells them). The
+  Import shop's customer asks (ShopAsks) wait for the island's Import shop.
+
+## D1376 — The giant: right up to the wall, a real smash, the bell resets it, strolls once fed (21 Dec night)
+The owner: "rerig the giant, giant need to go close to the building to destroy it and need to have the destroy
+animation; when the giant is near the building and player press the bell … it being push away, the destroy count
+down reset, it need to walk near again; after pass the blue bar safe … giant keep moving around the market".
+- **The rig**: checked first (bones against the mesh, front and side, every clip): the joints sit right and the auto
+  weights bend cleanly, so the skeleton stays. What was missing was the animation: the giants pounded with their
+  "pushed back" clip. New clips, made on each model's own rig (tools/blender/giant_clips.py, the arms' rest angle read
+  per model: T-pose or A-pose): **smash** (both fists raised over the head, leaning back; slammed down in front with a
+  crouch; 1.67 s, the blow at 0.75 s) for Daidarabotchi, Mikoshi-nyūdō, Ōgama, Yuki-nyūdō and Umibōzu (its own,
+  legless); **stagger** (thrown back by the bell: arms flung up, a stumble) for the four two-legged ones.
+- **Close**: it walks to its target's wall (half the building's width + 1.4 m), not a few metres off its middle; the
+  countdown starts only once it stands there (it used to start 6.5 m off, as it passed).
+- **The smash**: while the countdown runs it plays its smash clip; each blow lands in time with it: a jolt, a knock,
+  the building shudders, a puff of dust at the wall.
+- **The bell**: rung near it, the giant is thrown back from the building (stagger), its countdown is cleared in the
+  rules too (`giant_bell` resets `smashing`); its stun over, it walks back to the wall and the countdown starts again
+  from the full time. A toast says the building is safe for now.
+- **Fed into the blue** (giant_almost, 60%): no more smashing, and no more standing: it strolls street point to street
+  point (8–30 m a walk), looking about a few seconds at each, until it is full or its time is up. Not while it eats.
+- Checked in the game (tools/smoke/d1376_giant.gd, the owner's save, nothing saved): walked to 2.6 m from the town
+  hall's middle, smash clip played, bell → thrown 5 m, walked back, countdown anew; fed: 36 m strolled in 25 s.
+
+## D1377 — Hoshimi-jima redrawn: an old fishing village round its bay (21 Dec night)
+The owner: "redraw the island, make it a beautiful place with decorations, old houses... Japanese, realistic, detailed,
+like what we have". The island was a lawn with a dirt line and nine project models. Now (tools/data/island_layout.py,
+docs/island.md): flagstone streets (main street quay → lodge → shrine lane; the shopping street across it with a
+little square and its well; earth lanes to the keeper's house and the torii; cobbles to the fields and onsen) painted
+by the ground shader (PlaceLayout.streets, the square as its plaza); ~20 old machiya and a thatched farmhouse each
+turned to face its street with a rain barrel or flowers by it; stone lanterns along the main street, lamp posts on the
+stone quay, sakura and plum, hydrangea, jizo at corners, a torii lane to the shrine; nets drying, boats pulled up,
+barrels and crates on the beach. Everything is the game's own existing models (the market town's), so the look
+matches; the woods and gather spots keep off the village (footprints). Islanders' homes moved onto the main street.
+Checked in the game by day and night (tools/smoke/island_look.gd, docs/screenshots/island/).
+
+## D1378 — The island lives again: tourists, shops, a souvenir workshop, wishes, helpers (21 Dec night)
+The owner: "the task on the island is restore, make it live again, then unlock the tourists so there are customers
+going to the island, make it like a town again, with the shops, new shops, souvenirs made from island goods; island
+gatherings, island helpers". IslandTown (rules) + IslandTownView (world) + IslandUi (windows), docs/island.md:
+- Tourists once the port and the keeper's house stand; their number an hour grows with each project, the onsen and
+  the lodge; worked out from UTC like every timer (≤10 h at once away). They buy from stocked shops at the shop's
+  price; takings wait in its till. Renown stars (40/120/300/600 visitors) add shelves.
+- Shops (data, no code to add one): Souvenir shop, Island tea house (fields), Import shop (reef pier) — the market's
+  Import shop the owner removed lives here now. Shelves of 10 stocked from the storehouse.
+- Souvenir workshop: 7 new souvenirs from island goods (star sand, shell charm, driftwood owl, kombu gift box, sea
+  glass wind chime, kokuto candy, pearl kanzashi), pictures modelled in Blender (new_goods.py, clear glass and pearl
+  sheen added to icon_render), hand-drawn line icons; a queue of 3.
+- Wishes (Hay Day's truck orders, Stardew's help wanted): three tourists' wishes on the notice board, coins + sea glass.
+- Helpers: the islanders who came home each take a job: keep a shop (+25%), the workshop (−30% time) or gather
+  (a basket of finds every 3 h) — the island gathering by itself.
+- The old project descriptions (tickets, tourist income) and chapter lines rewritten; chapter goals: 3 souvenirs (16),
+  3,000銭 in island shops and 3 wishes (17). Tests: test_island_town (5). Probe: tools/smoke/d1378_island_town.gd.
+
+## D1379 — Fireworks nights, and the Hoshimi Grand Festival ends the story (21 Dec night)
+The owner: "in the night will be fire... festivals; when the Island is fully unlocked a big festival happens and the game
+end, player are free to play like they want to". Read as fireworks (hanabi) festivals: once the lodge stands, on
+new-moon and quarter-moon nights from 18:00 (the full moon keeps its Lantern Festival): food stalls on the beach,
+lantern strings over the streets, fireworks bursting over the bay, twice the tourists, out late. When every project is
+restored (the sea cave is now a Chapter 18 step too) and renown reaches ★4: "Hold the Grand Festival" on the notice
+board's Town tab, once: the great show (fireworks without pause, the festival dressing for good), 30,000銭 + 150心付,
+and Chapter 18's last step "Hold the Hoshimi Grand Festival"; claiming it brings the existing ending card (D1309), then
+free play: the island town keeps going.
+
+## D1380 — The sailors take mochi, not onigiri (21 Dec)
+The owner: "why hire crew asking for things can not farm or make it at the farm?" The sailors asked for 10 nori onigiri:
+made only at the market's sushi stall, from nori that comes only from the sea (the fishing boats, a level-12 good)
+while the crew is hired at level 10. Now 10 mochi (rice ×3 in the farm's sweets kitchen, from level 1). The whole crew
+is farm-made: the captain plank + rope, the sailors rope + mochi (rope from bamboo, planks from wood, the craft table).
+
+## D1381 — Sail to the island from anywhere and back; the crossing has its own screen (21 Dec)
+The owner: "I can not go to the island if I am not at the market, and can not go back when I am at the island; going
+to the island should have a different loading screen, not the one for switching land." Every trip now goes one way:
+Places.switch_to → SeaUi.sail(to_island, dest) → the travel rule → Places.voyage(place) behind VoyageCurtain, from
+any place (farm, forest, mountain) and back to the place chosen on the Map (not always the market). The Map closes before
+"Leave the island?" so that question is never hidden behind it. VoyageCurtain is drawn, not loaded: a sky by the hour,
+rolling waves, gulls, the mothership with square sails crossing, the island (lantern tower) or the mainland's hills
+ahead, "Sailing to Hoshimi-jima…" / "Sailing back to the mainland…", about 2.5 s, over the notices. The noren curtain
+stays for the land. Probe tools/smoke/d1381_sail_anywhere.gd (farm → Map → island → Map → farm).
+
+## D1382 — The sea crossing painted like the world map (21 Dec)
+The owner: "the loading painting should look Japanese style like the map." VoyageCurtain's drawn sky and sea are gone;
+it shows a painted sea chart (assets/ui/art/map/voyage_sea.png, tools/paint/paint_voyage.py, with the map painter's own
+brushes: washi, ink-wash sea, inked waves, the mainland's port left and Hoshimi-jima right in the game's own pictures, gold
+kasumi clouds, the 星見島航路 cartouche and the 日々 seal). The mothership's model, rendered from each side in Blender
+and given the map's treatment (voyage_ship_r/l.png), sails along a red dotted route drawn in behind her, rocking on the
+swell; the paper is tinted by the hour (moonlit indigo at night, warm at dusk); a washi name plate at the bottom.

@@ -14,5 +14,5 @@ start_level = 1
 special = "trees_listen"
 shift = "night"
 wage = 8
-unlock_level = 3
+unlock_level = 2
 description = "A broom that sweeps under the fruit trees all night."

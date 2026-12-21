@@ -16,10 +16,13 @@ const POOL: Array = [
 	["place_decor", "Place %d decorations", 1, 3, 20, 4, 2, ""],
 	["feed", "Feed your animals %d times", 2, 5, 12, 2, 2, "coop"],
 	["fish", "Catch %d fish", 2, 5, 15, 3, 4, "water"],
+	# polish-05 §11, D1300: beauty tasks (lanterns lift the market's beauty, furniture the farmhouse's coziness)
+	["place_lantern", "Place %d lanterns", 1, 3, 20, 4, 3, ""],
+	["furniture", "Put %d pieces of furniture in your farmhouse", 1, 2, 20, 4, 3, ""],
 ]
 const _WORDS: Array = ["Visit your farm", "Plant %d crops", "Harvest %d fields", "Collect %d goods from workshops and animals",  # i18n
 	"Sell %d goods at the market", "Deliver %d orders", "Gather materials %d times", "Place %d decorations",  # i18n
-	"Feed your animals %d times", "Catch %d fish"]  # i18n
+	"Feed your animals %d times", "Catch %d fish", "Place %d lanterns", "Put %d pieces of furniture in your farmhouse"]  # i18n
 const VISIT_COINS: int = 20
 ## Polish-02 #11: how many tasks a day: 15 at level 1, one more each level, 30 from level 16 (the visit included).
 const FEWEST: int = 15

@@ -10,10 +10,10 @@ const NEEDS: Dictionary = {
 	"build_vegetable_store": ["start"], "build_sweets_store": ["start"], "build_tea_store": ["start"], "build_tofu_shop": ["start"],
 	"stock": ["build_vegetable_store", "build_sweets_store", "build_tea_store", "build_shop"],
 	"sell": ["stock"], "sell_night": ["sell"], "build_home": ["start"], "resident": ["build_home"],
-	"residents": ["resident", "build_home"], "place_decor": ["start"], "place_lantern": ["start"],
+	"residents": ["resident", "build_home"], "place_decor": ["start"], "talk": ["start"], "beauty_market": ["start"], "beauty_farm": ["start"], "beauty_house": ["start"], "place_lantern": ["start"],
 	"atmosphere": ["place_decor", "place_lantern"], "order": ["sell"], "build_chicken_coop": ["start"],
 	"level": ["start"], "build_attraction": ["start"], "upgrade": ["start"], "stall_level": ["start"],
-	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)
+	"plant_tree": ["start"], "pens": ["start"], "farm_plots": ["start"], "helpers_day": ["start"], "sellers": ["start"], "helpers_night": ["start"], "job_fields": ["start"], "job_animals": ["pens"], "job_factories": ["start"],  # (D606; D903)
 	"plant_tea_leaves": ["start"], "grow_tea_leaves": ["plant_tea_leaves"],  # (D624)
 	"rush_field": ["plant", "plant_tea_leaves"], "rush_make": ["make_mochi", "make_green_tea"],  # (D625)
 	"fishers": ["start"], "waters": ["start"], "fish": ["waters"], "bridges": ["start"], "restaurants": ["start"], "market_land": ["start"],
@@ -24,8 +24,18 @@ const NEEDS: Dictionary = {
 	"build_craft_table": ["start"], "made_at_craft_table": ["start"], "build_duck_house": ["start"], "build_feed_mill": ["start"], "build_cow_barn": ["start"], "build_rabbit_hutch": ["start"],
 	"build_goat_shed": ["start"], "build_sheep_fold": ["start"],
 	"feed": ["build_chicken_coop", "build_duck_house", "pens"], "gather": ["start"],
-	"island_ship": ["start"], "island_restore": ["island_ship"], "prayer": ["start"],  # (D835)
-	"island_visit": ["island_ship"], "gather_island": ["island_ship"], "island_trade": ["island_ship"], "island_collect": ["island_restore"],  # (D915)
+	"island_ship": ["start"], "island_restore": ["island_ship", "island_projects"], "prayer": ["start"],  # (D835)
+	"island_visit": ["island_ship", "mothership"], "gather_island": ["island_ship"], "island_trade": ["island_ship"], "island_collect": ["island_restore"],  # (D915)
+	# polish-05 (D1245): the mountain path, the open sea, Grandmother's lantern
+	"mountain_visit": ["start"], "clear_mountain": ["mountain_visit"], "got_iron_ore": ["clear_mountain"],
+	"mountain_animal": ["mountain_visit"], "make_rope": ["start"], "rumour": ["mountain_visit"],
+	"sea_water": ["start"], "sea_fishers": ["sea_water"], "port": ["sea_water"], "export_line": ["port"],
+	"boat_buy": ["port"],
+	"letter": ["start"], "mothership": ["port"], "crew_ready": ["mothership"], "meet_keeper": ["island_visit"],
+	"island_projects": ["meet_keeper", "island_visit"],
+	# D1378: Hoshimi-jima's town: the workshop with the tourists, then the shops and wishes, the festival last
+	"island_craft": ["island_restore"], "island_till": ["island_craft"], "island_wish": ["island_craft"],
+	"island_festival": ["island_restore"],
 }
 
 

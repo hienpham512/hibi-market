@@ -313,6 +313,7 @@ func _away_guard_catch(by: Array[String]) -> void:
 	_busy = false
 	if not r.accepted:
 		return
+	_xp_told(r)
 	play._sound(&"fanfare")
 	_told_bag_at_post(by, r.data.bag as Dictionary, k)
 
@@ -662,6 +663,7 @@ func _caught() -> void:
 	_busy = false
 	if not r.accepted or thief == null:
 		return
+	_xp_told(r)
 	_end_hop()
 	_set_phase(Phase.CAUGHT)
 	_hide_icon()
@@ -681,6 +683,7 @@ func _caught_by(by: Array) -> void:
 	_busy = false
 	if not r.accepted or thief == null:
 		return
+	_xp_told(r)
 	_set_phase(Phase.CAUGHT)
 	_hide_icon()
 	thief.walk(PackedVector3Array())
@@ -813,7 +816,7 @@ func _make_glow(c: MarketCharacter, height: float) -> Node3D:
 ## D1123: the notice clicked: to the market (the thief is shown there on arrival and the camera finds it), or the
 ## camera to it when already there.
 func _go_to_thief() -> void:
-	play.close_all_modals()  # (D1188)
+	play.close_all_modals(true)  # (D1188; D1284: even the level-up and reward cards)
 	if play.game.thief.is_empty() or (play.places.current == &"market" and thief == null and int(play.game.thief.get("until", 0)) <= 0):
 		play.hud.release_toast()  # (D1186: nothing left to see: say so, and the notice goes)
 		play.hud.toast(tr("The thief has gone."))
@@ -902,3 +905,9 @@ func _make_dust() -> CPUParticles3D:
 	quad.material = mat
 	d.mesh = quad
 	return d
+
+
+## D1355: a thief caught gives experience: told once the catch is accepted.
+func _xp_told(r: BackendResult) -> void:
+	if int(r.data.get("xp", 0)) > 0:
+		play.hud.toast(tr("+%d XP") % int(r.data.xp))

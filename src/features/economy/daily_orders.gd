@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 
 
 func register(backend: LocalBackend) -> void:
-	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_fix", &"daily_again",
+	for action: StringName in [&"daily_new", &"daily_check", &"daily_claim", &"daily_task_claim", &"daily_task_claim_all", &"daily_fix", &"daily_again",
 			&"chapter_pack", &"open_treasure"]:
 		backend.register(action, Callable(self, "_" + String(action)))
 
@@ -128,6 +128,14 @@ func _give_unclaimed() -> Array:
 			if r.accepted:
 				out.append(r.data.reward)
 	return out
+
+
+## Polish-05 §13, D1301: Claim all for the challenges: every task done and not claimed, in one request (its rewards).
+func _daily_task_claim_all(_r: BackendRequest) -> BackendResult:
+	var got: Array = _give_unclaimed()
+	if got.is_empty():
+		return BackendResult.refuse("", &"not_ready")
+	return BackendResult.accept("", {"rewards": got})
 
 
 ## D890 (the owner: "an option to start a new challenge list, paying coins and materials, and a little night coins"):
@@ -296,8 +304,8 @@ func _candidates(rng: RandomNumberGenerator) -> Array:
 		add.call("gather", "gather", "", rng.randi_range(10, 20) + lv / 2)
 	if int(life.get("crate", 0)) > 0 and Ships.open(game):
 		add.call("export", "crate", "", rng.randi_range(3, 7))
-	if int(life.get("import", 0)) > 0 and Ships.open(game):
-		add.call("import", "import", "", rng.randi_range(2, 5))
+	if int(life.get("boat_buy", 0)) > 0 and Ships.open(game):  # (D1375: bought from the fishing boats)
+		add.call("import", "boat_buy", "", rng.randi_range(2, 5))
 	if int(life.get("order", 0)) > 0:
 		add.call("orders", "order", "", rng.randi_range(3, 6))
 	if int(life.get("sell_night", 0)) > 0:
@@ -415,6 +423,15 @@ func _task_reward(rng: RandomNumberGenerator) -> Dictionary:
 	return {"kind": "kokoro", "id": "kokorozuke", "n": 8}
 
 
+## D1352 (the owner: "doing a challenge should give a lot of experience, shown on the challenge"): each challenge's
+## experience when its reward is claimed: a share of what the player's level needs (6%), in fives, at least 20.
+const TASK_XP_SHARE: float = 0.06
+
+
+static func task_xp(state: GameState) -> int:
+	return maxi(20, int(round(state.xp_for(state.level) * TASK_XP_SHARE / 5.0)) * 5)
+
+
 func _daily_task_claim(r: BackendRequest) -> BackendResult:
 	var i: int = int(r.payload.get("index", -1))
 	var tasks: Array = game.day_orders.get("tasks", [])
@@ -437,8 +454,10 @@ func _daily_task_claim(r: BackendRequest) -> BackendResult:
 		"decor":
 			game.decor_owned[String(rw.id)] = int(game.decor_owned.get(String(rw.id), 0)) + n
 	t["claimed"] = true
+	var xp: int = task_xp(game)
+	game.add_xp(xp)  # (D1352)
 	game.notify()
-	return BackendResult.accept("", {"reward": rw})
+	return BackendResult.accept("", {"reward": rw, "xp": xp})
 
 
 # --- finished in time, and the pack --------------------------------------------------------------------------------------

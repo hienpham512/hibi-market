@@ -955,7 +955,9 @@ func clicked_recently() -> bool:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
+	# (D1286, the owner: "the staff's welcome card must close with Esc too": a window stepped aside under a card (hidden by
+	# ModalGate) took the Esc meant for the card and closed itself; only the window on screen answers Esc)
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE and visible and not has_meta(&"modal_aside"):
 		get_viewport().set_input_as_handled()
 		close()
 

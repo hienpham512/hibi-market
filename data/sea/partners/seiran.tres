@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TradePartnerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/sea/trade_partner_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"seiran"
+display_name = "Port Seiran"
+kanji = "青嵐港"
+order = 2
+description = "A far western port of glass, porcelain and old books."
+flag_colour = Color(0.30, 0.52, 0.72, 1)
+wants = PackedStringArray("cloth", "yunomi", "sake_bottle", "rice")
+sells = PackedStringArray("porcelain", "glassware", "cocoa", "coffee_beans", "books")
+wants_later = PackedStringArray("pearl")

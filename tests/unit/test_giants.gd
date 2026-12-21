@@ -74,6 +74,7 @@ func test_fed_full_once() -> void:
 	assert_eq(_ask(&"giant_end", {"items": {fav: 1}, "how": "full"}).error, &"not_ready", "full only when its meter is")
 	var r: BackendResult = _ask(&"giant_end", {"items": {fav: n}, "how": "full"})
 	assert_true(r.accepted, "fed full")
+	assert_eq(int(r.data.get("xp", 0)), GiantRules.event_xp(game, 0.10), "D1355: fed in time: experience")
 	assert_eq(game.count(StringName(fav)), 3, "what it ate taken from the storehouse, once")
 	assert_true((r.data.got as Array).size() > 0, "its reward")
 	assert_true(game.giant.is_empty(), "gone")
@@ -88,6 +89,7 @@ func test_rampage_is_capped_and_never_rare() -> void:
 	assert_eq(_ask(&"giant_end", {"items": {}, "how": "timeout"}).error, &"not_ready", "not before its time is up")
 	clock.time = int(game.giant.until)
 	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "timeout"})
+	assert_false(r.data.has("xp"), "D1355: still hungry: no experience")
 	assert_true(r.accepted, "its time ran out: it knocked the stalls about")
 	assert_eq(String(r.data.pack), "normal", "unfed: the normal (yellow) pack")
 	var lost: int = 0
@@ -209,7 +211,9 @@ func test_defended_calm_night_and_bell() -> void:
 	assert_true(_ask(&"giant_bell").accepted, "a temple: the bell rings")
 	assert_eq(_ask(&"giant_bell").error, &"cooldown", "then waits")
 	clock.time += ThiefRules.config().bell_cooldown
+	game.giant["smashing"] = {"store": "s1", "at": game.now(), "seconds": 6}
 	assert_true(_ask(&"giant_bell").accepted, "rings again after its cooldown")
+	assert_true((game.giant.smashing as Dictionary).is_empty(), "D1376: the bell resets its countdown at a building")
 	var r: BackendResult = _ask(&"giant_end", {"items": {}, "how": "defended"})
 	assert_true(r.accepted and (r.data.got as Array).size() >= 1, "defended: it bows and goes, a small bag")
 	_visit("bakekujira")
@@ -447,3 +451,77 @@ func test_giants_eat_crops_and_fruit() -> void:
 		for f: String in g.favourites:
 			assert_true(g.liked.has(f), "%s's favourite %s is liked" % [k, f])
 	_teardown()
+
+
+func test_no_giant_on_the_night_the_level_came() -> void:
+	# D1283: the first night of the giants' level is quiet; the next night they may come
+	_setup()
+	var cfg: EventsConfig = ThiefRules.config()
+	var today: int = MarketRules.game_day(game.now())
+	game.level = cfg.giant_level - 1
+	game.xp = 0
+	game.add_xp(GameState.xp_for(game.level))
+	assert_eq(game.level, cfg.giant_level, "the giants' level reached")
+	assert_true(GiantRules.plan_for(game, today).is_empty(), "no giant tonight")
+	assert_eq(_ask(&"giant_plan").error, &"not_ready", "the rules agree")
+	var later: int = -1
+	for d: int in range(today + 1, today + 15):
+		if not GiantRules.plan_for(game, d).is_empty():
+			later = d
+			break
+	assert_true(later > today, "giants come on a later night (%d)" % later)
+	_teardown()
+
+
+func test_lantern_festival_on_full_moons_once_relit() -> void:
+	# D1303: the flame relit (Lantern Shrine stage 2): a full-moon night is the Lantern Festival, no giant, its reward
+	# once; strong nights rare
+	_setup()
+	var day: int = MarketRules.game_day(game.now())
+	while not MarketRules.full_moon(day):
+		day += 1
+	clock.time = MarketRules.day_start(day) + 23 * 60
+	assert_false(GiantRules.lantern_festival_on(game, day), "not before the flame is relit")
+	IslandRules._i(game)["restored"] = ["lantern_tower", "lantern_flame"]
+	assert_true(GiantRules.lantern_festival_on(game, day), "a full moon, the flame relit")
+	var plan: Dictionary = GiantRules.plan_for(game, day)
+	assert_true(bool(plan.get("festival", false)) and String(plan.giant).is_empty(), "the festival: no giant to face")
+	game.giant_night = plan
+	clock.time = int(plan.from) + 5
+	var coins: int = game.coins
+	assert_true(backend.submit(BackendRequest.new(&"festival_claim", {})).accepted, "its reward")
+	assert_eq(game.coins, coins + GiantRules.FESTIVAL_COINS, "the coins")
+	assert_eq(backend.submit(BackendRequest.new(&"festival_claim", {})).error, &"already_claimed", "once a night")
+	assert_false(GiantRules.lantern_festival_on(game, day + 1), "not the next night")
+	_teardown()
+
+
+func test_a_visit_waits_while_the_player_is_away() -> void:
+	# D1307: leaving the market mid-visit pauses it: back, its time is moved on by the time away, bells' rests too
+	_setup()
+	game.giant = {"giant": "e07_daidarabotchi", "since": game.now(), "until": game.now() + 100, "bells": {"t1": game.now()}, "need": 10.0}
+	assert_true(_ask(&"giant_pause").accepted, "paused")
+	clock.time += 40
+	assert_true(_ask(&"giant_resume").accepted, "back")
+	assert_eq(int(game.giant.until), game.now() + 100 - 0, "its time waited")
+	assert_eq(int(game.giant.bells.t1), game.now(), "the bell's rest waited too")
+	assert_false(game.giant.has("paused_at"), "running again")
+	assert_eq(float(game.giant.need), 10.0, "the rest as it was")
+	_teardown()
+
+
+func test_the_festival_scene_lanterns_rise() -> void:
+	# D1310: the scene's sky lanterns rise and start again from the bottom once high up
+	var f := FestivalScene.new()
+	f.day = 3
+	var host := Node3D.new()
+	Engine.get_main_loop().root.add_child(host)
+	host.add_child(f)
+	var l := f.get_child(0) as Node3D
+	var y0: float = l.position.y
+	f._process(0.5)
+	assert_true(l.position.y > y0, "it rises")
+	f._process(80.0)
+	assert_true(l.position.y < FestivalScene.TOP, "high up, it starts again")
+	assert_eq(f.get_child_count(), FestivalScene.LANTERNS, "every lantern (no market: no giants)")
+	host.free()

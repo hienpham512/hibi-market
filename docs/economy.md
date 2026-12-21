@@ -241,3 +241,24 @@ Losses (time up under 60%): 5–10% of the goods of the three fullest stalls (Um
 stall it sat on), never rare goods or the storehouse; Bakekujira never. Smashed buildings: every building and service a hungry giant
 reaches (D1148, no limit), never inside a shrine's or temple's circle; a repair costs 150 coins, 3 planks and 2 nails a building level.
 Defences: shrine and temple circles, stone lanterns, the shimenawa gate (360 coins), the brazier (240), watchtowers.
+
+## Souvenirs (D1318, level 9)
+Gift packs made at the craft table (180 s), sold at the goods store; while the liner is in port its tourists go to a
+shop with one on the shelf first (70%) and take it first.
+
+| Souvenir | Inputs | Inputs' worth | Price |
+| --- | --- | --- | --- |
+| Matcha gift tin | matcha ×2, bamboo ×1 | 164 | 220 |
+| Senbei gift box | senbei ×3, wood ×1 | 130 | 175 |
+| Honey gift jar | honey ×2, cloth ×1 | 260 | 340 |
+| Yokan in furoshiki | imo yokan ×2, dyed cloth ×1 | 500 | 640 |
+
+## The sea's and the island's goods in recipes (D1320)
+| Good | Workshop | Inputs | Inputs' worth | Price | Level |
+| --- | --- | --- | --- | --- | --- |
+| Coffee milk | tea roaster | coffee beans, milk | 105 | 165 | 9 |
+| Hot cocoa | tea roaster | cocoa, milk | 110 | 170 | 9 |
+| Spiced milk tea | tea roaster | tea leaves ×2, spices, milk | 125 | 190 | 9 |
+| Coconut mochi | sweets kitchen | coconut, mochi | 55 | 95 | 9 |
+| Pineapple jam | jam kitchen | pineapple ×2, shikwasa | 146 | 230 | 10 |
+| Smoked parrotfish | smokehouse | parrotfish ×2 | 140 | 220 | 10 |

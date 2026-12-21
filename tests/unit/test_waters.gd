@@ -35,8 +35,8 @@ func test_waters_open_in_order() -> void:
 	assert_eq(_ask(&"open_water", {"water": "lake"}).error, &"water_closed", "the river first")
 	assert_true(_ask(&"open_water", {"water": "river"}).accepted and game.coins == 50000 - int(MarketRules.WATERS["river"][1]), "the river")
 	assert_true(_ask(&"open_water", {"water": "lake"}).accepted, "then the lake")
-	game.level = 10
-	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 12")
+	game.level = 8
+	assert_eq(_ask(&"open_water", {"water": "sea"}).error, &"locked", "the sea at level 9 (polish-05)")
 	_teardown()
 
 
@@ -67,7 +67,7 @@ func test_the_market_needs_its_waters() -> void:
 	_teardown()
 
 
-## D259: the ships come and go on their schedule; the cargo ship's crates; the trader ship's goods for kokorozuke.
+## D259, D1375: the fishing boats come and go on their schedule (the big ships gone).
 func test_ships() -> void:
 	var clock := FixedUtcClock.new()
 	clock.time = 1_800_000_000
@@ -82,19 +82,12 @@ func test_ships() -> void:
 	assert_eq(Ships.phase("cargo", clock.time + cycle).visit, int(ph.visit) + 1, "one visit a cycle")
 	while not bool(Ships.phase("cargo", clock.time).docked):
 		clock.time += 60
-	assert_eq(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).error, &"not_ready", "not before the sea opens")
+	assert_false(Ships.boats_in(game), "no boats before the sea opens")
 	game.waters_open = ["river", "lake", "sea"]
-	game.lots["veg"] = "vegetable_store"
-	game.level = 10
-	var list: Array = Ships.crates(game)
-	assert_true(list.size() > 0, "a list of crates")
-	game.add_item(StringName(String(list[0].item)), int(list[0].count))
-	var coins: int = game.coins
-	assert_true(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).accepted and game.coins > coins, "a crate pays")
-	while not bool(Ships.phase("trader", clock.time).docked):
+	assert_false(Ships.boats_in(game), "away while the old ship's clock is in port")
+	while bool(Ships.phase("cargo", clock.time).docked):
 		clock.time += 60
-	var stock: Array = Ships.trader_stock(game)
-	game.kokorozuke = 100
-	assert_true(backend.submit(BackendRequest.new(&"buy_trader", {"index": 0})).accepted, "bought for kokorozuke")
-	assert_true(game.kokorozuke < 100, "paid in kokorozuke")
+	assert_true(Ships.boats_in(game), "in while it is away")
+	assert_false(backend.submit(BackendRequest.new(&"fill_crate", {"index": 0})).accepted, "D1375: no cargo ship")
+	game.free()
 	UtcClock.set_shared(null)

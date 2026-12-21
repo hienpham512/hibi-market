@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 16
-title = "Lanterns on the water"
-intro = PackedStringArray("y21_amabie|...a little light, on the islet. The old shrine. Will you clear it for me?")
-outro = PackedStringArray("y21_amabie|The spirits of the sea will come to the shrine at night now. They pay in sea glass, you know.")
-people = PackedStringArray("y21_amabie", "i08_tsuru")
-pictures = PackedStringArray("sea_glass", "catalog_shrine_mini_a")
+title = "Hoshimi-jima"
+intro = PackedStringArray("i01_isamu|First the port and the beach, so boats can land. Then my old house: with it the visitors will come back. And the fields behind it.", "y01_kitsune_lady|The island remembers being loved. Every place you mend, it breathes a little more.")
+outro = PackedStringArray("i02_shio|Sugar cane in the fields again! Kokuto for your market, like in the old days.", "i01_isamu|And tourists on the quay! Make them souvenirs in the old workshop: shells, sea glass, driftwood.")
+people = PackedStringArray("i01_isamu", "y01_kitsune_lady", "i02_shio")
+pictures = PackedStringArray("land", "rope")

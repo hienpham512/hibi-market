@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch15_letter"
+order = 113
+text = "Read Grandmother's letter in the farmhouse"
+kind = &"letter"
+target = 1
+coins = 500
+fox = 10
+xp = 80
+chapter = 15
+state = false

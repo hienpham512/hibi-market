@@ -30,26 +30,30 @@ const KEEP_CLEAR: float = 2.2              # (away from the mountain's paths, si
 ## objects of an area being cleared and comes back once it is: MountainView).
 const MAN_MADE: Array[String] = ["lawn_stone", "lantern", "signpost", "hokora", "jizo"]
 ## The Town level each further area needs: the 2nd, the 3rd, … area opened.
-const AREA_LEVELS: Array[int] = [0, 5, 6, 7, 8, 9, 10, 11, 12]  # (D822, the owner: "unlock everything sooner, don't make the game too long": was up to 20)
+const AREA_LEVELS: Array[int] = [0, 8, 9, 9, 10, 10, 11, 11, 12]  # (polish-05 §2, D1244: the mountain opens at 8)  # (D822, the owner: "unlock everything sooner, don't make the game too long": was up to 20)
 const SWINGS_A_SECOND: float = 5.0
-const HELPER_SWINGS: int = 25              # (a Gathering helper's turn)
+## D1343 (the owner: "chopping, picking rocks: once a click, not going on while held"; chose "about 10× fewer"): each
+## click one swing, and every object needs a tenth of its KINDS swings (at least 1); a helper's turn a tenth too.
+const CLICK_SCALE: float = 10.0
+const HELPER_SWINGS: int = 3               # (a Gathering helper's turn: was 25 of the old swings)
 ## What covers the mountain: model, tool, swings, finds [[good, from, to, chance]], scale, weight.
+# (21 Dec, the owner: "the time to chop and pick everything is too long, half it": every swings count halved)
 const KINDS: Dictionary = {
-	"big_tree": {"models": ["res://assets/models/world/tree_pine_a.glb"], "tool": "tool_saw", "swings": 300, "scale": 1.0,
+	"big_tree": {"models": ["res://assets/models/world/tree_pine_a.glb"], "tool": "tool_saw", "swings": 150, "scale": 1.0,
 		"weight": 14.0, "finds": [["wood", 6, 10, 1.0], ["plank", 1, 2, 0.3], ["koke", 1, 2, 0.3]]},
 	"tree": {"models": ["res://assets/models/world/tree_maple_a.glb", "res://assets/models/world/tree_ginkgo_a.glb",
-		"res://assets/models/world/tree_small_round_a.glb"], "tool": "tool_saw", "swings": 120, "scale": 0.85, "weight": 20.0,
+		"res://assets/models/world/tree_small_round_a.glb"], "tool": "tool_saw", "swings": 60, "scale": 0.85, "weight": 20.0,
 		"finds": [["wood", 3, 5, 1.0], ["koke", 1, 1, 0.2]]},
-	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 160, "scale": 1.7,
+	"rock": {"models": ["res://assets/models/world/nature_rocks_a.glb"], "tool": "tool_pickaxe", "swings": 80, "scale": 1.7,
 		"weight": 18.0, "finds": [["stone", 4, 7, 1.0], ["iron_ore", 1, 2, 0.35], ["clay", 1, 2, 0.25]]},
 	"bush": {"models": ["res://assets/models/world/azalea_bush_a.glb", "res://assets/models/world/bush_kuwa_a.glb",
-		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.4, "weight": 24.0,
+		"res://assets/models/world/hydrangea_bush_a.glb"], "tool": "tool_sickle", "swings": 20, "scale": 1.4, "weight": 24.0,
 		"finds": [["yomogi", 1, 3, 0.7], ["koke", 1, 2, 0.4], ["bamboo", 1, 2, 0.3]]},
-	"bees": {"models": ["res://assets/models/world/wild_bee_nest_a.glb"], "tool": "tool_sickle", "swings": 80, "scale": 1.0,
+	"bees": {"models": ["res://assets/models/world/wild_bee_nest_a.glb"], "tool": "tool_sickle", "swings": 40, "scale": 1.0,
 		"weight": 5.0, "finds": [["honey", 2, 4, 1.0], ["beeswax", 1, 2, 0.6], ["honeycomb", 1, 1, 0.25]]},
-	"cave": {"models": ["res://assets/models/world/cave_a.glb"], "tool": "tool_pickaxe", "swings": 400, "scale": 0.7,
+	"cave": {"models": ["res://assets/models/world/cave_a.glb"], "tool": "tool_pickaxe", "swings": 200, "scale": 0.7,
 		"weight": 3.0, "finds": [["iron_ore", 4, 8, 1.0], ["stone", 6, 10, 1.0], ["clay", 2, 4, 0.6], ["koban", 1, 1, 0.08]]},
-	"pond": {"models": ["res://assets/models/world/koi_pond_a.glb"], "tool": "tool_shovel", "swings": 150, "scale": 0.6,
+	"pond": {"models": ["res://assets/models/world/koi_pond_a.glb"], "tool": "tool_shovel", "swings": 75, "scale": 0.6,
 		"weight": 4.0, "finds": [["clay", 4, 7, 1.0], ["koke", 2, 3, 0.6], ["iwana", 1, 2, 0.4]]},
 }
 ## Each area's rare animal (the net): a find of the mountain's (data/mountain/finds) or a good.
@@ -135,6 +139,26 @@ static func spot_open(state: GameState, spot: String) -> bool:
 	var p: Vector3 = layout.pieces[i].position
 	var area: int = area_at(Vector2(p.x, p.z))
 	return area < 0 or area_done(state, area)
+
+
+## D1347 (the owner: "each area has its own animals"): the mountain's animal spots by area (1–2 each); the areas with
+## three give one to an area with none (the layout's spot number -> the area it lives in).
+const ANIMAL_HOMES: Dictionary = {436: 6, 442: 3}
+
+
+## The area the animal at layout spot `index` (standing at `at`) lives in.
+static func animal_area(index: int, at: Vector3) -> int:
+	return int(ANIMAL_HOMES.get(index, area_at(Vector2(at.x, at.z))))
+
+
+## Whether the mountain animal at `spot` can be seen and caught: its area is open.
+static func animal_open(state: GameState, spot: String) -> bool:
+	var layout: PlaceLayout = load(LAYOUT) as PlaceLayout
+	var i: int = int(spot.get_slice(":", 2))
+	if layout == null or i < 0 or i >= layout.pieces.size():
+		return false
+	var area: int = animal_area(i, layout.pieces[i].position)
+	return area >= 0 and is_open(state, area)
 
 
 static func is_man_made(p: PlacePiece) -> bool:
@@ -227,7 +251,12 @@ static func hits(state: GameState, area: int, index: int) -> int:
 
 static func swings_of(area: int, index: int) -> int:
 	var list: Array = objects(area)
-	return int(KINDS[String(list[index].kind)].swings) if index >= 0 and index < list.size() else 0
+	return need_of(KINDS[String(list[index].kind)]) if index >= 0 and index < list.size() else 0
+
+
+## The clicks an object of `spec` needs (D1343: a tenth of its swings).
+static func need_of(spec: Dictionary) -> int:
+	return maxi(1, int(ceil(float(spec.swings) / CLICK_SCALE)))
 
 
 ## How much of an area is cleared (0..1).
@@ -302,7 +331,10 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		return BackendResult.refuse("", &"not_ready")
 	var spec: Dictionary = KINDS[String(list[index].kind)]
 	var tool: String = String(spec.tool)
-	if int(game.farm_items.get(tool, 0)) <= 0:
+	# (D1362, the owner: "the bee nest shows 100% but asks for a sickle; the area stays at 98%": hits made before D1343
+	# cut the clicks to a tenth can reach past what it needs now; such an object is done: it clears with no tool)
+	var worn_down: bool = hits(game, area, index) >= need_of(spec)
+	if int(game.farm_items.get(tool, 0)) <= 0 and not worn_down:
 		return BackendResult.refuse("", &"needs_tool")
 	var m: Dictionary = _m(game)
 	var n: int = maxi(1, int(r.payload.get("swings", 1)))
@@ -314,8 +346,19 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		n = mini(n, HELPER_SWINGS)
 	var key: String = "%d:%d" % [area, index]
 	var was_hits: int = int((m.hits as Dictionary).get(key, 0))
+	var need: int = need_of(spec)
+	if worn_down:
+		n = 0
+	elif by.is_empty():  # (D1349, the owner: "each click on the object counts as one tool use": a use a swing, the
+		# swings past its last use not made)
+		n = mini(n, need - was_hits)
+		var made: int = 0
+		while made < n and MarketRules.use_tool(game, tool):
+			made += 1
+		if made == 0:
+			return BackendResult.refuse("", &"needs_tool")
+		n = made
 	var now_hits: int = was_hits + n
-	var need: int = int(spec.swings)
 	# D1073 (the owner: "it drops materials while clearing the mountain, but much less than the forest"): bits of its
 	# main good fall as it gives way, at a quarter, half and three quarters (1-2 each), on top of the haul at the end
 	var bits: Dictionary = {}
@@ -333,7 +376,8 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 		return BackendResult.accept("", {"hits": now_hits, "need": need, "cleared": false, "bits": bits})
 	(m.hits as Dictionary).erase(key)
 	m.cleared[key] = true
-	MarketRules.use_tool(game, tool)
+	if not by.is_empty() and not worn_down:  # (a helper's: one use for the whole object, as before)
+		MarketRules.use_tool(game, tool)
 	var got: Dictionary = {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key + str(game.now()))
@@ -343,7 +387,7 @@ func _mountain_swing(r: BackendRequest) -> BackendResult:
 			var k: int = int(round(rng.randi_range(int(fa[1]), int(fa[2])) * HAUL))  # (D1073: half as much again)
 			game.add_item(StringName(String(fa[0])), k)
 			got[String(fa[0])] = int(got.get(String(fa[0]), 0)) + k
-	game.add_xp(maxi(1, need / 40))
+	game.add_xp(maxi(1, int(spec.swings) / 40))  # (by its old swings: the same experience as before D1343)
 	game.record(&"gather")
 	game.record(&"clear_mountain")
 	var done: bool = area_done(game, area)
@@ -384,8 +428,8 @@ func _mountain_catch(r: BackendRequest) -> BackendResult:
 	var area: int = int(r.payload.get("area", -1))
 	if area < 0 or area >= ANIMALS.size() or not animal_out(game, area):
 		return BackendResult.refuse("", &"not_ready")
-	if not MarketRules.use_tool(game, "net"):
-		return BackendResult.refuse("", &"needs_net")
+	if not MarketRules.use_tool(game, "tool_trap"):  # (D1347, the owner: "to catch it needs tools, no feed": the trap;
+		return BackendResult.refuse("", &"needs_tool_trap")  # the net is the bugs')
 	var animal: String = ANIMALS[area]
 	var good: String = String(ANIMAL_GOODS.get(animal, "hare"))
 	var n: int = 1 + area / 3
@@ -393,6 +437,7 @@ func _mountain_catch(r: BackendRequest) -> BackendResult:
 		game.add_item(StringName(good), n)
 	game.record(StringName("catch_" + animal))
 	game.record(&"wild_catch")
+	game.record(&"mountain_animal")  # (polish-05 Chapter 13)
 	game.add_xp(20)
 	_m(game).caught[str(area)] = int(game.today.get("day", 0))
 	game.notify()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="IslandShopData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_shop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"workshop"
+display_name = "Souvenir workshop"
+description = "Makes souvenirs from island goods: shells, sea glass, driftwood, kokuto, pearls."
+order = 2
+opens_after = ""
+sells = &""
+price_rate = 1.0
+workshop = true
+model = "res://assets/models/world/town_machiya_c.glb"
+spot = Vector3(-8, 20.5, 0)
+emblem = "工"

@@ -14,5 +14,5 @@ start_level = 1
 special = "tree_talker"
 shift = "day"
 wage = 32
-unlock_level = 7
+unlock_level = 6
 description = "Old man who talks to the persimmon trees."

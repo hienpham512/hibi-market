@@ -273,7 +273,8 @@ A **Market mood** bar (気分) next to the Town level card, from **Thriving** to
 10. **Lantern Festival** after Project 8.
 11. **Beauty scores and tasks** (§11).
 12. **Challenges** (§13).
-13. **Overnight playtest, balance, art and report** (§12): runs after the above and loops until the targets are met.
+13. **Milestones** (§14).
+14. **Overnight playtest, balance, art and report** (§12): runs after the above and loops until the targets are met.
 
 ## 10. Tests
 - One fisherman per owned water body, even without the land next to it.
@@ -381,6 +382,27 @@ Log during every playthrough and write `docs/progress/2026-12-20-balance-report.
 - The button shows the **most urgent** marker: gold ✓ > orange > white. Each marker has its own icon shape (not colour only) for colour-blind players.
 - Claim all works for challenges too (one batch request — polish-02 #10).
 - Test: each status shows the right marker; the button shows the most urgent; markers clear after claiming or viewing.
+
+## 14. Milestones (side goals)
+Long-term side goals for completionists. Separate from chapters, tasks and challenges: they never block the story.
+
+| Milestone | Goal | Big reward (100%) |
+| --- | --- | --- |
+| **Farm landowner** | buy all farm land | farm monument statue (unique decoration) + title |
+| **Farm waters** | buy all farm water (rivers, ponds, lake) | golden koi pond decoration + fishermen work faster |
+| **Market landowner** | buy all market land | market gate lantern arch (unique) + title |
+| **Market waters** | buy all market water (lake, river, sea zones) | festival boat decoration + more tourists |
+| **Mountain explorer** (side) | unlock every mountain area | mountain shrine decoration + title |
+| **Mountain cleared** (side) | clear every mountain area (all rocks, trees and spots gathered at least once) | rare mountain pet/companion decoration + tools last longer |
+
+- **Stages**: each milestone pays a small reward at **25%, 50% and 75%**, and the big reward at **100%**.
+- **Progress** shown as % bars in the Town overview (polish-02 #20), in a **Milestones** tab of the collection book, and in the land office (land and water %).
+- Status markers like challenges (§13): gold ✓ when a stage reward is ready to claim.
+- Each 100% milestone is also a **Steam achievement** (GodotSteam).
+- Unique rewards can't be bought anywhere else. Permanent bonuses are small, so they feel good but don't break the economy.
+- Data-driven (`data/milestones/`); progress computed from the existing land/water ownership and mountain clear state, updated on signals (no per-frame checks).
+- Add the expected time to reach each milestone to the balance report (§12.4).
+- Test: buying the last plot/water triggers 100% once; stage rewards pay once; progress survives save/reload.
 
 ## Report at the end
 Changed files, how to test each part in game (add debug commands: set level, spawn trade ship / liner / pirates, set mood, add debt), what's not done, test results, and FPS before and after (the island is a new scene: keep it within budget). Never say something works without testing it.

@@ -90,3 +90,20 @@ func test_island_customers_can_talk() -> void:
 	assert_true(MarketRules.talked(game, "i03_ami"), "for good")
 	game.free()
 	UtcClock.set_shared(null)
+
+
+func test_talks_earn_experience_and_count_for_chapter_three() -> void:
+	# D1293: a first talk 10 XP and a "talk" step; again the same day nothing; chapter 3 asks for 3 talks
+	var gb: Array = _game()
+	var game: GameState = gb[0]
+	var backend: LocalBackend = gb[1]
+	var goal := load("res://data/goals/c3_talk.tres") as GoalData
+	assert_true(goal != null and goal.chapter == 3 and goal.kind == &"talk" and goal.target == 3, "chapter 3: talk to 3 customers")
+	var r: BackendResult = backend.submit(BackendRequest.new(&"talk_customer", {"who": "c02_kenta"}))
+	assert_eq(int(r.data.xp), 10, "a first talk 10 XP")
+	assert_eq(game.goal_have(goal), 1, "one talked to")
+	r = backend.submit(BackendRequest.new(&"talk_customer", {"who": "c02_kenta"}))
+	assert_eq(int(r.data.xp), 0, "again the same day: nothing more")
+	assert_eq(game.goal_have(goal), 1, "still one person")
+	game.free()
+	UtcClock.set_shared(null)

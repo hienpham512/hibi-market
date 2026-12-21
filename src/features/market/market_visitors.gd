@@ -182,6 +182,8 @@ func _crowd() -> float:
 	if market.game != null and TempleRules.firefly_evening(market.game) and market.lighting != null \
 			and market.lighting.current != null and market.lighting.current.lantern_glow > 0.5:
 		f *= TempleRules.FIREFLY_CROWD  # (D918: a firefly evening: more come at night)
+	if market.game != null:
+		f *= MarketMood.effect(market.game, "customers")  # (polish-05 §6, D1246: a grumpy town draws fewer)
 	return f
 
 
@@ -336,6 +338,7 @@ func spawn(profile: CustomerProfile, to: BuildingSlot = null) -> MarketCharacter
 	c.presence_turned.connect(func(appearing: bool) -> void:
 		if not appearing:
 			_leave_soon(c))
+	# (D1375: the liner's tourists are gone from the market: tourists come to the island now)
 	var plan: Array[Dictionary] = []
 	# D535 (the owner: "rain or snow: 40% of the town's customers have an umbrella, some stay without, others go and buy
 	# one and use it"): their own umbrella, open from the start; of the rest, half go to the umbrella shop first
@@ -463,8 +466,6 @@ func _choose_store() -> BuildingSlot:
 
 
 const UMBRELLA_RAIN_DRAW: float = 3.0
-
-
 ## The legs of a store visit: along the street to the front of the store, to the buy spot, buy, back to the street.
 func _visit_store(slot: BuildingSlot, c: MarketCharacter) -> Array[Dictionary]:
 	if slot.in_menu and market.game != null:

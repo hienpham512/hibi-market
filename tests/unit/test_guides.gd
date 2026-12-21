@@ -25,3 +25,19 @@ func test_card_builds() -> void:
 	card.lines = PackedStringArray(["a", "b"])
 	assert_eq(card.lines.size(), 2, "its lines")
 	card.free()
+
+
+## The owner (20 Dec: "no specific instruction"): every goal says how it is done, never only "Keep playing".
+func test_every_goal_has_its_own_steps() -> void:
+	GoalGuide.raw = true
+	var bare: Array = []
+	for f: String in DirAccess.get_files_at("res://data/goals"):
+		if not f.ends_with(".tres"):
+			continue
+		var g := load("res://data/goals/" + f.trim_suffix(".remap")) as GoalData
+		var st: Array = GoalGuide.steps(g)
+		if st.size() == 1 and String(st[0][1]).begins_with("Keep playing"):
+			bare.append(String(g.kind))
+	GoalGuide.raw = false
+	print("BARE ", bare)
+	assert_true(bare.is_empty(), "goals with no steps of their own: %s" % [bare])

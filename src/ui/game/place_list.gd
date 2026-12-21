@@ -12,15 +12,15 @@ const PLACES: Dictionary = {
 	&"market": ["Market", "shop", "The town on the water: stalls, stores and customers by day and night.", 0],
 	&"forest": ["Forest", "matsutake", "Wood, stone, herbs and little creatures, gathered with tools.", 0],
 	&"mountain": ["Mountain", "iron_ore", "Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain.", MarketRules.MOUNTAIN_LEVEL],
-	&"island": ["Lighthouse Island", "ship", "An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market.", IslandRules.OPEN_LEVEL],
+	&"island": ["Lighthouse Island", "ship", "An old fishing village across the sea, its lighthouse dark: reached on Grandmother's mothership once her crew is aboard.", IslandRules.OPEN_LEVEL],
 }
 const _WORDS: Array = ["Farm", "Market", "Forest", "Mountain", "Island", "Places", "You are here", "Travel", "Later",  # i18n
 	"Your fields, animals, orchard and workshops, and the farmhouse.", "The town on the water: stalls, stores and customers by day and night.",  # i18n
 	"Wood, stone, herbs and little creatures, gathered with tools.",  # i18n
 	"Rocks, ore, mountain herbs, chestnuts and shy serows: the foothills, the first floor of the mountain.",  # i18n
 	"A green island across the sea. Not open yet: later.", "Opens at Town level %d", "Lighthouse Island",  # i18n
-	"An old fishing village across the sea, its lighthouse dark: reached by the ship once it is chartered at the ticket office in the market.",  # i18n
-	"Charter the ship at the market's ticket office"]  # i18n
+	"An old fishing village across the sea, its lighthouse dark: reached on Grandmother's mothership once her crew is aboard.",  # i18n
+	"Unlock the mothership at the port and hire her crew"]  # i18n
 ## D832: whether the island's ship is chartered (set by the game as it changes: the island needs it besides its level).
 static var island_ship: bool = false
 
@@ -43,7 +43,7 @@ static func line_for(id: StringName, current: StringName, level: int) -> String:
 	if level < int(spec[3]):
 		return GameLanguage.t("Opens at Town level %d") % int(spec[3])
 	if id == &"island" and not island_ship:
-		return GameLanguage.t("Charter the ship at the market's ticket office")
+		return GameLanguage.t("Unlock the mothership at the port and hire her crew")
 	return GameLanguage.t("Travel")
 
 

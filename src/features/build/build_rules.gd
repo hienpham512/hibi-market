@@ -152,7 +152,12 @@ func _sell_decor(r: BackendRequest) -> BackendResult:
 	var e: Dictionary = _catalog_entry(model)
 	if e.is_empty() or String(e.kind) != "decor":
 		return _no(&"bad_request")
-	var edits: Dictionary = game.place_edits(&"farm")
+	var place := StringName(String(r.payload.get("place", "farm")))  # (D1319: the island's decorations too)
+	if not place in [&"farm", &"island"]:
+		return _no(&"bad_request")
+	var edits: Dictionary = game.place_edits(place)
+	if place != &"farm" and not r.payload.has("added"):
+		return _no(&"bad_request")  # (only what the player set down there)
 	if r.payload.has("added"):
 		var k: int = int(r.payload.added)
 		if k < 0 or k >= (edits.added as Array).size():

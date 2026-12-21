@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lantern_tower"
+display_name = "Lantern Shrine, stage 1: the stone tower"
+order = 5
+unlock_level = 10
+coins = 24000
+kokoro = 33
+items = {"stone": 150, "iron_ore": 35, "rope": 35, "candle": 10}
+seconds = 5400
+resident = "y01_kitsune_lady"
+description = "The stone tower stands again: calm nights come to the market more often."
+ruin_model = "res://assets/models/world/island_lantern_shrine_ruin.glb"
+model = "res://assets/models/world/island_lantern_shrine_tower.glb"
+xp = 500
+yield_item = ""
+yield_count = 0
+yield_hours = 4.0
+stages = 3

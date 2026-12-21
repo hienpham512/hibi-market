@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StoryTalkData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/story/story_talk_data.gd" id="1_t"]
+
+[resource]
+script = ExtResource("1_t")
+id = &"rumour"
+chapter = 13
+on_island = false
+lines = PackedStringArray("c16_haru|You're from the market by the water? Then listen. Up on the ridge an old sailor told me a story.", "c16_haru|Out past the port lies Hoshimi-jima, the star-watching island. A great lantern once burned there, guiding the spirits home.", "c16_haru|It went dark when its keeper left. They say she grew old on a farm in the hills.")

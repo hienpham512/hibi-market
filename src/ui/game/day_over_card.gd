@@ -5,6 +5,8 @@ extends CanvasLayer
 ## Got it, its ✕, a click beside it or a key closes it.
 
 signal closed
+
+var _x: Button
 signal report_pressed
 
 var day: int = 1
@@ -35,7 +37,10 @@ func _ready() -> void:
 	col.add_theme_constant_override(&"separation", 10)
 	col.custom_minimum_size = Vector2(340, 0)
 	card.add_child(col)
-	col.add_child(Icons.close_row(_close))
+	var xrow: HBoxContainer = Icons.close_row(_close)
+	col.add_child(xrow)
+	_x = xrow.get_node("Close") as Button
+	CloseCountdown.lock(_x, 3.0)  # (D1295, the owner: "add the Esc countdown to the daily report": ✕ any time, Esc after 3 s)
 	var moon := TextureRect.new()
 	moon.texture = Icons.line_texture("moon")
 	moon.material = Icons.glow_material(&"active")
@@ -86,7 +91,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo and key.keycode == KEY_ESCAPE:  # (D1011: Esc only, not any key)
 		get_viewport().set_input_as_handled()
-		_close()
+		if CloseCountdown.open(_x):  # (D1295)
+			_close()
 
 
 func _close() -> void:

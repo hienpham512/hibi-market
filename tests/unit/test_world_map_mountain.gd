@@ -51,8 +51,8 @@ func test_the_place_list() -> void:  # (the owner, 12 Dec: a list of places, no 
 	assert_false(PlaceList.is_open_place(&"island", 99), "the island: later")
 	assert_eq(PlaceList.line_for(&"farm", &"farm", 1), "You are here")
 	assert_eq(PlaceList.line_for(&"market", &"farm", 1), "Travel")
-	PlaceList.island_ship = false  # (D832: the island opens with its ship, chartered at the ticket office)
-	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Charter the ship at the market's ticket office")
+	PlaceList.island_ship = false  # (D832, D1375: the island opens with the mothership and her crew)
+	assert_eq(PlaceList.line_for(&"island", &"farm", 99), "Unlock the mothership at the port and hire her crew")
 	assert_false(PlaceList.is_open_place(&"island", 99), "not without the ship")
 	PlaceList.island_ship = true
 	assert_true(PlaceList.is_open_place(&"island", 10), "the ship chartered: open from level 10")
@@ -80,16 +80,22 @@ func test_the_mountain_is_gathered_like_the_woods() -> void:
 	_teardown()
 
 
-func test_a_serow_is_calmed_with_feed() -> void:
+func test_a_serow_is_caught_with_a_trap() -> void:
+	# D1347 (the owner: "to catch it needs tools, no feed"): a serow is chased and caught with a trap, as the others
 	_setup()
 	game.level = MarketRules.MOUNTAIN_LEVEL
 	_clear_all()
+	game.mountain["open"] = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 	var serow: String = _spot("serow")
-	assert_eq(backend.submit(BackendRequest.new(&"gather", {"spot": serow})).error, &"needs_food_goat_feed", "it needs goat feed")
-	game.add_item(&"goat_feed", 2)
-	var r: BackendResult = backend.submit(BackendRequest.new(&"gather", {"spot": serow}))
-	assert_true(r.accepted, "calmed")
-	assert_eq(game.count(&"goat_feed"), 1, "one feed given")
+	game.farm_items.erase("tool_trap")
+	assert_eq(backend.submit(BackendRequest.new(&"chase", {"spot": serow})).error, &"needs_tool_trap", "it needs a trap")
+	game.farm_items["tool_trap"] = 50
+	var r: BackendResult = null
+	for k: int in 40:
+		r = backend.submit(BackendRequest.new(&"chase", {"spot": serow}))
+		if r.accepted and r.data.has("caught"):
+			break
+	assert_true(r.accepted and r.data.has("caught"), "caught")
 	assert_eq(String(r.data.item), "wool", "it leaves wool")
 	assert_true(Books.pages(game, "animals").any(func(p: Dictionary) -> bool: return String(p.id) == "serow" and int(p.n) > 0), "a page in the Animals book")
 	_teardown()

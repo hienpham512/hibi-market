@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch13_iron"
+order = 102
+text = "Gather 20 iron ore"
+kind = &"got_iron_ore"
+target = 20
+coins = 900
+fox = 12
+xp = 100
+chapter = 13
+state = false

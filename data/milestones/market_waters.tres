@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MilestoneData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/milestones/milestone_data.gd" id="1_m"]
+
+[resource]
+script = ExtResource("1_m")
+id = &"market_waters"
+display_name = "Market waters"
+order = 3
+progress = "all_market_water"
+stage_coins = 800
+stage_kokoro = 8
+big_coins = 8000
+big_kokoro = 80
+piece = "decor_festival_boat"
+title = "Keeper of the market's waters"
+bonus = "A festival boat; customers tip a little more often."

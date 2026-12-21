@@ -60,9 +60,14 @@ func test_boats() -> void:
 	var need: int = int((wants[0] as Array)[1])
 	game.add_item(StringName(item), need + 5)
 	var coins: int = game.coins
+	var kokoro: int = game.kokorozuke
+	if need > 1:  # (D1369: part of the line: coins only)
+		assert_eq(int(_ask(&"boat_export", {"item": item, "count": 1}).data.kokoro), 0, "no night coins till the line is filled")
 	var r: BackendResult = _ask(&"boat_export", {"item": item, "count": need + 5})
-	assert_true(r.accepted and int(r.data.count) == need, "sold up to what they want")
+	assert_true(r.accepted and int(r.data.count) == need - (1 if need > 1 else 0), "sold up to what they want")
 	assert_true(game.coins > coins, "paid")
+	assert_eq(game.kokorozuke - kokoro, Ships.export_kokoro(game, item, need), "the filled line pays night coins (D1369)")
+	assert_true(Ships.export_kokoro(game, item, need) >= 1, "at least one")
 	assert_eq(_ask(&"boat_export", {"item": item, "count": 1}).error, &"bad_request", "no more of it this time")
 	_teardown()
 

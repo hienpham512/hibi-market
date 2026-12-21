@@ -19,7 +19,7 @@ func _setup() -> void:
 	game.fox = 100
 	backend = LocalBackend.new()
 	MarketRules.new(game).register(backend)
-	for tool: String in ["tool_saw", "tool_pickaxe", "tool_sickle", "tool_shovel", "net"]:
+	for tool: String in ["tool_saw", "tool_pickaxe", "tool_sickle", "tool_shovel", "net", "tool_trap"]:
 		game.farm_items[tool] = 999
 
 
@@ -49,7 +49,7 @@ func test_areas_and_objects() -> void:
 	assert_eq(MountainClear.objects(2).size(), MountainClear.objects(2).size(), "the same every time")
 	assert_true(MountainClear.is_open(game, MountainClear.FIRST), "the middle area opens with the mountain")
 	assert_true(not MountainClear.is_open(game, 0), "the others are closed")
-	assert_true(MountainClear.KINDS.big_tree.swings >= 300, "a big tree takes hundreds of swings")
+	assert_true(MountainClear.KINDS.big_tree.swings >= 150, "a big tree takes many swings")
 	_teardown()
 
 
@@ -60,10 +60,18 @@ func test_swings_and_clearing() -> void:
 	game.farm_items.erase(String(MountainClear.KINDS[String(o.kind)].tool))
 	assert_eq(_ask(&"mountain_swing", {"area": a, "index": 0, "swings": 5}).error, &"needs_tool", "its tool first")
 	game.farm_items[String(MountainClear.KINDS[String(o.kind)].tool)] = 999
+	var tool0: String = String(MountainClear.KINDS[String(o.kind)].tool)
+	game.tool_save_carry = 0.0
+	var uses0: int = MarketRules.tool_uses(game, tool0)
+	var one: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 1, "swings": 1})
+	assert_true(one.accepted and int(one.data.hits) == 1, "one swing")
+	assert_eq(MarketRules.tool_uses(game, tool0), uses0 - 1, "D1349: one swing, one use of its tool")
 	var r: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 0, "swings": 9999})
-	assert_true(r.accepted and not bool(r.data.cleared), "the player's pace is kept: not all at once")
-	var c: BackendResult = _clear(a, 0)
-	assert_true(c.accepted and bool(c.data.cleared), "cleared at last")
+	assert_true(r.accepted and int(r.data.hits) <= 7, "the player's pace is kept: 9999 swings at once count as 7 at most")
+	assert_eq(MountainClear.swings_of(a, 0), maxi(1, ceili(float(MountainClear.KINDS[String(o.kind)].swings) / 10.0)), "D1343: a tenth of its swings, a click each")
+	if not bool(r.data.cleared):
+		var c: BackendResult = _clear(a, 0)
+		assert_true(c.accepted and bool(c.data.cleared), "cleared at last")
 	assert_true(MountainClear.is_cleared(game, a, 0), "it stays cleared (nothing grows back)")
 	assert_eq(_ask(&"mountain_swing", {"area": 0, "index": 0, "swings": 5, "by": "h"}).error, &"bad_request", "a closed area can't be worked")
 	_teardown()
@@ -94,4 +102,20 @@ func test_chest_animal_next_area() -> void:
 	clock.time += MountainClear.PERMIT_WAIT + 1
 	assert_true(_ask(&"permit_collect", {}).accepted and game.count(&"mountain_permit") == 1, "sealed")
 	assert_true(_ask(&"mountain_open", {"area": 1}).accepted and MountainClear.is_open(game, 1), "the next area opens")
+	_teardown()
+
+
+## D1362 (the owner: "the bee nest shows 100% but asks for a sickle; the area stays at 98%"): hits from before the clicks
+## were cut to a tenth (D1343) past what an object needs now: the next swing clears it, with or without its tool.
+func test_worn_down_object_clears_without_its_tool() -> void:
+	_setup()
+	var a: int = MountainClear.FIRST
+	var o: Dictionary = MountainClear.objects(a)[2]
+	var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
+	game.farm_items.erase(tool)
+	MountainClear._m(game).hits["%d:%d" % [a, 2]] = MountainClear.swings_of(a, 2) + 9
+	var r: BackendResult = _ask(&"mountain_swing", {"area": a, "index": 2, "swings": 1})
+	assert_true(r.accepted and bool(r.data.cleared), "cleared at once (was refused: needs_tool)")
+	assert_true(MountainClear.is_cleared(game, a, 2), "it counts for the area")
+	assert_eq(int(game.farm_items.get(tool, 0)), 0, "no tool needed or used")
 	_teardown()

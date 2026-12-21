@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch14_sea"
+order = 106
+text = "Buy your first sea water"
+kind = &"sea_water"
+target = 1
+coins = 1000
+fox = 15
+xp = 120
+chapter = 14
+state = true

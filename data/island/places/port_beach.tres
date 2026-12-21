@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"port_beach"
+display_name = "Clear the island port and beach"
+order = 1
+unlock_level = 10
+coins = 5000
+kokoro = 7
+items = {"wood": 50, "rope": 20, "stone": 25}
+seconds = 1200
+resident = ""
+description = "The island's quay mended: boats can land. With the keeper's house, tourists start to come."
+ruin_model = "res://assets/models/world/island_landing_ruin.glb"
+model = "res://assets/models/world/island_landing.glb"
+xp = 200
+yield_item = "reef_fish"
+yield_count = 4
+yield_hours = 4.0
+stages = 2

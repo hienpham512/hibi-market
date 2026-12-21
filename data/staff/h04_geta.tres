@@ -14,5 +14,5 @@ start_level = 1
 special = "night_owl"
 shift = "night"
 wage = 14
-unlock_level = 5
+unlock_level = 4
 description = "A pair of sandals who run the night's orders."

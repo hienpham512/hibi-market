@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_g")
 id = &"c6_feed_mill"
-order = 29
+order = 30
 text = "Build a feed mill"
 kind = &"build_feed_mill"
 target = 1

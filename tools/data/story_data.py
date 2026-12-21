@@ -45,6 +45,7 @@ CHAPTERS = [
         ("c3_home", "Build your first home", "build_home", 1, 50, 0, 12, False),
         ("c3_residents", "Welcome your first 2 residents", "resident", 2, 60, 0, 15, False),
         ("c3_decor", "Place 3 decorations", "place_decor", 3, 40, 0, 10, False),
+        ("c3_talk", "Talk to 3 customers", "talk", 3, 30, 0, 10, False),  # (D1293; data/goals/c3_talk.tres, order 11)
     ], ["x01_kuroda|Listen: children laughing on the river street. It has been a long time."]),
     ("The tea house", [
         "s03_shizu|I am Shizu. My family served tea by this lake for generations.",
@@ -74,6 +75,8 @@ CHAPTERS = [
         ("c6_orders", "Fill 2 merchant boat orders", "order", 2, 120, 5, 20, False),
         ("c6_coop", "Build your first chicken coop", "build_chicken_coop", 1, 100, 3, 20, False),
         ("c6_level", "Reach town level 4", "level", 4, 200, 8, 0, True),
+        # D1296 (hand-made in data/goals, order 29): ("c6_helper", "Hire a farm helper by day", "helpers_day", 1, 60, 0, 15)
+        # and ("c6_seller", "Hire a seller", "sellers", 1, 60, 0, 15)
     ], ["x03_kinzo|Fine goods, fine people. I'll be back every week!"]),
     ("The temple bell", [
         "c13_akane|I'm Akane, from the hill shrine. The town feels alive again.",

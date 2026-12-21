@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="IslandShopData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_shop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"tea_house"
+display_name = "Island tea house"
+description = "Sweets and tea for tired walkers: tourists pay a third over the market price."
+order = 3
+opens_after = "fields"
+sells = &"sweets"
+price_rate = 1.35
+workshop = false
+model = "res://assets/models/world/store_tea_lv3.glb"
+spot = Vector3(15, 20.5, 0)
+emblem = "茶"

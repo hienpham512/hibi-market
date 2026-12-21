@@ -134,6 +134,9 @@ var first_limit_v2: bool = false  # (D1080)
 var closed_total: int = 0  # seconds the game has spent closed, summed: its clock stands still then (D1053)
 var saved_real: int = 0    # the real UTC of the last save (D1053)
 var level_rewards: Array = []  # reward levels (13–20) already claimed (D820)
+var sea: Dictionary = {}  # polish-05: the port, trade ship contracts, import requests, liner, tickets, mothership, voyages, crew (D1250+)
+var mood: Dictionary = {}  # polish-05 §6: the market mood {value, at, log} (MarketMood)
+var milestones: Dictionary = {}  # polish-05 §14: stage rewards claimed {id: [25, 50…]}
 var island: Dictionary = {}  # the Lighthouse Island: {restored: [ids], working: {id, ready}} (D823)
 var donations: Dictionary = {}  # temple uid -> {coins, kokoro, items, prayers} (D830)
 var lifetime: Dictionary = {}         # what was done, all time: harvest, order, fish, plant_tree… (achievements count these)
@@ -289,9 +292,21 @@ func now() -> int:
 ## level 2; later levels slower"): XP from one level to the next, 500 × level^1.6 (rounded to tens).
 ## D401 made it 200 × level^1.5; D427 (the owner 12 Dec: "still so slow: put it back to the original, but levels 1, 2
 ## and 3 ×1.5"): 100 × level^1.5, and ×1.5 from level 1, 2 and 3 to the next. Rounded to tens. See economy.md.
+## Polish-05 §12.3 (D1261, the overnight balance): a table, from the balance bot's measured XP a minute at each level
+## (tools/playtest/run_bot.sh, three styles) × the minutes the pacing targets give that level, so an efficient player
+## reaches level 2 in ~20 min, 3 in ~55 min, 5 in ~3 h, 8 in ~12 h, 9 in ~18 h and 10 in ~25 h (a normal player a
+## little later, inside the targets). Was 100 × level^1.5 (×1.5 for 1–3): level 10 in under 3 h of play.
+## D1278 (the owner, 21 Dec: "level 3 to 4 takes too long; boring doing the same thing again and again"): no level
+## takes much longer than the one before: about 20, 30, 35, 45, 55, 70, 85, 105, 125 minutes for levels 2–10 (the bot),
+## then 2½–4½ h for the reward levels; D1279 (the owner: "still too long, reduce it by half"): every level's XP halved.
+## (Levels 10–19 rise a little each.) D1337 (the owner: "level 7 to 8 takes too long: reduce it to a third"): 3570 → 1190.
+const LEVEL_XP: Array[int] = [0, 210, 420, 890, 1190, 1540, 2140, 1190, 5200, 6810, 7900, 8480, 9280, 10070, 10250, 11440, 11750, 12500, 13250, 14000, 15500]
+
+
 static func xp_for(at_level: int) -> int:
-	var early: float = 1.5 if at_level <= 3 else 1.0
-	return int(round(100.0 * early * pow(at_level, 1.5) / 10.0)) * 10
+	if at_level >= 1 and at_level < LEVEL_XP.size():
+		return LEVEL_XP[at_level]
+	return LEVEL_XP.back()
 
 
 ## D423: the plate over a working helper's head: their name (the player's, or the type's), the Common plate's look.
@@ -358,6 +373,7 @@ func add_xp(amount: int) -> void:
 	while xp >= xp_for(level) and level < LevelTrack.MAX_LEVEL:  # (D820: the cap at 30)
 		xp -= xp_for(level)
 		level += 1
+		lifetime["level_day_%d" % level] = MarketRules.game_day(now()) + 1  # (D1283: the game day each level came, +1)
 		levelled_up.emit(level)
 		happened.emit(&"level", level)
 	while level >= LevelTrack.MAX_LEVEL and xp >= LevelTrack.GIFT_XP:  # (D820: past the cap, XP turns into gifts)
@@ -378,6 +394,8 @@ func count(item: StringName) -> int:
 
 
 func add_item(item: StringName, n: int) -> void:
+	if n > 0 and item == &"iron_ore":  # (polish-05 Chapter 13: "Gather 20 iron ore")
+		record(&"got_iron_ore", n)
 	var key := String(item)
 	if n > 0 and helpers_first.has(key):  # (D1042: a helpers-first good counts what comes in from its marking)
 		helpers_first_made[key] = int(helpers_first_made.get(key, 0)) + n
@@ -505,6 +523,16 @@ func goal_have(g: GoalData) -> int:
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
 					return d != null and d.role == StaffData.Role.HELPER and (d.shift == "night") == night).size()
+			"beauty_market":  # (polish-05 §11, D1306: the beauty scores, as they stand)
+				return Beauty.market(self)
+			"beauty_farm":
+				return Beauty.farm(self)
+			"beauty_house":
+				return Beauty.house(self)
+			"sellers":  # (D1296: sellers hired, by day or night)
+				return staff.keys().filter(func(k: Variant) -> bool:
+					var d: StaffData = staff_type(String(k))
+					return d != null and d.role == StaffData.Role.SELLER).size()
 			"fishers":  # (D610: on the Fishing job, or a tool spirit whose own job is fishing)
 				return staff.keys().filter(func(k: Variant) -> bool:
 					var d: StaffData = staff_type(String(k))
@@ -516,6 +544,20 @@ func goal_have(g: GoalData) -> int:
 				return land_plots.size()
 			"island_ship":  # (D835: the island's ship chartered)
 				return 1 if IslandRules.ship(self) else 0
+			# polish-05 (D1245): the level 8–10 chapters' state goals
+			"sea_water":
+				return water_plots.filter(func(w: Variant) -> bool: return String(w).begins_with("sea")).size()
+			"sea_fishers":
+				return tetsu.keys().filter(func(k: Variant) -> bool:
+					return String(k).begins_with("sea") and TownServices.tetsu_hired(self, tetsu[k])).size()
+			"port":
+				return 1 if SeaTrade.port_ready(self) else 0
+			"mothership":
+				return 1 if Voyages.mothership(self) else 0
+			"crew_ready":  # (D1375: the captain and the sailors aboard)
+				return 1 if Voyages.ready(self) else 0
+			"island_projects":
+				return IslandRules.started(self)
 			"island_restore":  # (D835: the island's places restored, all told)
 				return (island.get("restored", []) as Array).size()
 			"market_water":  # (D801: water parts bought at the market, for a bridge to stand on)
@@ -530,12 +572,17 @@ func goal_have(g: GoalData) -> int:
 						n += int(lifetime.get("place_" + String(d.id), 0))
 				return n
 	var have: int = int(goal_progress.get(String(g.id), 0))
+	if g.chapter >= 13:  # (polish-05, polish-02 #9: a step already done counts at once: the whole game's count)
+		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
 	# the owner (11 Dec): a home built, or residents who moved in, before the goal came up count too ("Build your
 	# first X", "Welcome your first 2 residents"): everything ever done of that kind
-	if String(g.kind).begins_with("build_") or g.kind == &"resident":
+	if String(g.kind).begins_with("build_") or g.kind == &"resident" or g.kind == &"talk":  # (D1293: talks before count)
 		have = maxi(have, int(lifetime.get(String(g.kind), 0)))
-	if String(g.kind).begins_with("build_"):  # (polish-02 #9: and what stands now, however it got there)
-		have = maxi(have, built_now(String(g.kind).trim_prefix("build_")))
+	if String(g.kind).begins_with("build_"):
+		# D1294 (the owner: "a Build task should count only once the player places it and keeps it; placed and taken
+		# back with ✕ it still counted"): a build task counts what stands now, kept (paid, not a cart's blueprint), and
+		# nothing taken back, sold or stored (polish-02 #9: however it got there)
+		have = built_now(String(g.kind).trim_prefix("build_"))
 	if g.kind == &"resident":
 		have = maxi(have, residents.size())
 	return have
@@ -559,7 +606,7 @@ func top_level_of(town_type: StringName, piece_id: StringName) -> int:
 
 
 func built_now(what: String) -> int:
-	if farm_built.has(what):
+	if farm_built.keys().any(func(k: Variant) -> bool: return MarketRules.base_of(String(k)) == what):  # (D1294: any copy)
 		return 1
 	var n: int = 0
 	var types: Array = []
@@ -759,6 +806,9 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"chapter_gifts": [],    # chapters whose starting gift was given (D1022)
 	"level_rewards": [],    # reward levels 13–20 claimed (D820)
 	"island": {},           # the Lighthouse Island's restoration (D823)
+	"sea": {},              # polish-05: port, trade, imports, liner, tickets, mothership, voyages, crew
+	"mood": {},             # polish-05 §6: the market mood
+	"milestones": {},       # polish-05 §14: milestone stages claimed
 	"donations": {},        # the temples' donation boxes (D830)
 	"gather_wait": {},      # forest spot -> its grow-back seconds (polish-02 #31)
 	"order_season": "",     # the season the open orders were made for (polish-02 #40, D305)

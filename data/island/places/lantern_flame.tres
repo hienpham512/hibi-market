@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="IslandPlaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_place_data.gd" id="1_i"]
+
+[resource]
+script = ExtResource("1_i")
+id = &"lantern_flame"
+display_name = "Lantern Shrine, stage 2: relight the flame"
+order = 8
+unlock_level = 10
+coins = 48000
+kokoro = 67
+items = {"candle": 35, "koban": 10, "pearl": 5, "beeswax": 25}
+seconds = 7200
+resident = ""
+description = "The flame burns again: the Lantern Festival on full-moon nights; strong giant nights become rare."
+ruin_model = "res://assets/models/world/island_lantern_shrine_tower.glb"
+model = "res://assets/models/world/island_lantern_shrine_lit.glb"
+xp = 1000
+yield_item = ""
+yield_count = 0
+yield_hours = 4.0
+stages = 3

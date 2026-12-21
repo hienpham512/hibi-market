@@ -11,6 +11,8 @@ const CLICK_PIXELS: float = 7.0
 
 var game: GameState
 var hud: GameHud
+var sea_ui: SeaUi
+var island_ui: IslandUi  # (D1378: the island town's windows)
 var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
@@ -60,7 +62,8 @@ func _ready() -> void:
 			guide("build_market")
 		else:
 			build.toggle()
-			guide("build_farm"))
+			if place() is FarmBase:
+				guide("build_farm"))
 	game.levelled_up.connect(func(lv: int) -> void:
 		_sound(&"fanfare")
 		_level_card.call_deferred(lv)
@@ -111,6 +114,9 @@ func _ready() -> void:
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
 	hud.customers_pressed.connect(open_customers_here)  # (D1198)
+	island_ui = IslandUi.new(self)
+	sea_ui = SeaUi.new(self)  # (polish-05, D1258: the sea's and the island trip's windows)
+	hud.mood_pressed.connect(func() -> void: sea_ui.open_mood())
 	hud.customers_met_pressed.connect(open_customers_met)  # (D1220)
 	hud.town_pressed.connect(open_town)
 	hud.hidden_ui_changed.connect(func(on: bool) -> void:
@@ -121,7 +127,8 @@ func _ready() -> void:
 		var g := load("res://data/goals".path_join(file)) as GoalData
 		if g != null:
 			goals.append(g)
-	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool: return a.order < b.order)
+	goals.sort_custom(func(a: GoalData, b: GoalData) -> bool:  # (D1293: same order, by id: c3_decor, then c3_talk)
+		return a.order < b.order or (a.order == b.order and String(a.id) < String(b.id)))
 	# D867 (the owner: "I'm only at chapter 12: why did the story end and the challenges start, and the book shows every
 	# chapter?"): a save marked "story over" while its chapter still has goals or a next chapter exists (a goal added
 	# to a finished chapter, chapters added since) goes back to its chapter.
@@ -182,6 +189,9 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 		await get_tree().create_timer(0.2).timeout
 		open_skill_tree())  # (D1217, the owner: "remove the reopening of the level-up card": D1021 undone)
 	card.staff = staff_unlocked_at(lv)
+	if lv == MarketTouches.GOLDFISH_LEVEL:  # (D1328: the little lantern festival, told on the card)
+		var t: Dictionary = MarketTouches.of("goldfish")
+		card.news.append([String(t.icon), tr("The market celebrates: %s") % tr(String(t.name)), tr(String(t.text))])
 	card.hire_pressed.connect(func() -> void:  # (D583: to the staff to hire: the sellers' tab for a seller)
 		# (D782, the owner: "at level 3 night sellers can be hired: Hire now should open the night side, not the day")
 		# (D1127, the owner: "Hire now opened the guards' tab": the tab most of them belong to, not the first one's)
@@ -203,7 +213,87 @@ func _show_level_card(lv: int, unlocked: Array) -> void:
 		var night: bool = first.size() > 4 and String(first[4]) == "night"
 		await get_tree().create_timer(0.2).timeout
 		open_staff(3 if role == StaffData.Role.GUARD else (2 if role == StaffData.Role.HELPER else 1), night))  # (D1217)
+	# polish-05 §5, D1304: level 10: the mothership can be unlocked; Show me (or closing the card) goes to the port and
+	# zooms in on it, waiting under its tarp
+	if lv == IslandRules.OPEN_LEVEL and not Voyages.mothership(game):
+		card.show_me_text = tr("The mothership can now be unlocked: she waits at the port under her tarp.")
+		var shown: Array = [false]
+		var go_ship := func() -> void:
+			if not shown[0]:
+				shown[0] = true
+				_show_mothership()
+		card.show_me_pressed.connect(go_ship)
+		card.closed.connect(go_ship)
 	_show_overlay(card, card.closed)
+
+
+## D1309 (the owner: "the end game modal, reward"): the story's end: the journey in numbers and its reward (claimed
+## through the rules, once); closed unclaimed, it waits as the first row of the Chapters card.
+var _ending_open: bool = false
+
+
+func open_ending() -> void:
+	if _ending_open or game == null:
+		return
+	_ending_open = true
+	var card := EndingCard.new()
+	card.journey = MarketRules.journey(game)
+	card.coins = MarketRules.ENDING_COINS
+	card.kokoro = MarketRules.ENDING_KOKORO
+	card.xp = MarketRules.ENDING_XP
+	card.claimed = MarketRules.ending_claimed(game)
+	card.claim_pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"ending_claim", {})
+		if not is_instance_valid(card):
+			return
+		if r.accepted:
+			_sound(&"fanfare")
+			card.show_claimed()
+			_show_goals()
+		else:
+			card.show_refused())
+	card.closed.connect(func() -> void: _ending_open = false)
+	_show_overlay(card, card.closed)
+
+
+## D1381 (the owner: "when the island is fully unlocked a big festival happens and the game ends, the player free to
+## play as they like"): the Hoshimi Grand Festival: asked of the rules (IslandTown), then on the island the great
+## show: the festival's lanterns and stalls, the whole crowd out, fireworks without pause over the bay; its gift said;
+## then the story's last step is done (Chapters), and the ending follows as it always has.
+func grand_festival() -> void:
+	var r: BackendResult = await ask(&"island_grand_festival", {})
+	if not r.accepted:
+		hud.toast(_reason(r.error))
+		return
+	if places.current != &"island":
+		await _arrive(&"island")
+	var isl := places.places.get(&"island") as IslandBase
+	if isl != null and isl.view != null and isl.view.town != null:
+		isl.view.town.grand_show = 60.0
+		isl.view.town.sync()
+		isl.camera.target_position = Vector3(0.0, isl.camera.target_position.y, 40.0)
+		isl.camera.target_zoom = 0.55
+	_sound(&"fanfare")
+	notify("star", tr("The Hoshimi Grand Festival! The whole island is out, the lanterns lit, fireworks over the bay. A gift: %s.") \
+		% Money.t("%d銭+%d心付" % [int(r.data.coins), int(r.data.kokoro)]), null, "", "lantern")
+	await get_tree().create_timer(12.0).timeout
+	if MarketRules.story_over(game) or game.chapter >= 18:
+		hud.toast(tr("The island lives again. Claim the last step in Chapters: the story's end awaits, and the game is yours to play on."))
+
+
+## D1304: to the market, the camera over the mothership at the port, close in (it is drawn once the market is shown).
+func _show_mothership() -> void:
+	if places.current != &"market":
+		places.switch_to(&"market")
+		await get_tree().create_timer(0.6).timeout
+	var m := places.places.get(&"market") as MarketBase
+	if m == null or m.camera == null:
+		return
+	_sync_island_ship()
+	if _island_ship == null or not is_instance_valid(_island_ship):
+		return
+	m.camera.target_position = Vector3(_island_ship.global_position.x, m.camera.target_position.y, _island_ship.global_position.z)
+	m.camera.target_zoom = minf(m.camera.target_zoom, 0.35)
 
 
 ## Polish-04 #36 (the owner: "when a level unlocks hiring staff, the level-up card explains what that staff does"):
@@ -303,10 +393,8 @@ static func board_ready(game: GameState) -> int:
 	for o: Variant in game.orders:
 		if OrderRules.ready_to_deliver(game, o):
 			n += 1
-	if Ships.open(game):
-		for ship: String in Ships.SCHEDULE:
-			if bool(Ships.phase(ship, game.now()).docked):
-				n += 1
+	if Ships.open(game) and Ships.boats_in(game):  # (D1375: the fishing boats in port; the big ships gone)
+		n += 1
 	return n
 
 
@@ -357,6 +445,8 @@ func _show_goals() -> void:
 			continue
 		open += 1
 		var have: int = mini(game.goal_have(g), g.target)
+		if _build_unsaved(g):  # (D1294: placed but not yet kept with Done: not done yet)
+			have = mini(have, g.target - 1)
 		if not game.goals_seen.has(String(g.id)):
 			# (D521, the owner: "a chapter task the player already did before it came stays in the list, for them to
 			# collect the reward": no claiming by itself any more; it shows done, with its Claim button)
@@ -379,6 +469,10 @@ func _show_goals() -> void:
 	var waiting_packs: Array = _waiting_chapter_packs()
 	if not waiting_packs.is_empty():
 		shown.push_front(_chapter_packs_row(waiting_packs))
+	if game.story_seen.has(-1) and not MarketRules.ending_claimed(game) and MarketRules.story_over(game):
+		shown.push_front({"pack": true, "icon": "lantern", "text": tr("The story is complete: your ending reward waits!"),
+			"have": 1, "target": 1, "done": true, "claim": open_ending, "guide": open_ending, "reward_icon": "coin",
+			"reward_n": MarketRules.ENDING_COINS, "reward_tip": tr("The ending's reward: coins, kokorozuke and XP")})  # (D1309)
 	var ch: StoryChapter = _chapter(game.chapter)
 	hud.story_done = game.story_seen.has(-1)  # (D594: Chapters opens the chapters' book)
 	# D870: the day's challenges beside the chapters (from the twelfth chapter's end): Chapters and Challenges switch
@@ -647,10 +741,18 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "island", "item": ""}
 		"island_trade":
 			return {"kind": "island", "item": ""}
+		"island_craft", "island_souvenir":  # (D1378: the island town's windows, at their tab)
+			return {"kind": "island_town", "item": "3"}
+		"island_wish":
+			return {"kind": "island_town", "item": "1"}
+		"island_till", "island_festival", "island_visitors":
+			return {"kind": "island_town", "item": "0"}
 		"prayer":
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.DECORATION)}
 		"helpers_day":
 			return {"kind": "staff", "item": "2"}
+		"sellers":  # (D1296: the Sellers tab)
+			return {"kind": "staff", "item": "1"}
 		"helpers_night":
 			return {"kind": "staff_night", "item": "2"}
 		"harvest", "till", "rush_field":
@@ -674,6 +776,8 @@ func _goal_lock(g: GoalData) -> String:
 		"helpers_night":
 			role = StaffData.Role.HELPER
 			shift = "night"
+		"sellers":
+			role = StaffData.Role.SELLER
 		"fishers":
 			role = StaffData.Role.HELPER
 	if String(g.kind).begins_with("job_"):  # (D903)
@@ -686,7 +790,7 @@ func _goal_lock(g: GoalData) -> String:
 			first = mini(first, d.unlock_level)
 	if first >= 999 or game.level >= first:
 		return ""
-	var who: String = tr("Farm helpers by night") if shift == "night" else (tr("Farm helpers by day") if shift == "day" else tr("Farm helpers"))
+	var who: String = tr("Sellers") if role == StaffData.Role.SELLER else (tr("Farm helpers by night") if shift == "night" else (tr("Farm helpers by day") if shift == "day" else tr("Farm helpers")))
 	return tr("%s unlock at town level %d (yours is %d): level up first.") % [who, first, game.level]
 
 
@@ -799,16 +903,43 @@ func _fill_goal_guide(w: CatalogWindow, g: GoalData) -> void:
 			w.close()
 			open_time())
 		buttons.add_child(to_dusk)
+	# polish-05 (D1259): the chapter steps done by listening, and the sea's and island's own windows
+	var gk := String(g.kind)
+	if have < g.target and StoryTalks.talk(gk) != null:
+		var talk_b: Button = UiStyle.button(tr("Read the letter") if gk == "letter" else tr("Listen"), 11)
+		talk_b.icon = Icons.best("scroll" if gk == "letter" else "talk")
+		talk_b.add_theme_constant_override(&"icon_max_width", 24)
+		talk_b.disabled = not StoryTalks.can_hear(game, gk).is_empty()
+		if talk_b.disabled and gk == "meet_keeper":
+			talk_b.tooltip_text = tr("Sail to the island first")
+		talk_b.pressed.connect(func() -> void:
+			w.close()
+			await _scene(tr(g.text), StoryTalks.lines(gk))
+			await ask(&"story_talk", {"talk": gk}))
+		buttons.add_child(talk_b)
+	var sea_go: Dictionary = {"port": [tr("Open the port"), func() -> void: open_port(PORT_TRADE_TAB)],
+		"boat_export_line": [tr("Open the port"), func() -> void: open_port(1)],
+		"mothership": [tr("Show the mothership"), _show_mothership], "crew_ready": [tr("Show the mothership"), _show_mothership]}
+	if have < g.target and sea_go.has(gk):
+		var sb: Button = UiStyle.button(String(sea_go[gk][0]), 11)
+		sb.icon = Icons.best("ship")
+		sb.add_theme_constant_override(&"icon_max_width", 24)
+		var act: Callable = sea_go[gk][1]
+		sb.pressed.connect(func() -> void:
+			w.close()
+			act.call())
+		buttons.add_child(sb)
 	var where: String = GoalGuide.where(g)
 	if not where.is_empty() and String(places.current) != where:
-		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else (tr("Go to the forest") if where == "forest" else tr("Go to the market")), 11)
+		var go: Button = UiStyle.button(tr("Go to the farm") if where == "farm" else (tr("Go to the forest") if where == "forest"
+			else (tr("Go to the mountain") if where == "mountain" else (tr("Go to the island") if where == "island" else tr("Go to the market")))), 11)
 		go.icon = Icons.best(where if where != "forest" else "sapling")
 		go.add_theme_constant_override(&"icon_max_width", 24)
 		go.pressed.connect(func() -> void:
 			w.close()
 			places.switch_to(StringName(where)))
 		buttons.add_child(go)
-	if have >= g.target:
+	if have >= g.target and not _build_unsaved(g):
 		var claim: Button = UiStyle.button(tr("Claim"), 11)
 		claim.icon = Icons.best("coin")
 		claim.add_theme_constant_override(&"icon_max_width", 24)
@@ -856,8 +987,10 @@ func _finish_chapter() -> void:
 		_tell_gift(r.data.get("gift", {}))  # (D1022: the new chapter's starting gift)
 		play_intro()
 	elif r.error == &"story_done":  # (D867: only when there is no next chapter; "not ready" (a goal still open) is not the end)
-		game.story_seen.append(-1)  # (the story's end: free play from here)
+		if not game.story_seen.has(-1):
+			game.story_seen.append(-1)  # (the story's end: free play from here)
 		_show_goals()  # (D593: the card says the story is complete)
+		open_ending()  # (D1309: the ending's card, the journey and its reward)
 	else:
 		_finish_refused = game.chapter  # (not asked again for this chapter until a goal is claimed)
 		_show_goals()
@@ -945,14 +1078,21 @@ static func goal_icon(g: GoalData) -> String:
 		return kind.trim_prefix("plant_").trim_prefix("grow_")  # (D624: the crop's own picture)
 	return String({"till": "hoe", "plant_rice": "rice", "plant": "seed_bag", "harvest": "sickle", "stock": "shop", "sell": "coin", "sell_night": "moon",
 		"upgrade": "star", "stall_level": "star", "plant_tree": "sapling", "rush_field": "clock", "rush_make": "clock", "pens": "egg", "farm_plots": "seed_bag",
-		"helpers_day": "person", "helpers_night": "moon", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
-		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "island_visit": "ship", "island_collect": "basket", "island_trade": "sea_glass", "gather_island": "basket", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "order": "orders",
+		"helpers_day": "person", "helpers_night": "moon", "sellers": "shop", "fishers": "ayu", "waters": "ayu", "fish": "ayu", "bridges": "build",
+		"restaurants": "shop", "market_land": "land", "market_water": "ayu", "island_ship": "ship", "island_restore": "build", "island_visit": "ship", "island_collect": "basket", "island_trade": "sea_glass", "gather_island": "basket", "prayer": "lantern", "buy_decor": "shop", "place_decor": "build", "meet": "person", "talk": "talk", "beauty_market": "lantern", "beauty_farm": "build", "beauty_house": "home", "order": "orders",
 		"level": "star", "collect": "shop", "build_home": "home", "build_shop": "shop", "build_attraction": "lantern",
 		"resident": "person", "residents": "person", "place_lantern": "lantern", "atmosphere": "lantern",
 		"feed": "fac_feed_mill", "gather": "basket", "made_at_craft_table": "fac_craft_table", "build_chicken_coop": "egg", "build_sweets_store": "mochi", "build_tea_store": "green_tea"}.get(kind, "goals"))
 
 
+## D1294: a Build task while build mode is open: what was just placed counts once kept (Done), not before.
+func _build_unsaved(g: GoalData) -> bool:
+	return String(g.kind).begins_with("build_") and ((build != null and build.active) or (builder != null and builder.active))
+
+
 func _claim(g: GoalData) -> void:
+	if _build_unsaved(g):
+		return
 	var r: BackendResult = await ask(&"claim_goal", {"goal": String(g.id)})
 	if r.accepted:
 		_finish_refused = -1
@@ -1846,9 +1986,13 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		return null
 	if p.place_id in [&"forest", &"mountain"] and held.is_empty():  # (D702: the day's finds: their names by the mouse)
 		var wv := p.get_node_or_null("Wilds") as WildsView
-		var wh: Array = wv.hit(point) if wv != null else []
+		var wh: Array = _view_pick(p, wv, at, point)  # (D1344: by its shape, nearer than anything else under the mouse)
 		if not wh.is_empty():
 			return wv.node_of(String(wh[1]))
+	if p is MountainBase and held.is_empty():  # (D1344: the mountain's object under the mouse glows, alone)
+		var mv0 := p.get_node_or_null("MountainClear") as MountainView
+		if mv0 != null and not _view_pick(p, mv0, at, point).is_empty():
+			return mv0._nodes.get(mv0.last_key) as Node3D
 	var offering: String = _offer_at(p, point)
 	if not offering.is_empty():
 		return (p as MarketBase).present_ids.get(StringName(offering)) as Node3D
@@ -1868,9 +2012,8 @@ func _hover_target(p: PlaceBase, at: Vector2) -> Node3D:
 		var fisher: String = _fisher_at(p as MarketBase, point)
 		if not fisher.is_empty():
 			return _fishers[fisher] as Node3D
-		var ship: String = _ship_at(point)
-		if not ship.is_empty():
-			return _ship_nodes[ship] as Node3D
+		if not _ship_at(point).is_empty():  # (D1375: the mothership at the port)
+			return _island_ship
 		var fishing_boat: String = _id_under(_boat_nodes)
 		if not fishing_boat.is_empty():
 			return _boat_nodes[fishing_boat] as Node3D
@@ -2231,6 +2374,20 @@ func _glows(mi: MeshInstance3D, owner_node: Node3D) -> bool:
 	return true
 
 
+## D1287 (the owner: "clicking a task on the chapter or challenge card also opened the shrine under it"): a press that
+## starts on the interface never becomes a click in the world, even when its release reaches the world (the card it was
+## on redrawn or closed by the press). Seen here before the interface takes the press.
+var _press_on_ui: bool = false
+
+
+func _input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb != null and mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
+		_press_on_ui = ModalGate.pointer_over_ui(get_viewport())
+		if _press_on_ui:
+			_press_at = Vector2.INF
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if (photo != null and is_instance_valid(photo)) or (front != null and is_instance_valid(front)):
 		return  # (photo mode, the front view: the world is only looked at)
@@ -2268,8 +2425,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if held.is_empty() and _mountain_press(mb.position):  # (D772: holding on the mountain starts at the press)
 			_press_at = Vector2.INF
 		return
-	if _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
+	if _press_on_ui or _press_at == Vector2.INF or mb.position.distance_to(_press_at) > CLICK_PIXELS:
 		_press_at = Vector2.INF
+		_press_on_ui = false
 		return
 	_press_at = Vector2.INF
 	var p: PlaceBase = place()
@@ -2320,9 +2478,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not fisher.is_empty():
 			open_tetsu(p as MarketBase, fisher.trim_prefix("tetsu_"))  # (D656: Old Tetsu at his part)
 			return
-		var ship: String = _ship_at(point)
-		if not ship.is_empty():
-			open_ship(ship)
+		if not _ship_at(point).is_empty():  # (D1375, the owner: "just click the mothership at the port")
+			sea_ui.open_mothership()
 			return
 		if not _id_under(_boat_nodes).is_empty():  # (polish-02 #36: the fishing boats in port)
 			open_boats()
@@ -2373,18 +2530,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if point != Vector3.INF and held.is_empty() and p is MountainBase:  # (D772: the mountain's clearing)
 		var mv := _mountain_view()
-		var mh: Array = mv.hit(point) if mv != null else []
+		var mh: Array = _view_pick(p, mv, mb.position, point)  # (D1344)
 		if not mh.is_empty():
 			_mountain_click(p, mv, mh)
 			return
 	if point != Vector3.INF and held.is_empty() and p.place_id in [&"forest", &"mountain"]:  # (D695: the day's wilds)
 		var wv := p.get_node_or_null("Wilds") as WildsView
-		var wh: Array = wv.hit(point) if wv != null else []
+		var wh: Array = _view_pick(p, wv, mb.position, point)  # (D1344)
 		if not wh.is_empty():
 			_wilds_click(p, wv, String(wh[0]), String(wh[1]))
 			return
 	if p is IslandBase and point != Vector3.INF and held.is_empty() and (p as IslandBase).view != null:  # (D832)
 		var iid: String = (p as IslandBase).view.hit(point)
+		if iid.begins_with("shop:"):  # (D1378: the island's shops and its notice board)
+			island_ui.open_shop(iid.trim_prefix("shop:"))
+			return
+		if iid == "board":
+			island_ui.open_town(1 if IslandTown.is_open(game) else 0)
+			return
 		if not iid.is_empty():
 			open_island_place(p as IslandBase, iid)
 			return
@@ -2422,8 +2585,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not (p is MarketBase) and not MarketRules.farm_water_plots(p.terrain).has(body):
 			body = ""  # (D812: the farm's lake is scenery, not for sale)
 		var owned_it: bool = game.water_plots.has(body)  # (D641: the farm's parts too)
+		if not (p is MarketBase) and not _water_trap_near(point).is_empty():  # (D1370: a trap there: empty it)
+			_water_trap_click(p, _water_trap_near(point))
+			return
 		if not body.is_empty() and owned_it:  # (D651: your water: fish it; D656: the market's too)
-			_fish_part(p, body)
+			_fish_part(p, body, point)
 			return
 		if not body.is_empty() and not owned_it:
 			if p is MarketBase:
@@ -2494,8 +2660,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif svc == "temple":  # (D517: wishes; D1142: while a giant visits, its bell)
 			if not _temple_bell_click(String((hit.piece as PlacePiece).get_meta(&"uid", ""))):
 				open_temple("", false, String((hit.piece as PlacePiece).get_meta(&"uid", "")))
-		elif svc == "ship_ticket_office":  # (D832: the island's ship)
-			open_ticket_office()
+		elif svc == "junk_dealer":  # (D1366: junk for night coins)
+			open_junk_dealer()
 		elif svc == "town_hall":  # (D712: land deeds)
 			open_town_hall()
 		else:
@@ -2573,7 +2739,7 @@ const CONFIRM_ACTIONS: Array[StringName] = [&"buy_seeds", &"buy_farm_item", &"bu
 	&"upgrade", &"upgrade_factory", &"upgrade_storehouse", &"build_lot", &"build_farm",
 	&"buy_plot", &"buy_decor", &"place_piece", &"build_blueprint", &"sell_goods", &"buy_fish", &"place_furniture", &"hire_staff", &"hire_fisher", &"rent_land",
 	&"buy_rented", &"open_water", &"deliver_herbal", &"ship_trade", &"ship_load", &"buy_rare", &"sell_piece", &"buy_seat", &"change_order",  # (D924: rush without a card)
-	&"upgrade_house"]
+	&"upgrade_house", &"repair_port", &"unlock_mothership", &"office_upgrade", &"hire_crew", &"pay_debt"]  # (polish-05)
 ## Always confirmed, even when nothing in the bags goes (selling a placed stall: item 16).
 const ALWAYS_CONFIRM: Array[StringName] = [&"sell_piece"]
 ## D970 (the owner: "remove this card from the chapters' and the challenges' reward claims only"): their coins fly to
@@ -2754,6 +2920,12 @@ func _reason(error: StringName) -> String:
 			return tr("A new area takes a Mountain permit, drawn up at the town hall in the market.")
 		&"area_uncleared":
 			return tr("Clear this area of the mountain first.")
+		&"traps_most":  # (D1370)
+			return tr("All %d fish traps are out: empty one first.") % MarketRules.TRAP_MOST
+		&"trap_set":
+			return tr("A trap is there already.")
+		&"no_trap":
+			return tr("No fish traps left: Tama's farm store sells them.")
 		&"needs_cleaning_tool":  # (polish-02 #31: no collect points: the forest's trees, rocks and bushes take the tool)
 			return tr("This takes the clearing tool, from Tama's store.")
 		&"no_cleaning_tool":
@@ -2789,9 +2961,9 @@ func _reason(error: StringName) -> String:
 		&"too_many_keepers":
 			return tr("Four order keepers at most.")
 		&"too_many_guards":  # (D1118, D1122)
-			return tr("Every guard post is full (%d guards each): build another guard post (Build, Services).") % ThiefRules.config().guards_per_post
+			return tr("Every guard post is full (%d by day and %d by night each): build another guard post (Build, Services).") % [ThiefRules.config().guards_per_post, ThiefRules.config().guards_per_post]
 		&"post_full":
-			return tr("This guard post has %d guards already.") % ThiefRules.config().guards_per_post
+			return tr("This guard post has %d guards on that watch already.") % ThiefRules.config().guards_per_post
 		&"held_for_orders":
 			return tr("Those goods are kept for the orders.")
 		&"store_full_of_staff":
@@ -3026,6 +3198,8 @@ func open_books(tab: int = 0) -> void:
 		w.tabs.append(["guard", tr("Wanted posters"), _fill_wanted])
 	if game.level >= ThiefRules.config().giant_level:
 		w.tabs.append(["moon", tr("Giant spirits"), _fill_giants_book])
+	# polish-05 §14, D1302: the milestones (side goals), their % bars and stage rewards; a dot while a stage waits
+	w.tabs.append(["star", tr("Milestones"), _fill_milestones, func() -> bool: return MilestoneStages.any_ready(game)])
 	if tab == 0 and Books.claimable(game) > 0:  # (D802: opened where a reward waits)
 		for i: int in Books.ORDER.size():
 			if Books.claimable(game, String(Books.ORDER[i])) > 0:
@@ -3033,6 +3207,68 @@ func open_books(tab: int = 0) -> void:
 				break
 	w.tab = tab
 	open_window(w)
+
+
+## Polish-05 §14, D1302: each milestone: its name, a % bar, what its 100% gives, and its four stages (25, 50, 75: coins
+## and kokorozuke; 100: the big reward): a stage reached is claimed with its button (a gold ✓ on it), a claimed one ticked.
+func _fill_milestones(w: CatalogWindow) -> void:
+	w.note(tr("Side goals for the whole game: they never block the story. Each pays at 25%, 50% and 75%, and its big reward at 100%."))
+	for d: MilestoneData in MilestoneStages.all():
+		var pct: int = MilestoneStages.percent(game, d)
+		var p: Vector2i = MilestoneStages.progress(game, d)
+		var done: Array = MilestoneStages.claimed(game, String(d.id))
+		var panel: UiPanel = UiPanel.make(&"sheet", Vector4(14, 10, 14, 10))
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		panel.set_meta(&"no_card", true)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override(&"separation", 6)
+		panel.add_child(col)
+		var head := HBoxContainer.new()
+		head.add_theme_constant_override(&"separation", 10)
+		var name_l: Label = _plain(tr(d.display_name), 13, UiStyle.GOOD if pct >= 100 else UiPanel.TEXT)
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(name_l)
+		head.add_child(_plain("%d%%  ·  %d/%d" % [pct, p.x, p.y], 11, Color("ffd27a")))
+		col.add_child(head)
+		var bar := ProgressBar.new()
+		bar.max_value = 100.0
+		bar.value = float(pct)
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 10)
+		col.add_child(bar)
+		col.add_child(_plain(tr(d.bonus) + ("  ·  " + tr("Title: %s") % tr(d.title) if not d.title.is_empty() else ""), 10, Color(UiPanel.TEXT, 0.75)))
+		var stages := HBoxContainer.new()
+		stages.add_theme_constant_override(&"separation", 8)
+		col.add_child(stages)
+		for s: int in MilestoneStages.STAGES:
+			var stage: int = s
+			var big: bool = s == 100
+			var reward: String = Money.t("%d銭") % (d.big_coins if big else d.stage_coins) + "  " + "+%d" % (d.big_kokoro if big else d.stage_kokoro)
+			var b: Button = UiStyle.button("%d%%  ·  %s" % [s, reward] if not done.has(s) else "✓ %d%%" % s, 10)
+			b.icon = Icons.line_texture("kokorozuke" if not big else "star")
+			b.add_theme_constant_override(&"icon_max_width", 16)
+			b.disabled = done.has(s) or pct < s
+			if not b.disabled:
+				UiStyle.kind(b, &"primary")
+				StatusMarker.put(b, StatusMarker.Kind.CLAIM)
+			b.pressed.connect(func() -> void: _claim_milestone_stage(String(d.id), stage, w))
+			stages.add_child(b)
+		w.row(panel)
+
+
+func _claim_milestone_stage(id: String, stage: int, w: CatalogWindow) -> void:
+	var r: BackendResult = await ask(&"claim_milestone", {"id": id, "stage": stage})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	var words: String = Money.t("+%d銭") % int(r.data.coins) + "  " + "+%d" % int(r.data.kokoro)
+	if r.data.has("piece"):
+		words += "  ·  " + tr("A unique decoration, in Build: Owned")
+	if r.data.has("title") and not String(r.data.title).is_empty():
+		words += "  ·  " + tr("Title: %s") % tr(String(r.data.title))
+	hud.toast(tr("Milestone reward: %s") % words)
+	if is_instance_valid(w):
+		w.show_tab(w.tab)
 
 
 const DEFENCE_NAMES: Dictionary = {"temple": "Temple", "shrine": "Small shrine", "lantern": "Stone lantern",
@@ -3181,7 +3417,7 @@ func _fill_book(w: CatalogWindow, book: String) -> void:
 			var rc: Button = w.card(String(page.icon), tr(String(page.name)) if met else "？",
 				(tr("Collected") if n > 0 else "%d/3" % st.count(true)) if met else tr("Not met yet"), met,
 				func() -> void:
-					close_window()
+					pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 					open_chat(cid), Color(0.45, 0.16, 0.1))
 			rc.tooltip_text = ("✓ " if st[0] else "○ ") + tr("Talked") + "\n" + ("✓ " if st[1] else "○ ") + tr("Request delivered") \
 				+ "\n" + ("✓ " if st[2] else "○ ") + tr("Hearts filled")
@@ -3322,7 +3558,7 @@ func _fill_today(w: CatalogWindow) -> void:
 		var text: String = DailyQuests.text_of(game, q)
 		var icon: String = String(q.item) if q.has("item") else String({"visit": "home", "plant": "seed_bag", "harvest": "sickle",
 			"collect": "storehouse", "sell": "coin", "order": "orders", "gather": "wood", "place_decor": "lantern", "feed": "egg",
-			"fish": "ayu"}.get(String(q.kind), "goals"))
+			"fish": "ayu", "place_lantern": "lantern", "furniture": "home"}.get(String(q.kind), "goals"))  # (D1300)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override(&"separation", 12)
 		var pic := TextureRect.new()
@@ -3494,6 +3730,7 @@ var _office_water: String = ""  # (D640: a part of the water, MarketRules.water_
 
 
 func _office_waters(w: CatalogWindow, m: MarketBase) -> void:
+	_milestone_note(w, "market_waters")  # (polish-05 §14, D1302: owned so far, in %)
 	var parts: Dictionary = MarketRules.water_plots(m.terrain)
 	var ids: Array = parts.keys()
 	ids.sort_custom(func(a: Variant, b: Variant) -> bool:  # (the river first, then the lake and the sea; west to east)
@@ -3573,7 +3810,15 @@ func _buy_water_part(m: MarketBase, part: String) -> void:
 	_refresh_window()
 
 
+## D1302: a milestone's % as a line at the top of a window ("Market landowner: 40%").
+func _milestone_note(w: CatalogWindow, id: String) -> void:
+	var d: MilestoneData = MilestoneStages.find(id)
+	if d != null:
+		w.note(tr("%s: %d%%") % [tr(d.display_name), MilestoneStages.percent(game, d)])
+
+
 func _office_tab(w: CatalogWindow, m: MarketBase) -> void:
+	_milestone_note(w, "market_landowner")  # (polish-05 §14, D1302: owned so far, in %)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 16)
 	var map := LandMap.new()
@@ -4385,6 +4630,22 @@ func _fill_factory_make(w: CatalogWindow, p: PlaceBase, slot: BuildingSlot) -> v
 		head.add_child(rush_all)
 	head.add_child(collect)
 	w.row(head)
+	# D1363 (the owner: "a pause button so helpers will not touch it anymore"): the helpers kept off this factory
+	var paused: bool = MarketRules.factory_paused(game, ws)
+	var pause_row := HBoxContainer.new()
+	pause_row.add_theme_constant_override(&"separation", 12)
+	var said: Label = _plain(tr("Helpers are paused here: only you make and collect.") if paused
+		else tr("Helpers may make, collect and rush here."), 10, Color("ffb38a") if paused else Color(UiPanel.TEXT, 0.75))
+	said.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pause_row.add_child(said)
+	var pb: Button = UiStyle.button(tr("Let helpers work here") if paused else tr("Pause helpers here"), 11)
+	UiStyle.kind(pb, &"primary" if paused else &"default")
+	pb.pressed.connect(func() -> void:
+		var r: BackendResult = await ask(&"pause_factory", {"workshop": ws, "paused": not paused})
+		if r.accepted:
+			_refresh_window())
+	pause_row.add_child(pb)
+	w.row(pause_row)
 	var places := GridContainer.new()  # (the queue: a place for each job, its timer or Ready; the free places empty)
 	places.columns = 5  # (no long rows: D87)
 	places.add_theme_constant_override(&"h_separation", 8)
@@ -6543,11 +6804,96 @@ func customer_bought(p: MarketBase, slot: BuildingSlot, profile: CustomerProfile
 		_customer_extras(p, profile, c)
 
 
+## polish-05 §6, D1298: the market scene's mood sources. A line of QUEUE_LONG or more at a store, and a store with an
+## empty shelf for STALL_EMPTY_SECONDS while the market is open, each lower the mood once (then not again for that store
+## until MOOD_AGAIN_SECONDS have passed).
+const QUEUE_LONG: int = 6
+const STALL_EMPTY_SECONDS: int = 120  # (2 game hours: a game hour is a real minute)
+const MOOD_AGAIN_SECONDS: int = 300
+var _empty_since: Dictionary = {}
+var _mood_said: Dictionary = {}
+
+
+## D1311: the market's touches (MarketTouches): drawn by day or by night; each new one told once, at the market.
+var _touch_asking: bool = false
+
+
+func _touches_tick() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or game == null:
+		return
+	var open: Array[String] = MarketTouches.open_ids(game)
+	var view := market.get_node_or_null(^"MarketTouches") as MarketTouchesView
+	if view == null and not open.is_empty():
+		view = MarketTouchesView.new()
+		view.name = "MarketTouches"
+		view.market = market
+		market.add_child(view)
+	if view != null:
+		view.sync(open if MarketTouches.shown() else ([] as Array[String]), market.is_night())  # (D1332: the setting)
+	if _touch_asking or places.current != &"market":
+		return
+	for id: String in open:
+		if MarketTouches.is_open(game, id) and not MarketTouches.seen(game, id):
+			_touch_asking = true
+			var r: BackendResult = await ask(&"touch_seen", {"id": id})
+			_touch_asking = false
+			if r.accepted:
+				var t: Dictionary = MarketTouches.of(id)
+				_sound(&"chime")
+				notify("touch", tr("New for the market: %s") % tr(String(t.name)) + "\n" + tr(String(t.text)), null, "", String(t.icon))
+				if id != "goldfish":  # (D1329: the others told on a card too, as level 7's on its level card, D1328)
+					_touch_card(t)
+			return
+
+
+## D1329 (the owner, after D1328: "what about the others"): chapter 12's flags and river lanterns, the mountain's hawks
+## and fireflies, the mothership's gulls and fireworks: each told once on a card when the player is first at the market
+## after it opens.
+func _touch_card(t: Dictionary) -> void:
+	var card := NeedCard.new()
+	card.icon_id = String(t.icon)
+	card.title_text = tr("The market celebrates: %s") % tr(String(t.name))
+	card.body = tr(String(t.text))
+	card.later_words = tr("Lovely")
+	_show_overlay(card, card.closed)
+
+
+func _mood_watch() -> void:
+	var market := places.places.get(&"market") as MarketBase
+	if market == null or market.visitors == null or market.layout == null or game.market_open_at <= 0:
+		_empty_since.clear()
+		return
+	var now: int = game.now()
+	for slot: BuildingSlot in market.layout.buildings:
+		if not slot.in_menu:
+			continue
+		var store := String(slot.id)
+		if market.visitors.line_length(store) >= QUEUE_LONG:
+			_mood_once(&"queue_long", store, now)
+		if game.stock_total(slot.id) == 0:
+			var since: int = int(_empty_since.get(store, now))
+			_empty_since[store] = since
+			if now - since >= STALL_EMPTY_SECONDS:
+				_mood_once(&"stall_empty_long", store, now)
+		else:
+			_empty_since.erase(store)
+
+
+func _mood_once(kind: StringName, store: String, now: int) -> void:
+	var key: String = String(kind) + ":" + store
+	if now - int(_mood_said.get(key, -MOOD_AGAIN_SECONDS)) < MOOD_AGAIN_SECONDS:
+		return
+	_mood_said[key] = now
+	game.record(kind)
+
+
 ## A customer gave up waiting in a place's line (D102): a sad face, counted for the report.
 func customer_walked_away(p: MarketBase, store: String, c: MarketCharacter) -> void:
 	p.float_text(c.position + Vector3(0, 1.7, 0), "…", Color(0.75, 0.8, 0.95))
 	game.tally("walked_away")
 	game.tally_in("walked_at", store)
+	game.record(&"customer_left")  # (polish-05 §6, D1298: the market's mood, a little lower)
 
 
 ## The player serves the first in a line (D102: stage 1, before sellers): clicking a waiting customer, or Serve.
@@ -7018,7 +7364,6 @@ func _process(delta: float) -> void:
 	_session_light()
 	_update_hover(delta)
 	_follow_held()
-	_rock_luxury_ship()
 	_expire_tick -= delta
 	if _expire_tick <= 0.0:
 		_expire_tick = 1.0
@@ -7028,10 +7373,13 @@ func _process(delta: float) -> void:
 		PlaceList.island_ship = IslandRules.ship(game)  # (D832)
 		_sync_island_ship()
 		_island_tick()
+		island_ui.tick(1.0)  # (D1378: the island's tourists, now and then)
 		_notify_tick()
 		_plate_ready()
 		_services_tick()
 		_ships_tick()
+		_mood_watch()
+		_touches_tick()  # (D1311)
 		_close_armed = maxf(0.0, _close_armed - 1.0)
 		_show_market()
 		_watch_lines()
@@ -7042,7 +7390,7 @@ func _process(delta: float) -> void:
 			_sell_while_away()
 	_helper_tick -= delta
 	if _helper_tick <= 0.0:
-		_helper_tick = STAFF_ROUND / HELPER_PACE
+		_helper_tick = STAFF_ROUND / HELPER_PACE / Beauty.helper_speed(game)  # (polish-05 §11, D1300: a tidy farm, up to 10% faster)
 		_helpers_round()
 	_rest_tags_in -= delta
 	if _rest_tags_in <= 0.0:
@@ -7164,12 +7512,17 @@ func _process(delta: float) -> void:
 					continue
 				var wants: String = (food_now if not food_now.is_empty() else "seed_bag") if MarketRules.pet_feed_left(game, String(pid)) <= 0 \
 					else ("heart" if MarketRules.pet_pat_left(game, String(pid)) <= 0 else "")
-				_marker(pn, wants, 0.9, "", false, true)
-				var pmark: Sprite3D = _labels.get(pn) as Sprite3D
+				# D1353 (the owner: "the needed feed on a pet doesn't follow the pet when it moves"): a pet from the wild
+				# walks its model inside a holder that stays: the picture goes on the model that moves
+				var pm := pn.get_node_or_null("AnimalMotion") as AnimalMotion
+				var on: Node3D = pm.model if pm != null and pm.model != null and is_instance_valid(pm.model) else pn
+				_marker(on, wants, 0.9, "", false, true)
+				var pmark: Sprite3D = _labels.get(on) as Sprite3D
 				if pmark != null and pmark.visible:
 					pmark.pixel_size *= 0.5
 	elif p is MarketBase:  # (the forest has no stores or people: polish-01 item 26)
 		_town_hall_marker(p)  # (D1057)
+		_drop_orphan_seats(p as MarketBase)  # (D1291)
 		for slot: BuildingSlot in p.layout.buildings:
 			if not slot.in_menu:
 				continue
@@ -8754,7 +9107,7 @@ func _store_staff(w: CatalogWindow) -> void:
 	b.icon = Icons.line_texture("person")
 	b.custom_minimum_size = Vector2(200, 40)
 	b.pressed.connect(func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_staff())
 	var row := HBoxContainer.new()
 	row.add_child(b)
@@ -8825,8 +9178,10 @@ func open_window(w: CatalogWindow) -> void:
 	if from != null and is_instance_valid(from) and not from.is_queued_for_deletion() and from == _window:
 		parent = from
 		hud.closers.erase(parent.get_meta(&"closer"))
-	elif _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() and _window.visible \
-			and _window.title != w.title and _from_inside(_window):
+	elif _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() \
+			and (_window.visible or _window.has_meta(&"modal_aside")) and _window.title != w.title:
+		# (D1289, the owner: "make sure the previous modal reopens for every modal closed": any window opened over another
+		# keeps it underneath, wherever the click came from; was only a click inside it, D426)
 		parent = _window
 		hud.closers.erase(parent.get_meta(&"closer"))  # (the pop-ups close: not the window it is opened from)
 	hud.close_popups()
@@ -8894,7 +9249,11 @@ const _KEEP_OPEN: Array[String] = ["pack_card.gd", "pack_pick.gd", "level_up_car
 	"title_overlay.gd", "farmhouse_interior.gd"]
 
 
-func close_all_modals() -> void:
+## D1284 (the owner: "clicking the thief's or the giant's red notice closes every modal, even the level-up and the
+## reward card"): `everything` closes the cards kept open otherwise too (the level-up card, reward packs, the pack
+## picker, milestones, the day's report: each through its own close, so the cards queued after it still follow; a
+## trade card answers No). The title, the farmhouse inside and a pack picker before its pick (nothing claimed) stay.
+func close_all_modals(everything: bool = false) -> void:
 	close_window()
 	if hud != null:
 		hud.close_popups()
@@ -8902,12 +9261,21 @@ func close_all_modals() -> void:
 		if not is_instance_valid(n) or n.is_queued_for_deletion() or n == hud:
 			continue
 		var sc: Script = n.get_script()
-		if sc != null and _KEEP_OPEN.has(String(sc.resource_path).get_file()):
+		var file: String = String(sc.resource_path).get_file() if sc != null else ""
+		if _KEEP_OPEN.has(file) and (not everything or file in ["title_overlay.gd", "farmhouse_interior.gd"]):
 			continue
 		if n.has_method(&"close"):
 			n.call(&"close")
+		elif n.has_method(&"_close"):
+			n.call(&"_close")
+		elif n.has_method(&"_answer"):
+			n.call(&"_answer", false)
 		else:
 			n.queue_free()
+	if everything:  # (the reward cards are on their own layer, not in the modal group)
+		for c: Node in get_children():
+			if c is TradeCard and not c.is_queued_for_deletion():
+				(c as TradeCard)._answer(false)
 
 
 func close_window() -> void:
@@ -9186,6 +9554,9 @@ static func gather_key(index: int, place: StringName = &"farm") -> String:
 	return "gather:%d" % index if place == &"farm" else "gather:%s:%d" % [place, index]  # (the farm's old keys stay)
 
 
+var _working: bool = false  # (D1348: the player's own chop, dig or cut under way: one at a time)
+
+
 func _gather(p: PlaceBase, index: int) -> void:
 	var key := gather_key(index, p.place_id)
 	if CatchRules.is_chased(game, key):  # (D512: an animal is chased, not just taken)
@@ -9196,13 +9567,22 @@ func _gather(p: PlaceBase, index: int) -> void:
 		hud.toast(tr("It grows back in %s.") % OrderRings.time_text(left))
 		return
 	var find: ForestFindData = MarketRules.forest_find(game, key) if p.place_id in [&"forest", &"mountain"] else null
+	if find != null and _working:  # (D1348, the owner: "chopping a tree, the player can't click other trees: they wait
+		return                     # until the one being done is done")
+	_working = find != null
+	if find != null:  # (D1356, the owner: "the object only disappears when the tool's animation is done": the refresh
+		p.piece_nodes[index].set_meta(&"vanishing", true)  # after the rules said yes leaves it standing till then)
 	var r: BackendResult = await ask(&"gather", {"spot": key})  # (polish-02 #31: the rules know what stands there)
 	_show_drop(r)  # (D223: a material or tool found)
 	if not r.accepted:
+		_working = false
+		if find != null and is_instance_valid(p.piece_nodes[index]):
+			p.piece_nodes[index].remove_meta(&"vanishing")
 		return
 	if find != null:  # (D511: the tool at work on it, then it goes; it grows back on its own time)
 		_tool_hint(p, p.piece_nodes[index], false)
 		await _tool_work(p.piece_nodes[index], _tool_icon(find), PLAYER_KNOCKS)
+		_working = false
 		_vanish(p.piece_nodes[index])
 	if bool(r.data.get("nothing", false)):
 		hud.toast(tr("Nothing this time."))
@@ -9266,7 +9646,7 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	if old != null:
 		old.queue_free()
 	var find: ForestFindData = _find_at(p, node) if on else null
-	if find == null or find.group == &"critter":  # (D1177: a bug's tree: the net itself swings when clicked)
+	if find == null:  # (D1345: a bug's tree too: the net and its uses)
 		return
 	var sp := Sprite3D.new()
 	sp.name = "ToolHint"
@@ -9280,6 +9660,31 @@ func _tool_hint(p: PlaceBase, node: Node3D, on: bool) -> void:
 	sp.scale = Vector3.ONE / maxf(node.scale.y, 0.01) * (0.7 if node.has_meta(&"big") else 1.0)
 	sp.position = Vector3(0, _top_of(node) + 0.6, 0) / maxf(node.scale.y, 0.01)
 	node.add_child(sp)
+	# D1345 (the owner: "in the forest the chopping, picking and catching use tools: show the tool and how many are left
+	# on hover"): its uses left (or the food in hand, for an animal calmed with food) as a badge on its picture, red at 0
+	if p.place_id != &"forest":  # (D1349, the owner: "on the mountain, no need to show how many tools are left")
+		_bob(sp)
+		return
+	var left: int = game.count(find.tool) if game.items.has(find.tool) else MarketRules.tool_uses(game, String(find.tool))
+	var badge := Label3D.new()
+	badge.name = "UsesLeft"
+	badge.text = "×%d" % left
+	badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	badge.no_depth_test = true
+	badge.render_priority = 12
+	badge.outline_render_priority = 11
+	badge.pixel_size = 0.006
+	badge.font_size = 40
+	badge.outline_size = 10
+	badge.modulate = Color("ff8a7a") if left <= 0 else Color("fff4dc")
+	badge.outline_modulate = Color(0.08, 0.06, 0.1)
+	var half: float = (sp.texture.get_width() if sp.texture != null else 96) * sp.pixel_size * 0.5
+	badge.position = Vector3(0, -half - 0.12, 0)  # (just under the picture: on it, the two blurred together)
+	sp.add_child(badge)
+	_bob(sp)
+
+
+func _bob(sp: Node3D) -> void:
 	if not UiMotion.is_reduced():  # (a soft bob)
 		var t := sp.create_tween().set_loops()
 		t.tween_property(sp, ^"position:y", sp.position.y + 0.15, 0.5).set_trans(Tween.TRANS_SINE)
@@ -9300,7 +9705,7 @@ func _top_of(node: Node3D) -> float:
 ## each blow. Waits until it is done.
 ## D1193 (the owner: "increase the time of the player's farming animation too"): the player's own clearing: this many
 ## knocks (was 3, under a second; now about 2 s); a helper's keeps 3 a stroke, again and again while he works.
-const PLAYER_KNOCKS: int = 7
+const PLAYER_KNOCKS: int = 4  # (21 Dec, the owner: "half the time": was 7)
 
 
 func _tool_work(node: Node3D, icon: String, knocks: int = 3) -> void:
@@ -9320,14 +9725,18 @@ func _tool_work(node: Node3D, icon: String, knocks: int = 3) -> void:
 	sp.position = high
 	if not UiMotion.is_reduced():
 		for k: int in knocks:
+			if not is_instance_valid(node) or not is_instance_valid(sp):
+				break  # (21 Dec crash: it was cleared or caught mid-swing)
 			var t := sp.create_tween()
 			t.tween_property(sp, ^"position", hit, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			t.tween_property(sp, ^"position", high, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			await get_tree().create_timer(0.12).timeout
 			_sound(&"knock")
 			_shake(node)
-			await t.finished
-	sp.queue_free()
+			if is_instance_valid(t) and t.is_running():
+				await t.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
 
 
 ## The find shrinks away (and stays hidden until it grows back: _show_orchard).
@@ -9384,6 +9793,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 			p.float_text(p.to_local(mo0.model.global_position) + Vector3(0, 0.8, 0), "!", Color("ffd27a"))
 		hud.toast(tr("It flew to another tree: click that tree to catch it."))
 		return
+	if node.has_meta(&"hid_under"):  # (D1346: hiding under a mountain tree: that tree is cleared first)
+		hud.toast(tr("It is hiding under the trees: clear them first."))
+		return
 	_chasing[index] = true
 	var r: BackendResult = await ask(&"chase", {"spot": key})
 	if not r.accepted:
@@ -9396,10 +9808,22 @@ func _chase(p: PlaceBase, index: int) -> void:
 	var body: Node3D = mo.model if mo != null else node
 	var bug: bool = find != null and find.group == &"critter"  # (D1061: by what it is, not by its model's parts)
 	var body_at: Vector3 = body.global_position  # (D1176: kept: a caught bug's model may be gone after the swing)
-	if is_instance_valid(body):  # (D1176, D1177: the net swung at a bug or an animal; the try is accepted first)
-		await _net_swing(p, body, r.data.has("caught"), 2.4 if bug else 3.4, bug)
+	if is_instance_valid(body) and bug:  # (D1176, D1177: the net swung at a bug; the try is accepted first)
+		await _net_swing(p, body, r.data.has("caught"), 2.4, true)
+	elif is_instance_valid(body):  # (D1346, the owner: "the net is only for bugs; catching an animal: the cage on it")
+		await _cage_drop(body, r.data.has("caught"))
 	if r.data.has("fled") and not is_instance_valid(body):
 		_chasing.erase(index)
+		return
+	if r.data.has("fled") and not bug:  # (D1346: it runs on, non-stop, for its cave, the next click may come at once)
+		_sound(&"click")
+		_chasing.erase(index)
+		if mo != null and mo.running() and p.place_id == &"forest":  # (D1358: missed: it jinks aside and runs on)
+			var side_to: Vector3 = mo.model.global_position + mo.model.global_basis.x.normalized() * DODGE_SIDE * (1.0 if randf() < 0.5 else -1.0)
+			mo.dodge(_on_ground(p, [side_to] as Array[Vector3])[0])
+		if mo != null and not mo.running() and not node.has_meta(&"fleeing"):
+			hud.toast(tr("It ran off for its cave! After it."))
+			_flee(p, node, mo, key, int(r.data.get("left", CatchRules.RUN_SECONDS)))
 		return
 	if r.data.has("fled"):  # (it runs off and hides, or a bug flies to another tree: after it again)
 		_sound(&"click")
@@ -9410,6 +9834,8 @@ func _chase(p: PlaceBase, index: int) -> void:
 		return
 	if r.data.has("escaped"):
 		_sound(&"click")
+		if mo != null:
+			mo.stop_run()
 		var where: String = tr("It flew off over the trees.") if bug else (tr("It ran into the cave.") if p.place_id == &"mountain" else tr("It ran off into the undergrowth."))
 		await _run_off(p, node, mo, bug, true)
 		if node.has_meta(&"bug_host"):
@@ -9430,6 +9856,9 @@ func _chase(p: PlaceBase, index: int) -> void:
 	if node.has_meta(&"bug_host"):
 		node.remove_meta(&"bug_host")
 	_chasing.erase(index)
+	if mo != null:
+		mo.stop_run()
+	node.remove_meta(&"fleeing")
 	_sound(&"chime")  # (caught: after the rules said yes)
 	var at: Vector3 = p.to_local(body_at) + Vector3(0, 1.2, 0)
 	if bug:
@@ -9441,6 +9870,187 @@ func _chase(p: PlaceBase, index: int) -> void:
 		_fly_from(p, at, String(r.data.item), "storehouse", int(r.data.count))
 	if find != null and not bool(r.data.get("bug", false)):
 		open_catch(find)
+
+
+## D1346 (the owner: "the net is only for bugs; catching an animal has no net, just the cage on it when clicked"): the
+## trap's picture comes down over the running animal and lifts again (shut on it when caught); it never stops it.
+func _cage_drop(body: Node3D, caught: bool) -> void:
+	var sp := Sprite3D.new()
+	sp.texture = Icons.best(_tool_icon_of("tool_trap"))
+	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	sp.no_depth_test = true
+	sp.render_priority = 10
+	sp.pixel_size = 0.009
+	var s: float = maxf(body.global_basis.get_scale().y, 0.01)
+	sp.scale = Vector3.ONE / s
+	var top: float = (_top_of(body) + 0.2)
+	sp.position = Vector3(0, top + 1.1 / s, 0)
+	body.add_child(sp)
+	_sound(&"throw")
+	if UiMotion.is_reduced():
+		await get_tree().create_timer(0.3).timeout
+	else:
+		var t := sp.create_tween()
+		t.tween_property(sp, ^"position:y", top * 0.55, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_callback(func() -> void: _sound(&"knock"))
+		if caught:
+			t.tween_property(sp, ^"scale", sp.scale * 1.15, 0.12)
+			t.tween_interval(0.3)
+		else:  # (it slips out: the cage lifts off and fades)
+			t.tween_property(sp, ^"position:y", top + 1.2 / s, 0.25).set_trans(Tween.TRANS_SINE)
+			t.parallel().tween_property(sp, ^"modulate:a", 0.0, 0.25)
+		await t.finished
+	if is_instance_valid(sp):
+		sp.queue_free()
+
+
+func _tool_icon_of(tool: String) -> String:
+	var data: FarmItemData = game.farm_item_types.get(StringName(tool)) as FarmItemData
+	return String(data.icon) if data != null else tool
+
+
+## D1346 (the owner: "the animal keeps running, non-stop, toward the cave, hiding in the trees, so the player has to
+## follow it to catch it; when it reaches the cave it is gone"; on the mountain "it keeps running to the cave or hiding
+## under the trees not cleared, so the player has to clear the tree first"): its run, from tree to tree, until it is in.
+## In the forest it reaches its cave when its time (`left` s) is up and is gone (`chase_lost`); on the mountain it hides
+## under an object of its area not cleared yet, and comes out, running on, when that object is cleared.
+func _flee(p: PlaceBase, node: Node3D, mo: AnimalMotion, key: String, left: int) -> void:
+	node.set_meta(&"fleeing", true)
+	var body: Node3D = mo.model
+	if p.place_id == &"mountain":
+		await _flee_mountain(p, node, mo)
+		if is_instance_valid(node):
+			node.remove_meta(&"fleeing")
+		return
+	var from: Vector3 = body.global_position
+	# D1358 (the owner: "faster toward the cave; as soon as it reaches the cave it disappears; the closest cave; on the
+	# way it dodges and hides under the trees"): to the nearest cave at FLEE_SPEED, zig-zagging under the trees on the way
+	var cave: Vector3 = _cave_near(p, from, 1.0e9)
+	if cave == Vector3.INF:  # (no cave at all: off into the undergrowth)
+		cave = from + Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * 16.0
+	_dust(p, p.to_local(from))
+	_trail(body, false, 1.2)
+	mo.run_path(_on_ground(p, _dodging(p, from, cave)), FLEE_SPEED)
+	while is_instance_valid(mo) and is_instance_valid(body) and mo.running() and node.has_meta(&"fleeing"):
+		await get_tree().process_frame
+	if not is_instance_valid(node) or not node.has_meta(&"fleeing"):
+		return  # (caught on the way)
+	node.remove_meta(&"fleeing")
+	if not is_instance_valid(body) or MarketRules.gather_left(game, key) > 0:
+		return
+	body.visible = false  # (in its cave: gone at once)
+	mo.stop_run()
+	mo.roam = 0.0
+	var r: BackendResult = await ask(&"chase_lost", {"spot": key})
+	if not r.accepted or not is_instance_valid(node):
+		return
+	_vanish(node)
+	var where: String = tr("It ran into the cave.")
+	if int(r.data.get("count", 0)) > 0:
+		hud.toast(where + " " + tr("It left something behind."))
+		var at0: Vector3 = p.to_local(body.global_position) + Vector3(0, 1.2, 0) if is_instance_valid(body) else node.position
+		p.float_pop(at0, String(r.data.item), "+1")
+		_fly_from(p, at0, String(r.data.item), "storehouse", 1)
+	else:
+		hud.toast(where + " " + tr("It got away."))
+
+
+## The mountain's run: about its area, from object to object, under one not cleared (hidden there until it is).
+func _flee_mountain(p: PlaceBase, node: Node3D, mo: AnimalMotion) -> void:
+	var mv: MountainView = p.get_node_or_null(^"MountainClear") as MountainView
+	var area: int = MountainClear.area_at(Vector2(node.position.x, node.position.z))
+	if mv == null or area < 0:
+		return
+	var body: Node3D = mo.model
+	while is_instance_valid(mo) and is_instance_valid(body) and is_instance_valid(node) and node.has_meta(&"fleeing"):
+		var from: Vector3 = body.global_position
+		var cover: Array = []  # ([key, where]) its area's objects still standing
+		for o: Dictionary in MountainClear.objects(area):
+			if not MountainClear.is_cleared(game, area, int(o.i)):
+				var k: String = "o:%d:%d" % [area, int(o.i)]
+				var on: Node3D = mv._nodes.get(k) as Node3D
+				if on != null and is_instance_valid(on):
+					cover.append([k, on.global_position, int(o.i)])
+		var points: Array[Vector3] = []
+		var r: Rect2 = MountainClear.area_rect(area).grow(-(AREA_MARGIN + 0.5))
+		for n: int in 2:  # (two dashes about its area first)
+			var x: float = randf_range(r.position.x, r.end.x)
+			var z: float = randf_range(r.position.y, r.end.y)
+			points.append(p.to_global(Vector3(x, 0, z)))
+		var hide: Array = []
+		if not cover.is_empty():
+			cover.sort_custom(func(a: Array, b: Array) -> bool: return (a[1] as Vector3).distance_to(from) > (b[1] as Vector3).distance_to(from))
+			hide = cover[randi() % mini(3, cover.size())]  # (one of the farther: it makes the player follow)
+			points.append(hide[1])
+		_dust(p, p.to_local(from))
+		_trail(body, false, 1.2)
+		mo.run_path(_on_ground(p, points), 4.2)
+		while is_instance_valid(mo) and mo.running() and node.has_meta(&"fleeing"):
+			await get_tree().create_timer(0.25).timeout
+		if not is_instance_valid(node) or not node.has_meta(&"fleeing") or hide.is_empty():
+			return
+		node.set_meta(&"hid_under", hide[0])  # (under it: unseen and out of reach until it is cleared)
+		body.visible = false
+		while is_instance_valid(node) and not MountainClear.is_cleared(game, area, int(hide[2])):
+			await get_tree().create_timer(0.5).timeout
+		if not is_instance_valid(node) or not is_instance_valid(body):
+			return
+		node.remove_meta(&"hid_under")
+		body.visible = true  # (out it comes, off again)
+		p.float_text(p.to_local(body.global_position) + Vector3(0, 1.4, 0), "!", Color("ffd27a"))
+
+
+const FLEE_SPEED: float = 6.5  # (D1358: a dash, m a second)
+const DODGE_SIDE: float = 1.6     # (how far it jinks aside when a try misses it)
+
+
+## Its way to `to`: under each tree near the straight line (within 5 m of it), in their order along it, passing each
+## trunk on alternate sides (a zig-zag); with no trees on the way, a zig-zag of its own every 4 m.
+func _dodging(p: PlaceBase, from: Vector3, to: Vector3) -> Array[Vector3]:
+	var way := Vector2(to.x - from.x, to.z - from.z)
+	var length: float = way.length()
+	var out: Array[Vector3] = []
+	if length < 2.0:
+		out.append(to)
+		return out
+	var dir: Vector2 = way / length
+	var side3 := Vector3(-dir.y, 0, dir.x)
+	var found: Array = []  # ([along, trunk])
+	for i: int in mini(p.layout.pieces.size(), p.piece_nodes.size()):
+		var n: Node3D = p.piece_nodes[i]
+		if n == null or not n.visible or MarketRules.group_of(p.layout.pieces[i]) != "tree":
+			continue
+		var rel := Vector2(n.global_position.x - from.x, n.global_position.z - from.z)
+		var along: float = rel.dot(dir)
+		if along > 1.5 and along < length - 1.5 and absf(rel.cross(dir)) < 5.0:
+			found.append([along, n.global_position])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var flip: float = 1.0 if randf() < 0.5 else -1.0
+	var last_along: float = -10.0
+	for f: Array in found:
+		if float(f[0]) - last_along < 3.0:
+			continue
+		last_along = float(f[0])
+		out.append((f[1] as Vector3) + side3 * 0.55 * flip)  # (under its crown, by the trunk)
+		flip = -flip
+	if out.is_empty():
+		var steps: int = int(length / 4.0)
+		for k: int in range(1, steps):
+			var q := Vector3(from.x + way.x * k / steps, from.y, from.z + way.y * k / steps)
+			out.append(q + side3 * 1.2 * flip)
+			flip = -flip
+	out.append(to)
+	return out
+
+
+func _on_ground(p: PlaceBase, points: Array[Vector3]) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for q: Vector3 in points:
+		if p.terrain != null:
+			var l: Vector3 = p.to_local(q)
+			q.y = p.to_global(Vector3(l.x, p.terrain.height(l.x, l.z), l.z)).y
+		out.append(q)
+	return out
 
 
 ## D1055 (the owner: "they run, not teleport; into the cave means it got away; a bug jumps to another tree"): the
@@ -9473,9 +10083,17 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 			_marker(node, "", 0.0, "")  # (the first tree's bug picture goes)
 	elif away and _cave_near(p, from) != Vector3.INF:  # (D1178: into the nearest cave's mouth, forest or mountain)
 		to = _cave_near(p, from)
+	elif not away and p.place_id == &"forest" and _cave_near(p, from) != Vector3.INF:
+		# D1342 (the owner: "when it is being caught, let it run toward the cave to escape"): a forest animal runs off
+		# toward the nearest cave, stopping short of it (in it, it got away)
+		var cave: Vector3 = _cave_near(p, from)
+		var way := Vector3(cave.x - from.x, 0, cave.z - from.z)
+		to = from + way.normalized().rotated(Vector3.UP, randf_range(-0.25, 0.25)) * minf(randf_range(4.5, 7.0), maxf(0.0, way.length() - 2.5))
 	else:
 		var a: float = randf_range(-0.9, 0.9)  # (away from the player, a little to one side)
 		to = from + off.rotated(Vector3.UP, a) * (randf_range(4.5, 7.0) if not away else 14.0)
+	if not bug and not away and p.place_id == &"mountain":  # (D1338: inside the fences of the area it lives in)
+		to = _inside_its_area(p, node, to)
 	if not bug and p.terrain != null:
 		var local_to: Vector3 = p.to_local(to)
 		to.y = p.to_global(Vector3(local_to.x, p.terrain.height(local_to.x, local_to.z), local_to.z)).y
@@ -9495,6 +10113,82 @@ func _run_off(p: PlaceBase, node: Node3D, mo: AnimalMotion, bug: bool, away: boo
 			break
 	if not bug and not away and is_instance_valid(body):
 		_dust(p, p.to_local(body.global_position))
+
+
+## D1341, D1347 (the owner: "inside the fences"; "each area has its own animals"): a mountain animal lives in its own
+## area (MountainClear.animal_area: where its spot is, or the area with none it was given), seen only once that area is
+## open. One given another area stands at a place fixed by its spot's number there, AREA_MARGIN + 1.5 m from the edges.
+## Whether it is out (its area open).
+func _mountain_home(p: PlaceBase, node: Node3D, index: int) -> bool:
+	var at: Vector3 = p.layout.pieces[index].position
+	var area: int = MountainClear.animal_area(index, at)
+	if area < 0 or not MountainClear.is_open(game, area):
+		return false
+	if area == MountainClear.area_at(Vector2(at.x, at.z)):
+		return true
+	var key: String = "%d/%d" % [index, area]
+	if String(node.get_meta(&"moved_home", "")) == key:
+		return true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("home:%d" % index)
+	var r: Rect2 = MountainClear.area_rect(area).grow(-(AREA_MARGIN + 1.5))
+	var x: float = rng.randf_range(r.position.x, r.end.x)
+	var z: float = rng.randf_range(r.position.y, r.end.y)
+	node.position = Vector3(x, p.terrain.height(x, z) if p.terrain != null else at.y, z)
+	node.set_meta(&"moved_home", key)
+	var motion: AnimalMotion = _motion_of(node)
+	if motion != null:  # (already alive: starts again from its new home, its fences round it; taken out at once, so the
+		# refresh right after makes them new)
+		var live: Node3D = node.get_node_or_null("Live") as Node3D
+		if live != null:
+			node.remove_child(live)
+			live.queue_free()
+		elif motion.get_parent() != null:
+			motion.get_parent().remove_child(motion)
+			motion.queue_free()
+	return true
+
+
+## D1338 (the owner: "it should stay inside the fences of its area, not outside"): `to` kept inside the mountain area
+## (MountainClear's rect, fenced where it meets a closed one) that the animal's spot is in, AREA_MARGIN m from its edge.
+const AREA_MARGIN: float = 1.5
+
+
+func _inside_its_area(p: PlaceBase, node: Node3D, to: Vector3) -> Vector3:
+	var home: Vector3 = p.to_local(node.global_position)
+	var area: int = MountainClear.area_at(Vector2(home.x, home.z))
+	if area < 0:
+		return to
+	var r: Rect2 = MountainClear.area_rect(area).grow(-AREA_MARGIN)
+	var local_to: Vector3 = p.to_local(to)
+	local_to.x = clampf(local_to.x, r.position.x, r.end.x)
+	local_to.z = clampf(local_to.z, r.position.y, r.end.y)
+	return p.to_global(local_to)
+
+
+## D1344 (the owner: "fix the hover to the exact object in the forest and the mountain"): the mountain's object (or
+## the woods' find) under the mouse in `view`: by its own shape first, and then only if it is nearer than anything else
+## to use under the mouse (a gathering spot, an animal, a field, a building); by the ground point near it only when
+## nothing to use is under the mouse at all. Before, the nearest by the ground point won even with an animal or another
+## plant right under the mouse (a tall tree's top pointed at the ground behind it).
+const _PICK_KINDS: Array = [PlacePiece.Kind.GATHER, PlacePiece.Kind.FIELD, PlacePiece.Kind.PADDY, PlacePiece.Kind.ORCHARD,
+	PlacePiece.Kind.FISHING]
+
+
+func _view_pick(p: PlaceBase, view: Node, at: Vector2, point: Vector3) -> Array:
+	var cam: Camera3D = p.get_viewport().get_camera_3d()
+	if view == null or cam == null:
+		return []
+	var exact: Array = view.call(&"hit_ray", cam.project_ray_origin(at), cam.project_ray_normal(at))
+	var under: Dictionary = _object_under(p, at)
+	var blocks: bool = not under.is_empty() and (String(under.type) == "building" or (under.piece as PlacePiece).kind in _PICK_KINDS)
+	var under_d: float = float(under.get("d", INF)) if blocks else INF
+	if not exact.is_empty():
+		var d: float = float(exact.pop_back())
+		return exact if d <= under_d else []
+	if not blocks and point != Vector3.INF and _chased_near(p, at, under) < 0:
+		return view.call(&"hit", point)
+	return []
 
 
 ## D1176, D1177: the spot index of a wild bug or animal whose body is within 48 px of the click, or of a bug that flew
@@ -9614,9 +10308,9 @@ func _dust(p: PlaceBase, at: Vector3) -> void:
 
 ## D1178: the mouth of the cave nearest `from` (global; the layout's caves and the mountain's old one), within 45 m;
 ## INF if none.
-func _cave_near(p: PlaceBase, from: Vector3) -> Vector3:
+func _cave_near(p: PlaceBase, from: Vector3, most: float = 45.0) -> Vector3:
 	var best := Vector3.INF
-	var best_d: float = 45.0
+	var best_d: float = most
 	var mouths: Array[Vector3] = []
 	if p.layout != null:
 		for i: int in p.layout.pieces.size():
@@ -10073,6 +10767,7 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 	for t: Array in WISH_TABS:
 		var kind: int = int(t[2])
 		w.tabs.append([String(t[0]), tr(String(t[1])), func(win: CatalogWindow) -> void: _fill_wishes(win, kind)])
+	w.tabs.append(["koban", tr("Exchange"), _fill_koban_exchange])  # (D1366: last, the wishes' tabs keep their places)
 	var it: ItemData = game.items.get(StringName(item_id)) as ItemData
 	# (D933: the wishes' tabs come after Donations and Release: WISH_TAB_FIRST; a wish link opens the first of them)
 	w.tab = 0 if donations_first or (TempleRules.has_in(game, _temple_at) and it == null) else WISH_TAB_FIRST
@@ -10082,6 +10777,34 @@ func open_temple(item_id: String = "", donations_first: bool = false, at: String
 				w.tab = k + WISH_TAB_FIRST
 		w.highlight = tr(it.display_name)
 	open_window(w)
+
+
+## D1366 (the owner: "the koban can be exchanged for night coins at the temples"): each gold koban for
+## ExchangeRules.KOBAN_KOKORO night coins.
+func _fill_koban_exchange(w: CatalogWindow) -> void:
+	var rate: int = ExchangeRules.KOBAN_KOKORO
+	w.note(tr("The temple takes gold koban coins as an offering and gives night coins back: %d for each koban.") % rate)
+	var have: int = game.count(&"koban")
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	row.set_meta(&"no_card", true)
+	row.add_child(_info_amount("koban", "×%d" % have))
+	row.add_child(Icons.amount("kokorozuke", Money.t("→ %d心付") % (have * rate), 24.0, Color("ffd27a")))
+	for take: int in [1, have]:
+		if take <= 0 or (take == have and have == 1 and row.get_child_count() > 2):
+			continue
+		var b: Button = UiStyle.button(tr("Exchange 1") if take == 1 else tr("Exchange all (%d)") % take, 12)
+		UiStyle.kind(b, &"buy")
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"trade_koban", {"n": take})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(Money.t(tr("Exchanged: +%d心付")) % int(r.data.kokoro))
+				_refresh_window())
+		row.add_child(b)
+	w.row(row)
+	if have <= 0:
+		w.note(tr("No gold koban yet: they turn up in caves on the mountain, in chests and now and then when fishing."))
 
 
 ## D1163 (the owner: "shrines and the temple guard the buildings round them; each has a level"): every shrine and
@@ -10256,52 +10979,6 @@ func _fill_donations(w: CatalogWindow) -> void:
 		w.note(tr("Also waiting at: %s. Click each in the market to collect it.") % ", ".join(others))
 
 
-## D832 (the owner: "first unlock the mother ship: add a ticket office to unlock it"): the ticket office: the island's
-## ship and what chartering it takes, or, once chartered, the way across.
-func open_ticket_office() -> void:
-	var w := CatalogWindow.new()
-	w.title = tr("Ship ticket office")
-	w.tabs = [["ship", tr("The island's ship"), _fill_ticket_office]]
-	if IslandRules.ship(game):  # (D839: its own tab, so the ship's button stays at the top of the first)
-		w.tabs.append(["sea_glass", tr("Sea glass exchange"), _fill_sea_glass_exchange])
-	open_window(w)
-
-
-func _fill_ticket_office(w: CatalogWindow) -> void:
-	w.note(tr("A ship sails from the port to the Lighthouse Island: an old fishing village across the sea, its lighthouse dark for years. Charter it once, and it carries you and the townsfolk across whenever you like."))
-	if IslandRules.ship(game):
-		var go: Button = UiStyle.button(tr("Sail to the island"), 13)
-		UiStyle.kind(go, &"primary")
-		go.pressed.connect(func() -> void:
-			close_window()
-			places.switch_to(&"island"))
-		w.row(go)
-		w.note(tr("Places restored: %d of %d") % [(game.island.get("restored", []) as Array).size(), IslandRules.places().size()])
-		return
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override(&"separation", 16)
-	row.add_child(Icons.amount("coin", Money.t("%d銭") % IslandRules.CHARTER_COINS, 28.0, Color("ffd27a")))
-	for id: Variant in IslandRules.CHARTER_ITEMS:
-		row.add_child(_info_amount(String(id), "%d/%d" % [game.count(StringName(String(id))), int(IslandRules.CHARTER_ITEMS[id])]))
-	row.custom_minimum_size = Vector2(0, 84)  # (the goods' names under their pictures: room before the button)
-	row.set_meta(&"no_card", true)
-	w.row(row)
-	var open_now: bool = IslandRules.is_open(game)
-	if not open_now:
-		w.row(Icons.amount("star", tr("Town level %d") % IslandRules.OPEN_LEVEL, 26.0, UiStyle.MUTED))
-	var b: Button = UiStyle.button(tr("Charter the ship"), 13)
-	UiStyle.kind(b, &"buy")
-	b.disabled = not (open_now and game.coins >= IslandRules.CHARTER_COINS and Materials.has_all(game, IslandRules.CHARTER_ITEMS))
-	b.pressed.connect(func() -> void:
-		var r: BackendResult = await ask(&"island_charter", {})
-		if r.accepted:
-			_sound(&"fanfare")
-			PlaceList.island_ship = true
-			hud.toast(tr("The ship is yours: the Lighthouse Island is open (Map)."))
-		_refresh_window())
-	w.row(b)
-
-
 ## D839: the sea glass exchange: the island's own currency (gathered on its beaches, left by the sea's spirits at the
 ## temples at night, from the islet shrine) for its rare things.
 func _fill_sea_glass_exchange(w: CatalogWindow) -> void:
@@ -10335,6 +11012,8 @@ func _island_card(b: ActionBubble, p: IslandBase, id: String, d: IslandPlaceData
 	match IslandRules.status(game, id):
 		"done":
 			b.text(tr("Restored."))
+			if id == "keeper_house" and IslandTown.is_open(game):  # (D1378: the town's window from Isamu's house too)
+				b.action("land", tr("The island town"), func() -> void: island_ui.open_town(0), true, "", &"default", 52.0, true)
 			var yl: int = IslandRules.yield_left(game, id)  # (D836: what it makes)
 			if yl == 0:
 				b.action(d.yield_item, tr("Collect %d %s") % [d.yield_count, _name_of(d.yield_item)],
@@ -10397,7 +11076,7 @@ func _island_places_list(w: CatalogWindow, these: PackedStringArray = PackedStri
 func _go_island_place(id: String) -> void:
 	close_window()
 	if not IslandRules.can_go(game):
-		open_ticket_office()
+		sea_ui.open_mothership()
 		return
 	await _arrive(&"island")
 	var isl := places.places.get(&"island") as IslandBase
@@ -10440,70 +11119,53 @@ func _island_finish(p: IslandBase, id: String) -> void:
 		hud.toast(tr("The lighthouse shines again over the sea."))
 
 
-## D838: the chartered island ship moored off the ticket office: a big Edo cargo ship (sengoku-bune) on the nearest
-## open water (the sea or the lake), side on to the office; gone when there is no office or no charter.
-const ISLAND_SHIP_MODEL: String = "res://assets/models/world/ship_sengoku_a.glb"
+## D838, D1375 (the owner: "click the mothership at the port to unlock"): Grandmother's mothership moored at the
+## harbour's big berth (the old cargo ship's, by the left jetty): from level 10 with the port repaired, worn under its
+## tarp; unlocked, repaired. A click on it opens its window (SeaUI.open_mothership).
+const ISLAND_SHIP_MODEL: String = "res://assets/models/world/ship_mothership.glb"  # (polish-05, D1265: Grandmother's mothership)
+const ISLAND_SHIP_WORN: String = "res://assets/models/world/ship_mothership_worn.glb"  # (waiting under its tarp, D1266)
 const ISLAND_SHIP_SCALE: float = 0.5  # (beside the town's buildings, not a giant)
-const ISLAND_SHIP_ROOM: float = 6.5   # (open water all round it, metres)
 var _island_ship: Node3D
-var _island_ship_office: String = ""
 
 
 func _sync_island_ship() -> void:
 	var market := places.places.get(&"market") as MarketBase
 	if market == null or market.world == null or market.terrain == null:
 		return
-	var office: Node3D = null
-	var office_uid: String = ""
-	if IslandRules.ship(game):
-		for uid: Variant in market.world.grid.pieces:
-			var e: Dictionary = market.world.grid.pieces[uid]
-			var d: BuildPieceData = e.data
-			if d != null and d.id == &"ship_ticket_office" and not bool(e.get("bp", false)):
-				office = market.world.nodes.get(uid) as Node3D
-				office_uid = String(uid)
-				break
-	if office == null or not is_instance_valid(office):
+	var show_it: bool = Voyages.mothership(game) or (game.level >= Voyages.OPEN_LEVEL and SeaTrade.port_ready(game))
+	var model: String = ISLAND_SHIP_MODEL if Voyages.mothership(game) else ISLAND_SHIP_WORN
+	var at: Vector3 = market.harbour.berths.get("cargo", Vector3.INF) if market.harbour != null else Vector3.INF
+	if not show_it or at == Vector3.INF:
 		if _island_ship != null and is_instance_valid(_island_ship):
 			_island_ship.queue_free()
 		_island_ship = null
-		_island_ship_office = ""
 		return
-	if _island_ship != null and is_instance_valid(_island_ship) and _island_ship_office == office_uid:
-		_island_ship.position.y = LookDev.WATER_LEVEL - 0.15 + 0.05 * sin(Time.get_ticks_msec() / 1400.0)  # (rocking gently)
-		return
+	if _island_ship != null and is_instance_valid(_island_ship) and String(_island_ship.get_meta(&"model", "")) == model:
+		return  # (its ShipMotion rocks it, D1266)
+	var repaired_now: bool = _island_ship != null and is_instance_valid(_island_ship) and model == ISLAND_SHIP_MODEL \
+		and String(_island_ship.get_meta(&"model", "")) == ISLAND_SHIP_WORN
 	if _island_ship != null and is_instance_valid(_island_ship):
 		_island_ship.queue_free()
-	var at := Vector3.INF
-	var from: Vector3 = office.position
-	for ring: int in range(6, 40, 2):  # (the nearest open water, the sea or the lake: never the river's narrow bed)
-		for k: int in 24:
-			var a: float = k * TAU / 24.0
-			var p := Vector3(from.x + cos(a) * ring, 0.0, from.z + sin(a) * ring)
-			var deep := true
-			for j: int in 9:
-				var q: Vector3 = Vector3.ZERO if j == 8 else Vector3(cos(j * TAU / 8.0), 0, sin(j * TAU / 8.0)) * ISLAND_SHIP_ROOM
-				if market.terrain.height(p.x + q.x, p.z + q.z) > LookDev.WATER_LEVEL - 0.35:
-					deep = false
-					break
-			if deep:
-				at = p
-				break
-		if at != Vector3.INF:
-			break
-	if at == Vector3.INF or not ResourceLoader.exists(ISLAND_SHIP_MODEL):
+	if not ResourceLoader.exists(model):
 		return
-	var ship: Node3D = (load(ISLAND_SHIP_MODEL) as PackedScene).instantiate()
+	var ship: Node3D = (load(model) as PackedScene).instantiate()
+	ship.set_meta(&"model", model)
 	ship.name = "IslandShip"
 	ship.scale = Vector3.ONE * ISLAND_SHIP_SCALE
 	ship.position = Vector3(at.x, LookDev.WATER_LEVEL - 0.15, at.z)
-	var to_office := Vector3(from.x - at.x, 0, from.z - at.z)
-	ship.rotation.y = atan2(to_office.x, to_office.z) + PI / 2.0  # (side on to the office: moored)
-	ship.set_meta(&"tooltip", tr("The island's ship"))
+	ship.rotation.y = atan2(-Harbour.SEA_DIR.x, -Harbour.SEA_DIR.y) + PI / 2.0  # (alongside the jetty, bow out to sea)
+	ship.set_meta(&"tooltip", tr("Mothership"))
 	market.add_child(ship)
 	ToonMaterials.apply(ship)
+	var motion := ShipMotion.new()  # (D1266: bobbing, lanterns swinging, the sail breathing)
+	motion.name = "ShipMotion"
+	ship.add_child(motion)
+	MeshMerge.merge(ship)  # (its ~700 static parts into one mesh a material; the swinging lanterns and the sail stay apart)
 	_island_ship = ship
-	_island_ship_office = office_uid
+	ship.add_to_group(&"mothership_ship")  # (D1311: the gulls circle it)
+	if repaired_now:  # (the repair's moment: the sail drops from its yard and fills)
+		motion.unfurl()
+		_sound(&"fanfare")
 
 
 ## D832: the island's places' signs and a notice when a restoration is done.
@@ -10760,6 +11422,78 @@ const TRAP_OFFSETS: Array[Vector2] = [Vector2(-2.6, 2.4), Vector2(0.0, 3.4), Vec
 var _wtrap_nodes: Dictionary = {}  # "wtrap:<place>:<n>" -> Node3D (the spot; its trap model while set)
 
 
+## D1370: the fish traps set on the farm's water parts, each where it was set: bobbing in the water, its catch's
+## picture over it when full (an empty trap's line: the time left on hover).
+var _water_trap_nodes: Dictionary = {}  # spot key -> Node3D
+
+
+func _show_water_traps(p: PlaceBase) -> void:
+	if p.place_id != &"farm":
+		return
+	for key: Variant in _water_trap_nodes.keys():
+		if not game.traps.has(String(key)):
+			var gone: Node = _water_trap_nodes[key]
+			if is_instance_valid(gone):
+				_marker(gone as Node3D, "", 0.0, "")
+				gone.queue_free()
+			_water_trap_nodes.erase(key)
+	for k: Variant in game.traps:
+		var key := String(k)
+		var at: Vector3 = MarketRules.trap_at(game, key)
+		if at == Vector3.INF:
+			continue  # (an old fishing spot's: drawn on its spot)
+		var node: Node3D = _water_trap_nodes.get(key) as Node3D
+		if node == null or not is_instance_valid(node):
+			node = Node3D.new()
+			node.name = "WaterTrap"
+			node.position = Vector3(at.x, LookDev.WATER_LEVEL - 0.05, at.z)
+			var model := (load("res://assets/models/items/fish_trap.glb") as PackedScene).instantiate() as Node3D
+			model.scale = Vector3.ONE * 2.2
+			model.rotation_degrees = Vector3(0, randf() * 360.0, 70)
+			node.add_child(model)
+			ToonMaterials.apply(node)
+			p.add_child(node)
+			var bob := node.create_tween().set_loops()  # (a float on the water, rising and falling)
+			bob.tween_property(node, ^"position:y", LookDev.WATER_LEVEL + 0.06, 1.6).set_trans(Tween.TRANS_SINE)
+			bob.tween_property(node, ^"position:y", LookDev.WATER_LEVEL - 0.05, 1.6).set_trans(Tween.TRANS_SINE)
+			_water_trap_nodes[key] = node
+		var left: int = MarketRules.trap_left(game, key)
+		node.set_meta(&"tooltip", tr("Fish trap: full, click to empty") if left == 0 else tr("Fish trap: %s left") % OrderRings.time_text(left))
+		if left == 0:
+			_marker(node, _catch_icon(String(game.traps[key].water)), 1.6, "", false, true)
+		else:
+			_marker(node, "fish_trap", 1.6, "")
+
+
+## D1370: the trap set on the farm's water near `point` ("" none).
+func _water_trap_near(point: Vector3) -> String:
+	for k: Variant in game.traps:
+		var at: Vector3 = MarketRules.trap_at(game, String(k))
+		if at != Vector3.INF and Vector2(at.x, at.z).distance_to(Vector2(point.x, point.z)) < 1.6:
+			return String(k)
+	return ""
+
+
+## D1370: a click on a trap on the water: emptied when full, else its time left.
+func _water_trap_click(p: PlaceBase, key: String) -> void:
+	var left: int = MarketRules.trap_left(game, key)
+	if left > 0:
+		hud.toast(tr("The trap is filling: %s left.") % OrderRings.time_text(left))
+		return
+	var water := String(game.traps[key].water)
+	var at: Vector3 = MarketRules.trap_at(game, key)
+	var t: BackendResult = await ask(&"empty_trap", {"spot": key})
+	if not t.accepted:
+		hud.toast(_reason(t.error))
+		return
+	_sound(&"pop")
+	var where: Vector3 = Vector3(at.x, LookDev.WATER_LEVEL + 1.4, at.z)
+	for id: Variant in t.data.items:
+		p.float_pop(where, String(id), "+%d" % int(t.data.items[id]))
+		_fly_from(p, where, String(id), "storehouse", int(t.data.items[id]))
+	_show_water_traps(p)
+
+
 func _show_wild_traps(p: PlaceBase) -> void:
 	if not WILD_SITES.has(p.place_id):
 		return
@@ -10861,9 +11595,11 @@ func _wild_trap(p: PlaceBase, key: String) -> void:
 
 
 ## A short rustle: a wobble side to side and a small squash, back to rest (nothing when motion is reduced).
-func _shake(node: Node3D) -> void:
-	if node == null or not is_instance_valid(node) or UiMotion.is_reduced():
+func _shake(target: Variant) -> void:
+	# (21 Dec crash: a cleared or caught thing freed mid-swing reached here typed Node3D: the call itself failed)
+	if target == null or not is_instance_valid(target) or not (target is Node3D) or UiMotion.is_reduced():
 		return
+	var node := target as Node3D
 	var rest_rot: Vector3 = node.rotation
 	var rest_scale: Vector3 = node.scale
 	var t := node.create_tween()
@@ -11049,7 +11785,9 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 		return
 	# D1014 (the owner: "the trees, bushes and flowers glow like the crops ready to harvest"): its fruit ready to pick
 	# (no care wanted first): the ripe crops' twinkling stars over it
-	_ready_sparkle(holder, MarketRules.fruit_progress(game, key) >= 1.0 and MarketRules.care_needed(game, key).is_empty())
+	var g: float = MarketRules.fruit_progress(game, key)
+	var care: String = MarketRules.care_needed(game, key)  # (polish-03 #18: the care it waits for, over it)
+	_ready_sparkle(holder, g >= 1.0 and care.is_empty())
 	var tree_node := holder.get_node_or_null("Tree") as Node3D
 	if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
 		if tree_node != null:
@@ -11065,16 +11803,24 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 		if hide_foot:
 			for foot: Node in tree_node.find_children("Foot*", "", true, false):  # (the plot is its foot)
 				(foot as Node3D).visible = false
-	var g: float = MarketRules.fruit_progress(game, key)
 	var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
 	var size: float = 1.0 if picked else (0.5 if g < 0.34 else (0.75 if g < 0.67 else 1.0))  # (Hibi Town's three stages)
 	tree_node.scale = Vector3.ONE * size
 	var bears: bool = g >= 1.0
-	for part: Node in tree_node.find_children("*", "Node3D", true, false):
-		var n := String(part.name)
-		if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
-			(part as Node3D).visible = bears
-	var care: String = MarketRules.care_needed(game, key)  # (polish-03 #18: the care it waits for, over it)
+	# (D1374, the owner's farm lagging: 107 trees each searched for its fruit parts ~12 times a second, 26 ms each
+	# time: the parts found once and kept; shown or hidden only when bearing changes)
+	if not tree_node.has_meta(&"fruit_parts"):
+		var parts: Array[Node3D] = []
+		for part: Node in tree_node.find_children("*", "Node3D", true, false):
+			var n := String(part.name)
+			if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
+				parts.append(part as Node3D)
+		tree_node.set_meta(&"fruit_parts", parts)
+	if not tree_node.has_meta(&"bears") or bool(tree_node.get_meta(&"bears")) != bears:
+		tree_node.set_meta(&"bears", bears)
+		for part: Node3D in tree_node.get_meta(&"fruit_parts") as Array[Node3D]:
+			if is_instance_valid(part):
+				part.visible = bears
 	_marker(holder, ("care_" + care.replace("clear_shoots", "shoots")) if not care.is_empty() else (String(t.fruit) if bears else ""),
 		3.4 * size, "", false, true)
 
@@ -11115,6 +11861,7 @@ func _pick(p: PlaceBase, index: int) -> void:
 ## bears), the fruit's picture over a tree that bears, and the gathering spots smaller while they grow back.
 func _show_orchard(p: PlaceBase) -> void:
 	_show_wild_traps(p)  # (D514: the lake's and the cave's traps)
+	_show_water_traps(p)  # (D1370: the fish traps on the farm's water)
 	for i: int in p.layout.pieces.size():
 		var piece: PlacePiece = p.layout.pieces[i]
 		if i >= p.piece_nodes.size() or p.piece_nodes[i] == null:
@@ -11148,6 +11895,9 @@ func _show_orchard(p: PlaceBase) -> void:
 			if group in ["herb", "forage", "dig"]:
 				node.scale = node.scale.lerp(Vector3.ONE * (1.0 if grown else 0.5), 0.2)
 			elif group in ["animal", "serow"]:  # (a hare runs off, a serow wanders off; both come back)
+				if p.place_id == &"mountain" and not _mountain_home(p, node, i):  # (D1347: its area not open: unseen)
+					node.visible = false
+					continue
 				node.visible = grown
 				if not node.has_meta(&"big"):  # (D512, the owner: "too small to see: 3x bigger")
 					node.set_meta(&"big", true)
@@ -11281,6 +12031,12 @@ func _add_motion(p: PlaceBase, model: Node3D, holder: Node, roam: float) -> void
 		motion.walk_speed = 0.85
 	var terrain: WorldTerrain = p.terrain
 	motion.ground = func(x: float, z: float) -> float: return terrain.height(x, z) if terrain != null else 0.0
+	if p.place_id == &"mountain":  # (D1338: it wanders inside its fenced area only)
+		var home: Vector3 = p.to_local(model.global_position) if model.is_inside_tree() else model.position
+		var area: int = MountainClear.area_at(Vector2(home.x, home.z))
+		if area >= 0:
+			var r: Rect2 = MountainClear.area_rect(area).grow(-AREA_MARGIN)
+			motion.bounds = Rect2(r.position + Vector2(p.global_position.x, p.global_position.z), r.size)
 	holder.add_child(motion)
 
 
@@ -11776,6 +12532,24 @@ func _helper_work(who: String, job: String, farm: FarmBase) -> void:
 						_staff_float(farm, farm.piece_nodes[i].position + Vector3(0, 2, 0), "+%d" % int(r.data.count))
 						return
 		"fishing":
+			# D1370 (the owner: "the player collects the fish, or the fisher helper does"): a full trap emptied first
+			for tk: Variant in game.traps.keys():
+				if MarketRules.trap_left(game, String(tk)) != 0:
+					continue
+				var tat: Vector3 = MarketRules.trap_at(game, String(tk))
+				if tat == Vector3.INF:
+					var ti: int = int(String(tk).trim_prefix("fishing:"))
+					tat = farm.piece_nodes[ti].position if ti >= 0 and ti < farm.piece_nodes.size() and farm.piece_nodes[ti] != null else Vector3.INF
+				if tat == Vector3.INF or not _claim_spot(who, tat):
+					continue
+				var tpart: String = String((game.traps[tk] as Dictionary).get("part", ""))
+				var tshore: Vector3 = _part_shore(farm, tpart) if not tpart.is_empty() else tat
+				await _go_work(who, farm, tshore if tshore != Vector3.INF else tat, tat)
+				var rt: BackendResult = await _staff_ask(&"empty_trap", {"spot": String(tk)}, who)
+				if rt.accepted:
+					_staff_float(farm, Vector3(tat.x, LookDev.WATER_LEVEL + 1.6, tat.z), "+%d" % int(rt.data.count))
+					_show_water_traps(farm)
+					return
 			for i: int in farm.layout.pieces.size():
 				var fp: PlacePiece = farm.layout.pieces[i]
 				var w: String = water_of(fp)
@@ -12185,10 +12959,17 @@ func _order_work(who: String, farm: FarmBase) -> void:
 						return
 					if (await _staff_ask(&"feed_animal", {"pen": pen, "index": -1}, who)).accepted:
 						return
+					# D1354 (the owner: "for the animals he can rush the animals and their feed, and the crops for the
+					# feed too"): no feed in the storehouse: the feed is made (or its crops grown) like any other good
+					var feed: String = String(MarketRules.ANIMALS[pen].feed)
+					if game.count(StringName(feed)) <= 0:
+						next[feed] = maxi(int(next.get(feed, 0)), 1)
 			var recipe: RecipeData = _recipe_making(String(id), farm)
 			if recipe == null:
 				continue
 			var ws := String(recipe.workshop)
+			if MarketRules.factory_paused(game, ws):  # (D1363: the player's alone)
+				continue
 			if MarketRules.craft_progress(game, ws) >= 1.0 and (await _staff_ask(&"collect", {"workshop": ws}, who)).accepted:
 				return
 			var have: bool = true
@@ -12344,6 +13125,8 @@ func _seeds_to_buy(field: String, paddy: bool, want: Dictionary) -> String:
 
 
 func _keep_workshop(who: String, ws: String, farm: FarmBase, only: Array = []) -> bool:
+	if MarketRules.factory_paused(game, ws):  # (D1363)
+		return false
 	var slot: BuildingSlot = farm.layout.building(StringName(ws))
 	if slot == null:
 		return false
@@ -12889,45 +13672,50 @@ func open_helper_info(who: String) -> void:
 	open_window(w)
 
 
-## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
-## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
-func _keeper_rush(who: String, need_in: Dictionary) -> bool:
-	# (D721, the owner: "the order keeper allowed to rush has to use it"; D731: "he keeps rushing the same things: what he
-	# makes is the orders', so he makes just enough for the orders in time, no more"): what the orders still lack right
-	# now (all they want, less what is stored and what is ready to collect: a rushed hen's egg, a done batch, a ripe
-	# field), and what that is made from when it too is short; each thing rushed takes its yield off what is lacking,
-	# so nothing is rushed twice for the same need
+## D1323: what the keeper could rush now, best first: [short (item -> how many), tries ([kind, key, item, yield])];
+## [] when nothing is lacking.
+func keeper_rush_tries() -> Array:
 	var short: Dictionary = _keeper_short_now()
-	var on_way: Dictionary = MarketRules.coming(game)
-	for _depth: int in 2:
+	# D1323 (the owner: "the order keeper can rush anything: ingredients, recipes' goods, animals, factories, trees,
+	# crops"): what an order lacks, and down the whole chain what that is made from (KEEPER_RUSH_DEPTH steps), each
+	# ingredient short by what is stored and ready to collect: one still growing or cooking is short too (it is what
+	# a rush is for; D731's "on its way" kept them from ever being rushed)
+	var ready: Dictionary = _keeper_ready()
+	var on_way: Dictionary = MarketRules.coming(game)  # (a batch already cooking has had its ingredients)
+	for pen0: String in MarketRules.ANIMALS.keys():  # (D1354: a good of a hungry pen with no feed: its feed is short too)
+		if not short.has(String(MarketRules.ANIMALS[pen0].product)):
+			continue
+		var hungry: int = 0
+		for i0: int in MarketRules.pen(game, pen0).size():
+			hungry += 1 if MarketRules.animal_state(game, pen0, i0) == "hungry" else 0
+		var feed0: String = String(MarketRules.ANIMALS[pen0].feed)
+		if hungry > game.count(StringName(feed0)) + int(ready.get(feed0, 0)):
+			short[feed0] = maxi(int(short.get(feed0, 0)), hungry - game.count(StringName(feed0)) - int(ready.get(feed0, 0)))
+	for _depth: int in KEEPER_RUSH_DEPTH:
 		for id: Variant in short.keys():
 			for rc0: RecipeData in game.recipes.values():
-				if String(rc0.output) != String(id):
+				if String(rc0.output) != String(id) or rc0.workshop == &"":
 					continue
-				var batches: int = int(ceil(float(int(short[id])) / float(maxi(1, rc0.output_count))))
+				var to_make: int = int(short[id]) - maxi(0, int(on_way.get(String(id), 0)) - int(ready.get(String(id), 0)))
+				var batches: int = int(ceil(float(maxi(0, to_make)) / float(maxi(1, rc0.output_count))))
 				for input: Variant in rc0.inputs:
-					var lack: int = int(rc0.inputs[input]) * batches - game.count(StringName(String(input))) - int(on_way.get(String(input), 0))
+					var lack: int = int(rc0.inputs[input]) * batches - game.count(StringName(String(input))) - int(ready.get(String(input), 0))
 					if lack > 0:
 						short[String(input)] = maxi(int(short.get(String(input), 0)), lack)
 				break
 	if short.is_empty():
-		return false
+		return []
 	var tries: Array = []  # [kind, key, item, yield]
 	for key: Variant in game.fields:
 		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
 		if crop != null and short.has(String(crop.id)) and MarketRules.rush_left(game, "field", String(key)) > 0:
 			tries.append(["field", String(key), String(crop.id), crop.harvest])
-	for ws: Variant in game.crafting:
-		var rc: RecipeData = game.recipes.get(StringName(String((game.crafting[ws] as Dictionary).get("recipe", "")))) as RecipeData
-		var wanted: String = String(rc.output) if rc != null and short.has(String(rc.output)) else ""
-		if wanted.is_empty():
-			for q: Variant in (game.queues.get(ws, []) as Array):
-				var rq: RecipeData = game.recipes.get(StringName(String((q as Dictionary).get("recipe", "") if q is Dictionary else q))) as RecipeData
-				if rq != null and short.has(String(rq.output)):
-					wanted = String(rq.output)
-					break
-		if not wanted.is_empty() and MarketRules.rush_left(game, "craft", String(ws)) > 0:
-			tries.append(["craft", String(ws), wanted, rc.output_count if rc != null and String(rc.output) == wanted else 0])
+	for ws: String in _keeper_workshops():  # (D1323: the very batch that is needed, wherever it is in the factory)
+		var jobs: Array = MarketRules._jobs(game, ws)
+		for j: int in jobs.size():
+			var rc: RecipeData = game.recipes.get(StringName(String((jobs[j] as Dictionary).get("recipe", "")))) as RecipeData
+			if rc != null and short.has(String(rc.output)) and MarketRules.rush_left(game, "job", "%s#%d" % [ws, j]) > 0:
+				tries.append(["job", "%s#%d" % [ws, j], String(rc.output), rc.output_count])
 	for pen: String in MarketRules.ANIMALS.keys():
 		for i: int in MarketRules.pen(game, pen).size():
 			var product: String = MarketRules.animal_product(game, pen, i)
@@ -12937,6 +13725,22 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
 		if tt != null and short.has(String(tt.fruit)) and MarketRules.rush_left(game, "tree", String(plot)) > 0:
 			tries.append(["tree", String(plot), String(tt.fruit), 2])
+	return [short, tries]
+
+
+## D499: the order keeper rushes one thing an order waits on (a crop growing, a batch at a workshop, an animal's good,
+## a tree's fruit), with coins; the rules check he is allowed and keep him to his day's limit. True when one went.
+func _keeper_rush(who: String, need_in: Dictionary) -> bool:
+	# (D721, the owner: "the order keeper allowed to rush has to use it"; D731: "he keeps rushing the same things: what he
+	# makes is the orders', so he makes just enough for the orders in time, no more"): what the orders still lack right
+	# now (all they want, less what is stored and what is ready to collect: a rushed hen's egg, a done batch, a ripe
+	# field), and what that is made from when it too is short; each thing rushed takes its yield off what is lacking,
+	# so nothing is rushed twice for the same need
+	var found: Array = keeper_rush_tries()
+	if found.is_empty():
+		return false
+	var short: Dictionary = found[0]
+	var tries: Array = found[1]
 	for t: Array in tries:
 		var item: String = String(t[2])
 		if int(short.get(item, 0)) <= 0:
@@ -12951,6 +13755,24 @@ func _keeper_rush(who: String, need_in: Dictionary) -> bool:
 
 
 var _rush_cap_told: Dictionary = {}  # who -> when the player was last told the keeper's rush limit is used up
+
+
+## D1326 (the owner: "the item on this notification should be clickable to see the details"): a good's tile in a
+## notification sits on the notification's own button (which opens what it is about), so Icons' own click (D806) is
+## off there; the tile takes the click itself and opens the good's card, the notification left as it is.
+func _note_good_clickable(t: Control, id: String) -> void:
+	if not open_info(id, true):
+		return
+	t.mouse_filter = Control.MOUSE_FILTER_STOP
+	t.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	t.tooltip_text = Icons.name_of(id) + "\n" + tr("Click to see details")
+	for c: Node in t.find_children("*", "Control", true, false):
+		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.gui_input.connect(func(e: InputEvent) -> void:
+		var mb := e as InputEventMouseButton
+		if mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+			t.accept_event()
+			open_info(id))
 
 
 ## D983 (the owner: "when he has spent all the rushes allowed in 24 minutes, a notification in the list and a pop-up
@@ -12982,27 +13804,52 @@ func _keeper_short_now() -> Dictionary:
 	for e: Variant in MarketRules.keeper_queue(game):
 		for id: Variant in ((e as Dictionary).items as Dictionary):
 			want[String(id)] = int(want.get(String(id), 0)) + int(e.items[id])
-	var ready: Dictionary = {}
-	for pen: String in MarketRules.ANIMALS.keys():
-		for i: int in MarketRules.pen(game, pen).size():
-			if MarketRules.animal_state(game, pen, i) == "ready":
-				var p: String = MarketRules.animal_product(game, pen, i)
-				ready[p] = int(ready.get(p, 0)) + 1
-	for ws: Variant in game.crafting:
-		var job: Dictionary = game.crafting[ws]
-		var rc: RecipeData = game.recipes.get(StringName(String(job.get("recipe", "")))) as RecipeData
-		if rc != null and game.now() >= int(job.get("start", 0)) + int(job.get("seconds", 0)):
-			ready[String(rc.output)] = int(ready.get(String(rc.output), 0)) + rc.output_count
-	for key: Variant in game.fields:
-		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
-		if crop != null and MarketRules.growth(game, String(key)) >= 1.0:
-			ready[String(crop.id)] = int(ready.get(String(crop.id), 0)) + crop.harvest
+	var ready: Dictionary = _keeper_ready()
 	var out: Dictionary = {}
 	for id: Variant in want:
 		var lack: int = int(want[id]) - game.count(StringName(String(id))) - int(ready.get(String(id), 0))
 		if lack > 0:
 			out[String(id)] = lack
 	return out
+
+
+## D1323: how many steps down the recipes the keeper looks for what to rush (an order's good, its ingredients, theirs…).
+const KEEPER_RUSH_DEPTH: int = 4
+
+
+## The workshops with any batch in them (working or waiting).
+func _keeper_workshops() -> Array[String]:
+	var out: Array[String] = []
+	for ws: Variant in game.crafting:
+		out.append(String(ws))
+	for ws: Variant in game.queues:
+		if not out.has(String(ws)):
+			out.append(String(ws))
+	return out
+
+
+## What is ready to collect now: animals' goods, finished batches (any in a factory), ripe fields, trees with fruit.
+func _keeper_ready() -> Dictionary:
+	var ready: Dictionary = {}
+	for pen: String in MarketRules.ANIMALS.keys():
+		for i: int in MarketRules.pen(game, pen).size():
+			if MarketRules.animal_state(game, pen, i) == "ready":
+				var p: String = MarketRules.animal_product(game, pen, i)
+				ready[p] = int(ready.get(p, 0)) + 1
+	for ws: String in _keeper_workshops():
+		for job: Variant in MarketRules._jobs(game, ws):
+			var rc: RecipeData = game.recipes.get(StringName(String((job as Dictionary).get("recipe", "")))) as RecipeData
+			if rc != null and game.now() >= int(job.get("start", 0)) + int(job.get("seconds", 0)):
+				ready[String(rc.output)] = int(ready.get(String(rc.output), 0)) + rc.output_count
+	for key: Variant in game.fields:
+		var crop: ItemData = game.items.get(StringName(String((game.fields[key] as Dictionary).get("crop", "")))) as ItemData
+		if crop != null and MarketRules.growth(game, String(key)) >= 1.0:
+			ready[String(crop.id)] = int(ready.get(String(crop.id), 0)) + crop.harvest
+	for plot: Variant in game.orchard:  # (a tree with ripe fruit: two to pick)
+		var tt: TreeData = game.tree_types.get(StringName(String((game.orchard[plot] as Dictionary).get("tree", "")))) as TreeData
+		if tt != null and MarketRules.fruit_progress(game, String(plot)) >= 1.0:
+			ready[String(tt.fruit)] = int(ready.get(String(tt.fruit), 0)) + 2
+	return ready
 
 
 ## D722 (the owner: "no free plot or factory slot: the order keeper rushes the plots and slots to free them for the
@@ -13049,7 +13896,7 @@ func _keeper_make_room(who: String, need: Dictionary) -> bool:
 			if String(rc.output) != String(id):
 				continue
 			var ws: String = String(rc.workshop)
-			if not game.crafting.has(ws):
+			if not game.crafting.has(ws) or MarketRules.factory_paused(game, ws):  # (D1363)
 				break
 			var step: int = MarketRules.factory_step(game, ws)
 			if MarketRules.slots_used(game, ws) < MarketRules.queue_size(step):
@@ -13289,7 +14136,17 @@ func _welcome(who: String, d: StaffData, job: String) -> void:
 	elif not d.fixed_job.is_empty():
 		card.special_name = _job_name(d.fixed_job)
 		card.special_words = tr("Does it all by itself")
+	# (D1286, the owner: "after Hire one now on the level-up card, closing the welcome card should reopen the staff
+	# window"): the staff window open when they were hired comes back on its tab if it is gone once the card closes
+	var staff_tab: int = -1
+	if _window != null and is_instance_valid(_window) and _window.title.begins_with(tr("Staff")):
+		staff_tab = _window.tab
+	var night: bool = _staff_night
 	await _show_overlay(card, card.closed, true)  # (D1064: at once)
+	if staff_tab >= 0 and (_window == null or not is_instance_valid(_window) or _window.is_queued_for_deletion() or not _window.title.begins_with(tr("Staff"))):
+		open_staff(staff_tab, night)
+	elif staff_tab >= 0 and _window != null and is_instance_valid(_window) and not _window.visible and not _window.has_meta(&"modal_aside"):
+		_window.visible = true
 	staff_refresh_now()  # (D872, the owner: "remove going to the area after a hire: the pop-up is enough": D853/D864's tour is off)
 
 
@@ -13841,9 +14698,7 @@ func _fishing(p: PlaceBase, index: int) -> void:
 		return
 	if trap > 0:
 		hud.toast(tr("The trap is filling: %s left.") % OrderRings.time_text(trap))
-	if int(game.farm_items.get("fish_trap", 0)) > 0 and trap < 0 and held != "fish_trap":
-		hold("fish_trap")  # (a trap in hand: click or move over the spots to set them)
-		hud.toast(tr("A fish trap in hand: click a fishing spot to set it."))
+	# (D1364: no trap put in hand here any more: the fishing card offers "Set a trap here" beside Start fishing)
 	var left: int = MarketRules.fish_left(game, key, water)
 	if left > 0:
 		hud.toast(tr("The fish are shy: try again in %s.") % OrderRings.time_text(left))
@@ -13858,6 +14713,8 @@ func _fishing(p: PlaceBase, index: int) -> void:
 ## card shows (FishCatchCard: rays and sparkles for rare and better, "New!" the first time); too early or too late it
 ## gets away.
 var _casting: bool = false
+var _trap_part: String = ""  # (D1370: the farm water part clicked, for "Set a trap here")
+var _trap_point: Vector3 = Vector3.INF
 
 
 func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into: Vector3, rod: bool) -> void:
@@ -13873,10 +14730,41 @@ func _play_cast(p: PlaceBase, spot: String, water: String, stand: Vector3, into:
 		if int(game.lifetime.get("catch_" + String(it.id), 0)) > 0:
 			ask_card.found += 1
 	ask_card.rod_uses = MarketRules.tool_uses(game, "tool_rod")
+	# D1364, D1370: on the farm, with traps in hand, the card offers "Set a trap here" beside Start fishing: on an old
+	# fishing spot without a trap, or on a water part the player owns (where it was clicked, else where the float lands)
+	var part_trap: String = _trap_part if rod else ""
+	var trap_here: bool = (not rod and spot.begins_with("fishing:") and MarketRules.trap_left(game, spot) < 0) or not part_trap.is_empty()
+	var trap_point: Vector3 = _trap_point if _trap_point != Vector3.INF else into
+	_trap_part = ""
+	_trap_point = Vector3.INF
+	if trap_here:
+		ask_card.traps = int(game.farm_items.get("fish_trap", 0))
+		ask_card.traps_out = MarketRules.traps_out(game)
+		ask_card.traps_most = MarketRules.TRAP_MOST
+		var trap_type: FarmItemData = game.farm_item_types.get(&"fish_trap") as FarmItemData
+		ask_card.trap_minutes = int(trap_type.amount) if trap_type != null else 0
+	var trap_pick: Array = [false]
+	ask_card.trap_chosen.connect(func() -> void: trap_pick[0] = true)
 	add_child(ask_card)
 	var start: bool = await ask_card.decided
 	if not start:
 		_casting = false
+		if bool(trap_pick[0]):
+			var payload: Dictionary = {"spot": spot, "water": water}
+			if not part_trap.is_empty():
+				payload = {"part": part_trap, "water": water, "x": trap_point.x, "z": trap_point.z}
+			var r: BackendResult = await ask(&"set_trap", payload)
+			if r.accepted:
+				_sound(&"knock")
+				p.float_pop(Vector3(trap_point.x, LookDev.WATER_LEVEL + 1.2, trap_point.z), "fish_trap")
+				hud.toast(tr("Trap set: %d fish in %d minutes. Click it to empty it, or your fisher will.") % [MarketRules.TRAP_CATCH, ask_card.trap_minutes])
+				_show_water_traps(p)
+			else:
+				hud.toast(_reason(r.error))
+		return
+	if rod and MarketRules.tool_uses(game, "tool_rod") <= 0:  # (D1370: came for the trap, chose to fish: the rod first)
+		_casting = false
+		_need_tool("tool_rod")
 		return
 	# D699 ("only quit when Quit is clicked; otherwise keep fishing, even after a catch"): cast after cast, the view kept
 	var cast: FishingCast = null
@@ -14075,15 +14963,19 @@ func _stick(root: Node3D, a: Vector3, b: Vector3, radius: float, mat: Material) 
 
 ## D651 (the owner: "the player can fish too, with a rod"): a click on a part of the farm's water the player owns:
 ## with a rod, the timing catch, the line out from the shore; without one, where to buy one.
-func _fish_part(farm: PlaceBase, part: String) -> void:
+func _fish_part(farm: PlaceBase, part: String, clicked: Vector3 = Vector3.INF) -> void:
 	var info: Dictionary = parts_of(farm).get(part, {})
 	if info.is_empty():
 		return
 	var water: String = String(info.water)
 	var key: String = "fishing:" + part
-	if MarketRules.tool_uses(game, "tool_rod") <= 0:
+	# (D1370: on the farm, a trap can be set here instead: the card offers both; no rod and no trap: the rod's card)
+	var trap_ok: bool = farm.place_id == &"farm" and part.begins_with("farm_") and int(game.farm_items.get("fish_trap", 0)) > 0
+	if MarketRules.tool_uses(game, "tool_rod") <= 0 and not trap_ok:
 		_need_tool("tool_rod")  # (D804)
 		return
+	_trap_part = part if trap_ok else ""
+	_trap_point = clicked
 	var c2: Vector2 = info.centre  # (D689: a water part fishes on and on: no waiting)
 	var shore: Vector3 = _part_shore(farm, part)
 	var stand: Vector3 = walk.hero.global_position if walk != null and walk.active and walk.hero != null else shore
@@ -14668,6 +15560,15 @@ func _show_day_orders() -> void:
 		Backend.submit(BackendRequest.new(&"daily_fix", {}))
 	var rows: Array = []
 	var tasks_now: Array = d.get("tasks", [])
+	# polish-05 §13, D1301: each challenge's status marker (StatusMarker) and the most urgent on the Challenges button:
+	# new (not seen yet), almost out of time (its last 10% or under 5 minutes), a reward to claim
+	if hud.view == "challenges" and not hud._goals_hidden and hud._challenges != null and hud._challenges.visible:
+		d["seen"] = true  # (seen: the card showing the challenges)
+	var left_s: int = maxi(0, DailyOrders.seconds_left(game))
+	var span: int = maxi(1, int(d.get("ends", 0)) - int(d.get("start", 0)))
+	var urgent: bool = DailyOrders.running(game) and (left_s < 300 or float(left_s) < 0.1 * span)
+	var urgent_text: String = "%dm" % ceili(left_s / 60.0) if left_s >= 60 else "%ds" % left_s
+	var marks: Array = []
 	for ti: int in tasks_now.size():
 		var task: Dictionary = tasks_now[ti]
 		var have: int = DailyOrders.progress(game, task)
@@ -14686,9 +15587,18 @@ func _show_day_orders() -> void:
 			row["reward_n"] = int(task.reward.n)
 			row["reward_tip"] = _reward_words(task.reward)
 			row["claimed"] = bool(task.get("claimed", false))
+			row["xp"] = DailyOrders.task_xp(game)  # (D1352)
 		if have >= int(task.target) and task.has("reward") and not bool(task.get("claimed", false)):
 			var at: int = ti
 			row["claim"] = func() -> void: _claim_day_task(at)  # (D683: its own reward, claimed from its row)
+		if row.has("claim"):
+			row["marker"] = StatusMarker.Kind.CLAIM
+		elif not bool(row.done) and urgent:
+			row["marker"] = StatusMarker.Kind.URGENT
+			row["marker_text"] = urgent_text
+		elif not bool(row.done) and not bool(d.get("seen", false)):
+			row["marker"] = StatusMarker.Kind.NEW
+		marks.append(int(row.get("marker", StatusMarker.Kind.NONE)))
 		rows.append(row)
 	# (D910, the owner: "show the challenges not done first"): to do first, then those with a reward to claim, then the
 	# claimed ones; each keeps its own guide
@@ -14719,6 +15629,8 @@ func _show_day_orders() -> void:
 		pack_row["text"] = tr("Every order done: open your reward pack!")
 		pack_row["done"] = true
 		pack_row["claim"] = _open_day_pack
+		pack_row["marker"] = StatusMarker.Kind.CLAIM
+		marks.append(StatusMarker.Kind.CLAIM)
 	elif bool(d.get("claimed", false)):
 		# (D1237, the owner: "the challenge's pack collected but not a task's reward: that task stays, to collect"): the
 		# tasks with a reward still to claim stay above the new-list row
@@ -14735,7 +15647,11 @@ func _show_day_orders() -> void:
 		rows.push_front(_chapter_packs_row(chapter_waiting))
 	var left: int = maxi(0, DailyOrders.seconds_left(game))
 	var title: String = tr("Orders of the day") + "  ·  " + tr("%s left") % OrderRings.time_text(left)
-	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s" % [r.text, int(r.have), str(r.has("claim")), str(r.get("claimed", false))]))
+	var claimable: int = rows.filter(func(r: Dictionary) -> bool: return r.has("claim") and r.has("reward_icon") and not bool(r.get("pack", false))).size()
+	# (D1351, the owner: "remove this": the challenges' Claim all row (D1301) is gone; each reward is claimed on its row)
+	hud.set_challenge_marker(StatusMarker.most_urgent(marks), urgent_text if StatusMarker.most_urgent(marks) == StatusMarker.Kind.URGENT else "")
+	var sig: String = var_to_str(rows.map(func(r: Dictionary) -> String: return "%s|%d|%s|%s|%d|%s" % [r.text, int(r.have), str(r.has("claim")),
+		str(r.get("claimed", false)), int(r.get("marker", 0)), String(r.get("marker_text", ""))]))
 	if sig == _day_sig:  # (each second: the time only; the rows when they change, so a click is never lost)
 		hud.set_goals_title(title)
 		return
@@ -14801,10 +15717,25 @@ func _claim_day_task(i: int) -> void:
 	if not r.accepted:
 		return
 	_sound(&"coin")
-	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward))
+	hud.toast(tr("Reward: %s") % _reward_words(r.data.reward) + "  " + tr("+%d XP") % int(r.data.get("xp", 0)))
 	var rw: Dictionary = r.data.reward
 	var icon: String = _reward_icon(rw)
 	hud.fly(icon, get_viewport().get_visible_rect().size * 0.3, "storehouse" if String(rw.kind) != "kokoro" else "kitsunebi", mini(4, int(rw.n)))
+	_day_sig = ""
+	_show_goals()
+
+
+## Polish-05 §13, D1301: every challenge reward ready, claimed in one request; one toast.
+func _claim_day_all() -> void:
+	var r: BackendResult = await ask(&"daily_task_claim_all", {})
+	if not r.accepted:
+		return
+	_sound(&"coin")
+	var words: Array[String] = []
+	for rw: Variant in r.data.rewards:
+		words.append(_reward_words(rw))
+	hud.toast(tr("Reward: %s") % ", ".join(words))
+	hud.fly("bundle", get_viewport().get_visible_rect().size * 0.3, "storehouse", mini(4, words.size()))
 	_day_sig = ""
 	_show_goals()
 
@@ -14832,8 +15763,8 @@ const DAY_STEPS: Dictionary = {
 	"catch": FISH_STEPS,
 	"catch_rare": FISH_STEPS + ["Bigger shadows are more often rare, and a perfect strike gives better odds: right-click to reel in and cast again for a bigger one."],  # i18n
 	"gather": ["Travel to the forest or the mountain (Map) and gather with the right tool.", "Tools at Iwao's shop."],  # i18n
-	"export": ["When the trade ship is in port, load its crates (Orders, Ships).", "Each crate counts."],  # i18n
-	"import": ["When the trade ship is in port, buy its goods.", "Each good bought counts."],  # i18n
+	"export": ["When the fishing boats are in, sell them what they want (Port, Export).", "Each good sold counts."],  # i18n
+	"import": ["When the fishing boats are in, buy their goods (Port, Import).", "Each good bought counts."],  # i18n
 	"orders": ["Take customers' orders in the market and deliver them.", "Each order delivered counts."],  # i18n
 	"sell_night": ["Keep your shops stocked after 7 pm: night spirits come to buy.", "A night seller helps (Staff: Hire for the night)."],  # i18n
 	"requests": ["Neighbours with a wish show it over their heads: bring what they ask.", "Each one counts."],  # i18n
@@ -15113,13 +16044,19 @@ func _guide_step_go(g: GoalData, step: Array) -> Callable:
 			return travel.call(&"market")
 		"storehouse":
 			return func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_storehouse()
 		"orders":
 			return first.call({"kind": "orders", "item": ""})
 		"person":
+			if kind == "sellers":  # (D1296: the Sellers tab)
+				return first.call({"kind": "staff", "item": "1"})
 			if words.contains("Staff") or words.contains("helper") or words.contains("Fishing"):
 				return first.call({"kind": "staff", "item": "2"})
+			if kind == "talk":  # (D1293: Customers in town now)
+				return func() -> void:
+					_open_from = _window
+					open_customers_here()
 			if kind in ["sell", "collect", "meet"]:
 				return travel.call(&"market")
 		"moon", "day":
@@ -15317,7 +16254,7 @@ func _task_go_list(t: Dictionary) -> Array:
 				places.switch_to(&"forest")])
 			if String(t.kind) == "gather":  # (D1102: a gatherer's finds count too)
 				goes.append([tr("Hire a gathering helper"), "basket", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff(2)])
 		"hire_seller":  # (D756, the owner: "this should open the shop, its Staff section")
 			var staff_at: BuildingSlot = null
@@ -15338,7 +16275,7 @@ func _task_go_list(t: Dictionary) -> Array:
 					open_store(market, at_slot, 1)])
 			else:
 				goes.append([tr("Staff"), "person", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff()])
 		"atmosphere", "decorate":
 			goes.append([tr("Decorations (market shop)"), "category_decor", func() -> void:
@@ -15351,15 +16288,15 @@ func _task_go_list(t: Dictionary) -> Array:
 					_go_store(4, "")])
 		"orders", "export", "import":
 			goes.append([tr("Orders"), "orders", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_orders(ORDERS_BOARD if String(t.kind) != "orders" else ORDERS_TAKEN)])
 			if String(t.kind) == "orders":  # (D986: an order keeper fills them for you: Staff, Farm helpers)
 				goes.append([tr("Hire an order keeper"), "person", func() -> void:
-					close_window()
+					_open_from = _window  # (D1289: back to this window when the next one closes)
 					open_staff(2)])
 		"requests":
 			goes.append([tr("Neighbours' wishes"), "heart", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_orders(ORDERS_NEIGHBOURS)])
 		"feed", "care", "plots":
 			goes.append([tr("Go to the farm"), "farm", func() -> void:
@@ -15476,15 +16413,22 @@ func _task_go_list(t: Dictionary) -> Array:
 				var nxt: String = IslandRules.next_place(game)
 				var working: String = String((game.island.get("working", {}) as Dictionary).get("id", ""))
 				_go_island_place(working if not working.is_empty() else nxt)])
+		"island_town":  # (D1378: Hoshimi-jima's town window, on the island)
+			var it_tab: int = int(item) if item.is_valid_int() else 0
+			goes.append([tr("Hoshimi-jima"), "land", func() -> void:
+				close_window()
+				if IslandRules.can_go(game) and places.current != &"island":
+					await _arrive(&"island")
+				island_ui.open_town(it_tab)])
 		"hire_job":  # (D903: Staff, the farm helpers' side)
 			goes.append([tr("Staff"), "person", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_staff(0)])
 		"staff", "staff_night":  # (item: the tab; D782: the night side for night helpers)
 			var st_tab: int = int(item) if item.is_valid_int() else 0
 			var st_night: bool = String(t.kind) == "staff_night"
 			goes.append([tr("Staff"), "person", func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_staff(st_tab, st_night)])
 	return goes
 
@@ -15921,9 +16865,9 @@ func day_task_text(t: Dictionary) -> String:
 		"gather":
 			return tr("Gather %d times in the forest or the mountain") % n
 		"export":
-			return tr("Load %d crates on the trade ship") % n
+			return tr("Sell %d goods to the fishing boats") % n
 		"import":
-			return tr("Buy %d goods from the trade ship") % n
+			return tr("Buy %d goods from the fishing boats") % n
 		"orders":
 			return tr("Deliver %d customers' orders") % n
 		"sell_night":
@@ -16173,7 +17117,7 @@ func why_short(id: String, depth: int = 0) -> String:
 			recipe = r
 			break
 	if recipe == null:
-		return tr("buy it from the trade ships")
+		return tr("buy it from the fishing boats")
 	if recipe.unlock_level > game.level:
 		return tr("its recipe opens at level %d") % recipe.unlock_level
 	var ws: String = String(recipe.workshop)
@@ -16863,7 +17807,8 @@ func _gatherer_ended(_who: String) -> void:
 	pass
 
 
-var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t}
+var _hold: Dictionary = {}   # {area, index, carry (swings not sent yet), sent_t, strike_t}
+const STRIKE_EVERY: float = 0.45  # (D1349: a held stroke's time: the tool comes down and up)
 ## D1070 (the owner: "the percentage circle keeps appearing and disappearing: it should go only 2 s after no clicking or
 ## holding; when hovering it appears too"; "clicking a tree or a rock shows the clearing animation"):
 const RING_KEEP: float = 2.0
@@ -16886,8 +17831,13 @@ func _mountain_ring_tick() -> void:
 		return
 	var now_s: float = Time.get_ticks_msec() / 1000.0
 	if _hold.is_empty() and held.is_empty():
-		var point: Vector3 = p.ground_point(get_viewport().get_mouse_position())
-		var mh: Array = mv.hit(point) if point != Vector3.INF else []
+		var mouse: Vector2 = get_viewport().get_mouse_position()
+		# (D1359: the exact pick only when the mouse moved, or every 0.25 s: it was 2 ms a frame)
+		if mouse != _mtn_pick_mouse or now_s - _ring_pick_t > 0.25:
+			_mtn_pick_mouse = mouse
+			_ring_pick_t = now_s
+			_ring_pick = _view_pick(p, mv, mouse, p.ground_point(mouse))  # (D1344)
+		var mh: Array = _ring_pick
 		if not mh.is_empty() and String(mh[0]) == "object" and MountainClear.is_open(game, int(mh[1])) \
 				and not MountainClear.is_cleared(game, int(mh[1]), int(mh[2])):
 			var need: int = MountainClear.swings_of(int(mh[1]), int(mh[2]))
@@ -16897,20 +17847,9 @@ func _mountain_ring_tick() -> void:
 		mv.hide_progress()
 
 
-## D1089 (the owner: "clearing the mountain should show the same animation as the forest"): a click plays the
-## forest's whole stroke of the tool (_tool_work: three blows, the object shaking); one at a time on an object, the held
-## swings' single strokes between.
-func _mountain_tool_work(mv: MountainView, area: int, index: int) -> void:
-	var node: Node3D = mv._nodes.get("o:%d:%d" % [area, index]) as Node3D
-	if node == null or not is_instance_valid(node) or node.has_meta(&"tool_working"):
-		_tool_strike(mv, area, index)
-		return
-	var o: Dictionary = MountainClear.objects(area)[index]
-	node.set_meta(&"tool_working", true)
-	_strike_at = Time.get_ticks_msec() / 1000.0 + 0.9  # (no single strokes over it)
-	await _tool_work(node, String(MountainClear.KINDS[String(o.kind)].tool))
-	if is_instance_valid(node):
-		node.remove_meta(&"tool_working")
+var _mtn_pick_mouse := Vector2.INF
+var _ring_pick_t: float = 0.0
+var _ring_pick: Array = []
 
 
 ## One stroke of the object's tool on it (its picture brought down once, the object shaking), at most 4 a second.
@@ -16964,20 +17903,22 @@ func _mountain_press(at: Vector2) -> bool:
 		return false
 	var point: Vector3 = p.ground_point(at)
 	var mv := _mountain_view()
-	var mh: Array = mv.hit(point) if mv != null and point != Vector3.INF else []
+	var mh: Array = _view_pick(p, mv, at, point) if mv != null else []  # (D1344)
 	if mh.is_empty() or String(mh[0]) != "object" or not MountainClear.is_open(game, int(mh[1])):
 		return false
 	var o: Dictionary = MountainClear.objects(int(mh[1]))[int(mh[2])]
 	if int(game.farm_items.get(String(MountainClear.KINDS[String(o.kind)].tool), 0)) <= 0:
 		return false  # (the release explains what it takes)
-	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once
-	# (holding goes on swinging, about 5 a second); quick clicks on the same object add up, none lost
+	# D875 (the owner: "click count in the mountain": each click is one swing): the press itself is a swing at once;
+	# D1349 (the owner: "pressing the mouse, the tool's animation until it is released"): held, a stroke every
+	# STRIKE_EVERY s, each a swing (and a use of the tool); quick clicks on the same object add up, none lost
 	if not _hold.is_empty() and int(_hold.area) == int(mh[1]) and int(_hold.index) == int(mh[2]):
 		_hold.carry = float(_hold.carry) + 1.0
+		_hold.strike_t = 0.0
 	else:
-		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0}
-	_sound(&"knock")
-	_mountain_tool_work(mv, int(mh[1]), int(mh[2]))  # (D1089: the forest's animation)
+		_hold = {"area": int(mh[1]), "index": int(mh[2]), "carry": 1.0, "sent_t": 0.0, "strike_t": 0.0}
+	_strike_at = -10.0
+	_tool_strike(mv, int(mh[1]), int(mh[2]))
 	_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 	return true
 
@@ -16992,12 +17933,12 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 				return
 			var o: Dictionary = MountainClear.objects(area)[index]
 			var tool: String = String(MountainClear.KINDS[String(o.kind)].tool)
-			if int(game.farm_items.get(tool, 0)) <= 0:
-				_need_tool(tool)  # (D788)
+			if int(game.farm_items.get(tool, 0)) <= 0 and MountainClear.hits(game, area, index) < MountainClear.swings_of(area, index):
+				_need_tool(tool)  # (D788; D1362: one already worn down clears with no tool)
 				return
-			_hold = {"area": area, "index": index, "carry": 0.0, "sent_t": 0.0}
-			_sound(&"knock")
-			_mountain_tool_work(mv, area, index)  # (D1089: the forest's animation)
+			_hold = {"area": area, "index": index, "carry": 1.0, "sent_t": 0.0, "strike_t": 0.0}
+			_strike_at = -10.0
+			_tool_strike(mv, area, index)
 			_ring_until = Time.get_ticks_msec() / 1000.0 + RING_KEEP
 		"chest":
 			var r: BackendResult = await ask(&"mountain_chest", {"area": int(mh[1])})
@@ -17013,6 +17954,9 @@ func _mountain_click(p: PlaceBase, mv: MountainView, mh: Array) -> void:
 			mv.sync()
 		"animal":
 			var r2: BackendResult = await ask(&"mountain_catch", {"area": int(mh[1])})
+			var an: Node3D = mv._nodes.get("n:%d" % int(mh[1])) as Node3D
+			if r2.accepted and an != null and is_instance_valid(an):  # (D1347: the cage comes down on it, no net)
+				await _cage_drop(an, true)
 			if r2.accepted:
 				_sound(&"chime")
 				hud.toast(tr("Caught! +%d %s") % [int(r2.data.count), Icons.name_of(String(r2.data.item))])
@@ -17031,7 +17975,19 @@ func _mountain_hold_tick(delta: float) -> void:
 	var area: int = int(_hold.area)
 	var index: int = int(_hold.index)
 	var holding: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and mv != null
-	_hold.carry = float(_hold.carry) + (delta * MountainClear.SWINGS_A_SECOND if holding else 0.0)
+	if holding and not _hold_busy:  # (D1349: held: a stroke every STRIKE_EVERY s, as long as its tool lasts)
+		_hold.strike_t = float(_hold.get("strike_t", 0.0)) + delta
+		var tool: String = String(MountainClear.KINDS[String(MountainClear.objects(area)[index].kind)].tool)
+		if float(_hold.strike_t) >= STRIKE_EVERY and MountainClear.hits(game, area, index) + int(_hold.carry) < MountainClear.swings_of(area, index):
+			_hold.strike_t = float(_hold.strike_t) - STRIKE_EVERY
+			if MarketRules.tool_uses(game, tool) > int(_hold.carry):
+				_hold.carry = float(_hold.carry) + 1.0
+				_tool_strike(mv, area, index)
+			elif int(_hold.carry) <= 0:  # (used up while held: the buying card)
+				_hold = {}
+				mv.hide_progress()
+				_need_tool(tool)
+				return
 	_hold.sent_t = float(_hold.sent_t) + delta
 	var need: int = MountainClear.swings_of(area, index)
 	if mv != null:
@@ -17381,6 +18337,7 @@ func _note_row(note: Dictionary) -> Control:
 		for id: Variant in goods:
 			var t: Control = Icons.amount(String(id), "%d" % game.count(StringName(String(id))), 34.0)
 			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_note_good_clickable(t, String(id))  # (D1326: each good opens its details)
 			tiles.add_child(t)
 		col.add_child(tiles)
 		row.add_child(col)
@@ -17643,26 +18600,6 @@ func overnight_shot(name: String) -> void:
 					_mouse = m.camera.get_viewport().get_camera_3d().unproject_position(pic.global_position)
 					print("SHOT lost under mouse: ", _lost_under(_mouse)))
 				)
-		"ships":
-			places.switch_to(&"market")
-			game.waters_open = ["river", "lake", "sea"]
-			Later.after(self, 1.0).connect(func() -> void:
-				var m: MarketBase = places.places[&"market"]
-				for ship: String in Ships.SCHEDULE:
-					_show_ship(m, ship, {"docked": true})
-					var n: Node3D = _ship_nodes.get(ship)
-					if n != null:
-						n.position = _ship_spots[ship]
-						n.visible = true
-				var berth: Vector3 = _ship_spots.get("cargo", Vector3.ZERO)
-				var stall := (load("res://assets/models/world/boat_stall_a.glb") as PackedScene).instantiate() as Node3D
-				m.add_child(stall)
-				ToonMaterials.apply(stall)
-				stall.position = berth + Vector3(-10, LookDev.WATER_LEVEL + 0.25, 4)
-				m.camera.target_position = berth + Vector3(-4, 0, -4)
-				m.camera.target_zoom = 0.3
-				m.set_hour(12.0)
-				print("SHOT berths ", _ship_spots))
 		"boats":  # (polish-02 #36: the fishing boats home at the port, the sea's life round them)
 			places.switch_to(&"market")
 			game.waters_open = ["river", "lake", "sea"]
@@ -18217,13 +19154,6 @@ func overnight_shot(name: String) -> void:
 					x += 1.6 if not id in ["a02_cow", "deer_a"] else 2.2
 				fb.camera.target_position = Vector3(0.0, 0, 16.0)
 				fb.camera.target_zoom = 0.12)
-		"i4_ship_night", "i4_ship_day":  # (D413: the pleasure ship's lanterns by night, unlit by day)
-			places.switch_to(&"market")
-			Later.after(self, 1.5).connect(func() -> void:
-				var m: PlaceBase = places.places[&"market"]
-				m.set_hour(21.0 if name == "i4_ship_night" else 12.0)
-				m.camera.target_position = Vector3(LUXURY_AT.x, 0, LUXURY_AT.y)
-				m.camera.target_zoom = 0.6)
 		"i4_pens", "i4_cows", "i4_hens", "i4_wild", "i4_bug":  # (polish-04 #22: live realistic animals and bugs)
 			if name in ["i4_pens", "i4_cows", "i4_hens"]:
 				places.switch_to(&"farm")
@@ -18965,7 +19895,7 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 		else:
 			var talk: Button = UiStyle.button(tr("Talk"), 11)
 			talk.pressed.connect(func() -> void:
-				close_window()
+				pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 				var c := market.present_ids.get(StringName(who)) as Node3D
 				if c != null and is_instance_valid(c):
 					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
@@ -18973,7 +19903,7 @@ func _fill_customers_here(w: CatalogWindow) -> void:
 			row.add_child(talk)
 		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
 		prof.pressed.connect(func() -> void:
-			close_window()
+			_open_from = _window  # (D1289: back to this window when the next one closes)
 			open_npc_card(who))
 		row.add_child(prof)
 		w.row(row)
@@ -19037,7 +19967,7 @@ func _fill_customers_met(w: CatalogWindow, met: bool) -> void:
 			var talk: Button = UiStyle.button(tr("Talk"), 11)
 			UiStyle.kind(talk, &"primary")
 			talk.pressed.connect(func() -> void:
-				close_window()
+				pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 				var c := market.present_ids.get(pr.id) as Node3D
 				if c != null and is_instance_valid(c):
 					market.camera.target_position = Vector3(c.global_position.x, market.camera.target_position.y, c.global_position.z)
@@ -19045,7 +19975,7 @@ func _fill_customers_met(w: CatalogWindow, met: bool) -> void:
 			row.add_child(talk)
 		var prof: Button = UiStyle.night_button(tr("Profile"), 11)
 		prof.pressed.connect(func() -> void:
-			close_window()
+			_open_from = _window  # (D1289: back to this window when the next one closes)
 			open_npc_card(who))
 		row.add_child(prof)
 		w.row(row)
@@ -19107,15 +20037,34 @@ func open_chat(who: String) -> void:
 	chat.lines = _chat_lines(who, pr)
 	chat.on_profile = func() -> void: open_npc_card(who)
 	# (D1194: their order or wish, now told, opens when the talk ends)
-	chat.on_done = func() -> void:
+	# D1292 (the owner: "Talk in Customers in town now, then close the talk: that window doesn't come back"): the window
+	# the talk is opened from stays (close_popups ran its closer too), set aside under the talk by ModalGate, and shows
+	# again when the talk closes; their order or wish then opens once that window is closed.
+	var under: CatalogWindow = _window if _window != null and is_instance_valid(_window) and not _window.is_queued_for_deletion() \
+		and (_window.visible or _window.has_meta(&"modal_aside")) else null
+	var tell := func() -> void:
 		var mk := places.places.get(&"market") as MarketBase
+		if mk == null or not mk.present_ids.has(StringName(who)):
+			return
 		if game.offers.has(who):
 			open_offer(mk, who)
 		elif game.requests.has(who):
 			open_request(mk, who)
+	chat.on_done = func() -> void:
+		if under != null and is_instance_valid(under) and not under.is_queued_for_deletion():
+			under.closed.connect(tell, CONNECT_ONE_SHOT)
+			return
+		tell.call()
 	_chat = chat
+	var keep: Variant = under.get_meta(&"closer") if under != null and under.has_meta(&"closer") else null
+	if keep != null:
+		hud.closers.erase(keep)
 	hud.close_popups()
+	if keep != null:
+		hud.closers.append(keep)
 	add_child(chat)
+	if r.accepted and int(r.data.get("xp", 0)) > 0:  # (D1293)
+		hud.toast(tr("Talked with %s") % tr(pr.character.display_name) + "  +%d XP" % int(r.data.xp))
 	if r.accepted and bool(r.data.get("first", false)):
 		_check_book_steps(who)
 
@@ -19211,7 +20160,7 @@ func _npc_today(w: CatalogWindow, who: String, pr: CustomerProfile, welcome: boo
 	talk.icon = Icons.line_texture("talk")
 	talk.add_theme_constant_override(&"icon_max_width", 18)
 	talk.pressed.connect(func() -> void:
-		close_window()
+		pass  # (D1289: the window stays, set aside under the talk, and comes back after it)
 		open_chat(who))
 	w.row(talk)
 	var role: String = tr(pr.tier.display_name) + ("  ·  " + tr("Regular") if pr.regular else "") \
@@ -19430,6 +20379,8 @@ func _forecast_card(day: int, i: int, now: int) -> Control:
 			extras.append(tr("Special: %s ×2") % tr(special.display_name))
 	if Extras.is_fair(day):
 		extras.append(tr("Fair day"))
+	if GiantRules.lantern_festival_on(game, day):  # (D1303)
+		extras.append(tr("Lantern Festival tonight"))
 	if not extras.is_empty():
 		col.add_child(_plain("  ·  ".join(extras), 10, Color(UiPanel.TEXT, 0.85)))
 	var giant_row: Control = _forecast_giant(day, i)
@@ -19652,7 +20603,7 @@ func _home_tab(w: CatalogWindow, slot: BuildingSlot) -> void:
 		var face: String = "res://assets/textures/portraits/%s.png" % (String(pr.character.id) if pr != null else who)
 		var card: Button = w.card(face if ResourceLoader.exists(face) else "person", tr(pr.character.display_name) if pr != null else who, sub, true,
 			func() -> void:
-				close_window()
+				_open_from = _window  # (D1289: back to this window when the next one closes)
 				open_npc_card(id))
 		_hearts_on_card(card, int(game.hearts.get(who, 0)))
 
@@ -19916,11 +20867,19 @@ func post_name(uid: String) -> String:
 func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 	var cfg: EventsConfig = ThiefRules.config()
 	var job: String = ThiefRules.job_for_post(game, uid)
-	var here: Array[String] = ThiefRules.guards_at(game, uid)
-	w.note(tr("Secures the area within %d m round it: its guards go round it day and night and chase any thief there. Up to %d guards.") % [int(cfg.post_radius), cfg.guards_per_post])
-	w.row(Icons.amount("guard", tr("Guards here: %d/%d") % [here.size(), cfg.guards_per_post], 22.0, Color("ffd27a")))
+	var here: Array[String] = ThiefRules.assigned_at(game, uid)  # (D1325: both watches)
+	var cap: int = cfg.guards_per_post
+	var day_n: int = ThiefRules.watch_count(game, uid, "day")
+	var night_n: int = ThiefRules.watch_count(game, uid, "night")
+	w.note(tr("Secures the area within %d m round it: its guards go round it and chase any thief there. Up to %d guards by day and %d by night.") % [int(cfg.post_radius), cap, cap])
+	var counts := HBoxContainer.new()
+	counts.add_theme_constant_override(&"separation", 24)
+	counts.add_child(Icons.amount("day", tr("By day: %d/%d") % [day_n, cap], 22.0, Color("ffd27a")))
+	counts.add_child(Icons.amount("moon", tr("By night: %d/%d") % [night_n, cap], 22.0, Color("b9c8ff")))
+	w.row(counts)
 	for who: String in here:
-		var row: HBoxContainer = _staff_pick_row(who, _plain(tr("On rounds"), 10, Color("9fd88a")))
+		var on_now: bool = ThiefRules.on_watch(game, who)
+		var row: HBoxContainer = _staff_pick_row(who, _plain(tr("On rounds") if on_now else (tr("Night watch") if ThiefRules.watch_of(game, who) == "night" else tr("Day watch")), 10, Color("9fd88a") if on_now else Color(UiPanel.TEXT, 0.6)))
 		var off: Button = UiStyle.night_button(tr("Take off"), 9)
 		var wk: String = who
 		off.pressed.connect(func() -> void:
@@ -19928,7 +20887,7 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			_refresh_window())
 		row.add_child(off)
 		w.row(row)
-	var room: bool = here.size() < cfg.guards_per_post
+	var room: bool = day_n < cap or night_n < cap
 	if not room:
 		w.note(tr("This post is full: build another guard post (Build, Services) for more guards."))
 	else:  # (D1124, the owner: "the ones to hire on top, the other guards at the bottom")
@@ -19948,9 +20907,12 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			row.add_child(Icons.amount("coin", tr("%d a day") % d.wage, 20.0))
 			var hire: Button = UiStyle.button(tr("Hire here") + "  " + Money.t("%d銭") % d.hire_cost, 10)
 			UiStyle.kind(hire, &"primary")
-			hire.disabled = d.unlock_level > game.level
-			if hire.disabled:
+			var full_watch: bool = (night_n if d.shift == "night" else day_n) >= cap
+			hire.disabled = d.unlock_level > game.level or full_watch
+			if d.unlock_level > game.level:
 				hire.tooltip_text = tr("Opens at Town level %d") % d.unlock_level
+			elif full_watch:
+				hire.tooltip_text = tr("This post has %d guards on that watch already.") % cap
 			hire.pressed.connect(func() -> void:
 				await _hire(dd, job)
 				_refresh_window())
@@ -19967,7 +20929,7 @@ func _guard_post_tab(w: CatalogWindow, uid: String) -> void:
 			var now_job: String = String(game.staff[who].get("job", ""))
 			var row: HBoxContainer = _staff_pick_row(who, _plain(tr("Now: %s") % (_job_name(now_job) if not now_job.is_empty() else tr("No job")), 9, Color(UiPanel.TEXT, 0.7)))
 			var put: Button = UiStyle.button(tr("Work here"), 10)
-			put.disabled = not room
+			put.disabled = ThiefRules.watch_count(game, uid, ThiefRules.watch_of(game, who)) >= cap
 			var wk: String = who
 			put.pressed.connect(func() -> void:
 				await _assign(wk, job)
@@ -20061,6 +21023,42 @@ func _return_lost(id: String = "") -> void:
 		+ (Money.t("  +%d心付") % int(r.data.kokorozuke) if int(r.data.kokorozuke) > 0 else ""))
 
 
+## D1366 (the owner: "a building at the market where the player resells junk for night coins, like 30 for 1"): the
+## junk dealer buys the fishing's junk, any kinds together, ExchangeRules.JUNK_EACH pieces a night coin.
+func open_junk_dealer() -> void:
+	var w := CatalogWindow.new()
+	w.title = tr("Junk dealer")
+	w.info_for = open_info
+	w.tabs = [["old_geta", tr("Sell junk"), _fill_junk_dealer]]
+	open_window(w)
+
+
+func _fill_junk_dealer(w: CatalogWindow) -> void:
+	# (D1371: each kind of junk at its own rate, by rarity: a row each, as the Export tab)
+	w.note(tr("The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."))
+	var any: bool = false
+	for id: String in ExchangeRules.JUNK:
+		var have: int = game.count(StringName(id))
+		if have <= 0:
+			continue
+		any = true
+		var rate: int = ExchangeRules.junk_rate(game, id)
+		var lots: int = ExchangeRules.junk_lots(game, id)
+		var b: Button = UiStyle.button(Money.t(tr("Sell %d → +%d心付")) % [lots * rate, lots] if lots > 0 else tr("Need %d") % rate, 11)
+		UiStyle.kind(b, &"buy")
+		b.disabled = lots <= 0
+		b.pressed.connect(func() -> void:
+			var r: BackendResult = await ask(&"sell_junk", {"item": id, "lots": lots})
+			if r.accepted:
+				_sound(&"coin")
+				hud.toast(Money.t(tr("Sold: +%d心付")) % int(r.data.kokoro))
+				_refresh_window())
+		_priority_row(w, id, Icons.name_of(id), Money.t(tr("stored %d  ·  %d for 1心付")) % [have, rate],
+			UiStyle.GOOD if lots > 0 else Color(UiPanel.TEXT, 0.75), b)
+	if not any:
+		w.note(tr("No junk in the storehouse. Fishing brings some up now and then."))
+
+
 ## The pharmacy (D258, the owner: "a story point, and the player can deliver goods to it"): Midori-sensei's herbal
 ## request (deliver it), and the newest chapter of her story.
 func open_pharmacy() -> void:
@@ -20124,6 +21122,13 @@ func _show_tetsu(market: MarketBase) -> void:
 	for part: Variant in _tetsu.keys():
 		if not game.water_plots.has(String(part)):
 			_drop_tetsu(String(part))
+	# (polish-05 §0, D1242: one fisherman per owned water body, each at his own water, never in a group: the seats taken
+	# are kept apart by TETSU_APART)
+	var taken: Array[Vector2] = []
+	for part: Variant in _tetsu:
+		var seat0: Vector3 = (_tetsu[part] as Dictionary).get("seat", Vector3.INF)
+		if seat0 != Vector3.INF:
+			taken.append(Vector2(seat0.x, seat0.z))
 	for id: Variant in game.water_plots:
 		var part: String = String(id)
 		if part.begins_with("farm_") or not parts.has(part):
@@ -20134,13 +21139,52 @@ func _show_tetsu(market: MarketBase) -> void:
 			_drop_tetsu(part)
 			e = {}
 		if e.is_empty():
-			var seat: Array = _shore_seat(market, parts[part].centre)
-			if seat.is_empty():
+			# (D1360: a water with no free shore was searched again every second, about two seconds each: the market's
+			# freezes and the long "Lighting the lanterns". A failed search is tried again only once the market's
+			# pieces or the fishermen change.)
+			var key: String = _seat_key(market)
+			if String(_tetsu_no_seat.get(part, "")) == key:
 				continue
+			if not _has_shore(market, parts[part].rect):  # (open sea, no land within reach: nothing to search)
+				_tetsu_no_seat[part] = key
+				continue
+			var seat: Array = _shore_seat(market, parts[part].centre, taken, part)
+			if not seat.is_empty():
+				taken.append(Vector2((seat[0] as Vector3).x, (seat[0] as Vector3).z))
+			if seat.is_empty():
+				_tetsu_no_seat[part] = key
+				continue
+			_tetsu_no_seat.erase(part)
 			e = _add_tetsu(market, part, state, seat[0], seat[1], String(parts[part].get("water", "")) == "sea")
 			_tetsu[part] = e
 		_tetsu_look(market, part, e)
 	market.busy_ids[&"c08_tetsu"] = true  # (at the water: never also a customer)
+
+
+## D1360: the waters whose shore had no seat for Tetsu -> the market's state then (_seat_key): not searched again till it changes.
+var _tetsu_no_seat: Dictionary = {}
+
+
+func _seat_key(market: MarketBase) -> String:
+	var grid: MarketGrid = market.world.grid if market.world != null else null
+	return "%d|%d|%d" % [grid.object_at.size() if grid != null else 0, grid.ground_at.size() if grid != null else 0,
+		grid.half_cells.size() if grid != null else 0]
+
+
+## D1360: is there any land beside this water part (its cells' bounds and 6 m around, every 2 m)? A part out at sea has
+## none: the seat search (about 10 s there) is skipped.
+func _has_shore(market: MarketBase, rect: Rect2) -> bool:
+	var r: Rect2 = rect.grow(6.0)
+	var water: float = LookDev.WATER_LEVEL
+	var x: float = r.position.x
+	while x <= r.end.x:
+		var z: float = r.position.y
+		while z <= r.end.y:
+			if market.walk_height(x, z) >= water + 0.12:
+				return true
+			z += 2.0
+		x += 2.0
+	return false
 
 
 func _add_tetsu(market: MarketBase, part: String, state: String, seat: Vector3, dir: Vector3, at_sea: bool = false) -> Dictionary:
@@ -20299,7 +21343,24 @@ func _tetsu_delivers(market: MarketBase, part: String) -> bool:
 	var t: Dictionary = game.tetsu.get(part, {})
 	if int(t.get("level", 1)) < 3:
 		return false
+	if not ExchangeRules.bag_junk(game, part).is_empty() and _junk_dealer_spot(market) != Vector3.INF:
+		return true  # (D1372: his junk to the dealer)
 	return not _tetsu_places(market, (t.get("basket", {}) as Dictionary).keys()).is_empty()
+
+
+## D1372: where Old Tetsu hands his junk in: in front of the junk dealer (Vector3.INF: none built).
+func _junk_dealer_spot(market: MarketBase) -> Vector3:
+	if market.layout == null or not ExchangeRules.dealer_built(game):
+		return Vector3.INF
+	for i: int in market.layout.pieces.size():
+		var pc: PlacePiece = market.layout.pieces[i]
+		if pc.has_meta(&"service") and String(pc.get_meta(&"service")) == ExchangeRules.DEALER:
+			var front := Vector3(sin(deg_to_rad(pc.yaw_degrees)), 0.0, cos(deg_to_rad(pc.yaw_degrees)))
+			var at: Vector3 = pc.position + front * 2.2
+			if market.terrain != null:
+				at.y = market.terrain.height(at.x, at.z)
+			return at
+	return Vector3.INF
 
 
 ## D701: his round with a full bag. D717 (the owner: "some level-3 Tetsu don't go and deliver; a full bag walks to all
@@ -20356,6 +21417,16 @@ func _tetsu_round(market: MarketBase, part: String, e: Dictionary) -> void:
 				if places.current == &"market":
 					market.float_pop(door + Vector3(0, 1.8, 0), String(f), "+")
 			# (what the shelf had no room for stays in the storehouse: the player's)
+	# D1372: then his junk to the junk dealer, if one stands in the market
+	var dealer: Vector3 = _junk_dealer_spot(market)
+	if dealer != Vector3.INF and not ExchangeRules.bag_junk(game, part).is_empty() and c != null and is_instance_valid(c):
+		await _tetsu_walk(market, c, dealer)
+		if c != null and is_instance_valid(c):
+			var j: BackendResult = await Backend.submit(BackendRequest.new(&"tetsu_sell_junk", {"part": part}))
+			if j.accepted and places.current == &"market":
+				var kinds: Array = j.data.kinds
+				market.float_pop(dealer + Vector3(0, 1.8, 0), String(kinds[0]) if not kinds.is_empty() else "",
+					Money.t("+%d心付") % int(j.data.kokoro) if int(j.data.kokoro) > 0 else "+")
 	if c != null and is_instance_valid(c):
 		await _tetsu_walk(market, c, (e.dock if boat_rig else e.seat) as Vector3)
 	if boat_rig and c != null and is_instance_valid(c) and rig != null and is_instance_valid(rig):  # (D935: back out in his boat)
@@ -20658,44 +21729,81 @@ func _boat_spot(market: MarketBase, seat: Vector3, dir: Vector3) -> Vector3:
 	return Vector3(f.x, LookDev.WATER_LEVEL, f.z)
 
 
-func _shore_seat(market: MarketBase, near: Vector2) -> Array:
-	# (D1209, the owner: "let Tetsu stand somewhere not locked, free: nothing put there"): on the player's own land with
-	# nothing on its cell first; then a path or ground piece allowed; then anywhere on the shore, as before
+## Polish-05 §0 (D1242): how far apart two fishermen sit (metres).
+const TETSU_APART: float = 9.0
+
+
+func _shore_seat(market: MarketBase, near: Vector2, taken: Array[Vector2] = [], part: String = "") -> Array:
+	# (D1209, the owner: "let Tetsu stand somewhere not locked, free: nothing put there"): a cell with nothing on it
+	# first; then a path or ground piece allowed; then anywhere on the shore, as before. Polish-05 §0 (D1242, newer: "owning
+	# the water is enough, the land beside it need not be bought"): ownership no longer counts, and the line must reach
+	# his own water part (`part`), at least TETSU_APART from the other fishermen's seats (`taken`).
 	for strict: int in [2, 1, 0]:
-		var seat: Array = _shore_seat_pass(market, near, strict)
+		var seat: Array = _shore_seat_pass(market, near, strict, taken, part)
 		if not seat.is_empty():
 			return seat
+	# (a sliver of water too small to fish from its own shore: beside it, still apart from the others; then anywhere)
+	for fallback: Array in [[[] as Array[Vector2], part], [taken, ""], [[] as Array[Vector2], ""]]:
+		var seat2: Array = _shore_seat_pass(market, near, 0, fallback[0], String(fallback[1]))
+		if not seat2.is_empty():
+			return seat2
 	return []
 
 
-## D1209: is this shore point free for Tetsu (`strict` 2: owned, nothing on its cell; 1: owned, no object; 0: any)?
+## D1209: is this shore point free for Tetsu (`strict` 2: nothing on its cell; 1: no object; 0: any)? (D1242: owned or not)
 func _seat_free(market: MarketBase, p: Vector2, strict: int) -> bool:
 	if strict <= 0 or market.world == null or market.world.grid == null:
 		return true
 	var grid: MarketGrid = market.world.grid
 	var c: Vector2i = grid.cell_of(Vector3(p.x, 0.0, p.y))
-	if not grid.owned_cell(c) or grid.object_at.has(c) or not (grid.half_cells.get(c, []) as Array).is_empty():
+	if grid.object_at.has(c) or not (grid.half_cells.get(c, []) as Array).is_empty():
 		return false
 	return strict < 2 or not grid.ground_at.has(c)
 
 
-func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
+func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int, taken: Array[Vector2] = [], part: String = "") -> Array:
 	var water: float = LookDev.WATER_LEVEL
 	var best: Array = []
 	var best_d: float = INF
 	# (D1209: further, to reach the player's own land; D1210, the owner: "not on locked land at river 0_0": as far as
 	# it takes along the water, his own land the nearest to his part)
-	for r: int in range(0, 200 if strict > 0 else 34, 2):
+	# (D1360: a seat for his own part lies within two metres of its water, so only its cells' bounds are looked
+	# through, every metre, the nearest to `near` kept: the rings out to 200 m took 1.5–2 s a pass, 26 s on a big market)
+	var own: Dictionary = MarketRules.water_plots(market.terrain).get(part, {}) if market.terrain != null and not part.is_empty() else {}
+	if not own.is_empty():
+		for r: int in range(0, 20, 2):  # (near its middle first, as before: most parts' seat is found here at once)
+			for k: int in maxi(1, r * 3):
+				var a: float = TAU * float(k) / float(maxi(1, r * 3))
+				var near_try: Array = _seat_try(market, near + Vector2(cos(a), sin(a)) * float(r), strict, taken, part)
+				if not near_try.is_empty():
+					return near_try
+		var box: Rect2 = (own.rect as Rect2).grow(2.5)
+		var x: float = box.position.x
+		while x <= box.end.x:
+			var z: float = box.position.y
+			while z <= box.end.y:
+				var at: Array = _seat_try(market, Vector2(x, z), strict, taken, part)
+				if not at.is_empty():
+					var dist2: float = Vector2(x, z).distance_to(near)
+					if dist2 < best_d:
+						best_d = dist2
+						best = at
+				z += 1.0
+			x += 1.0
+		return best
+	for r: int in range(0, 200 if strict > 0 or not part.is_empty() else 34, 2):  # (D1242: his own part may lie far out)
 		for k: int in maxi(1, r * 3):
 			var a: float = TAU * float(k) / float(maxi(1, r * 3))
 			var p: Vector2 = near + Vector2(cos(a), sin(a)) * float(r)
 			var h: float = market.walk_height(p.x, p.y)
-			if h < water + 0.12 or not _seat_free(market, p, strict):
+			if h < water + 0.12 or not _seat_free(market, p, strict) \
+					or taken.any(func(t: Vector2) -> bool: return t.distance_to(p) < TETSU_APART):
 				continue
-			for d: int in 8:  # (water within two metres, deep enough for a line)
+			for d: int in 8:  # (water within two metres, deep enough for a line; D1242: his own part's water)
 				var b: float = TAU * float(d) / 8.0
 				var q: Vector2 = p + Vector2(cos(b), sin(b)) * 2.0
-				if market.walk_height(q.x, q.y) < water - 0.35:
+				if market.walk_height(q.x, q.y) < water - 0.35 and (part.is_empty() or market.terrain == null
+						or MarketRules.water_plot_at(market.terrain, q.x, q.y) == part):
 					var dist: float = p.distance_to(near)
 					if dist < best_d:
 						best_d = dist
@@ -20704,6 +21812,22 @@ func _shore_seat_pass(market: MarketBase, near: Vector2, strict: int) -> Array:
 		if not best.is_empty():
 			return best
 	return best
+
+
+## D1360: Tetsu's seat at `p` ([place, facing]) if it is free shore with his part's water (any, "" ) within two metres.
+func _seat_try(market: MarketBase, p: Vector2, strict: int, taken: Array[Vector2], part: String) -> Array:
+	var water: float = LookDev.WATER_LEVEL
+	var h: float = market.walk_height(p.x, p.y)
+	if h < water + 0.12 or not _seat_free(market, p, strict) \
+			or taken.any(func(t: Vector2) -> bool: return t.distance_to(p) < TETSU_APART):
+		return []
+	for d: int in 8:
+		var b: float = TAU * float(d) / 8.0
+		var q: Vector2 = p + Vector2(cos(b), sin(b)) * 2.0
+		if market.walk_height(q.x, q.y) < water - 0.35 and (part.is_empty() or market.terrain == null
+				or MarketRules.water_plot_at(market.terrain, q.x, q.y) == part):
+			return [Vector3(p.x, h, p.y), Vector3(cos(b), 0, sin(b))]
+	return []
 
 
 func _fisher_at(_market: MarketBase, _point: Vector3) -> String:
@@ -20783,198 +21907,18 @@ static func _mark_chosen(c: Button) -> void:
 
 # --- the sea's ships (D259) ---------------------------------------------------------------------------------------------
 
-## Polish-02 #36 (the owner: "the big trade ship much bigger and beautiful: a realistic old Japanese merchant ship,
-## sengoku-bune style"): both trade ships are sengoku-bune (about 22 m), the trader's a little smaller.
-const SHIP_MODELS: Dictionary = {"cargo": "res://assets/models/world/ship_sengoku_b.glb", "trader": "res://assets/models/world/ship_sengoku_b.glb"}
-const SHIP_SCALE: Dictionary = {"cargo": 1.0, "trader": 0.8}
-const SHIP_NAMES: Dictionary = {"cargo": "The cargo ship", "trader": "The trader ship"}
-const _WORDS_SHIPS: Array = ["The cargo ship", "The trader ship"]  # i18n
-var _ship_nodes: Dictionary = {}    # ship -> Node3D
-var _ship_spots: Dictionary = {}    # ship -> Vector3 (its berth)
-var _ship_told: Dictionary = {}     # "ship:visit:leaving|back" -> true
+var _ship_told: Dictionary = {}     # "boats_told:visit" -> true
 
 
 func _ships_tick() -> void:
-	var lux_market := places.places.get(&"market") as MarketBase if places != null else null
-	if lux_market != null and lux_market.is_inside_tree():
-		_show_luxury_ship(lux_market)
 	if not Ships.open(game):
 		return
 	var market := places.places.get(&"market") as MarketBase if places != null else null
-	for ship: String in Ships.SCHEDULE:
-		var ph: Dictionary = Ships.phase(ship, game.now())
-		var key: String = "%s:%d" % [ship, int(ph.visit)]
-		if bool(ph.docked) and not _ship_told.has(key + ":back"):
-			_ship_told[key + ":back"] = true
-			if game.now() - (int(Ships.SCHEDULE[ship][0]) - int(ph.left)) >= 0:
-				var s: String = ship
-				notify("ship", tr("%s is in port") % tr(String(SHIP_NAMES[ship])), func() -> void: open_ship(s))
-		if bool(ph.docked) and int(ph.left) <= Ships.WARN_BEFORE and not _ship_told.has(key + ":leaving"):
-			_ship_told[key + ":leaving"] = true
-			var s2: String = ship
-			notify("ship", tr("%s leaves in 5 minutes") % tr(String(SHIP_NAMES[ship])), func() -> void: open_ship(s2))
-		if market != null and market.is_inside_tree():
-			_show_ship(market, ship, ph)
 	if market != null and market.is_inside_tree():
 		_show_boats(market)
 
 
-## Polish-04 #27 (the owner: "a luxury ship always sits in the sea, about 4× bigger than the current ship; a big
-## beautiful landmark, separate from the trade ships; it must use LOD"): a lord's pleasure ship (gozabune, ~40 m: twice
-## the trade ship's length, four times its size on the water) lies at anchor off the port, all the time, rocking
-## gently. Its meshes are merged (few draw calls) and carry the import's LOD levels; past 260 m it is not drawn.
-const LUXURY_SHIP: String = "res://assets/models/world/ship_gozabune_a.glb"
-const LUXURY_AT: Vector2 = Vector2(84.0, 56.0)  # (~33 m off the shore, south-east of the port: in the camera's reach)
-var _luxury: Node3D = null
-
-
-func _show_luxury_ship(market: MarketBase) -> void:
-	if _luxury == null or not is_instance_valid(_luxury):
-		var scene := load(LUXURY_SHIP) as PackedScene
-		if scene == null:
-			return
-		_luxury = scene.instantiate()
-		_luxury.name = "LuxuryShip"
-		market.add_child(_luxury)
-		market.set_glows(_luxury, ToonMaterials.apply(_luxury))
-		MeshMerge.merge(_luxury)
-		for mi: Node in _luxury.find_children("*", "GeometryInstance3D", true, false):
-			(mi as GeometryInstance3D).visibility_range_end = 260.0
-			(mi as GeometryInstance3D).lod_bias = 0.6  # (its far LODs a little sooner: it is big on screen)
-			(mi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF  # (on the water: no shadow to see)
-		_luxury.rotation.y = 0.75  # (broadside to the town: its bow along the shore, a little turned)
-		_luxury.position = Vector3(LUXURY_AT.x, LookDev.WATER_LEVEL + 0.2, LUXURY_AT.y)
-		_light_luxury_ship()
-
-
-## D413 (the owner 12 Dec: "add a light glow to the mother ship at the sea"): warm lanterns along the pleasure ship,
-## lit from evening to dawn: small bright globes (the glow's bloom takes them) and a soft light round each on the deck
-## and the water. Along its longest side, at its deck's height.
-var _luxury_lights: Array[Node3D] = []
-
-
-func _light_luxury_ship() -> void:
-	var box := AABB()
-	var first: bool = true
-	for m: Node in _luxury.find_children("*", "MeshInstance3D", true, false):
-		var mi := m as MeshInstance3D
-		var b: AABB = _luxury.global_transform.affine_inverse() * mi.global_transform * mi.get_aabb()
-		box = b if first else box.merge(b)
-		first = false
-	if first:
-		return
-	var along_x: bool = box.size.x >= box.size.z
-	var length: float = box.size.x if along_x else box.size.z
-	var deck_y: float = box.position.y + box.size.y * 0.42
-	var globe := SphereMesh.new()
-	globe.radius = 0.4
-	globe.height = 0.8
-	var lit := StandardMaterial3D.new()
-	lit.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	lit.albedo_color = Color(1.0, 0.78, 0.45)
-	lit.emission_enabled = true
-	lit.emission = Color(1.0, 0.62, 0.3)
-	lit.emission_energy_multiplier = 6.0
-	globe.material = lit
-	var n: int = 7
-	for i: int in n:
-		var f: float = -0.42 + 0.84 * float(i) / float(n - 1)
-		var c: Vector3 = box.get_center()
-		var at := Vector3(c.x + (f * length if along_x else 0.0), deck_y + (0.6 if i % 2 == 0 else 0.0), c.z + (0.0 if along_x else f * length))
-		var lamp := MeshInstance3D.new()
-		lamp.mesh = globe
-		lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		lamp.position = at
-		_luxury.add_child(lamp)
-		var light := OmniLight3D.new()
-		light.light_color = Color(1.0, 0.66, 0.36)
-		light.omni_range = 9.0
-		light.light_energy = 1.8
-		light.shadow_enabled = false
-		light.position = at
-		_luxury.add_child(light)
-		_luxury_lights.append_array([lamp, light])
-	_luxury_lit(false)
-
-
-func _luxury_lit(on: bool) -> void:
-	for n: Node3D in _luxury_lights:
-		if is_instance_valid(n):
-			n.visible = on
-
-
-func _rock_luxury_ship() -> void:  # (every frame, only while the market is shown)
-	if _luxury == null or not is_instance_valid(_luxury) or not _luxury.is_visible_in_tree():
-		return
-	var t: float = Time.get_ticks_msec() / 1000.0
-	var market := _luxury.get_parent() as PlaceBase
-	if market != null and market.lighting != null and Engine.get_process_frames() % 30 == 0:  # (D413: lit from evening to dawn)
-		var h: float = market.lighting.hour()
-		_luxury_lit(h >= 17.5 or h < 6.0)
-	_luxury.position.y = LookDev.WATER_LEVEL + 0.2 + 0.08 * sin(t * 0.7)
-	_luxury.rotation.z = 0.01 * sin(t * 0.55)
-
-
-## A ship at its berth by the port while in port, sailing in from the open sea and out again (a few seconds' glide).
-func _show_ship(market: MarketBase, ship: String, ph: Dictionary) -> void:
-	if not _ship_spots.has(ship):
-		var spot: Vector3 = _berth(market, ship)
-		if spot == Vector3.INF:
-			return
-		_ship_spots[ship] = spot
-	var node: Node3D = _ship_nodes.get(ship) as Node3D
-	if node == null or not is_instance_valid(node):
-		var scene := load(String(SHIP_MODELS[ship])) as PackedScene
-		if scene == null:
-			return
-		node = scene.instantiate()
-		node.name = "Ship_" + ship
-		market.add_child(node)
-		market.set_glows(node, ToonMaterials.apply(node))
-		MeshMerge.merge(node)
-		node.rotation.y = atan2(-Harbour.SEA_DIR.x, -Harbour.SEA_DIR.y) + PI / 2.0  # (#36: alongside the jetty, bow out to sea)
-		node.scale = Vector3.ONE * float(SHIP_SCALE.get(ship, 1.0))
-		node.position = (_ship_spots[ship] as Vector3) + Vector3(0, 0, 60)
-		node.visible = false
-		_ship_nodes[ship] = node
-	var berth: Vector3 = _ship_spots[ship]
-	var want: Vector3 = berth if bool(ph.docked) else berth + Vector3(0, 0, 60)
-	if node.position.distance_to(want) > 0.5:
-		node.visible = true
-		node.position = node.position.move_toward(want, 2.0)  # (2 m a second: it glides in and out)
-	elif not bool(ph.docked):
-		node.visible = false
-	node.position.y = LookDev.WATER_LEVEL + 0.25 + 0.05 * sin(Time.get_ticks_msec() / 900.0)
-
-
-## A berth in deep water near the port (each ship its own, apart).
-func _berth(market: MarketBase, ship: String) -> Vector3:
-	if market.harbour != null and market.harbour.berths.has(ship):  # (polish-02 #35: alongside the port's jetty)
-		return market.harbour.berths[ship]
-	if market.world == null or market.world.grid == null:
-		return Vector3.INF
-	var grid: MarketGrid = market.world.grid
-	var port: Rect2 = (MarketGrid.PLOTS["port"][0] as Rect2)
-	var aim: Vector2 = port.get_center() + Vector2(0, port.size.y * 0.5 + 6.0) + (Vector2(-8, 0) if ship == "cargo" else Vector2(10, 0))
-	var best := Vector3.INF
-	var best_d: float = INF
-	for y: int in MarketGrid.SIZE.y:
-		for x: int in MarketGrid.SIZE.x:
-			var cell := Vector2i(x, y) + MarketGrid.MIN
-			if grid.kind(cell) != "deep":
-				continue
-			var c: Vector2 = grid.center(cell)
-			var d: float = c.distance_to(aim)
-			var other: Variant = _ship_spots.get("trader" if ship == "cargo" else "cargo")
-			if other != null and Vector2((other as Vector3).x, (other as Vector3).z).distance_to(c) < 12.0:
-				continue
-			if d < best_d:
-				best_d = d
-				best = Vector3(c.x, 0, c.y)
-	return best
-
-
-# --- polish-02 #36: the fishing boats home from the sea while the cargo ship is away ----------------------------------
+# --- polish-02 #36: the fishing boats home from the sea (D1375: on the old cargo ship's clock, the big ships gone) ----------------------------------
 
 var _boat_nodes: Dictionary = {}  # "boat0".. -> Node3D
 const BOAT_MODEL: String = "res://assets/models/world/boat_fishing_a.glb"
@@ -21024,9 +21968,11 @@ func open_boats(at_tab: int = 0) -> void:
 	open_port(at_tab)
 
 
-## D769 (the owner: "why don't I see import, export, requests?" on the trader ship's window; chose one port window):
-## every boat and ship opens the Port: Import, Export and Requests (the fishing boats), the trader ship and the cargo
-## ship, each tab saying when its boat is back if it is away. `at_tab`: 0–2 the boats', 3 the trader, 4 the cargo.
+## D769, D1375: the Port: Import, Export and Requests (the fishing boats), and the Harbour (the port's repair); each
+## boat tab says when the boats are back if they are away. `at_tab`: 0–2 the boats', 3 the trader, 4 the cargo.
+const PORT_TRADE_TAB: int = 3
+
+
 func open_port(at_tab: int = 0, highlight: String = "") -> void:
 	guide("ship")
 	var w := CatalogWindow.new()
@@ -21036,16 +21982,17 @@ func open_port(at_tab: int = 0, highlight: String = "") -> void:
 	w.tab_width = 170.0
 	w.tabs = [["ship", tr("Import"), _fill_boats_import], ["boat_stall", tr("Export"), _fill_boats_export],
 		["orders", tr("Requests"), _fill_boats_requests],
-		["ship", tr(String(SHIP_NAMES["trader"])), func(win: CatalogWindow) -> void: _ship_tab(win, "trader")],
-		["ship", tr(String(SHIP_NAMES["cargo"])), func(win: CatalogWindow) -> void: _ship_tab(win, "cargo")]]
+		["ship", tr("Harbour"), sea_ui.fill_trade]]  # (polish-05 §3: the port's repair; D1375: the big ships' tabs gone)
 	w.tab = at_tab
+	if at_tab == 0 and SeaTrade.sea_open(game) and not SeaTrade.port_ready(game):
+		w.tab = PORT_TRADE_TAB  # (the port to mend first)
 	open_window(w)
 
 
 func _boats_away_note(win: CatalogWindow) -> bool:
 	if Ships.boats_in(game):
 		return false
-	win.note(tr("The fishing boats are at sea: they come in when the cargo ship sails, in %s.") % _time(int(Ships.phase("cargo", game.now()).left)))
+	win.note(tr("The fishing boats are at sea: they come back in %s.") % _time(int(Ships.phase("cargo", game.now()).left)))
 	return true
 
 
@@ -21096,9 +22043,11 @@ func _fill_boats_export(win: CatalogWindow) -> void:
 			var r: BackendResult = await ask(&"boat_export", {"item": item, "count": n})
 			if r.accepted:
 				_sound(&"coin")
-				hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [int(r.data.count), Icons.name_of(item), int(r.data.coins)])
+				hud.toast(Money.t(tr("Sold %d %s: +%d銭")) % [int(r.data.count), Icons.name_of(item), int(r.data.coins)]
+					+ (Money.t("  +%d心付") % int(r.data.kokoro) if int(r.data.get("kokoro", 0)) > 0 else ""))
 			_refresh_window())
-		_priority_row(win, item, Icons.name_of(item), Money.t(tr("wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each")) % [need, sold, have, price],
+		_priority_row(win, item, Icons.name_of(item), Money.t(tr("wanted %d  ·  sold %d  ·  stored %d  ·  %d銭 each")) % [need, sold, have, price]
+			+ Money.t(tr("  ·  filled: +%d心付")) % Ships.export_kokoro(game, item, need),
 			UiStyle.GOOD if sold >= need else Color(UiPanel.TEXT, 0.75), b)
 
 
@@ -21124,79 +22073,9 @@ func _fill_boats_requests(win: CatalogWindow) -> void:
 			_mark_chosen(c)
 
 
+## D1375: "mothership" when the mouse is on the mothership moored at the port ("" otherwise).
 func _ship_at(_point: Vector3) -> String:
-	return _id_under(_ship_nodes)
-
-
-func open_ship(ship: String) -> void:
-	open_port(3 if ship == "trader" else 4)  # (D769: the Port, on that ship's tab)
-
-
-func _ship_tab(w: CatalogWindow, ship: String) -> void:
-	var ph: Dictionary = Ships.phase(ship, game.now())
-	if not bool(ph.docked):
-		w.note(tr("At sea. It comes back in %s.") % _time(int(ph.left)))
-		return
-	w.search_box(tr("Search goods"))  # (D768)
-	w.note(tr("In port: it leaves in %s.") % _time(int(ph.left)))
-	if ship == "cargo":
-		w.note(tr("Fill its crates from your storehouse before it sails: each pays well, all of them a bonus."))
-		var list: Array = Ships.crates(game)
-		# (D848, the owner: "loading a cargo crate should give a reward": what each pays on its card, the bonus for all)
-		var bonus_got: bool = bool((game.ships.get("cargo", {}) as Dictionary).get("bonus", false))
-		w.note((tr("Every crate loaded: the bonus is yours.") if bonus_got else Money.t(tr("Load every crate: a bonus of %d心付 and a rare seed.")) % Ships.ALL_CRATES_KOKOROZUKE))
-		w.click_hint = tr("Click to load it")
-		for i: int in list.size():
-			var e: Dictionary = list[i]
-			var item: ItemData = game.items.get(StringName(String(e.item))) as ItemData
-			var have: int = game.count(StringName(String(e.item)))
-			var idx: int = i
-			var pay: int = Ships.crate_coins(game, e)
-			w.card(String(e.item), "%s ×%d" % [tr(item.display_name) if item != null else String(e.item), int(e.count)],
-				(tr("Loaded") + Money.t("  ·  +%d銭") % pay) if bool(e.filled) else "%d / %d" % [have, int(e.count)] + Money.t("  ·  +%d銭") % pay,
-				not bool(e.filled) and have >= int(e.count), func() -> void:
-					var r: BackendResult = await ask(&"fill_crate", {"index": idx})
-					if r.accepted:
-						_sound(&"coin")
-						hud.fly("coin", get_viewport().get_visible_rect().size * 0.5, "coins", 5)
-						hud.toast(tr("Crate loaded") + Money.t("  +%d銭") % int(r.data.coins))
-						if bool(r.data.all):
-							_sound(&"fanfare")
-							notify("ship", tr("Every crate loaded! A bonus of kokorozuke."), null)
-							_rare_found(r.data.get("rare", {}), tr(String(SHIP_NAMES["cargo"]))),
-				Color("8fd694") if bool(e.filled) else Color("ffd27a"))
-	else:
-		w.note(tr("Goods from other lands, for kokorozuke."))
-		var stock: Array = Ships.trader_stock(game)
-		for i: int in stock.size():
-			var e: Dictionary = stock[i]
-			var name_text: String
-			if String(e.kind) == "seed":
-				var crop: ItemData = game.items.get(StringName(String(e.id))) as ItemData
-				name_text = tr(crop.display_name) if crop != null else String(e.id)
-			else:
-				var piece: BuildPieceData = MarketGrid.piece_data(StringName(String(e.id)))
-				name_text = tr(piece.display_name) if piece != null else String(e.id)
-			var idx: int = i
-			if String(e.kind) == "import":  # (polish-02 #34: goods from other lands, for coins: how many, then buy)
-				var good: String = String(e.id)
-				var price: int = int(e.price)
-				var left: int = int(e.left)
-				w.card(good, Icons.name_of(good), Money.t("%d銭") % price + "  ·  ×%d" % left, left > 0 and game.coins >= price, func() -> void:
-					BuyPopup.ask(hud, {"icon": good, "title": Icons.name_of(good), "owned": game.count(StringName(good)), "price": price,
-						"coins": game.coins, "most": left, "unit": Money.t(tr("%d銭 each")) % price,
-						"note": tr("Sells in the Import shop.")}, func(n: int) -> void:
-							var r: BackendResult = await ask(&"buy_trader", {"index": idx, "count": n, "confirmed": true})
-							if r.accepted:
-								_sound(&"chime")
-								hud.toast(tr("Bought from the trader ship: %s") % (Icons.name_of(good) + " ×%d" % n))))
-				continue
-			w.card(String(e.id) if String(e.kind) == "seed" else "sapling", name_text,
-				Money.t("%d心付") % int(e.price) + "  ·  ×%d" % int(e.left), int(e.left) > 0 and game.kokorozuke >= int(e.price), func() -> void:
-					var r: BackendResult = await ask(&"buy_trader", {"index": idx})
-					if r.accepted:
-						_sound(&"chime")
-						hud.toast(tr("Bought from the trader ship: %s") % name_text))
+	return "mothership" if _island_ship != null and is_instance_valid(_island_ship) and _body_hit(_island_ship) < INF else ""
 
 
 # --- the farmhouse inside (D260) ----------------------------------------------------------------------------------------
@@ -21266,12 +22145,11 @@ func _news_tab(w: CatalogWindow) -> void:
 		if Extras.is_fair(day + d):
 			w.note(tr("The market fair: today!") if d == 0 else tr("The market fair in %d days") % d)
 			break
-	if Ships.open(game):
-		for ship: String in Ships.SCHEDULE:
-			var ph: Dictionary = Ships.phase(ship, game.now())
-			w.note(tr(String(SHIP_NAMES[ship])) + ": " + ((tr("leaves in %s") % _time(int(ph.left))) if bool(ph.docked) else (tr("back in %s") % _time(int(ph.left)))))
+	if Ships.open(game):  # (D1375: the fishing boats; the big ships gone)
+		var ph: Dictionary = Ships.phase("cargo", game.now())
+		w.note(tr("Fishing boats") + ": " + ((tr("in port") + "  ·  " + tr("leave in %s") % _time(int(ph.left))) if Ships.boats_in(game) else (tr("back in %s") % _time(int(ph.left)))))
 	else:
-		w.note(tr("When the sea opens, ships will call at the port."))
+		w.note(tr("When the sea opens, fishing boats will call at the port."))
 
 
 # --- picking by the art itself (the owner, 11 Dec: "everything should be hovered and clicked by its art object, not
@@ -21630,6 +22508,11 @@ func _town_overview(w: CatalogWindow) -> void:
 	bar2.custom_minimum_size = Vector2(0, 14)
 	w.row(bar2)
 	w.note(tr("%d more experience to level %d.") % [maxi(0, need - game.xp), game.level + 1])
+	# polish-05 §14, D1302: the milestones' % (their stages and rewards in Books: Milestones)
+	w.note(tr("Milestones"))
+	for d: MilestoneData in MilestoneStages.all():
+		var pct: int = MilestoneStages.percent(game, d)
+		_town_line(w, "star", tr(d.display_name), "%d%%" % pct + ("  ✓" if not MilestoneStages.ready(game, d).is_empty() else ""))
 
 
 func _town_line(w: CatalogWindow, icon: String, words: String, value: String) -> void:
@@ -21671,7 +22554,7 @@ func _town_citizens(w: CatalogWindow) -> void:
 	_town_line(w, "kitsunebi", tr("Spirits served at night today"), str(night))
 	_town_line(w, "heart", tr("Customers met so far"), str(game.met.size()))
 	_town_go(w, tr("Open the Customer Book"), func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_books())
 
 
@@ -21708,7 +22591,7 @@ func _town_market(w: CatalogWindow) -> void:
 	_town_line(w, "lantern", tr("Atmosphere"), str(game.atmosphere))
 	_town_line(w, "coin", tr("Earned today"), Money.t("%d銭") % DayRecord.total(game.today.get("income", {})))
 	_town_go(w, tr("My stalls and stores"), func() -> void:
-		close_window()
+		_open_from = _window  # (D1289: back to this window when the next one closes)
 		open_my_places())
 
 
@@ -22267,6 +23150,19 @@ func _decor_id(piece: PlacePiece) -> String:
 			if String(e.get("kind", "")) == "decor":
 				_decor_ids[String(e.get("model", ""))] = String(e.id)
 	return String(_decor_ids.get(path, ""))
+
+
+## D1291 (the owner: "after placing the dango café and clicking ✕, its seats were left on the ground; check all the
+## others"): the seats drawn for a shop (Seats_<slot>) go with it: a shop taken back, sold, stored, moved off its lot or
+## smashed into another kind leaves no stools, tables or waiting benches behind.
+func _drop_orphan_seats(market: MarketBase) -> void:
+	var live: Dictionary = {}
+	for slot: BuildingSlot in market.layout.buildings:
+		if slot.in_menu and market.building_nodes.has(slot.id) and is_instance_valid(market.building_nodes[slot.id]):
+			live["Seats_" + String(slot.id)] = true
+	for c: Node in market.get_children():
+		if String(c.name).begins_with("Seats_") and not live.has(String(c.name)):
+			c.queue_free()
 
 
 ## Polish-01 item 13: the seats a stall bought, as little benches out to the sides of its line (made once per count).

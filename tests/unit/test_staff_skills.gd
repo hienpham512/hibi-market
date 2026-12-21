@@ -87,6 +87,8 @@ func test_night_spirits_and_shifts() -> void:
 	g.load_data()
 	var spirits: int = 0
 	for d: StaffData in g.staff_types.values():
+		if d.shift == "night" and d.role == StaffData.Role.GUARD:
+			continue  # (D1290: the night guards, no skill: as the day guards)
 		if d.shift == "night":
 			spirits += 1
 			assert_false(StaffSkills.words(d.special)[0].is_empty(), "%s has a skill" % d.id)
@@ -105,3 +107,21 @@ func test_night_spirits_and_shifts() -> void:
 	assert_eq(g.sellers_at("x").size(), 1, "one at work now")
 	GameState.shifts_on = false
 	g.free()
+
+
+func test_night_guards_keep_the_night_watch() -> void:
+	# D1290: guards by night too: Komainu and Tengu on the guards' night side; each guard on duty only on its watch
+	var g := GameState.new()
+	g.saving = false
+	g.load_data()
+	var night_guards: Array = g.staff_types.values().filter(func(d: StaffData) -> bool:
+		return d.role == StaffData.Role.GUARD and d.shift == "night")
+	assert_eq(night_guards.size(), 2, "two night guards")
+	g.staff["e02_guard_b"] = {"job": "guard"}
+	g.staff["y12_komainu"] = {"job": "guard"}
+	var day: bool = GameState.is_day_hour(MarketRules.hour_of(g.now()))
+	var on: Array[String] = ThiefRules.guards(g)
+	assert_eq(on.has("e02_guard_b"), day, "the day guard by day")
+	assert_eq(on.has("y12_komainu"), not day, "the night guard by night")
+	g.free()
+

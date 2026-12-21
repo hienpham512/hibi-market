@@ -14,5 +14,5 @@ start_level = 1
 special = "gentle_giant"
 shift = "day"
 wage = 32
-unlock_level = 7
+unlock_level = 6
 description = "Big, silent, gentle giant of the woodlot."

@@ -390,3 +390,17 @@ wings closed, wings folded, wings touching, realistic, photorealistic, thin spin
 ```
 3D game asset: a cute chibi insect like a premium vinyl toy, for a cozy Japanese countryside game. Big round head with big shiny dark eyes and a white sparkle, a small smile, rounded chunky body, smooth simple shapes, warm clean colour areas. POSE FOR RIGGING: wings spread fully open and flat to the sides, not touching each other or the body, six short legs tucked under the body, short thick antennae. Single insect, three-quarter view from a little above, plain background, no ground, no flowers. Insect: a chibi firefly (hotaru), not a ladybug: a black body, a small red-orange collar behind the head, black wing cases spread open, one round glowing pale yellow lantern at the tail end only.
 ```
+
+## The island's wild animals (D1357: their models are still the old realistic ones; their pictures follow the models)
+
+**Amami rabbit** `amami_hare_a` (upright, hopping, like the hare and the white hare)
+
+```
+3D game asset: a cute chibi animal for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head about as big as the body, short round chunky body, short thick legs, smooth rounded shapes, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, small gentle smile, short soft velvety fur painted in the texture (no hair strands), warm natural colours in clean soft-edged areas. Sitting up on its hind legs, neutral pose, front paws together, mouth closed, looking forward. Single animal, centred, three-quarter front view, plain background, no ground, no base. Animal: an Amami rabbit: dark chocolate-brown fur all over, a little lighter on the belly, short rounded ears (much shorter than a hare's), small dark eyes, tiny tail, short stout legs with long dark claws.
+```
+
+**Black-tailed gull** `umineko_a` (a bird, like the duck and the heron)
+
+```
+3D game asset: a cute chibi bird for a cozy Japanese countryside farm game, soft stylized 3D like a premium vinyl toy. Big round head, plump round egg-shaped body, smooth rounded shapes, feathers as soft simple shapes painted in the texture, big shiny dark eyes with a white sparkle, soft pink blush on the cheeks, warm natural colours in clean soft-edged areas. Standing on two short legs a little apart, wings folded against the body, neutral pose, beak closed, looking forward, tail clear of the body. Single bird, centred, three-quarter front view, plain background, no ground, no base. Bird: a black-tailed gull (umineko): white head and body, soft grey back and wings, a yellow beak with a red and black tip, yellow legs, a black band across the white tail.
+```

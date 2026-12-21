@@ -8,6 +8,8 @@ extends CanvasLayer
 
 signal storehouse_pressed
 signal customers_pressed  # (D1198: the customers' count clicked)
+signal mood_pressed  # (polish-05 §6, D1258: the market mood clicked: "Why?")
+const MOOD_COLOURS: Array[Color] = [Color("e8806a"), Color("e8b36a"), Color("e8e0cc"), Color("b9e08a"), Color("8fe0a8")]
 signal customers_met_pressed  # (D1220: the Toolkit's Customers: who the player has talked to)
 signal shop_pressed
 signal build_pressed
@@ -46,6 +48,7 @@ var _fox: Label
 var _level: Label
 var _skill_dot: Control
 var _xp: ProgressBar
+var _mood: Button  # (polish-05 §6: the market mood under the level's bar)
 var _atmos: Label
 var _clock: Label
 var _weather: Label
@@ -221,6 +224,15 @@ func _ready() -> void:
 	lv_col.add_child(lv_name)
 	_xp = _bar(78.0)
 	lv_col.add_child(_xp)
+	_mood = UiStyle.button("", 8)
+	_mood.name = "MoodChip"
+	_mood.flat = true
+	_mood.focus_mode = Control.FOCUS_NONE
+	_mood.tooltip_text = tr("Market mood: click to see why")
+	_mood.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_mood.add_theme_constant_override(&"h_separation", 3)
+	_mood.pressed.connect(func() -> void: mood_pressed.emit())
+	lv_col.add_child(_mood)
 	# the money: coins, kokorozuke and the market's atmosphere
 	var wallet: UiPanel = UiPanel.make(&"tag", Vector4(14, 6, 16, 6))
 	top.add_child(wallet)
@@ -704,6 +716,12 @@ func _refresh_story_buttons() -> void:
 		_book_b.tooltip_text = tr("The challenges' book") if story_done else tr("The chapters' book")
 
 
+## Polish-05 §13, D1301: the most urgent challenge marker on the Challenges button (NONE clears it).
+func set_challenge_marker(kind: int, words: String = "") -> void:
+	if _challenges != null:
+		StatusMarker.put(_challenges, kind, words)
+
+
 ## D870: Chapters or Challenges pressed: its own view shown (unfolded), or the card folded when it already shows it.
 func _pick_view(which: String) -> void:
 	view_chosen = true
@@ -876,6 +894,10 @@ func _process(delta: float) -> void:
 			_skill_dot.visible = game.skill_points() > 0
 		_xp.value = float(game.xp) / float(GameState.xp_for(game.level) if game.level < LevelTrack.MAX_LEVEL else LevelTrack.GIFT_XP)  # (D820)
 		_atmos.text = grouped(atmosphere)
+		if _mood != null:  # (polish-05 §6: its tier's name and kanji, coloured by how happy)
+			var t: int = MarketMood.tier(game)
+			_mood.text = "%s %s" % [MarketMood.TIER_KANJI[t], tr(MarketMood.TIER_NAMES[t])]
+			_mood.add_theme_color_override(&"font_color", MOOD_COLOURS[t])
 		if _today_badge != null:  # (today's tasks: a dot while one can be claimed, D97)
 			var n: int = DailyQuests.claimable(game)
 			_today_badge.visible = n > 0
@@ -901,7 +923,9 @@ func _process(delta: float) -> void:
 	if _toast_t > 0.0:
 		_toast_t -= delta
 		_toast_pill.modulate.a = clampf(_toast_t * 2.0, 0.0, 1.0)
-		_toast_pill.visible = _toast_t > 0.0 and not hidden_ui
+		# D1331 (the owner, from the screenshots: the giant's held notice covered every window's title): a held notice
+		# (the giant's, the thief's) steps aside while a pop-up or window is open, and comes back when it closes
+		_toast_pill.visible = _toast_t > 0.0 and not hidden_ui and not (_toast_t > 1.0e8 and ModalGate.any_open())
 
 
 ## The clock's words (period · time).
@@ -1259,6 +1283,8 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(pic)
+	if int(e.get("marker", 0)) != 0:  # (polish-05 §13, D1301: the challenge's status)
+		StatusMarker.put(pic, int(e.marker), String(e.get("marker_text", "")))
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 2)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1291,6 +1317,11 @@ func _goal_row(e: Dictionary) -> HBoxContainer:
 	var count: Label = UiStyle.label("%d/%d" % [e.have, e.target], 8, UiStyle.MUTED)
 	count.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	line.add_child(count)
+	if int(e.get("xp", 0)) > 0:  # (D1352: the experience it gives when claimed)
+		var xp_tag: Label = UiStyle.label(tr("+%d XP") % int(e.xp), 8, Color("ffd27a") if not bool(e.get("claimed", false)) else UiStyle.MUTED)
+		xp_tag.tooltip_text = tr("Experience when its reward is claimed")
+		xp_tag.mouse_filter = Control.MOUSE_FILTER_PASS
+		line.add_child(xp_tag)
 	if e.has("reward_icon"):  # (D696: what it gives, a clear picture at the right: lit and clicked to claim when done)
 		row.add_child(_reward_button(e))
 	elif e.done and e.has("claim"):  # (a chapter's goal: its coins)
@@ -1433,7 +1464,7 @@ func set_place(place: StringName) -> void:
 			(_dock[icon] as Control).visible = ONLY_IN[icon] == place
 	# polish-04 #15 (the owner: "build mode only exists in the farm and the market"): no Build button elsewhere
 	if _dock.has("build"):
-		_build_here = place in [&"farm", &"market"]
+		_build_here = place in [&"farm", &"market", &"island"]  # (D1319: the island too, once its keeper's house is repaired)
 		var cell: Control = (_dock["build"] as Control).get_parent().get_parent() as Control
 		if cell != null:
 			cell.visible = _build_here

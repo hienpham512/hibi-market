@@ -5,8 +5,8 @@
 [resource]
 script = ExtResource("1_c")
 number = 18
-title = "The keeper's grandchild"
-intro = PackedStringArray("i06_hikari|My grandfather kept the lighthouse. He said one day someone would light it again.", "i05_nagi|Then let us feed whoever is brave enough to try. The kitchen first!")
-outro = PackedStringArray("i06_hikari|The stair, the lamp room, and then the great lamp. When it shines, the whole sea will see it.")
-people = PackedStringArray("i06_hikari", "i05_nagi", "i10_kaede")
+title = "Relight the flame"
+intro = PackedStringArray("i03_ami|The lodge will let our visitors stay the night: fireworks over the bay! Then the great flame, and the sea cave.", "y01_kitsune_lady|Candles, gold and pearls: an offering for the light. Grandmother would be proud.")
+outro = PackedStringArray("y01_kitsune_lady|The Lantern Shrine burns again! On full-moon nights the giant spirits will come to the island festival, peaceful and happy.", "i03_ami|Every place restored and the whole island famous: the Hoshimi Grand Festival!", "i01_isamu|Welcome home, keeper. The island is yours to enjoy, always.")
+people = PackedStringArray("i03_ami", "y01_kitsune_lady", "i01_isamu")
 pictures = PackedStringArray("lantern", "land")

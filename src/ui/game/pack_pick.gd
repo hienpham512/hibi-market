@@ -291,6 +291,7 @@ func _pick(slot: int) -> void:
 	if is_inside_tree():
 		_close_row.visible = true
 		_x.visible = true
+		# (D1295, the owner: "remove the Esc countdown from the reward card": Esc closes it at once, as its ✕)
 
 
 ## A card turned over (its width to nothing, the other side up, back to its width).
@@ -465,9 +466,10 @@ func _sound(id: StringName) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and key.keycode == KEY_ESCAPE and _x.visible:
-		get_viewport().set_input_as_handled()
-		close()
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()  # (D1288: taken even while it can't close yet: never the menu behind)
+		if _x.visible:
+			close()
 
 
 func close() -> void:
