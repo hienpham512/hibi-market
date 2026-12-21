@@ -1,5 +1,16 @@
 # HANDOFF — start here
 
+## Latest (21 Dec 2026 night, polish-05, not pushed): D1371–D1379 — read `docs/progress/2026-12-21-overnight-island-v2.md`
+- Island trip simplified (D1375): mothership at the port → unlock → captain → sailors → sail at once; no tickets,
+  tourists' liner, voyage screen, big ships or market Import shop (placed ones refunded).
+- Giant (D1376): to the wall, smash and stagger clips (tools/blender/giant_clips.py), the bell resets the countdown,
+  strolls once fed into the blue.
+- Hoshimi-jima v2 (D1377–D1379, docs/island.md): the village redrawn (tools/data/island_layout.py), overgrown until
+  restored; IslandTown (tourists, 3 shops, souvenir workshop, wishes, helpers, renown), fireworks nights, the Hoshimi
+  Grand Festival ends the story. Windows: IslandUi (src/ui/game/island_ui.gd); world: IslandTownView.
+- Also tonight: performance (D1374), import requests removed (D1373), Tetsu's junk (D1372).
+- Checks: 596 unit tests pass; probes d1376_giant, d1378_island_town, d1379_grand_festival, island_look (--no-save).
+
 ## Latest (20 Dec 2026 night, polish-05, not pushed): D1355–D1370
 - Lag and load: the festival batched (D1359); Old Tetsu's seat search was 8–26 s a tick on the owner's save: searched
   along his own water now, failures remembered (D1360); the market back at 60 fps, the loading screen 5–7 s after
