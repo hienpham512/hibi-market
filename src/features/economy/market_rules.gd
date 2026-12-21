@@ -3025,6 +3025,9 @@ func _sell_piece(r: BackendRequest) -> BackendResult:
 ## never client-only"): the skill tree (data/skills), what the learned skills add up to for an effect, and learning one.
 const SKILLS_DIR: String = "res://data/skills"
 static var _skills: Array[SkillData] = []
+static var _skill_by_id: Dictionary = {}  # (D1374: id -> SkillData, so a lookup is not a search of the whole tree)
+static var _bonus_cache: Dictionary = {}  # (D1374: effect -> total, for _bonus_of)
+static var _bonus_of: Array = []  # (the learned skills the cache was made for)
 
 
 static func skill_tree() -> Array[SkillData]:
@@ -3038,10 +3041,10 @@ static func skill_tree() -> Array[SkillData]:
 
 
 static func skill(id: String) -> SkillData:
-	for s: SkillData in skill_tree():
-		if String(s.id) == id:
-			return s
-	return null
+	if _skill_by_id.is_empty():
+		for s: SkillData in skill_tree():
+			_skill_by_id[String(s.id)] = s
+	return _skill_by_id.get(id) as SkillData
 
 
 ## The sum of the learned skills' amounts for one effect (0.25: 25% more or faster).
@@ -3049,10 +3052,17 @@ static func skill_bonus(state: GameState, effect: String) -> float:
 	var total: float = 0.0
 	if state == null:
 		return total
+	# (D1374: called for every tree, plot and shelf many times a second: the totals kept until the learned skills change)
+	if _bonus_of != state.skills:
+		_bonus_of = state.skills.duplicate()
+		_bonus_cache.clear()
+	if _bonus_cache.has(effect):
+		return float(_bonus_cache[effect])
 	for id: Variant in state.skills:
 		var s: SkillData = skill(String(id))
 		if s != null and String(s.effect) == effect:
 			total += s.amount
+	_bonus_cache[effect] = total
 	return total
 
 

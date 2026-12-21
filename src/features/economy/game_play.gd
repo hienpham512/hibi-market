@@ -11834,7 +11834,9 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 		return
 	# D1014 (the owner: "the trees, bushes and flowers glow like the crops ready to harvest"): its fruit ready to pick
 	# (no care wanted first): the ripe crops' twinkling stars over it
-	_ready_sparkle(holder, MarketRules.fruit_progress(game, key) >= 1.0 and MarketRules.care_needed(game, key).is_empty())
+	var g: float = MarketRules.fruit_progress(game, key)
+	var care: String = MarketRules.care_needed(game, key)  # (polish-03 #18: the care it waits for, over it)
+	_ready_sparkle(holder, g >= 1.0 and care.is_empty())
 	var tree_node := holder.get_node_or_null("Tree") as Node3D
 	if tree_node == null or String(tree_node.get_meta(&"tree", "")) != String(t.id):
 		if tree_node != null:
@@ -11850,16 +11852,24 @@ func _grow_tree(holder: Node3D, key: String, hide_foot: bool) -> void:
 		if hide_foot:
 			for foot: Node in tree_node.find_children("Foot*", "", true, false):  # (the plot is its foot)
 				(foot as Node3D).visible = false
-	var g: float = MarketRules.fruit_progress(game, key)
 	var picked: bool = int(game.orchard[key].get("picked_at", 0)) > 0
 	var size: float = 1.0 if picked else (0.5 if g < 0.34 else (0.75 if g < 0.67 else 1.0))  # (Hibi Town's three stages)
 	tree_node.scale = Vector3.ONE * size
 	var bears: bool = g >= 1.0
-	for part: Node in tree_node.find_children("*", "Node3D", true, false):
-		var n := String(part.name)
-		if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
-			(part as Node3D).visible = bears
-	var care: String = MarketRules.care_needed(game, key)  # (polish-03 #18: the care it waits for, over it)
+	# (D1374, the owner's farm lagging: 107 trees each searched for its fruit parts ~12 times a second, 26 ms each
+	# time: the parts found once and kept; shown or hidden only when bearing changes)
+	if not tree_node.has_meta(&"fruit_parts"):
+		var parts: Array[Node3D] = []
+		for part: Node in tree_node.find_children("*", "Node3D", true, false):
+			var n := String(part.name)
+			if n.begins_with("Fruit") or n.begins_with("Calyx") or n.begins_with("Petal") or n.begins_with("Bloom"):
+				parts.append(part as Node3D)
+		tree_node.set_meta(&"fruit_parts", parts)
+	if not tree_node.has_meta(&"bears") or bool(tree_node.get_meta(&"bears")) != bears:
+		tree_node.set_meta(&"bears", bears)
+		for part: Node3D in tree_node.get_meta(&"fruit_parts") as Array[Node3D]:
+			if is_instance_valid(part):
+				part.visible = bears
 	_marker(holder, ("care_" + care.replace("clear_shoots", "shoots")) if not care.is_empty() else (String(t.fruit) if bears else ""),
 		3.4 * size, "", false, true)
 

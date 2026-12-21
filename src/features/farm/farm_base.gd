@@ -102,6 +102,22 @@ func _grass_count() -> int:
 	return 27000 if REAL_GRASS else super()
 
 
+## D1374 (the owner: "laggy, make it smooth"): the farm's grass was one block of ~9,500 tufts (567k triangles) drawn
+## whole every frame; in 16 m tiles the camera culls what is off screen, and none is drawn past FARM_GRASS_RANGE.
+const FARM_GRASS_TILE: float = 16.0
+const FARM_GRASS_RANGE: float = 70.0
+
+
+func _after_grass() -> void:
+	for child: Node in get_children():
+		var m := child as MultiMeshInstance3D
+		if m == null or m.multimesh == null or m.multimesh.instance_count < 200 or m.has_meta(&"chunk_of"):
+			continue
+		var box: AABB = m.multimesh.get_aabb()
+		if maxf(box.size.x, box.size.z) > FARM_GRASS_TILE * 1.5:
+			MultiMeshChunks.split(m, FARM_GRASS_TILE, FARM_GRASS_RANGE)
+
+
 ## The stream (world.md 4.1): from the forest at the back down past the water wheel toward the market, a ribbon of
 ## the river's water with stones along its banks.
 func _build_place() -> Array[Vector3]:

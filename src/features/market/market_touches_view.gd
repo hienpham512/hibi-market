@@ -52,6 +52,8 @@ func sync(open: Array[String], night: bool) -> void:
 	_key = key
 	for c: Node in get_children():
 		c.queue_free()
+	_protos.clear()  # (the old copies go with the children)
+	_fish_protos.clear()
 	_movers.clear()
 	_lights_left = LIGHTS_MOST
 	_flags_drawn = false
@@ -150,9 +152,7 @@ func _goldfish() -> void:
 	var count: int = _per_land(FISH_COUNT, FISH_PER_PLOT)
 	var spots: Array[Vector3] = _spread(_places, count)  # (D1333, D1335: over all the owned land)
 	for i: int in count:
-		var f: Node3D = _model(GOLDFISH)
-		_warm_goldfish(f, i % 3)  # (D1334: red-and-white, all red, golden)
-		_merge_but_tail(f)  # (D1359: its 40 parts were 40 draw calls each; now one per material, the tail apart)
+		var f: Node3D = _fish_copy(i % 3)
 		f.scale = Vector3.ONE * _rng.randf_range(1.0, 1.25)
 		if i % 3 == 0:
 			_light(f, Vector3.ZERO, Color(1.0, 0.5, 0.3), 1.4, 6.0)
@@ -161,6 +161,31 @@ func _goldfish() -> void:
 		_movers.append({"node": f, "kind": "fish", "c": spot + Vector3(_rng.randf_range(-1.5, 1.5), _rng.randf_range(4.5, 7.5), _rng.randf_range(-1.5, 1.5)),
 			"r": _rng.randf_range(1.5, 4.0), "speed": _rng.randf_range(0.12, 0.25) * (1.0 if i % 2 == 0 else -1.0),
 			"phase": _rng.randf() * TAU, "tail": f.find_child("Tail", true, false)})
+
+
+## D1374 (the owner: "laggy"; the market froze ~2 s after loading): each goldfish was loaded, coloured and joined
+## anew (~30 ms each, dozens of them); now each of the three looks is made once and copied.
+var _fish_protos: Dictionary = {}  # variant -> a finished goldfish, kept out of sight
+
+
+func _fish_copy(variant: int) -> Node3D:
+	var proto: Node3D = _fish_protos.get(variant) as Node3D
+	if proto == null or not is_instance_valid(proto):
+		proto = _model(GOLDFISH)
+		_warm_goldfish(proto, variant)  # (D1334: red-and-white, all red, golden)
+		_merge_but_tail(proto)  # (D1359: its 40 parts were 40 draw calls each; now one per material, the tail apart)
+		proto.visible = false  # (a hidden template: what callers add (lights) goes on the copies only)
+		_fish_protos[variant] = proto
+	return _copy_of(proto)
+
+
+## A copy of a finished model (its joined meshes and materials shared), added here.
+func _copy_of(proto: Node3D) -> Node3D:
+	var n := proto.duplicate(Node.DUPLICATE_SIGNALS | Node.DUPLICATE_GROUPS | Node.DUPLICATE_SCRIPTS) as Node3D
+	n.transform = Transform3D()
+	n.visible = true
+	add_child(n)
+	return n
 
 
 ## D1359: a goldfish's parts joined by material (MeshMerge, shared by every copy), its swinging tail kept as it is.
@@ -659,7 +684,23 @@ func _firework(at: Vector3) -> void:
 
 ## One of the touches' models (tools/blender/market_touches.py), in the game's materials, its static parts joined
 ## (`keep` leaves its parts apart: the goldfish's tail swings).
+var _protos: Dictionary = {}  # (D1374) "path|keep" -> the first finished copy: the rest are copies of it
+
+
 func _model(path: String, keep: bool = false) -> Node3D:
+	var pk: String = "%s|%s" % [path, keep]
+	var made: Node3D = _protos.get(pk) as Node3D
+	if made != null and is_instance_valid(made):
+		return _copy_of(made)
+	if path == GOLDFISH:
+		return _model_new(path, keep)
+	made = _model_new(path, keep)
+	made.visible = false  # (a hidden template, as the goldfish's)
+	_protos[pk] = made
+	return _copy_of(made)
+
+
+func _model_new(path: String, keep: bool = false) -> Node3D:
 	var scene := load(path) as PackedScene
 	var n: Node3D = scene.instantiate() as Node3D if scene != null else Node3D.new()
 	add_child(n)  # (in the scene first: the materials and the join read where its parts are)

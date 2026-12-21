@@ -13406,3 +13406,21 @@ The owner (21 Dec): "remove the import request feature". Gone: the rules (import
 the Port's "Import requests" tab and its notifications, chapter 14's "Deliver 3 import requests in time" goal and its
 guide steps, the mood's entries, the balance bot's and smoke probe's use. An old save's open requests are dropped on the
 next sea tick (no payback, no lost heart). Import, Export, Requests (the boats'), the ships and Trade stay.
+
+## D1374 — Performance pass (21 Dec night)
+The owner: "the market is so laggy, run a performance check, make it smooth even with a lot of objects". Measured on
+the owner's save (Apple M4, Medium quality, 1600 × 900) with temporary timers round every per-frame call and every
+script's _process, then removed:
+- **Farm: `_show_orchard` 26 ms → 1.1 ms a call** (it runs ~12 times a second: a third of a CPU core). Each of the 107
+  fruit trees searched its whole model for fruit parts every call (now found once, toggled only when bearing changes);
+  `MarketRules.skill_bonus` searched the whole skill tree for each learned skill (now an id index and cached totals
+  until the learned skills change); `StaffSkills.working` looked up all 49 staff's skills each call (now a skill →
+  staff index, rebuilt when the staff change). The last two are used all over the game: the market gains too.
+- **Market: a 2.3 s freeze right after it loaded** (the festival touches: every goldfish lantern loaded, coloured and
+  joined anew, ~30 ms each): each look is made once as a hidden template and copied; 2.3 s → 0.17 s.
+- **Farm grass**: one block of 9,450 tufts (567k triangles) drawn whole every frame; split in 16 m tiles the camera
+  culls, none past 70 m (as the market's, polish-03 #25). Uncapped: 87 → 108 fps; 2.65 M → 1.98 M triangles.
+- Found, not changed yet: the GPU runs at 80–90% for 60 fps on both places; the market's buildings are 844 of its
+  1,635 draw calls (their own and their shadows'), already merged per model; merging across buildings (per area) is
+  the next big win. Occasional 75–140 ms frames with no script cost are GPU-side (a "timeout waiting for fence" once).
+  Running the game inside the editor adds the editor's own drawing: the exported game or a plain run is smoother.
