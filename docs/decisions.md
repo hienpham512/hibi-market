@@ -13476,3 +13476,43 @@ down reset, it need to walk near again; after pass the blue bar safe … giant k
   point (8–30 m a walk), looking about a few seconds at each, until it is full or its time is up. Not while it eats.
 - Checked in the game (tools/smoke/d1376_giant.gd, the owner's save, nothing saved): walked to 2.6 m from the town
   hall's middle, smash clip played, bell → thrown 5 m, walked back, countdown anew; fed: 36 m strolled in 25 s.
+
+## D1377 — Hoshimi-jima redrawn: an old fishing village round its bay (21 Dec night)
+The owner: "redraw the island, make it a beautiful place with decorations, old houses... Japanese, realistic, detailed,
+like what we have". The island was a lawn with a dirt line and nine project models. Now (tools/data/island_layout.py,
+docs/island.md): flagstone streets (main street quay → lodge → shrine lane; the shopping street across it with a
+little square and its well; earth lanes to the keeper's house and the torii; cobbles to the fields and onsen) painted
+by the ground shader (PlaceLayout.streets, the square as its plaza); ~20 old machiya and a thatched farmhouse each
+turned to face its street with a rain barrel or flowers by it; stone lanterns along the main street, lamp posts on the
+stone quay, sakura and plum, hydrangea, jizo at corners, a torii lane to the shrine; nets drying, boats pulled up,
+barrels and crates on the beach. Everything is the game's own existing models (the market town's), so the look
+matches; the woods and gather spots keep off the village (footprints). Islanders' homes moved onto the main street.
+Checked in the game by day and night (tools/smoke/island_look.gd, docs/screenshots/island/).
+
+## D1378 — The island lives again: tourists, shops, a souvenir workshop, wishes, helpers (21 Dec night)
+The owner: "the task on the island is restore, make it live again, then unlock the tourists so there are customers
+going to the island, make it like a town again, with the shops, new shops, souvenirs made from island goods; island
+gatherings, island helpers". IslandTown (rules) + IslandTownView (world) + IslandUi (windows), docs/island.md:
+- Tourists once the port and the keeper's house stand; their number an hour grows with each project, the onsen and
+  the lodge; worked out from UTC like every timer (≤10 h at once away). They buy from stocked shops at the shop's
+  price; takings wait in its till. Renown stars (40/120/300/600 visitors) add shelves.
+- Shops (data, no code to add one): Souvenir shop, Island tea house (fields), Import shop (reef pier) — the market's
+  Import shop the owner removed lives here now. Shelves of 10 stocked from the storehouse.
+- Souvenir workshop: 7 new souvenirs from island goods (star sand, shell charm, driftwood owl, kombu gift box, sea
+  glass wind chime, kokuto candy, pearl kanzashi), pictures modelled in Blender (new_goods.py, clear glass and pearl
+  sheen added to icon_render), hand-drawn line icons; a queue of 3.
+- Wishes (Hay Day's truck orders, Stardew's help wanted): three tourists' wishes on the notice board, coins + sea glass.
+- Helpers: the islanders who came home each take a job: keep a shop (+25%), the workshop (−30% time) or gather
+  (a basket of finds every 3 h) — the island gathering by itself.
+- The old project descriptions (tickets, tourist income) and chapter lines rewritten; chapter goals: 3 souvenirs (16),
+  3,000銭 in island shops and 3 wishes (17). Tests: test_island_town (5). Probe: tools/smoke/d1378_island_town.gd.
+
+## D1379 — Fireworks nights, and the Hoshimi Grand Festival ends the story (21 Dec night)
+The owner: "in the night will be fire... festivals; when the Island is fully unlocked a big festival happens and the game
+end, player are free to play like they want to". Read as fireworks (hanabi) festivals: once the lodge stands, on
+new-moon and quarter-moon nights from 18:00 (the full moon keeps its Lantern Festival): food stalls on the beach,
+lantern strings over the streets, fireworks bursting over the bay, twice the tourists, out late. When every project is
+restored (the sea cave is now a Chapter 18 step too) and renown reaches ★4: "Hold the Grand Festival" on the notice
+board's Town tab, once: the great show (fireworks without pause, the festival dressing for good), 30,000銭 + 150心付,
+and Chapter 18's last step "Hold the Hoshimi Grand Festival"; claiming it brings the existing ending card (D1309), then
+free play: the island town keeps going.

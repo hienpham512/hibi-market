@@ -12,6 +12,7 @@ const CLICK_PIXELS: float = 7.0
 var game: GameState
 var hud: GameHud
 var sea_ui: SeaUi
+var island_ui: IslandUi  # (D1378: the island town's windows)
 var places: Places
 var build: BuildMode
 var catalog: DecorCatalog
@@ -113,6 +114,7 @@ func _ready() -> void:
 	notes.changed.connect(func() -> void: hud.set_unread(notes.unread()))
 	hud.bell_pressed.connect(open_notifications)
 	hud.customers_pressed.connect(open_customers_here)  # (D1198)
+	island_ui = IslandUi.new(self)
 	sea_ui = SeaUi.new(self)  # (polish-05, D1258: the sea's and the island trip's windows)
 	hud.mood_pressed.connect(func() -> void: sea_ui.open_mood())
 	hud.customers_met_pressed.connect(open_customers_met)  # (D1220)
@@ -252,6 +254,31 @@ func open_ending() -> void:
 			card.show_refused())
 	card.closed.connect(func() -> void: _ending_open = false)
 	_show_overlay(card, card.closed)
+
+
+## D1381 (the owner: "when the island is fully unlocked a big festival happens and the game ends, the player free to
+## play as they like"): the Hoshimi Grand Festival: asked of the rules (IslandTown), then on the island the great
+## show: the festival's lanterns and stalls, the whole crowd out, fireworks without pause over the bay; its gift said;
+## then the story's last step is done (Chapters), and the ending follows as it always has.
+func grand_festival() -> void:
+	var r: BackendResult = await ask(&"island_grand_festival", {})
+	if not r.accepted:
+		hud.toast(_reason(r.error))
+		return
+	if places.current != &"island":
+		await _arrive(&"island")
+	var isl := places.places.get(&"island") as IslandBase
+	if isl != null and isl.view != null and isl.view.town != null:
+		isl.view.town.grand_show = 60.0
+		isl.view.town.sync()
+		isl.camera.target_position = Vector3(0.0, isl.camera.target_position.y, 40.0)
+		isl.camera.target_zoom = 0.55
+	_sound(&"fanfare")
+	notify("star", tr("The Hoshimi Grand Festival! The whole island is out, the lanterns lit, fireworks over the bay. A gift: %s.") \
+		% Money.t("%d銭+%d心付" % [int(r.data.coins), int(r.data.kokoro)]), null, "", "lantern")
+	await get_tree().create_timer(12.0).timeout
+	if MarketRules.story_over(game) or game.chapter >= 18:
+		hud.toast(tr("The island lives again. Claim the last step in Chapters: the story's end awaits, and the game is yours to play on."))
 
 
 ## D1304: to the market, the camera over the mothership at the port, close in (it is drawn once the market is shown).
@@ -714,6 +741,12 @@ func _goal_as_task(g: GoalData) -> Dictionary:
 			return {"kind": "island", "item": ""}
 		"island_trade":
 			return {"kind": "island", "item": ""}
+		"island_craft", "island_souvenir":  # (D1378: the island town's windows, at their tab)
+			return {"kind": "island_town", "item": "3"}
+		"island_wish":
+			return {"kind": "island_town", "item": "1"}
+		"island_till", "island_festival", "island_visitors":
+			return {"kind": "island_town", "item": "0"}
 		"prayer":
 			return {"kind": "shop_section", "item": str(BuildPieceData.Category.DECORATION)}
 		"helpers_day":
@@ -2509,6 +2542,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if p is IslandBase and point != Vector3.INF and held.is_empty() and (p as IslandBase).view != null:  # (D832)
 		var iid: String = (p as IslandBase).view.hit(point)
+		if iid.begins_with("shop:"):  # (D1378: the island's shops and its notice board)
+			island_ui.open_shop(iid.trim_prefix("shop:"))
+			return
+		if iid == "board":
+			island_ui.open_town(1 if IslandTown.is_open(game) else 0)
+			return
 		if not iid.is_empty():
 			open_island_place(p as IslandBase, iid)
 			return
@@ -7334,6 +7373,7 @@ func _process(delta: float) -> void:
 		PlaceList.island_ship = IslandRules.ship(game)  # (D832)
 		_sync_island_ship()
 		_island_tick()
+		island_ui.tick(1.0)  # (D1378: the island's tourists, now and then)
 		_notify_tick()
 		_plate_ready()
 		_services_tick()
@@ -16371,6 +16411,13 @@ func _task_go_list(t: Dictionary) -> Array:
 				var nxt: String = IslandRules.next_place(game)
 				var working: String = String((game.island.get("working", {}) as Dictionary).get("id", ""))
 				_go_island_place(working if not working.is_empty() else nxt)])
+		"island_town":  # (D1378: Hoshimi-jima's town window, on the island)
+			var it_tab: int = int(item) if item.is_valid_int() else 0
+			goes.append([tr("Hoshimi-jima"), "land", func() -> void:
+				close_window()
+				if IslandRules.can_go(game) and places.current != &"island":
+					await _arrive(&"island")
+				island_ui.open_town(it_tab)])
 		"hire_job":  # (D903: Staff, the farm helpers' side)
 			goes.append([tr("Staff"), "person", func() -> void:
 				_open_from = _window  # (D1289: back to this window when the next one closes)

@@ -99,6 +99,9 @@ msgstr "あと経験値%dでレベル%dになります。"
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "経験値あと%dでレベル%dに。収穫、品物づくり、接客、注文で貯まります。"
 
+msgid "%d more for the next star."
+msgstr "次の星まであと%d人。"
+
 msgid "%d of %d bought"
 msgstr "%d／%d 購入済み"
 
@@ -158,6 +161,9 @@ msgstr "%d個売れた"
 
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "今日のタスク %d 件、受け取り済み %d 件。町が育つとタスクが増えます。"
+
+msgid "%d tourists have come so far."
+msgstr "これまでに%d人の観光客が来ました。"
 
 msgid "%d unread"
 msgstr "未読%d件"
@@ -332,6 +338,9 @@ msgstr "%sが市場に加わりました！"
 
 msgid "%s joins! Their job:"
 msgstr "%sが加わりました！仕事は："
+
+msgid "%s keeps the shop: prices +25%%."
+msgstr "%sが店番中：値段+25%%。"
 
 msgid "%s learned a lot: level %d!"
 msgstr "%sはたくさん覚えました：レベル%d！"
@@ -801,6 +810,9 @@ msgstr "新しい建物には道へ出る通り道が要ります：通れるな
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "新しい季節：注文%d件を今作れるものに替えました。"
 
+msgid "A new tourist comes in %s."
+msgstr "次の観光客は%s後に来ます。"
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "町の雰囲気が良いほど早く来ます。"
 
@@ -855,8 +867,8 @@ msgstr "珍しい見つけ物：%s！"
 msgid "A rare seed"
 msgstr "珍しい種"
 
-msgid "A rest place for tourists: island tourist income ×1.5."
-msgstr "観光客の休み処：島の観光収入×1.5。"
+msgid "A rest place for tourists: a quarter more of them come."
+msgstr "観光客の憩いの場：来る人が四分の一増えます。"
 
 msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
 msgstr "食事処は材料から料理します：蔵に材料を置いておきましょう。"
@@ -945,6 +957,9 @@ msgstr "整った農場では手伝いが少し速く働きます。"
 msgid "A tilled plot is ready for a seed."
 msgstr "耕した区画には種をまけます。"
 
+msgid "A tourist"
+msgstr "観光客"
+
 msgid "A town of friends"
 msgstr "仲間の町"
 
@@ -984,6 +999,9 @@ msgstr "買った水辺には物も置けます（農場でも市場でも）。
 msgid "A watering can who keeps the fields wet all night."
 msgstr "夜じゅう畑を潤すじょうろ。"
 
+msgid "A wish granted: %s and %d sea glass."
+msgstr "願いを叶えました：%sとシーグラス%d個。"
+
 msgid "A workshop"
 msgstr "工房"
 
@@ -995,6 +1013,9 @@ msgstr "アワビ"
 
 msgid "Aboard"
 msgstr "乗船中"
+
+msgid "About %d tourists an hour now. Every project restored brings more; the onsen and the lodge most of all."
+msgstr "今は1時間に約%d人の観光客。修復した場所ごとに増え、温泉と宿で特に増えます。"
 
 msgid "Aburaage"
 msgstr "油揚げ"
@@ -1128,6 +1149,9 @@ msgstr "名所：人が楽しみに訪れる場所"
 msgid "An empty orchard plot"
 msgstr "空いた果樹の区画"
 
+msgid "An empty shelf"
+msgstr "空の棚"
+
 msgid "An epic catch!"
 msgstr "すごい大物！"
 
@@ -1178,6 +1202,9 @@ msgstr "そしてお祭りは続く！育てて、建てて。次は誰が来る
 
 msgid "And the old port needs mending. Once it stands, the fishing boats will call again, with goods from far ports."
 msgstr "それに古い港は修理が必要だ。直れば漁船がまた寄って、遠い港の品も運んでくる。"
+
+msgid "And tourists on the quay! Make them souvenirs in the old workshop: shells, sea glass, driftwood."
+msgstr "岸壁に観光客が！古い工房でお土産を作ろう。貝殻、シーグラス、流木で。"
 
 msgid "And turn it: press Q or E (or drag with the right mouse button)."
 msgstr "回してみましょう：Q か E を押す（または右ボタンでドラッグ）。"
@@ -1296,6 +1323,9 @@ msgstr "山でつるはしを使って岩を砕こう(巌の店で買えます)�
 msgid "At the mountain, buy a pickaxe at Iwao's shop."
 msgstr "山で、巌の店でつるはしを買おう。"
 
+msgid "At the workshop"
+msgstr "工房で"
+
 msgid "Atmosphere"
 msgstr "雰囲気"
 
@@ -1373,6 +1403,9 @@ msgstr "納屋の猫"
 
 msgid "Barrels"
 msgstr "樽"
+
+msgid "Basket in %s"
+msgstr "かごまで%s"
 
 msgid "Bath slats"
 msgstr "風呂のすのこ"
@@ -2328,6 +2361,9 @@ msgstr "動物をクリックしてえさをあげ、準備ができたらもう
 msgid "Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe."
 msgstr "空いた田んぼ（水を張った四角）をクリックし米を選びます：田んぼは耕さなくて大丈夫。"
 
+msgid "Click an island shop: stock its shelves from the storehouse. Tourists buy from them; collect the till."
+msgstr "島の店をクリック：倉庫から棚に品を並べよう。観光客が買い、売上を回収します。"
+
 msgid "Click anywhere on land you own: it stands on its own."
 msgstr "自分の土地のどこでもクリック：単独で建ちます。"
 
@@ -2381,6 +2417,9 @@ msgstr "その店をクリックして「強化」タブを開きます。"
 
 msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
 msgstr "島のその場所をクリック：必要なもの（お金と材料）を払って「修復」。町のレベルが必要です。"
+
+msgid "Click the souvenir workshop on the shopping street (or the notice board by the quay, Workshop tab) and make souvenirs from island goods."
+msgstr "商店街の土産工房（または岸壁の掲示板の工房タブ）をクリックして、島の品からお土産を作ろう。"
 
 msgid "Click the stall and open Upgrade."
 msgstr "屋台をクリックし「改築」を開きます。"
@@ -2532,8 +2571,14 @@ msgstr "工房や動物から品物を%d個集める"
 msgid "Collect all"
 msgstr "全部集める"
 
+msgid "Collect the basket"
+msgstr "かごを受け取る"
+
 msgid "Collect the donations"
 msgstr "お賽銭を集める"
+
+msgid "Collect the till"
+msgstr "売上を回収"
 
 msgid "Collect your land deed"
 msgstr "権利書を受け取る"
@@ -3009,6 +3054,9 @@ msgstr "市場にお客さんを呼ぶ"
 msgid "Driftwood"
 msgstr "流木"
 
+msgid "Driftwood owl"
+msgstr "流木のふくろう"
+
 msgid "Duck eggs"
 msgstr "アヒルの卵"
 
@@ -3068,6 +3116,9 @@ msgstr "手伝いにはそれぞれ得意な仕事（★）があります：そ
 
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "家ごとに住人が来ます（町は最大24人）。"
+
+msgid "Each islander home takes one job: keep a shop (its prices +25%), work at the workshop (souvenirs 30% quicker) or gather on the shore (a basket every 3 hours)."
+msgstr "帰ってきた島民はそれぞれ仕事を一つ：店番（値段+25%）、工房（お土産が30%早く）、浜での採集（3時間ごとにかご一つ）。"
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "どの仕事もすぐ始まり、ほかと同時に進みます。留守の間も。強化で場所が増え、早くなります。"
@@ -3248,6 +3299,15 @@ msgstr "すべて達成：ご褒美の包みを開けよう！"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "工房の場所はすべて製作中です。受け取るか強化しましょう。"
+
+msgid "Every place is restored and the island is famous. Hold the grand festival!"
+msgstr "すべての場所が修復され、島は有名になりました。大祭を開こう！"
+
+msgid "Every place is restored. When the island's renown reaches %d stars, the grand festival can be held."
+msgstr "すべての場所が修復されました。島の評判が星%dつになれば、大祭を開けます。"
+
+msgid "Every place restored and the whole island famous: the Hoshimi Grand Festival!"
+msgstr "すべての場所が修復され、島じゅうが有名に。星見大祭です！"
 
 msgid "Every plot of the market"
 msgstr "市場の土地すべて"
@@ -3624,6 +3684,9 @@ msgstr "蛍籠"
 msgid "Firefly evening"
 msgstr "蛍の宵"
 
+msgid "Fireworks nights: new-moon and quarter-moon nights, from six in the evening."
+msgstr "花火の夜：新月と半月の夜、夕方6時から。"
+
 msgid "First"
 msgstr "優先"
 
@@ -3648,8 +3711,8 @@ msgstr "まず%sを植える"
 msgid "First quarter"
 msgstr "上弦の月"
 
-msgid "First the port and the beach, so the passengers can land. Then my old house, and the fields behind it."
-msgstr "まずは港と浜だ。客が上陸できるように。それからわしの古い家と、その裏の畑だな。"
+msgid "First the port and the beach, so boats can land. Then my old house: with it the visitors will come back. And the fields behind it."
+msgstr "まずは港と浜、船が着けるように。次に私の古い家。そうすれば客人が戻ってくる。それから裏の畑だ。"
 
 msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
 msgstr "まず市場の水辺で鉄じいさんを雇いましょう。代わりに釣ってくれます。"
@@ -3881,6 +3944,12 @@ msgstr "動物から"
 
 msgid "From the orchard"
 msgstr "果樹園から"
+
+msgid "From the shore: %s"
+msgstr "浜から：%s"
+
+msgid "From the storehouse"
+msgstr "倉庫から"
 
 msgid "Front view"
 msgstr "正面から"
@@ -4170,6 +4239,9 @@ msgstr "品物"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "品物は蔵から出します：畑で育てたり作ったりしましょう。"
 
+msgid "Goods from over the sea (the fishing boats' imports): tourists pay a third over the market price."
+msgstr "海の向こうの品（漁船の輸入品）：観光客は市場価格の三割増しで買います。"
+
 msgid "Goods in an order, at most: %d"
 msgstr "1つの注文の品数の上限：%d"
 
@@ -4247,6 +4319,9 @@ msgstr "源蔵じいさんは毎朝お茶を飲みに来ます。布に包んで
 
 msgid "Granny Tsuru"
 msgstr "鶴ばあさん"
+
+msgid "Grant 3 tourists' wishes"
+msgstr "観光客の願いを3つ叶える"
 
 msgid "Graphics"
 msgstr "画質"
@@ -4572,6 +4647,9 @@ msgstr "こんにちは！ここに来るのがいつも楽しみなの。"
 msgid "Helper"
 msgstr "手伝い"
 
+msgid "Helpers"
+msgstr "手伝い"
+
 msgid "Helpers are paused here: only you make and collect."
 msgstr "ここでは手伝いを止めています。作るのも受け取るのもあなただけです。"
 
@@ -4767,6 +4845,12 @@ msgstr "広島焼き"
 msgid "His bag is full: %d of %d."
 msgstr "袋はいっぱい：%d/%d匹。"
 
+msgid "Hold the Grand Festival"
+msgstr "大祭を開く"
+
+msgid "Hold the Hoshimi Grand Festival"
+msgstr "星見大祭を開く"
+
 msgid "Holds"
 msgstr "置ける物"
 
@@ -4802,6 +4886,9 @@ msgstr "アジ"
 
 msgid "Hoshimi-jima"
 msgstr "星見島"
+
+msgid "Hoshimi-jima's renown grew: %d stars. More tourists will come."
+msgstr "星見島の評判が上がりました：星%dつ。観光客が増えます。"
 
 msgid "Hot"
 msgstr "暑い"
@@ -5004,14 +5091,20 @@ msgstr "石田さんが町の土地を管理しています。地図の区画を
 msgid "Island"
 msgstr "島"
 
-msgid "Island crops: sugar cane for kokuto."
-msgstr "島の作物：黒糖になるサトウキビ。"
+msgid "Island crops: sugar cane for kokuto. The island tea house opens; kokuto candy in the workshop."
+msgstr "島の作物：黒糖用のサトウキビ。島の茶屋が開き、工房で黒糖飴が作れます。"
 
 msgid "Island goya"
 msgstr "島ゴーヤー"
 
 msgid "Island lodge (ryokan)"
 msgstr "島の宿（旅館）"
+
+msgid "Island souvenirs from the workshop and gift tins: tourists pay half again over the market price."
+msgstr "工房のお土産と贈答品：観光客は市場価格の五割増しで買います。"
+
+msgid "Island tea house"
+msgstr "島の茶屋"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "小島の神社が開き、最高の雰囲気で、すべての店がそろうと"
@@ -5256,6 +5349,9 @@ msgstr "遊び続けましょう：畑で育て、市場で売ります。"
 msgid "Keep stalls stocked and queues short."
 msgstr "屋台を品切れにせず、行列を短く。"
 
+msgid "Keep the island shops stocked and grant the tourists' wishes: word of Hoshimi-jima is spreading."
+msgstr "島の店に品を絶やさず、観光客の願いを叶えて。星見島の噂が広まっています。"
+
 msgid "Keep the land deeds you find: buying land takes them."
 msgstr "見つけた土地の権利書は取っておいて。土地を買うときに使います。"
 
@@ -5279,6 +5375,9 @@ msgstr "市場の水の守り手"
 
 msgid "Keeper of the waters"
 msgstr "水辺の守り手"
+
+msgid "Keeps the %s"
+msgstr "%sの店番"
 
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "蔵を整え、必要な所へ品を運びます。"
@@ -5355,6 +5454,9 @@ msgstr "心付け"
 msgid "Kokorozuke: tips customers leave you"
 msgstr "心付け：お客さんが置いていくお礼"
 
+msgid "Kokuto candy"
+msgstr "黒糖飴"
+
 msgid "Koma"
 msgstr "狛"
 
@@ -5366,6 +5468,9 @@ msgstr "狛犬"
 
 msgid "Kombu"
 msgstr "昆布"
+
+msgid "Kombu and nori gift box"
+msgstr "昆布と海苔の詰め合わせ"
 
 msgid "Koneko"
 msgstr "子猫"
@@ -5543,6 +5648,9 @@ msgstr "スキルの木でスキルを覚えましょう：どれも農場か市
 
 msgid "Learn a skill linked above it first."
 msgstr "まず、つながった上のスキルを覚えましょう。"
+
+msgid "Learnt when %s is done."
+msgstr "%sが終わると覚えます。"
 
 msgid "Leave the island?"
 msgstr "島を離れますか？"
@@ -5769,6 +5877,9 @@ msgstr "%d個の%sを作る"
 msgid "Make %d now"
 msgstr "今すぐ%d個作る"
 
+msgid "Make 3 souvenirs at the island workshop"
+msgstr "島の工房でお土産を3つ作る"
+
 msgid "Make at %s"
 msgstr "%sで作る"
 
@@ -5813,6 +5924,9 @@ msgstr "%sを作る"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "ヤギの乳とはちみつで石けんを作ります。"
+
+msgid "Makes souvenirs from island goods: shells, sea glass, driftwood, kokuto, pearls."
+msgstr "島の品からお土産を作ります：貝殻、シーグラス、流木、黒糖、真珠。"
 
 msgid "Making %d/%d"
 msgstr "製作中 %d/%d"
@@ -6501,6 +6615,9 @@ msgstr "まだ屋台もお店もありません。市場で建てましょう（
 msgid "No tools left and not enough allowance to buy one."
 msgstr "道具がなく、買うお小遣いも足りません。"
 
+msgid "No tourists come yet. Restore the island port and the keeper's house, and the island opens to visitors."
+msgstr "まだ観光客は来ません。島の港と灯台守の家を修復すれば、島は客を迎えます。"
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "今日の願いはもうありません。お寺はまた明日聞いてくれます。"
 
@@ -6680,6 +6797,9 @@ msgstr "まだ優先はありません。品物をセールにする（市場）
 
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "まだ何もしまっていません：買うには分類を選んでください。"
+
+msgid "Nothing in the storehouse this shop sells yet."
+msgstr "この店で売れる品が倉庫にまだありません。"
 
 msgid "Nothing in your cart is bought."
 msgstr "カートの品は買われません。"
@@ -7035,6 +7155,9 @@ msgstr "川を開く"
 msgid "Open the river (then the lake and the sea) for coins, once your level allows."
 msgstr "レベルが足りたら、銭で川を開きます（その次は湖、海）。"
 
+msgid "Open the sea cave and the hilltop forest"
+msgstr "海の洞窟と丘の森を開く"
+
 msgid "Open the skill tree"
 msgstr "スキルツリーを開く"
 
@@ -7067,6 +7190,9 @@ msgstr "町レベル%dで開放"
 
 msgid "Opens later"
 msgstr "後で開放"
+
+msgid "Opens when %s is done."
+msgstr "%sが終わると開きます。"
 
 msgid "Opens: %s"
 msgstr "開く部屋：%s"
@@ -7232,6 +7358,9 @@ msgstr "桃の木"
 
 msgid "Peaches"
 msgstr "桃"
+
+msgid "Pearl kanzashi"
+msgstr "真珠のかんざし"
 
 msgid "Pearl mussel"
 msgstr "イケチョウガイ"
@@ -7854,8 +7983,8 @@ msgstr "やり直す (Ctrl+Y)"
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
-msgid "Reef fish and pearls; Port Seiran asks for pearls."
-msgstr "サンゴ礁の魚と真珠。青嵐港が真珠を求める。"
+msgid "Reef fish and pearls. The import shop opens; pearl kanzashi in the workshop."
+msgstr "礁の魚と真珠。輸入品店が開き、工房で真珠のかんざしが作れます。"
 
 msgid "Reef pier and diving spot"
 msgstr "サンゴ礁の桟橋と潜り場"
@@ -7895,6 +8024,9 @@ msgstr "蓮は橋のたもとで笛を吹きます。市がにぎわうと速く
 
 msgid "Rename"
 msgstr "名前を変える"
+
+msgid "Renown  %s"
+msgstr "評判  %s"
 
 msgid "Renowned"
 msgstr "名高い"
@@ -7985,6 +8117,12 @@ msgstr "補充が止まりました：倉にこの店の品が残っていませ
 
 msgid "Restore"
 msgstr "修復する"
+
+msgid "Restore every place and make the island famous (4 stars of renown), then hold the festival from the notice board's Town tab."
+msgstr "すべての場所を修復し、島を有名にしよう（評判の星4つ）。それから掲示板の島タブで大祭を開こう。"
+
+msgid "Restore the lodge and tourists stay the night: fireworks festivals over the bay."
+msgstr "宿を修復すれば観光客が泊まり、湾の上で花火祭りが開かれます。"
 
 msgid "Restore the onsen"
 msgstr "温泉をよみがえらせる"
@@ -8295,6 +8433,9 @@ msgstr "シーグラス交換所"
 msgid "Sea glass in the driftwood"
 msgstr "流木にまじるシーグラス"
 
+msgid "Sea glass wind chime"
+msgstr "シーグラスの風鈴"
+
 msgid "Sea salt"
 msgstr "海の塩"
 
@@ -8561,6 +8702,12 @@ msgstr "棚 %d"
 
 msgid "Shelf %d/%d"
 msgstr "棚 %d/%d"
+
+msgid "Shell charm"
+msgstr "貝殻のお守り"
+
+msgid "Shelves (%d each)"
+msgstr "棚（各%d個）"
 
 msgid "Shepherd"
 msgstr "羊飼い"
@@ -8841,6 +8988,15 @@ msgstr "効果音"
 msgid "South-west shore"
 msgstr "南西の浜"
 
+msgid "Souvenir shop"
+msgstr "土産物屋"
+
+msgid "Souvenir workshop"
+msgstr "土産工房"
+
+msgid "Souvenirs from island goods, %d at a time. Stock them in the souvenir shop: tourists love them."
+msgstr "島の品からお土産を一度に%d個まで。土産物屋に並べよう：観光客に大人気です。"
+
 msgid "Sown in a rice paddy"
 msgstr "田んぼにまく"
 
@@ -8955,6 +9111,9 @@ msgstr "行灯"
 msgid "Stands on"
 msgstr "置ける場所"
 
+msgid "Star sand bottle"
+msgstr "星の砂の小瓶"
+
 msgid "Start"
 msgstr "始める"
 
@@ -9020,6 +9179,9 @@ msgstr "まだ足りません:%d / %d心付"
 
 msgid "Still short: %d / %d銭"
 msgstr "まだ足りません:%d / %d銭"
+
+msgid "Stock"
+msgstr "並べる"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "日暮れ前に屋台を満たし、妖怪が来たときに品が揃っているように。"
@@ -9165,6 +9327,9 @@ msgstr "甘いもの好き"
 msgid "Sweets"
 msgstr "甘味"
 
+msgid "Sweets and tea for tired walkers: tourists pay a third over the market price."
+msgstr "歩き疲れた人に甘味とお茶：観光客は市場価格の三割増しで買います。"
+
 msgid "Sweets kitchen"
 msgstr "菓子工房"
 
@@ -9189,8 +9354,14 @@ msgstr "たい焼き屋台"
 msgid "Take"
 msgstr "受ける"
 
+msgid "Take 3,000銭 in the island shops"
+msgstr "島の店で3,000銭を売り上げる"
+
 msgid "Take another"
 msgstr "もう1つ持つ"
+
+msgid "Take back"
+msgstr "引き取る"
 
 msgid "Take customers' orders in the market and deliver them."
 msgstr "市場でお客の注文を受けて届けます。"
@@ -9480,6 +9651,15 @@ msgstr "大灯籠祭り"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "大提灯がまた湖の上に灯った。ありがとう。ここはもう君の町だ。"
 
+msgid "The Hoshimi Grand Festival"
+msgstr "星見大祭"
+
+msgid "The Hoshimi Grand Festival was held. The island is alive again."
+msgstr "星見大祭が開かれました。島はまた息を吹き返しました。"
+
+msgid "The Hoshimi Grand Festival! The whole island is out, the lanterns lit, fireworks over the bay. A gift: %s."
+msgstr "星見大祭！島じゅうが繰り出し、提灯が灯り、湾の上に花火。贈り物：%s。"
+
 msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
 msgstr "灯籠祭り！満月の下、大きな妖怪たちが穏やかにやって来ます。"
 
@@ -9609,20 +9789,32 @@ msgstr "家がいっぱいです。もう一軒建てましょう。"
 msgid "The house grows from Town level %d."
 msgstr "町レベル%dから家を広げられます。"
 
+msgid "The island is famous."
+msgstr "島は有名です。"
+
+msgid "The island lives again. Claim the last step in Chapters: the story's end awaits, and the game is yours to play on."
+msgstr "島はまた生き返りました。章の最後の一歩を受け取ろう。物語の結末が待っています。その後もずっと遊べます。"
+
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "島は愛されていたことを覚えています。直すたびに、少しずつ息を吹き返すの。"
-
-msgid "The island storehouse and island build mode; the old lighthouse keeper moves back in."
-msgstr "島の倉と島の建築モード。年老いた灯台守が戻ってくる。"
 
 msgid "The island's places"
 msgstr "島の場所"
 
+msgid "The island's quay mended: boats can land. With the keeper's house, tourists start to come."
+msgstr "島の岸壁が直り、船が着けます。灯台守の家と合わせて、観光客が来始めます。"
+
 msgid "The island's sea"
 msgstr "島の海"
 
+msgid "The islanders come home as their places are restored; each will help here."
+msgstr "場所が修復されると島民が帰ってきて、ここで手伝ってくれます。"
+
 msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
 msgstr "屑屋は釣りで上がってきたがらくたを心付で買い取ります。珍しいものほど少ない数で。"
+
+msgid "The keeper moves back in; the island storehouse and build mode. With the port: tourists, the souvenir shop and the workshop."
+msgstr "灯台守が戻り、島の倉庫と建築モード。港と合わせて：観光客、土産物屋と工房。"
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "台所にまたお餅の香り！市へ持って行って。お金さんが待ってるよ。"
@@ -9669,8 +9861,8 @@ msgstr "小さな道具の精、付喪神は夜番で働く。農場と屋台を
 msgid "The locked plots beside your field can be clicked and bought too."
 msgstr "畑の横の閉じた区画もクリックして買えます。"
 
-msgid "The lodge will let our visitors stay the night. Then, the great flame."
-msgstr "宿ができれば、お客さんが泊まっていける。それから、大きな火よ。"
+msgid "The lodge will let our visitors stay the night: fireworks over the bay! Then the great flame, and the sea cave."
+msgstr "宿があれば客人が泊まれる。湾の上に花火だ！それから大いなる炎、そして海の洞窟。"
 
 msgid "The market celebrates: %s"
 msgstr "市場のお祝い：%s"
@@ -9728,6 +9920,9 @@ msgstr "次の山の区域は町レベル%dから。"
 
 msgid "The next needs Town level %d."
 msgstr "次は町のレベル%dが必要です。"
+
+msgid "The notice board by the quay: give a tourist what they wish for."
+msgstr "岸壁の掲示板：観光客の願いの品を渡そう。"
 
 msgid "The old bridge"
 msgstr "古い橋"
@@ -9798,6 +9993,9 @@ msgstr "棚がからっぽです。屋台をクリックして品を並べまし
 msgid "The south meadow"
 msgstr "南の野原"
 
+msgid "The souvenir workshop opens with the tourists (the island port and the keeper's house restored)."
+msgstr "土産工房は観光客とともに開きます（島の港と灯台守の家の修復後）。"
+
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "妖怪たちがお前の噂を聞いた。日暮れに来るから、町は眠ってはならん。"
 
@@ -9849,6 +10047,9 @@ msgstr "泥棒はもういません。"
 msgid "The thief's bag"
 msgstr "泥棒の袋"
 
+msgid "The till: %s"
+msgstr "売上：%s"
+
 msgid "The time it takes to grow and the seeds to buy are in the price."
 msgstr "育つ時間と種の代金はお代に含みます。"
 
@@ -9860,6 +10061,9 @@ msgstr "最高レベル"
 
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "最高レベル：これからは経験が心付の贈り物になります"
+
+msgid "The tourists' wishes are pinned here once they come."
+msgstr "観光客が来たら、ここに願いが貼られます。"
 
 msgid "The town"
 msgstr "町"
@@ -10071,9 +10275,6 @@ msgstr "セット3つ"
 msgid "Thriving"
 msgstr "栄える"
 
-msgid "Ticket passengers can land; the beach opens to them."
-msgstr "切符の客が上陸でき、浜が開かれる。"
-
 msgid "Tidy workshop"
 msgstr "片付いた工房"
 
@@ -10082,6 +10283,9 @@ msgstr "鍬で区画を耕す"
 
 msgid "Till with the hoe"
 msgstr "くわで耕す"
+
+msgid "Till: %s"
+msgstr "売上：%s"
 
 msgid "Tilled"
 msgstr "耕した"
@@ -10188,6 +10392,9 @@ msgstr "豆腐の屋台"
 msgid "Tomorrow"
 msgstr "明日"
 
+msgid "Tonight is a fireworks night: twice the tourists until midnight."
+msgstr "今夜は花火の夜：真夜中まで観光客が二倍。"
+
 msgid "Tonight: %s, %s–%s (%s)"
 msgstr "今夜：%s、%s〜%s（%s）"
 
@@ -10251,14 +10458,20 @@ msgstr "合計：%d心付"
 msgid "Total: %d銭"
 msgstr "合計: %d銭"
 
-msgid "Tourists stay overnight: island tickets worth double."
-msgstr "観光客が泊まっていく：島の切符が2倍の値打ちに。"
+msgid "Tourists stay the night: half again as many come, and fireworks nights begin."
+msgstr "観光客が泊まり、五割増しで来ます。花火の夜も始まります。"
 
 msgid "Tourists went home happy"
 msgstr "観光客が満足して帰った"
 
 msgid "Tourists will want to rest: the onsen first. Then the stone tower of the Lantern Shrine, and the reef pier for the divers."
 msgstr "観光客は休みたがるわ。まずは温泉。それから灯籠社の石の塔、海女さんたちのためのサンゴ礁の桟橋ね。"
+
+msgid "Tourists' wishes"
+msgstr "観光客の願い"
+
+msgid "Tourists' wishes: grant one for coins and sea glass, and word of the island goes round."
+msgstr "観光客の願い：叶えると銭とシーグラスがもらえ、島の噂が広まります。"
 
 msgid "Town"
 msgstr "町"
@@ -10728,8 +10941,8 @@ msgstr "天気：%s"
 msgid "Weaves wool into cloth, and dyes it."
 msgstr "毛を織って布にし、染めます。"
 
-msgid "Welcome home, keeper."
-msgstr "おかえり、灯守り。"
+msgid "Welcome home, keeper. The island is yours to enjoy, always."
+msgstr "おかえり、灯台守。島はいつまでも君のものだ。"
 
 msgid "Welcome your first 2 residents"
 msgstr "最初の住人を2人迎える"
@@ -11003,6 +11216,9 @@ msgstr "働く場所"
 
 msgid "Works two plots each trip"
 msgstr "1回で2つの畑を手入れ"
+
+msgid "Workshop"
+msgstr "工房"
 
 msgid "Workshop levels (preview)"
 msgstr "工房のレベル（プレビュー）"

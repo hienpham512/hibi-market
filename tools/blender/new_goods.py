@@ -480,7 +480,212 @@ def smoked_parrotfish():
     return "smoked_parrotfish"
 
 
-GOODS = {f.__name__: f for f in (spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish, matcha_gift, senbei_gift, honey_gift, yokan_gift, coffee_milk, hot_cocoa, spiced_chai, pineapple_jam, coconut_mochi, smoked_parrotfish)}
+
+# --- D1378: Hoshimi-jima's souvenirs, made in the island workshop from island goods --------------------------------
+
+def ball(name, r, loc, mat, rnd, sc=(1, 1, 1), amp=0.02):
+    return bumpy(name, r, loc, mat, rnd, sc=sc, amp=amp, detail=3)
+
+
+def star_sand():
+    """A little corked glass vial three parts full of pale star sand, a twine bow and a paper tag at its neck; a
+    few of the tiny stars spilled before it on the sand-coloured cloth."""
+    k.reset()
+    rnd = random.Random(1378)
+    glass = k.mat("ShellGlass", (0.78, 0.90, 0.94))
+    ip.soft(k.lathe("ShellGlass", [(0.0, 0.0), (0.05, 0.0), (0.056, 0.01), (0.056, 0.15), (0.03, 0.18), (0.024, 0.2), (0.0, 0.2)], (0, 0, 0), glass, verts=32))
+    sand = mats("Shell", (0.95, 0.88, 0.76), rnd, 4, 0.05)
+    ip.soft(k.lathe("Shell", [(0.0, 0.004), (0.052, 0.004), (0.052, 0.1), (0.0, 0.11)], (0, 0, 0), sand[0], verts=32))
+    for i in range(46):  # the stars' points showing at the glass
+        a, z = rnd.uniform(0, math.tau), rnd.uniform(0.01, 0.105)
+        ss.stud("Shell", (math.cos(a) * 0.054, math.sin(a) * 0.054, z), rnd.uniform(0.004, 0.006), rnd.choice(sand), facing=(math.pi / 2, 0, a + math.pi / 2))
+    ss.cyl("WoodCork", 0.026, 0.04, (0, 0, 0.215), k.mat("WoodCork", (0.70, 0.54, 0.36)), verts=24, r2=0.022)
+    rp.rope_ring("Cord", (0, 0, 0), 0.03, 0.003, k.mat("Cord", (0.78, 0.66, 0.46)), z=0.185)
+    ip.rod("Cord", [(0.028, -0.01, 0.185), (0.06, -0.02, 0.15), (0.07, -0.03, 0.11)], 0.0025, k.mat("Cord", (0.78, 0.66, 0.46)))
+    ip.sbox("PaperTag", (0.04, 0.003, 0.055), (0.075, -0.035, 0.085), k.mat("PaperTag", (0.96, 0.92, 0.82)), r=0.002, rot=(0, 0.2, -0.3))
+    ip.sbox("PaperInk", (0.004, 0.002, 0.03), (0.075, -0.038, 0.085), k.mat("PaperInk", (0.20, 0.30, 0.50)), r=0.001, rot=(0, 0.2, -0.3))
+    for i in range(9):  # spilled stars: five little points each
+        cx, cy = rnd.uniform(-0.14, -0.06), rnd.uniform(-0.1, 0.02)
+        c = rnd.choice(sand)
+        for j in range(5):
+            a = j / 5 * math.tau + rnd.uniform(0, 1)
+            ip.rod("Shell", [(cx, cy, 0.004), (cx + math.cos(a) * 0.009, cy + math.sin(a) * 0.009, 0.003)], 0.0028, c)
+    return "star_sand"
+
+
+def shell_charm():
+    """An island charm: a red and gold cord loop with a knot (awaji musubi), a turban shell hanging from it, two
+    little cowries and a bead of sea glass on the cord."""
+    k.reset()
+    rnd = random.Random(1379)
+    red = k.mat("Cord", (0.78, 0.16, 0.14))
+    gold = k.mat("Cord", (0.86, 0.68, 0.30))
+    pts = [(math.cos(a) * 0.1, math.sin(a) * 0.13 + 0.05, 0.008) for a in [i / 24 * math.tau for i in range(25)]]
+    ip.rod("Cord", pts, 0.006, red)
+    ip.rod("Cord", [(x + 0.006, y, z + 0.004) for x, y, z in pts[3:10]], 0.003, gold)
+    for i in range(3):  # the knot: three loops
+        a = i / 3 * math.tau
+        ip.rod("Cord", [(0.0, -0.08, 0.014), (math.cos(a) * 0.03, -0.08 + math.sin(a) * 0.03, 0.02), (0.0, -0.08, 0.014)], 0.006, red)
+    shell = mats("Shell", (0.80, 0.66, 0.52), rnd, 3, 0.07)
+    sx0, sy0 = 0.02, -0.19
+    prof = [(0.0, 0.0), (0.035, 0.003), (0.06, 0.02), (0.066, 0.05), (0.058, 0.075), (0.044, 0.1), (0.03, 0.125), (0.016, 0.15), (0.0, 0.165)]
+    ip.soft(k.lathe("Shell", prof, (sx0, sy0, 0.0), shell[0], verts=32))
+
+    def rad(z):
+        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
+            if z0 <= z <= z1:
+                return r0 + (r1 - r0) * (z - z0) / max(1e-6, z1 - z0)
+        return 0.0
+    pts = []
+    for t in range(80):  # the whorls' suture: a ridge spiralling up to the spire
+        f = t / 79
+        z = 0.02 + f * 0.135
+        a2 = f * 4.5 * math.tau
+        r = rad(z) + 0.003
+        pts.append((sx0 + math.cos(a2) * r, sy0 + math.sin(a2) * r, z))
+    ip.rod("Shell", pts, 0.0045, shell[1])
+    for t in range(0, 80, 5):  # spines on the shoulders
+        x, y, z = pts[t]
+        dx, dy = x - sx0, y - sy0
+        ip.rod("Shell", [(x, y, z), (x + dx * 0.25, y + dy * 0.25, z + 0.006)], 0.004 * (1 - t / 100), rnd.choice(shell))
+    ss.cyl("ShellMouth", 0.03, 0.006, (sx0, sy0 - 0.055, 0.03), k.mat("ShellMouth", (0.97, 0.93, 0.85)), verts=24, rot=(math.pi / 2, 0, 0))
+    ip.rod("Cord", [(0.0, -0.08, 0.014), (0.01, -0.12, 0.08), (sx0, sy0, 0.17)], 0.004, red)
+    for sx in (-1, 1):
+        ball("Shell", 0.018, (sx * 0.055, -0.1, 0.012), k.mat("Shell", (0.94, 0.86, 0.72)), rnd, sc=(1.3, 0.9, 0.6))
+    ball("ShellGlass", 0.016, (0.0, -0.035, 0.014), k.mat("ShellGlass", (0.44, 0.74, 0.72)), rnd, sc=(1, 1, 0.9), amp=0.08)
+    return "shell_charm"
+
+
+def driftwood_owl():
+    """A little owl carved from silver-grey driftwood, its grain showing, eyes of green sea glass, its feet on a
+    piece of the same driftwood."""
+    k.reset()
+    rnd = random.Random(1380)
+    wood = mats("Wood", (0.70, 0.64, 0.56), rnd, 3, 0.04)
+    log_mat = k.mat("Wood", (0.62, 0.56, 0.48))
+    rp.log("Wood", (-0.16, 0.02, 0.03), (0.16, -0.02, 0.03), 0.035, log_mat, log_mat, rnd)
+    ball("Wood", 0.09, (0, 0, 0.15), wood[0], rnd, sc=(1.0, 0.86, 1.25), amp=0.04)
+    ball("Wood", 0.075, (0, -0.005, 0.27), wood[1], rnd, sc=(1.1, 0.9, 0.9), amp=0.04)
+    for sx in (-1, 1):
+        ball("Wood", 0.04, (sx * 0.07, 0.0, 0.15), wood[2], rnd, sc=(0.5, 0.9, 1.3), amp=0.05)  # its folded wings
+        ip.rod("Wood", [(sx * 0.04, -0.01, 0.32), (sx * 0.06, -0.01, 0.36)], 0.012, wood[1])  # ear tufts
+        ss.cyl("WoodRing", 0.028, 0.01, (sx * 0.032, -0.07, 0.275), k.mat("WoodRing", (0.80, 0.74, 0.64)), verts=20, rot=(math.pi / 2, 0, 0))
+        ball("ShellGlass", 0.017, (sx * 0.032, -0.078, 0.276), k.mat("ShellGlass", (0.36, 0.66, 0.54)), rnd, sc=(1, 0.6, 1), amp=0.05)
+        for f in range(3):
+            ip.rod("Wood", [(sx * 0.03 + (f - 1) * 0.012, -0.03, 0.065), (sx * 0.03 + (f - 1) * 0.014, -0.055, 0.06)], 0.005, wood[0])
+    ip.rod("Wood", [(0, -0.075, 0.255), (0, -0.088, 0.238)], 0.008, k.mat("Wood", (0.50, 0.42, 0.34)))
+    for i in range(10):  # carved breast feathers
+        x, z = rnd.uniform(-0.05, 0.05), rnd.uniform(0.1, 0.2)
+        ss.stud("Wood", (x, -0.074, z), 0.01, rnd.choice(wood), facing=(math.pi / 2, 0, 0))
+    return "driftwood_owl"
+
+
+def kombu_gift():
+    """A paulownia gift box, its lid leant behind: knots of dark kombu in a row, and folded sheets of nori in a paper
+    band with a printed wave."""
+    k.reset()
+    rnd = random.Random(1381)
+    wood = k.mat("WoodKiri", (0.88, 0.78, 0.62))
+    W, D, H = 0.34, 0.24, 0.06
+    ip.sbox("WoodBox", (W, D, 0.012), (0, 0, 0.006), wood, r=0.003)
+    for sd in (-1, 1):
+        ip.sbox("WoodBox", (W, 0.012, H), (0, sd * (D / 2 - 0.006), H / 2), wood, r=0.003)
+        ip.sbox("WoodBox", (0.012, D, H), (sd * (W / 2 - 0.006), 0, H / 2), wood, r=0.003)
+    ip.sbox("WoodBox", (0.01, D, H * 0.8), (0.03, 0, H * 0.4), wood, r=0.002)
+    kelp = mats("Leaf", (0.20, 0.25, 0.16), rnd, 4, 0.06)
+    band = k.mat("Cord", (0.86, 0.78, 0.56))
+    for i in range(3):  # kombu maki: rolls of kelp tied with a strip of kanpyo
+        for j in range(2):
+            x, y = -W / 2 + 0.045 + i * 0.062, -0.055 + j * 0.105
+            c = rnd.choice(kelp)
+            ss.cyl("Leaf", 0.027, 0.085, (x, y, 0.035), c, verts=20, rot=(math.pi / 2, 0, rnd.uniform(-0.08, 0.08)))
+            ss.cyl("Leaf", 0.012, 0.087, (x + 0.004, y, 0.038), k.mat("Leaf", (0.14, 0.18, 0.12)), verts=12, rot=(math.pi / 2, 0, 0))
+            ss.cyl("Cord", 0.029, 0.012, (x, y, 0.035), band, verts=20, rot=(math.pi / 2, 0, 0))
+    nori = k.mat("Leaf", (0.12, 0.16, 0.12))
+    for n in range(5):
+        ip.sbox("Leaf", (0.1, 0.17, 0.006), (0.1, 0.0, 0.016 + n * 0.007), nori, r=0.002, rot=(0, 0, rnd.uniform(-0.04, 0.04)))
+    ip.sbox("PaperBand", (0.03, 0.18, 0.042), (0.1, 0.0, 0.032), k.mat("PaperBand", (0.94, 0.90, 0.80)), r=0.002)
+    for w in range(3):
+        ip.rod("PaperInk", [(0.087, -0.06 + w * 0.04, 0.055), (0.087, -0.04 + w * 0.04, 0.06), (0.087, -0.02 + w * 0.04, 0.055)], 0.002, k.mat("PaperInk", (0.20, 0.34, 0.58)))
+    ip.sbox("WoodLid", (W + 0.01, D + 0.01, 0.014), (0.0, D / 2 + 0.07, 0.07), wood, r=0.004, rot=(1.1, 0, 0.0))
+    return "kombu_gift"
+
+
+def sea_glass_chime():
+    """A furin of pale aqua glass hung from a little bamboo stand: its clapper a drop of green sea glass, and below
+    it the paper strip that catches the wind, a wave brushed on it."""
+    k.reset()
+    rnd = random.Random(1382)
+    bam = mats("Bamboo", (0.74, 0.66, 0.42), rnd, 3, 0.05)
+    for sx in (-1, 1):
+        rp.bamboo("Bamboo", (sx * 0.12, 0, 0.0), (sx * 0.12, 0, 0.5), 0.012, bam, rnd)
+    rp.bamboo("Bamboo", (-0.135, 0, 0.49), (0.135, 0, 0.49), 0.011, bam, rnd)
+    ip.sbox("WoodBase", (0.32, 0.1, 0.02), (0, 0, 0.01), k.mat("WoodBase", (0.50, 0.38, 0.26)), r=0.006)
+    cord = k.mat("Cord", (0.84, 0.30, 0.24))
+    ip.rod("Cord", [(0, 0, 0.48), (0, 0, 0.4)], 0.002, cord)
+    glass = k.mat("ShellGlassBell", (0.70, 0.88, 0.90))
+    ip.soft(k.lathe("ShellGlassBell", [(0.0, 0.4), (0.02, 0.4), (0.045, 0.385), (0.058, 0.35), (0.062, 0.31), (0.058, 0.3), (0.054, 0.31), (0.05, 0.345), (0.0, 0.37)], (0, 0, 0), glass, verts=32))
+    for i in range(4):  # a painted goldfish and waves on the glass
+        a = i / 4 * math.tau
+        ip.rod("PaperInk", [(math.cos(a) * 0.058, math.sin(a) * 0.058, 0.33), (math.cos(a + 0.3) * 0.06, math.sin(a + 0.3) * 0.06, 0.335)], 0.003, k.mat("PaperInk", (0.20, 0.40, 0.70)))
+    ip.rod("Cord", [(0, 0, 0.37), (0, 0, 0.26)], 0.0018, cord)
+    ball("ShellGlass", 0.012, (0, 0, 0.29), k.mat("ShellGlass", (0.40, 0.70, 0.56)), rnd, sc=(1, 0.7, 1.3), amp=0.08)
+    ip.sbox("PaperStrip", (0.04, 0.003, 0.13), (0, 0, 0.19), k.mat("PaperStrip", (0.96, 0.94, 0.88)), r=0.002, rot=(0.1, 0, 0.06))
+    for w in range(3):
+        ip.rod("PaperInk", [(-0.014, -0.004, 0.16 + w * 0.03), (0.0, -0.004, 0.17 + w * 0.03), (0.014, -0.004, 0.16 + w * 0.03)], 0.0018, k.mat("PaperInk", (0.20, 0.40, 0.70)))
+    return "sea_glass_chime"
+
+
+def kokuto_candy():
+    """A squat glass jar of kokuto candy: rough dark-amber lumps of island brown sugar, each its own shape, a few out
+    before it, and half a shikwasa for its sharp zest."""
+    k.reset()
+    rnd = random.Random(1383)
+    glass = k.mat("ShellGlassJar", (0.86, 0.90, 0.90))
+    ip.soft(k.lathe("ShellGlassJar", [(0.0, 0.0), (0.09, 0.0), (0.1, 0.02), (0.1, 0.15), (0.075, 0.17), (0.075, 0.185), (0.0, 0.185)], (0, 0, 0), glass, verts=32))
+    ss.cyl("WoodLid", 0.08, 0.025, (0, 0, 0.2), k.mat("WoodLid", (0.56, 0.40, 0.26)), verts=32)
+    sugar = mats("Kokuto", (0.42, 0.24, 0.12), rnd, 5, 0.08)
+    for i in range(26):  # lumps seen through the glass
+        a, z = rnd.uniform(0, math.tau), rnd.uniform(0.02, 0.14)
+        o = rp.rock("Kokuto", (rnd.uniform(0.025, 0.04),) * 3, (math.cos(a) * 0.07, math.sin(a) * 0.07, z), rnd.choice(sugar), rnd, sink=0.0, detail=1)
+    for i in range(5):
+        o = rp.rock("Kokuto", (rnd.uniform(0.03, 0.045), rnd.uniform(0.03, 0.04), rnd.uniform(0.022, 0.03)), (rnd.uniform(0.1, 0.2), rnd.uniform(-0.16, -0.06), 0.012), rnd.choice(sugar), rnd, sink=0.0, detail=1)
+    peel = k.mat("Shikwasa", (0.48, 0.62, 0.22))
+    ball("Shikwasa", 0.04, (-0.15, -0.1, 0.0), peel, rnd, sc=(1, 1, 0.7), amp=0.03)
+    ss.cyl("Flesh", 0.036, 0.004, (-0.15, -0.1, 0.028), k.mat("Flesh", (0.92, 0.86, 0.46)), verts=24)
+    for j in range(8):
+        a = j / 8 * math.tau
+        ip.rod("Flesh", [(-0.15, -0.1, 0.031), (-0.15 + math.cos(a) * 0.032, -0.1 + math.sin(a) * 0.032, 0.031)], 0.0015, k.mat("Flesh", (0.98, 0.96, 0.80)))
+    return "kokuto_candy"
+
+
+def pearl_kanzashi():
+    """A pearl kanzashi on a folded square of purple silk: two black-lacquer prongs, a cluster of island pearls at
+    its head round a little silver plum flower, three short silver chains with pearl drops."""
+    k.reset()
+    rnd = random.Random(1384)
+    silk = k.mat("Cloth", (0.46, 0.30, 0.54))
+    ip.sbox("Cloth", (0.34, 0.3, 0.012), (0, 0, 0.006), silk, r=0.006, rot=(0, 0, 0.12))
+    ip.sbox("Cloth", (0.34, 0.15, 0.01), (0.01, 0.07, 0.016), k.mat("Cloth", (0.52, 0.34, 0.60)), r=0.006, rot=(0, 0, 0.12))
+    lac = k.mat("Lacquer", (0.08, 0.06, 0.06))
+    for d in (-0.008, 0.008):
+        ip.rod("Lacquer", [(-0.17, d - 0.02, 0.03), (0.06, d + 0.01, 0.03)], 0.005, lac)
+    pearls = mats("Pearl", (0.96, 0.94, 0.90), rnd, 4, 0.03)
+    for i in range(7):
+        a = i / 7 * math.tau
+        ball("Pearl", 0.017, (0.09 + math.cos(a) * 0.03, -0.005 + math.sin(a) * 0.03, 0.04), rnd.choice(pearls), rnd, amp=0.01)
+    silver = k.mat("Metal", (0.82, 0.82, 0.86))
+    for p in range(5):
+        a = p / 5 * math.tau
+        ball("Metal", 0.011, (0.09 + math.cos(a) * 0.012, -0.005 + math.sin(a) * 0.012, 0.055), silver, rnd, sc=(1, 1, 0.4), amp=0.02)
+    ball("Pearl", 0.012, (0.09, -0.005, 0.062), pearls[0], rnd, amp=0.01)
+    for c in range(3):
+        y0 = -0.03 + c * 0.03
+        ip.rod("Metal", [(0.12, y0, 0.03), (0.17, y0 * 1.3, 0.02)], 0.0015, silver)
+        ball("Pearl", 0.011, (0.175, y0 * 1.3, 0.016), rnd.choice(pearls), rnd, amp=0.01)
+    return "pearl_kanzashi"
+
+GOODS = {f.__name__: f for f in (star_sand, shell_charm, driftwood_owl, kombu_gift, sea_glass_chime, kokuto_candy, pearl_kanzashi, spices, coconut, cocoa, coffee_beans, books, shikwasa, pineapple, island_goya, reef_fish, matcha_gift, senbei_gift, honey_gift, yokan_gift, coffee_milk, hot_cocoa, spiced_chai, pineapple_jam, coconut_mochi, smoked_parrotfish)}
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []

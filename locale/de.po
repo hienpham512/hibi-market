@@ -99,6 +99,9 @@ msgstr "Noch %d Erfahrung bis Stufe %d."
 msgid "%d more experience to level %d: harvest, make goods, serve customers and fill orders."
 msgstr "Noch %d Erfahrung bis Stufe %d: ernten, Waren herstellen, Kunden bedienen und Bestellungen erfüllen."
 
+msgid "%d more for the next star."
+msgstr "Noch %d bis zum nächsten Stern."
+
 msgid "%d of %d bought"
 msgstr "%d von %d gekauft"
 
@@ -158,6 +161,9 @@ msgstr "%d verkauft"
 
 msgid "%d tasks today, %d claimed. More tasks as your town grows."
 msgstr "Heute %d Aufgaben, %d abgeholt. Mehr Aufgaben, je größer die Stadt wird."
+
+msgid "%d tourists have come so far."
+msgstr "Bisher sind %d Touristen gekommen."
 
 msgid "%d unread"
 msgstr "%d ungelesen"
@@ -332,6 +338,9 @@ msgstr "%s kommt auf den Markt!"
 
 msgid "%s joins! Their job:"
 msgstr "%s ist da! Die Arbeit:"
+
+msgid "%s keeps the shop: prices +25%%."
+msgstr "%s führt den Laden: Preise +25 %%."
 
 msgid "%s learned a lot: level %d!"
 msgstr "%s hat viel gelernt: Stufe %d!"
@@ -801,6 +810,9 @@ msgstr "Ein neuer Ort braucht einen Weg zur Straße: ein Feldweg wird angelegt, 
 msgid "A new season: %d orders swapped for ones you can make now."
 msgstr "Neue Jahreszeit: %d Aufträge gegen machbare getauscht."
 
+msgid "A new tourist comes in %s."
+msgstr "Ein neuer Tourist kommt in %s."
+
 msgid "A nicer town (atmosphere) draws them sooner."
 msgstr "Eine schönere Stadt (Atmosphäre) lockt sie schneller an."
 
@@ -855,8 +867,8 @@ msgstr "Ein seltener Fund: %s!"
 msgid "A rare seed"
 msgstr "Ein seltener Samen"
 
-msgid "A rest place for tourists: island tourist income ×1.5."
-msgstr "Ein Rastplatz für Touristen: Tourismuseinnahmen der Insel ×1,5."
+msgid "A rest place for tourists: a quarter more of them come."
+msgstr "Ein Ort der Ruhe für Touristen: ein Viertel mehr kommen."
 
 msgid "A restaurant cooks from its ingredients: keep them in the storehouse."
 msgstr "Ein Restaurant kocht aus seinen Zutaten: halte sie im Lager."
@@ -945,6 +957,9 @@ msgstr "Auf einem ordentlichen Hof arbeiten die Hofhilfen etwas schneller."
 msgid "A tilled plot is ready for a seed."
 msgstr "Ein gepflügtes Beet ist bereit für einen Samen."
 
+msgid "A tourist"
+msgstr "Ein Tourist"
+
 msgid "A town of friends"
 msgstr "Eine Stadt voller Freunde"
 
@@ -984,6 +999,9 @@ msgstr "Auf gekauftem Wasser darf man auch etwas aufstellen, auf dem Hof und am 
 msgid "A watering can who keeps the fields wet all night."
 msgstr "Eine Gießkanne, die die Felder die ganze Nacht feucht hält."
 
+msgid "A wish granted: %s and %d sea glass."
+msgstr "Wunsch erfüllt: %s und %d Meerglas."
+
 msgid "A workshop"
 msgstr "Eine Werkstatt"
 
@@ -995,6 +1013,9 @@ msgstr "Abalone"
 
 msgid "Aboard"
 msgstr "An Bord"
+
+msgid "About %d tourists an hour now. Every project restored brings more; the onsen and the lodge most of all."
+msgstr "Etwa %d Touristen pro Stunde. Jeder restaurierte Ort bringt mehr; Onsen und Herberge am meisten."
 
 msgid "Aburaage"
 msgstr "Aburaage"
@@ -1128,6 +1149,9 @@ msgstr "Eine Attraktion: Leute kommen, um sie zu genießen"
 msgid "An empty orchard plot"
 msgstr "Ein leeres Obstbeet"
 
+msgid "An empty shelf"
+msgstr "Ein leeres Regal"
+
 msgid "An epic catch!"
 msgstr "Ein epischer Fang!"
 
@@ -1178,6 +1202,9 @@ msgstr "Und das Fest geht weiter! Bau an, bau aus. Wer weiß, wer als Nächstes 
 
 msgid "And the old port needs mending. Once it stands, the fishing boats will call again, with goods from far ports."
 msgstr "Und der alte Hafen muss repariert werden. Steht er wieder, legen die Fischerboote wieder an, mit Waren aus fernen Häfen."
+
+msgid "And tourists on the quay! Make them souvenirs in the old workshop: shells, sea glass, driftwood."
+msgstr "Und Touristen am Kai! Mach ihnen Andenken in der alten Werkstatt: Muscheln, Meerglas, Treibholz."
 
 msgid "And turn it: press Q or E (or drag with the right mouse button)."
 msgstr "Und dreh sie: Q oder E (oder mit der rechten Maustaste ziehen)."
@@ -1296,6 +1323,9 @@ msgstr "Zerschlage am Berg Felsen mit einer Spitzhacke (Iwaos Laden verkauft sie
 msgid "At the mountain, buy a pickaxe at Iwao's shop."
 msgstr "Kaufe am Berg in Iwaos Laden eine Spitzhacke."
 
+msgid "At the workshop"
+msgstr "In der Werkstatt"
+
 msgid "Atmosphere"
 msgstr "Atmosphäre"
 
@@ -1373,6 +1403,9 @@ msgstr "Scheunenkatze"
 
 msgid "Barrels"
 msgstr "Fässer"
+
+msgid "Basket in %s"
+msgstr "Korb in %s"
 
 msgid "Bath slats"
 msgstr "Badelatten"
@@ -2328,6 +2361,9 @@ msgstr "Klicke ein Tier an, um es zu füttern; wenn es bereit ist, klicke erneut
 msgid "Click an empty rice paddy (the flooded squares) and choose rice: paddies need no hoe."
 msgstr "Klicke ein leeres Reisfeld (die gefluteten Felder) an und wähle Reis: keine Hacke nötig."
 
+msgid "Click an island shop: stock its shelves from the storehouse. Tourists buy from them; collect the till."
+msgstr "Klicke einen Inselladen: fülle die Regale aus dem Lager. Touristen kaufen; leere die Kasse."
+
 msgid "Click anywhere on land you own: it stands on its own."
 msgstr "Klicke irgendwo auf dein Land: es steht für sich."
 
@@ -2381,6 +2417,9 @@ msgstr "Klicke den Ort und öffne seinen Ausbau-Reiter."
 
 msgid "Click the place on the island: pay what it takes (coins and materials) and Restore; it needs its Town level."
 msgstr "Klick auf den Ort der Insel: Bezahl, was er braucht (Münzen und Material), und Wiederherstellen; er braucht seine Stadtstufe."
+
+msgid "Click the souvenir workshop on the shopping street (or the notice board by the quay, Workshop tab) and make souvenirs from island goods."
+msgstr "Klicke die Andenkenwerkstatt in der Ladenstraße (oder die Tafel am Kai, Reiter Werkstatt) und mach Andenken aus Inselwaren."
 
 msgid "Click the stall and open Upgrade."
 msgstr "Klicke den Stand an und öffne Ausbauen."
@@ -2532,8 +2571,14 @@ msgstr "%d Waren aus Werkstätten und von Tieren einsammeln"
 msgid "Collect all"
 msgstr "Alles einsammeln"
 
+msgid "Collect the basket"
+msgstr "Korb nehmen"
+
 msgid "Collect the donations"
 msgstr "Spenden einsammeln"
+
+msgid "Collect the till"
+msgstr "Kasse leeren"
 
 msgid "Collect your land deed"
 msgstr "Grundbrief abholen"
@@ -3009,6 +3054,9 @@ msgstr "Lockt Besucher auf den Markt"
 msgid "Driftwood"
 msgstr "Treibholz"
 
+msgid "Driftwood owl"
+msgstr "Treibholz-Eule"
+
 msgid "Duck eggs"
 msgstr "Enteneier"
 
@@ -3068,6 +3116,9 @@ msgstr "Jeder Helfer hat eine Lieblingsarbeit (★): gib sie ihm."
 
 msgid "Each home brings citizens (the town holds 24 at most)."
 msgstr "Jedes Haus bringt Bewohner (die Stadt fasst höchstens 24)."
+
+msgid "Each islander home takes one job: keep a shop (its prices +25%), work at the workshop (souvenirs 30% quicker) or gather on the shore (a basket every 3 hours)."
+msgstr "Jeder heimgekehrte Inselbewohner nimmt eine Arbeit: einen Laden führen (Preise +25 %), die Werkstatt (Andenken 30 % schneller) oder am Ufer sammeln (alle 3 Stunden ein Korb)."
 
 msgid "Each job starts at once and runs beside the others, even while you are away. Upgrade for more places and faster work."
 msgstr "Jeder Auftrag startet sofort und läuft neben den anderen, auch wenn du weg bist. Verbessere für mehr Plätze und Tempo."
@@ -3248,6 +3299,15 @@ msgstr "Alles erledigt: Öffne dein Belohnungspaket!"
 
 msgid "Every place in the workshop is making something: collect or upgrade it."
 msgstr "Alle Plätze der Werkstatt sind belegt: abholen oder verbessern."
+
+msgid "Every place is restored and the island is famous. Hold the grand festival!"
+msgstr "Alles ist restauriert und die Insel berühmt. Feiere das große Fest!"
+
+msgid "Every place is restored. When the island's renown reaches %d stars, the grand festival can be held."
+msgstr "Alles ist restauriert. Wenn der Ruf der Insel %d Sterne erreicht, kann das große Fest stattfinden."
+
+msgid "Every place restored and the whole island famous: the Hoshimi Grand Festival!"
+msgstr "Alles restauriert, die ganze Insel berühmt: das große Hoshimi-Fest!"
 
 msgid "Every plot of the market"
 msgstr "Jedes Grundstück des Markts"
@@ -3624,6 +3684,9 @@ msgstr "Glühwürmchenkäfig"
 msgid "Firefly evening"
 msgstr "Glühwürmchenabend"
 
+msgid "Fireworks nights: new-moon and quarter-moon nights, from six in the evening."
+msgstr "Feuerwerksnächte: Neumond- und Halbmondnächte, ab sechs Uhr abends."
+
 msgid "First"
 msgstr "Zuerst"
 
@@ -3648,8 +3711,8 @@ msgstr "Zuerst pflanzen: %s"
 msgid "First quarter"
 msgstr "Erstes Viertel"
 
-msgid "First the port and the beach, so the passengers can land. Then my old house, and the fields behind it."
-msgstr "Zuerst Hafen und Strand, damit die Passagiere anlegen können. Dann mein altes Haus und die Felder dahinter."
+msgid "First the port and the beach, so boats can land. Then my old house: with it the visitors will come back. And the fields behind it."
+msgstr "Zuerst der Hafen und der Strand, damit Boote anlegen können. Dann mein altes Haus: dann kommen die Besucher zurück. Und die Felder dahinter."
 
 msgid "First, hire Old Tetsu by the market's water: he fishes it for you."
 msgstr "Stell zuerst den alten Tetsu am Marktwasser ein: Er fischt für dich."
@@ -3881,6 +3944,12 @@ msgstr "Von den Tieren"
 
 msgid "From the orchard"
 msgstr "Aus dem Obstgarten"
+
+msgid "From the shore: %s"
+msgstr "Vom Ufer: %s"
+
+msgid "From the storehouse"
+msgstr "Aus dem Lager"
 
 msgid "Front view"
 msgstr "Vorderansicht"
@@ -4170,6 +4239,9 @@ msgstr "Waren"
 msgid "Goods come from your storehouse: grow and make them at the farm."
 msgstr "Waren kommen aus deinem Lager: baue sie auf dem Hof an und stelle sie her."
 
+msgid "Goods from over the sea (the fishing boats' imports): tourists pay a third over the market price."
+msgstr "Waren von übers Meer (die Importe der Fischerboote): Touristen zahlen ein Drittel mehr."
+
 msgid "Goods in an order, at most: %d"
 msgstr "Waren pro Auftrag, höchstens: %d"
 
@@ -4247,6 +4319,9 @@ msgstr "Opa Genzo kommt jeden Morgen zum Tee. Er trinkt aus einer alten, angesch
 
 msgid "Granny Tsuru"
 msgstr "Oma Tsuru"
+
+msgid "Grant 3 tourists' wishes"
+msgstr "3 Touristenwünsche erfüllen"
 
 msgid "Graphics"
 msgstr "Grafik"
@@ -4572,6 +4647,9 @@ msgstr "Hallo! Ich freue mich immer, hierherzukommen."
 msgid "Helper"
 msgstr "Helfer"
 
+msgid "Helpers"
+msgstr "Helfer"
+
 msgid "Helpers are paused here: only you make and collect."
 msgstr "Die Helfer pausieren hier: Nur du stellst her und holst ab."
 
@@ -4767,6 +4845,12 @@ msgstr "Hiroshima-Okonomiyaki"
 msgid "His bag is full: %d of %d."
 msgstr "Sein Beutel ist voll: %d von %d."
 
+msgid "Hold the Grand Festival"
+msgstr "Das große Fest feiern"
+
+msgid "Hold the Hoshimi Grand Festival"
+msgstr "Das große Hoshimi-Fest feiern"
+
 msgid "Holds"
 msgstr "Trägt"
 
@@ -4802,6 +4886,9 @@ msgstr "Stöcker"
 
 msgid "Hoshimi-jima"
 msgstr "Hoshimi-jima"
+
+msgid "Hoshimi-jima's renown grew: %d stars. More tourists will come."
+msgstr "Der Ruf von Hoshimi-jima wächst: %d Sterne. Mehr Touristen werden kommen."
 
 msgid "Hot"
 msgstr "Heiß"
@@ -5004,14 +5091,20 @@ msgstr "Ishida verwaltet das Land der Stadt: Tippe auf ein Grundstück auf der K
 msgid "Island"
 msgstr "Insel"
 
-msgid "Island crops: sugar cane for kokuto."
-msgstr "Inselpflanzen: Zuckerrohr für Kokuto."
+msgid "Island crops: sugar cane for kokuto. The island tea house opens; kokuto candy in the workshop."
+msgstr "Inselpflanzen: Zuckerrohr für Kokuto. Das Teehaus öffnet; Kokuto-Bonbons in der Werkstatt."
 
 msgid "Island goya"
 msgstr "Insel-Goya"
 
 msgid "Island lodge (ryokan)"
 msgstr "Die Inselherberge (Ryokan)"
+
+msgid "Island souvenirs from the workshop and gift tins: tourists pay half again over the market price."
+msgstr "Andenken aus der Werkstatt und Geschenkdosen: Touristen zahlen die Hälfte mehr."
+
+msgid "Island tea house"
+msgstr "Insel-Teehaus"
 
 msgid "Islet shrine open + top atmosphere + every store type open"
 msgstr "Inselschrein offen + beste Stimmung + jede Ladenart geöffnet"
@@ -5256,6 +5349,9 @@ msgstr "Spiel weiter: auf dem Hof anbauen, auf dem Markt verkaufen."
 msgid "Keep stalls stocked and queues short."
 msgstr "Halte die Stände gefüllt und die Schlangen kurz."
 
+msgid "Keep the island shops stocked and grant the tourists' wishes: word of Hoshimi-jima is spreading."
+msgstr "Halte die Inselläden voll und erfülle die Wünsche der Touristen: Hoshimi-jima spricht sich herum."
+
 msgid "Keep the land deeds you find: buying land takes them."
 msgstr "Behalte gefundene Grundbriefe: Land kaufen braucht sie."
 
@@ -5279,6 +5375,9 @@ msgstr "Hüter der Marktgewässer"
 
 msgid "Keeper of the waters"
 msgstr "Hüter der Gewässer"
+
+msgid "Keeps the %s"
+msgstr "Führt: %s"
 
 msgid "Keeps the storehouse tidy and carries goods where they are needed."
 msgstr "Hält das Lager ordentlich und bringt Waren, wo sie gebraucht werden."
@@ -5355,6 +5454,9 @@ msgstr "Kokorozuke"
 msgid "Kokorozuke: tips customers leave you"
 msgstr "Kokorozuke: Trinkgeld deiner Kundschaft"
 
+msgid "Kokuto candy"
+msgstr "Kokuto-Bonbons"
+
 msgid "Koma"
 msgstr "Koma"
 
@@ -5366,6 +5468,9 @@ msgstr "Komainu"
 
 msgid "Kombu"
 msgstr "Kombu"
+
+msgid "Kombu and nori gift box"
+msgstr "Kombu-und-Nori-Geschenkbox"
 
 msgid "Koneko"
 msgstr "Koneko"
@@ -5543,6 +5648,9 @@ msgstr "Lerne eine Fertigkeit im Fertigkeitenbaum: jede macht deinen Hof oder Ma
 
 msgid "Learn a skill linked above it first."
 msgstr "Lerne zuerst eine darüber verbundene Fähigkeit."
+
+msgid "Learnt when %s is done."
+msgstr "Gelernt, wenn %s fertig ist."
 
 msgid "Leave the island?"
 msgstr "Die Insel verlassen?"
@@ -5769,6 +5877,9 @@ msgstr "Stelle %d %s her"
 msgid "Make %d now"
 msgstr "Jetzt %d herstellen"
 
+msgid "Make 3 souvenirs at the island workshop"
+msgstr "3 Andenken in der Inselwerkstatt machen"
+
 msgid "Make at %s"
 msgstr "Herstellen in: %s"
 
@@ -5813,6 +5924,9 @@ msgstr "Stellt her: %s"
 
 msgid "Makes soap from goat milk and honey."
 msgstr "Macht Seife aus Ziegenmilch und Honig."
+
+msgid "Makes souvenirs from island goods: shells, sea glass, driftwood, kokuto, pearls."
+msgstr "Macht Andenken aus Inselwaren: Muscheln, Meerglas, Treibholz, Kokuto, Perlen."
 
 msgid "Making %d/%d"
 msgstr "In Arbeit %d/%d"
@@ -6501,6 +6615,9 @@ msgstr "Noch keine Stände oder Läden: Bau einen auf dem Markt (Bauen)."
 msgid "No tools left and not enough allowance to buy one."
 msgstr "Keine Werkzeuge mehr und nicht genug Taschengeld für eins."
 
+msgid "No tourists come yet. Restore the island port and the keeper's house, and the island opens to visitors."
+msgstr "Noch keine Touristen. Restauriere den Inselhafen und das Haus des Wärters, dann öffnet sich die Insel für Besucher."
+
 msgid "No wishes left today: the temple listens again tomorrow."
 msgstr "Heute keine Wünsche mehr: der Tempel hört morgen wieder zu."
 
@@ -6680,6 +6797,9 @@ msgstr "Noch nichts hat Vorrang. Stell Waren ins Angebot (Markt), lass Werkstät
 
 msgid "Nothing in storage yet: pick a category to buy."
 msgstr "Noch nichts im Lager: Wähle eine Kategorie zum Kaufen."
+
+msgid "Nothing in the storehouse this shop sells yet."
+msgstr "Noch nichts im Lager, was dieser Laden verkauft."
 
 msgid "Nothing in your cart is bought."
 msgstr "Nichts aus dem Korb wird gekauft."
@@ -7035,6 +7155,9 @@ msgstr "Den Fluss öffnen"
 msgid "Open the river (then the lake and the sea) for coins, once your level allows."
 msgstr "Öffne den Fluss (dann den See und das Meer) für Münzen, sobald deine Stufe es erlaubt."
 
+msgid "Open the sea cave and the hilltop forest"
+msgstr "Die Meereshöhle und den Hügelwald öffnen"
+
 msgid "Open the skill tree"
 msgstr "Fertigkeitsbaum öffnen"
 
@@ -7067,6 +7190,9 @@ msgstr "Öffnet ab Stadtstufe %d"
 
 msgid "Opens later"
 msgstr "Später"
+
+msgid "Opens when %s is done."
+msgstr "Öffnet, wenn %s fertig ist."
 
 msgid "Opens: %s"
 msgstr "Öffnet: %s"
@@ -7232,6 +7358,9 @@ msgstr "Pfirsichbaum"
 
 msgid "Peaches"
 msgstr "Pfirsiche"
+
+msgid "Pearl kanzashi"
+msgstr "Perlen-Kanzashi"
 
 msgid "Pearl mussel"
 msgstr "Perlmuschel"
@@ -7854,8 +7983,8 @@ msgstr "Wiederholen (Strg+Y)"
 msgid "Reduce motion"
 msgstr "Bewegung reduzieren"
 
-msgid "Reef fish and pearls; Port Seiran asks for pearls."
-msgstr "Rifffische und Perlen; Hafen Seiran fragt nach Perlen."
+msgid "Reef fish and pearls. The import shop opens; pearl kanzashi in the workshop."
+msgstr "Rifffische und Perlen. Der Importladen öffnet; Perlen-Kanzashi in der Werkstatt."
 
 msgid "Reef pier and diving spot"
 msgstr "Riffsteg und Tauchstelle"
@@ -7895,6 +8024,9 @@ msgstr "Ren spielt Flöte an der Brücke. Ist der Markt voll, spielt er schnelle
 
 msgid "Rename"
 msgstr "Umbenennen"
+
+msgid "Renown  %s"
+msgstr "Ruf  %s"
 
 msgid "Renowned"
 msgstr "Berühmt"
@@ -7985,6 +8117,12 @@ msgstr "Nachfüllen gestoppt: Im Lager sind keine Waren für diesen Ort mehr. Er
 
 msgid "Restore"
 msgstr "Wiederherstellen"
+
+msgid "Restore every place and make the island famous (4 stars of renown), then hold the festival from the notice board's Town tab."
+msgstr "Restauriere alles und mach die Insel berühmt (4 Sterne Ruf), dann feiere das Fest über den Reiter Ort der Tafel."
+
+msgid "Restore the lodge and tourists stay the night: fireworks festivals over the bay."
+msgstr "Restauriere die Herberge, dann bleiben Touristen über Nacht: Feuerwerksfeste über der Bucht."
 
 msgid "Restore the onsen"
 msgstr "Das Onsen wiederherstellen"
@@ -8295,6 +8433,9 @@ msgstr "Meerglas-Tausch"
 msgid "Sea glass in the driftwood"
 msgstr "Meerglas im Treibholz"
 
+msgid "Sea glass wind chime"
+msgstr "Meerglas-Windspiel"
+
 msgid "Sea salt"
 msgstr "Meersalz"
 
@@ -8561,6 +8702,12 @@ msgstr "Regal %d"
 
 msgid "Shelf %d/%d"
 msgstr "Regal %d/%d"
+
+msgid "Shell charm"
+msgstr "Muschel-Glücksbringer"
+
+msgid "Shelves (%d each)"
+msgstr "Regale (je %d)"
 
 msgid "Shepherd"
 msgstr "Hirte"
@@ -8841,6 +8988,15 @@ msgstr "Geräusche"
 msgid "South-west shore"
 msgstr "Südwestufer"
 
+msgid "Souvenir shop"
+msgstr "Andenkenladen"
+
+msgid "Souvenir workshop"
+msgstr "Andenkenwerkstatt"
+
+msgid "Souvenirs from island goods, %d at a time. Stock them in the souvenir shop: tourists love them."
+msgstr "Andenken aus Inselwaren, %d auf einmal. Stell sie in den Andenkenladen: Touristen lieben sie."
+
 msgid "Sown in a rice paddy"
 msgstr "Im Reisfeld gesät"
 
@@ -8955,6 +9111,9 @@ msgstr "Standlaterne"
 msgid "Stands on"
 msgstr "Steht auf"
 
+msgid "Star sand bottle"
+msgstr "Sternsand-Fläschchen"
+
 msgid "Start"
 msgstr "Starten"
 
@@ -9020,6 +9179,9 @@ msgstr "Noch zu wenig: %d / %d心付"
 
 msgid "Still short: %d / %d銭"
 msgstr "Noch zu wenig: %d / %d銭"
+
+msgid "Stock"
+msgstr "Einräumen"
 
 msgid "Stock your stalls before dusk, so they are full when the spirits come."
 msgstr "Fülle deine Stände vor der Dämmerung, damit sie voll sind, wenn die Geister kommen."
@@ -9165,6 +9327,9 @@ msgstr "Naschkatze"
 msgid "Sweets"
 msgstr "Süßes"
 
+msgid "Sweets and tea for tired walkers: tourists pay a third over the market price."
+msgstr "Süßes und Tee für müde Wanderer: Touristen zahlen ein Drittel mehr."
+
 msgid "Sweets kitchen"
 msgstr "Süßwarenküche"
 
@@ -9189,8 +9354,14 @@ msgstr "Taiyaki-Stand"
 msgid "Take"
 msgstr "Annehmen"
 
+msgid "Take 3,000銭 in the island shops"
+msgstr "3.000銭 in den Inselläden einnehmen"
+
 msgid "Take another"
 msgstr "Noch eins nehmen"
+
+msgid "Take back"
+msgstr "Zurücknehmen"
 
 msgid "Take customers' orders in the market and deliver them."
 msgstr "Nimm Kundenbestellungen auf dem Markt an und liefere sie."
@@ -9480,6 +9651,15 @@ msgstr "Das Große Laternenfest"
 msgid "The Great Lantern burns over the lake again. Thank you. This is your town now."
 msgstr "Die Große Laterne brennt wieder über dem See. Danke. Das ist jetzt deine Stadt."
 
+msgid "The Hoshimi Grand Festival"
+msgstr "Das große Hoshimi-Fest"
+
+msgid "The Hoshimi Grand Festival was held. The island is alive again."
+msgstr "Das große Hoshimi-Fest hat stattgefunden. Die Insel lebt wieder."
+
+msgid "The Hoshimi Grand Festival! The whole island is out, the lanterns lit, fireworks over the bay. A gift: %s."
+msgstr "Das große Hoshimi-Fest! Die ganze Insel ist draußen, die Laternen leuchten, Feuerwerk über der Bucht. Ein Geschenk: %s."
+
 msgid "The Lantern Festival! Under the full moon the giant spirits come in peace."
 msgstr "Das Laternenfest! Unter dem Vollmond kommen die Riesengeister in Frieden."
 
@@ -9609,20 +9789,32 @@ msgstr "Die Häuser sind voll: Bau ein weiteres."
 msgid "The house grows from Town level %d."
 msgstr "Das Haus wächst ab Stadtstufe %d."
 
+msgid "The island is famous."
+msgstr "Die Insel ist berühmt."
+
+msgid "The island lives again. Claim the last step in Chapters: the story's end awaits, and the game is yours to play on."
+msgstr "Die Insel lebt wieder. Hol dir den letzten Schritt in den Kapiteln: das Ende der Geschichte wartet, und das Spiel gehört weiter dir."
+
 msgid "The island remembers being loved. Every place you mend, it breathes a little more."
 msgstr "Die Insel erinnert sich, geliebt worden zu sein. Mit jedem reparierten Ort atmet sie ein wenig mehr."
-
-msgid "The island storehouse and island build mode; the old lighthouse keeper moves back in."
-msgstr "Das Inselvorratshaus und der Inselbaumodus; der alte Leuchtturmwärter zieht wieder ein."
 
 msgid "The island's places"
 msgstr "Die Orte der Insel"
 
+msgid "The island's quay mended: boats can land. With the keeper's house, tourists start to come."
+msgstr "Der Inselkai ist repariert: Boote können anlegen. Mit dem Haus des Wärters kommen die ersten Touristen."
+
 msgid "The island's sea"
 msgstr "Das Meer der Insel"
 
+msgid "The islanders come home as their places are restored; each will help here."
+msgstr "Die Inselbewohner kehren heim, wenn ihre Orte restauriert sind; jeder hilft hier."
+
 msgid "The junk dealer pays night coins for the odds and ends fishing brings up: the rarer, the fewer it takes."
 msgstr "Der Trödelhändler zahlt Kokorozuke für den Kram, den das Angeln hochholt: Je seltener, desto weniger braucht er."
+
+msgid "The keeper moves back in; the island storehouse and build mode. With the port: tourists, the souvenir shop and the workshop."
+msgstr "Der Wärter zieht wieder ein; Insellager und Baumodus. Mit dem Hafen: Touristen, Andenkenladen und Werkstatt."
 
 msgid "The kitchen smells of mochi again! Take it to the market: Okane-san is waiting."
 msgstr "Die Küche duftet wieder nach Mochi! Bring sie zum Markt: Okane-san wartet."
@@ -9669,8 +9861,8 @@ msgstr "Die kleinen Werkzeuggeister, die Tsukumo, arbeiten nachts. Lass sie Hof 
 msgid "The locked plots beside your field can be clicked and bought too."
 msgstr "Die gesperrten Beete neben deinem Feld kann man auch anklicken und kaufen."
 
-msgid "The lodge will let our visitors stay the night. Then, the great flame."
-msgstr "In der Herberge können unsere Gäste übernachten. Dann die große Flamme."
+msgid "The lodge will let our visitors stay the night: fireworks over the bay! Then the great flame, and the sea cave."
+msgstr "Die Herberge lässt unsere Besucher über Nacht bleiben: Feuerwerk über der Bucht! Dann die große Flamme und die Meereshöhle."
 
 msgid "The market celebrates: %s"
 msgstr "Der Markt feiert: %s"
@@ -9728,6 +9920,9 @@ msgstr "Das nächste Gebiet des Bergs braucht Stadtstufe %d."
 
 msgid "The next needs Town level %d."
 msgstr "Das nächste braucht Stadtstufe %d."
+
+msgid "The notice board by the quay: give a tourist what they wish for."
+msgstr "Die Tafel am Kai: gib einem Touristen, was er sich wünscht."
 
 msgid "The old bridge"
 msgstr "Die alte Brücke"
@@ -9798,6 +9993,9 @@ msgstr "Die Regale sind leer: Klicke auf einen Stand, um Waren hinzulegen."
 msgid "The south meadow"
 msgstr "Die Südwiese"
 
+msgid "The souvenir workshop opens with the tourists (the island port and the keeper's house restored)."
+msgstr "Die Andenkenwerkstatt öffnet mit den Touristen (Inselhafen und Haus des Wärters restauriert)."
+
 msgid "The spirits have heard of you. They come after dusk, and the town must not sleep."
 msgstr "Die Geister haben von dir gehört. Sie kommen nach der Dämmerung, die Stadt darf nicht schlafen."
 
@@ -9849,6 +10047,9 @@ msgstr "Der Dieb ist weg."
 msgid "The thief's bag"
 msgstr "Der Beutel des Diebs"
 
+msgid "The till: %s"
+msgstr "Die Kasse: %s"
+
 msgid "The time it takes to grow and the seeds to buy are in the price."
 msgstr "Die Wachstumszeit und das Saatgut sind im Preis enthalten."
 
@@ -9860,6 +10061,9 @@ msgstr "Die höchste Stufe"
 
 msgid "The top level: from now on, XP turns into kokorozuke gifts"
 msgstr "Die höchste Stufe: ab jetzt wird Erfahrung zu Kokorozuke-Geschenken"
+
+msgid "The tourists' wishes are pinned here once they come."
+msgstr "Die Wünsche der Touristen hängen hier, sobald sie kommen."
 
 msgid "The town"
 msgstr "Die Stadt"
@@ -10071,9 +10275,6 @@ msgstr "Drei Sets"
 msgid "Thriving"
 msgstr "blühend"
 
-msgid "Ticket passengers can land; the beach opens to them."
-msgstr "Passagiere mit Ticket können anlegen; der Strand öffnet sich ihnen."
-
 msgid "Tidy workshop"
 msgstr "Aufgeräumte Werkstatt"
 
@@ -10082,6 +10283,9 @@ msgstr "Ein Beet mit der Hacke lockern"
 
 msgid "Till with the hoe"
 msgstr "Mit der Hacke umgraben"
+
+msgid "Till: %s"
+msgstr "Kasse: %s"
 
 msgid "Tilled"
 msgstr "Gepflügt"
@@ -10188,6 +10392,9 @@ msgstr "Tofustand"
 msgid "Tomorrow"
 msgstr "Morgen"
 
+msgid "Tonight is a fireworks night: twice the tourists until midnight."
+msgstr "Heute ist Feuerwerksnacht: doppelt so viele Touristen bis Mitternacht."
+
 msgid "Tonight: %s, %s–%s (%s)"
 msgstr "Heute Nacht: %s, %s–%s (%s)"
 
@@ -10251,14 +10458,20 @@ msgstr "Gesamt: %d心付"
 msgid "Total: %d銭"
 msgstr "Gesamt: %d銭"
 
-msgid "Tourists stay overnight: island tickets worth double."
-msgstr "Touristen übernachten: Inseltickets sind doppelt so viel wert."
+msgid "Tourists stay the night: half again as many come, and fireworks nights begin."
+msgstr "Touristen bleiben über Nacht: die Hälfte mehr kommt, und die Feuerwerksnächte beginnen."
 
 msgid "Tourists went home happy"
 msgstr "Touristen fuhren glücklich heim"
 
 msgid "Tourists will want to rest: the onsen first. Then the stone tower of the Lantern Shrine, and the reef pier for the divers."
 msgstr "Die Touristen wollen sich ausruhen: zuerst das Onsen. Dann der Steinturm des Laternenschreins und der Riffsteg für die Taucherinnen."
+
+msgid "Tourists' wishes"
+msgstr "Wünsche der Touristen"
+
+msgid "Tourists' wishes: grant one for coins and sea glass, and word of the island goes round."
+msgstr "Wünsche der Touristen: erfülle einen für Münzen und Meerglas, und die Insel spricht sich herum."
 
 msgid "Town"
 msgstr "Stadt"
@@ -10728,8 +10941,8 @@ msgstr "Wetter: %s"
 msgid "Weaves wool into cloth, and dyes it."
 msgstr "Webt Wolle zu Stoff und färbt ihn."
 
-msgid "Welcome home, keeper."
-msgstr "Willkommen daheim, Hüter."
+msgid "Welcome home, keeper. The island is yours to enjoy, always."
+msgstr "Willkommen daheim, Wärter. Die Insel gehört dir, für immer."
 
 msgid "Welcome your first 2 residents"
 msgstr "Begrüße deine ersten 2 Bewohner"
@@ -11003,6 +11216,9 @@ msgstr "Arbeitet bei"
 
 msgid "Works two plots each trip"
 msgstr "Zwei Beete pro Gang"
+
+msgid "Workshop"
+msgstr "Werkstatt"
 
 msgid "Workshop levels (preview)"
 msgstr "Werkstattstufen (Vorschau)"

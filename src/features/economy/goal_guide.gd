@@ -17,7 +17,8 @@ static func where(g: GoalData) -> String:
 		return "farm" if kind != "gather" else "forest"
 	if kind in ["level", "helpers_day", "helpers_night", "fishers", "sellers"] or kind.begins_with("job_"):  # (D903)
 		return ""
-	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore", "island_projects", "meet_keeper"] or kind.begins_with("island_places:"):  # (D915; D926)
+	if kind in ["island_visit", "island_collect", "island_trade", "gather_island", "island_restore", "island_projects", "meet_keeper",
+			"island_craft", "island_till", "island_wish", "island_festival"] or kind.begins_with("island_places:"):  # (D915; D926; D1378)
 		return "island"
 	if kind in ["mountain_visit", "clear_mountain", "got_iron_ore", "mountain_animal"]:  # (polish-05 Chapter 13)
 		return "mountain"
@@ -91,6 +92,16 @@ static func steps(g: GoalData) -> Array:
 			"gather_island":
 				return [sail, ["basket", GoalGuide._t("Click the island's plants, rocks and fishing rocks with the right tool.")]]
 		return [sail]
+	if kind in ["island_craft", "island_till", "island_wish", "island_festival"]:  # (D1378: Hoshimi-jima's town)
+		var sail2: Array = ["ship", GoalGuide._t("Sail to the island: click the mothership at the market's port, or the Map.")]
+		match kind:
+			"island_craft":
+				return [sail2, ["build", GoalGuide._t("Click the souvenir workshop on the shopping street (or the notice board by the quay, Workshop tab) and make souvenirs from island goods.")]]
+			"island_till":
+				return [sail2, ["shop", GoalGuide._t("Click an island shop: stock its shelves from the storehouse. Tourists buy from them; collect the till.")]]
+			"island_wish":
+				return [sail2, ["orders", GoalGuide._t("The notice board by the quay: give a tourist what they wish for.")]]
+		return [sail2, ["star", GoalGuide._t("Restore every place and make the island famous (4 stars of renown), then hold the festival from the notice board's Town tab.")]]
 	if kind.begins_with("job_"):  # (D903: a helper on a job)
 		return [["person", GoalGuide._t("Open Staff (the Toolkit): hire a farm helper, or pick one you have.")],
 			["star", GoalGuide._t("Give them this job: they do it by themselves from then on.")]]

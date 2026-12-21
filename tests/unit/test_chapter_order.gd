@@ -33,6 +33,9 @@ const NEEDS: Dictionary = {
 	"boat_buy": ["port"],
 	"letter": ["start"], "mothership": ["port"], "crew_ready": ["mothership"], "meet_keeper": ["island_visit"],
 	"island_projects": ["meet_keeper", "island_visit"],
+	# D1378: Hoshimi-jima's town: the workshop with the tourists, then the shops and wishes, the festival last
+	"island_craft": ["island_restore"], "island_till": ["island_craft"], "island_wish": ["island_craft"],
+	"island_festival": ["island_restore"],
 }
 
 

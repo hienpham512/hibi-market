@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="IslandShopData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/island/island_shop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"souvenir_shop"
+display_name = "Souvenir shop"
+description = "Island souvenirs from the workshop and gift tins: tourists pay half again over the market price."
+order = 1
+opens_after = ""
+sells = &"souvenir"
+price_rate = 1.5
+workshop = false
+model = "res://assets/models/world/store_charm_lv3.glb"
+spot = Vector3(8, 20.5, 0)
+emblem = "土"

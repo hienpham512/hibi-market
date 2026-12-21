@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch16_workshop"
+order = 121
+text = "Make 3 souvenirs at the island workshop"
+kind = &"island_craft"
+target = 3
+coins = 3000
+fox = 30
+xp = 0
+chapter = 16
+state = false

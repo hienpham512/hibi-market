@@ -12,6 +12,7 @@ from mathutils import Vector
 
 # keyword in the material's name -> (pattern, scale, colour spread, bump strength, roughness, second colour factor)
 KINDS = [
+    (("ShellGlass", "Pearl", "Lacquer", "Metal"), ("speckle", 30.0, 0.05, 0.05, 0.18)),  # (D1378: glass, pearls, lacquer: glossy)
     (("Sack", "Jute", "Weave", "Cloth", "Fold", "Roll"), ("weave", 90.0, 0.18, 0.45, 0.95)),
     (("Husk", "Fibre"), ("fibre", 60.0, 0.30, 0.6, 0.95)),
     (("Peel", "Gland", "Shikwasa", "Calyx", "Rind"), ("pores", 160.0, 0.12, 0.25, 0.45)),
@@ -132,6 +133,12 @@ def surface(mat):
         bsdf.inputs["Emission Strength"].default_value = 0.55
         if "Transmission Weight" in bsdf.inputs:
             bsdf.inputs["Transmission Weight"].default_value = 0.15
+    if mat.name.startswith("ShellGlass") and "Transmission Weight" in bsdf.inputs:  # (D1378: clear glass, what is inside seen)
+        bsdf.inputs["Transmission Weight"].default_value = 0.92
+        bsdf.inputs["Roughness"].default_value = 0.06
+        bsdf.inputs["IOR"].default_value = 1.45
+    if mat.name.startswith("Pearl") and "Coat Weight" in bsdf.inputs:  # (nacre: a soft sheen over it)
+        bsdf.inputs["Coat Weight"].default_value = 0.6
     if "Sheen Weight" in bsdf.inputs and pattern in ("weave", "fibre", "paper"):
         bsdf.inputs["Sheen Weight"].default_value = 0.4
     if "Subsurface Weight" in bsdf.inputs and pattern in ("pores", "speckle") and rough < 0.6:

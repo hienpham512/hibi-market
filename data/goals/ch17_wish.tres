@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GoalData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/features/economy/goal_data.gd" id="1_g"]
+
+[resource]
+script = ExtResource("1_g")
+id = &"ch17_wish"
+order = 124
+text = "Grant 3 tourists' wishes"
+kind = &"island_wish"
+target = 3
+coins = 4000
+fox = 40
+xp = 0
+chapter = 17
+state = false

@@ -23,6 +23,7 @@ const FOLK: Array[String] = ["i07_kai", "i08_tsuru", "i09_minato", "i10_kaede", 
 var _people: Dictionary = {}  # cast id -> MarketCharacter
 var _rng := RandomNumberGenerator.new()
 var _stroll_t: float = 0.0
+var town: IslandTownView  # (D1378: its shops, tourists and festivals)
 
 
 ## Which model a place shows now ("" none).
@@ -48,6 +49,13 @@ func _key(id: String) -> String:
 func sync() -> void:
 	if game == null or place == null:
 		return
+	if town == null:
+		town = IslandTownView.new()
+		town.name = "Town"
+		town.place = place
+		town.game = game
+		add_child(town)
+	town.sync()
 	for id: String in SPOTS:
 		var key: String = _key(id)
 		if key == "lighthouse" and id != "lantern_tower":
@@ -86,7 +94,7 @@ func residents() -> Array:
 			var at: Vector3 = SPOTS[String(id)]
 			out.append([d.resident, Vector2(at.x, at.y)])
 	for k: int in mini(done.size(), FOLK.size()):
-		out.append([FOLK[k], Vector2(-4.0 + k * 3.0, 14.0 + (k % 2) * 6.0)])
+		out.append([FOLK[k], Vector2(-1.0 + (k % 2) * 2.0, 33.0 + k * 2.5)])  # (D1377: on the main street)
 	return out
 
 
@@ -144,6 +152,9 @@ func _process(delta: float) -> void:
 
 ## The place a click on the ground is on ("" none): the next one to restore, or the one being restored, at that spot.
 func hit(point: Vector3) -> String:
+	var th: String = town.hit(point) if town != null else ""
+	if not th.is_empty():
+		return th
 	for id: String in SPOTS:
 		var at: Vector3 = SPOTS[id]
 		if Vector2(point.x - at.x, point.z - at.y).length() > REACH:
