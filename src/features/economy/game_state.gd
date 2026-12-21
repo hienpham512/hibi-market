@@ -64,6 +64,8 @@ var damaged: Dictionary = {}
 var shrine_levels: Dictionary = {}
 ## D1124: the caught thieves' bags not opened yet: [{id, post, kind, stolen, manual, by, at}].
 var thief_bags: Array = []
+## D1108: stores the player has paused: store -> true. A paused store sells nothing and its sellers put nothing out.
+var shop_paused: Dictionary = {}
 ## D671: the orders of the day once the story is over: {day, tasks [{kind, key, item, target, from}], done, claimed}.
 var day_orders: Dictionary = {}
 ## D688: the past days' challenges, newest first: [{day, done (n), of (n), pack ("" none)}], 30 kept.
@@ -783,6 +785,7 @@ const EXTRA_DEFAULTS: Dictionary = {
 	"frozen": {},           # stalls frozen by Yuki-nyūdō: store -> until (D1128)
 	"damaged": {},          # buildings a giant smashed, until repaired (D1139)
 	"shrine_levels": {},    # shrines' and the temple's guardian levels (D1163)
+	"shop_paused": {},      # store -> true: paused by the player, no selling or restocking (D1108)
 	"day_orders": {},       # the orders of the day after the story (D671)
 	"day_log": [],          # the past days' challenges (D688)
 	"wilds": {},            # the forest's and mountain's day: forage, digs, a chest, a kodama (D695)

@@ -249,3 +249,28 @@ func test_sellers_restock_only_up_to_the_setup() -> void:
 	_ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 30, "level": 2})
 	assert_eq(int(game.stock.vegetable.daikon), 9, "the player may still put out more, up to the room (9 at level 2: D442)")
 	_teardown()
+
+
+func test_a_paused_shop_sells_and_restocks_nothing() -> void:  # (D1108)
+	_setup()
+	game.add_item(&"daikon", 30)
+	_ask(&"setup_stall", {"store": "vegetable", "level": 2, "goods": [["daikon", 5]]})
+	assert_true(_ask(&"set_shop_paused", {"store": "vegetable", "on": true}).accepted, "paused from Setup")
+	assert_true(game.shop_paused.has("vegetable"), "kept with the game")
+	var r: BackendResult = _ask(&"sell", {"store": "vegetable", "item": "daikon", "night": false, "spend": 1.0})
+	assert_eq(r.error, &"paused", "no customer buys at a paused shop")
+	assert_eq(int(game.stock.vegetable.daikon), 5, "the shelf stays as it was")
+	game.stock.vegetable.daikon = 2
+	r = _ask(&"stock", {"store": "vegetable", "item": "daikon", "count": 30, "level": 2, "by": "s01"})
+	assert_eq(r.error, &"paused", "its seller puts nothing out")
+	assert_eq(int(game.stock.vegetable.daikon), 2, "still two")
+	var who: String = String(game.staff_types.keys()[0])
+	game.staff[who] = {"job": "store:vegetable", "level": 1, "xp": 0}
+	_ask(&"open_market", {})
+	game.saved_at = game.now()
+	clock.time += 3600
+	assert_eq(int(_ask(&"away_sales", {}).data.sold), 0, "nothing sold while away either")
+	assert_true(_ask(&"set_shop_paused", {"store": "vegetable", "on": false}).accepted, "open again")
+	assert_false(game.shop_paused.has("vegetable"), "no longer paused")
+	assert_true(_ask(&"sell", {"store": "vegetable", "item": "daikon", "night": false, "spend": 1.0}).accepted, "sells again")
+	_teardown()

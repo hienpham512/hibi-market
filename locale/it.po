@@ -7347,6 +7347,18 @@ msgstr "Metti in pausa gli aiutanti"
 msgid "Pause order takers"
 msgstr "Metti in pausa"
 
+msgid "Pause this shop"
+msgstr "Metti in pausa questo negozio"
+
+msgid "Paused"
+msgstr "In pausa"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "In pausa: qui non compra nessuno e i venditori non riforniscono nulla. La merce sullo scaffale resta."
+
+msgid "Paused: not selling or restocking"
+msgstr "In pausa: niente vendite né rifornimenti"
+
 msgid "Pay and keep"
 msgstr "Paga e tieni"
 

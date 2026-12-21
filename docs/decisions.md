@@ -13540,3 +13540,18 @@ brushes: washi, ink-wash sea, inked waves, the mainland's port left and Hoshimi-
 kasumi clouds, the 星見島航路 cartouche and the 日々 seal). The mothership's model, rendered from each side in Blender
 and given the map's treatment (voyage_ship_r/l.png), sails along a red dotted route drawn in behind her, rocking on the
 swell; the paper is tinted by the hour (moonlit indigo at night, warm at dusk); a washi name plate at the bottom.
+
+## D1108 — A shop can be paused from Setup (18 Dec 2026)
+The owner: "make the shop can be paused in setup, then the player can pause the shop selling and stock". A switch
+"Pause this shop" on top of a shop's Setup tab (Ingredients for a food stall), under its name. Paused (saved,
+`GameState.shop_paused`, store -> true; request `set_shop_paused {store, on}`):
+- no customer picks it (MarketVisitors.sellable is false) and `sell` refuses with `paused` (anyone already in its
+  line leaves without buying);
+- its sellers put nothing out: `_helpers_restock` skips it and `stock` with `by` refuses with `paused`;
+- nothing is sold there while the game is closed (`away_sales` skips it).
+The goods already on the shelf stay there, and the player can still change the setup and put goods out by hand.
+Turning the switch off lets it sell and restock again at once.
+
+A paused shop shows a small "Paused" word over its roof (Label3D `PausedTag`, vermilion outline, like the helpers'
+"Resting"), and its empty-shelf "0" marker is not shown while paused. The market's "Sold out" line is left as it was:
+goods kept on a paused shelf are not sold out, so it doesn't call the market sold out.

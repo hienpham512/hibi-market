@@ -1831,7 +1831,7 @@ func _helpers_restock() -> void:
 	if market == null or market.layout == null or game.market_open_at <= 0:
 		return  # (sellers put the setup out while the market is open; it goes back to the storehouse at the close)
 	for slot: BuildingSlot in market.layout.buildings:
-		if not slot.in_menu:
+		if not slot.in_menu or game.shop_paused.has(String(slot.id)):  # (D1108: a paused shop's sellers rest)
 			continue
 		# D1233 (the owner: "dishes got as rewards or made now load into their shop by themselves when in stock"): a
 		# food stall takes its dishes from the storehouse (staff or not), cooked and ready, up to its most
@@ -4899,10 +4899,12 @@ func open_store(p: PlaceBase, slot: BuildingSlot, at_tab: int = -1) -> void:
 	if cooks:  # (D416: a food stall's shelf holds the ingredients; its dishes are made as they are bought)
 		w.tabs.append(["shop", tr("Ingredients"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
+			_shop_pause_row(win, slot)
 			_fill_stall_ingredients(win, p, slot)])
 	else:
 		w.tabs.append(["shop", tr("Setup"), func(win: CatalogWindow) -> void:
 			_stall_name_row(win, slot)
+			_shop_pause_row(win, slot)
 			_fill_stall_stock(win, p, slot)
 			_seller_swap_row(win, slot)])
 	var staff_store: String = String(slot.id)
@@ -6245,6 +6247,30 @@ func _seller_swap_row(w: CatalogWindow, slot: BuildingSlot) -> void:
 	w.note(tr("On: when a good on the list is sold out and the storehouse has none, the seller puts another of this stall's goods in its place, so the stall keeps selling. Off: the seller keeps your list exactly as you set it."))
 
 
+## D1108 (the owner: "the shop can be paused in setup, then the player can pause the shop's selling and stock"): a
+## switch on top of Setup (Ingredients for a food stall). Paused: no customer buys there and its sellers put nothing out;
+## the goods on the shelf stay, and the setup can still be changed.
+func _shop_pause_row(w: CatalogWindow, slot: BuildingSlot) -> void:
+	var store := String(slot.id)
+	var paused: bool = game.shop_paused.has(store)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override(&"separation", 10)
+	var sw := CheckButton.new()
+	sw.text = tr("Pause this shop")
+	sw.button_pressed = paused
+	sw.focus_mode = Control.FOCUS_NONE
+	sw.tooltip_text = tr("Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay.")
+	sw.toggled.connect(func(on: bool) -> void:
+		var r: BackendResult = await ask(&"set_shop_paused", {"store": store, "on": on})
+		if r.accepted:
+			_sound(&"pop")
+		_refresh_window())
+	line.add_child(sw)
+	if paused:
+		line.add_child(_plain(tr("Paused: not selling or restocking"), 11, UiStyle.ERROR))
+	w.row(line)
+
+
 func _set_plan(slot: BuildingSlot, plan: Array) -> void:
 	var r: BackendResult = await ask(&"setup_stall", {"store": String(slot.id), "level": slot.level, "goods": plan})
 	if r.accepted:
@@ -7548,7 +7574,9 @@ func _process(delta: float) -> void:
 				if mv != null:
 					bar.show_state(mv.sale_progress(String(slot.id)), mv.line_length(String(slot.id)),
 						int((game.today.get("walked_at", {}) as Dictionary).get(String(slot.id), 0)))
-				if game.stock_total(slot.id) == 0:
+				var paused: bool = game.shop_paused.has(String(slot.id))
+				_paused_tag(node, top, paused)  # (D1108)
+				if game.stock_total(slot.id) == 0 and not paused:
 					_marker(node, "shop", top, "0", true)
 				else:  # (D224: places serve themselves: no "serve" marker)
 					_marker(node, "", top, "0", true)
@@ -12201,6 +12229,32 @@ func _show_rest_tags() -> void:
 	for who: Variant in _forest_crew:
 		var left: int = GatherHelper.rest_left(game, String(who)) if GatherHelper.status(game, String(who)) == "resting" else 0
 		_rest_tag(_forest_crew[who] as Node3D, left)
+
+
+## D1108: a paused shop says so over its roof, a small word of the world like the helpers' "Resting".
+func _paused_tag(node: Node3D, top: float, on: bool) -> void:
+	var tag := node.get_node_or_null(^"PausedTag") as Label3D
+	if not on:
+		if tag != null:
+			tag.visible = false
+		return
+	if tag == null:
+		tag = Label3D.new()
+		tag.name = "PausedTag"
+		tag.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		tag.no_depth_test = true
+		tag.fixed_size = false
+		tag.pixel_size = 0.004
+		tag.font = UiStyle.BODY_FONT
+		tag.font_size = 32
+		tag.outline_size = 10
+		tag.modulate = Color(1.0, 0.89, 0.7, 0.95)
+		tag.outline_modulate = UiStyle.VERMILION
+		tag.render_priority = 2
+		node.add_child(tag)
+	tag.position = Vector3(0, top, 0)
+	tag.text = tr("Paused")
+	tag.visible = photo == null or not is_instance_valid(photo)
 
 
 func _rest_tag(c: Node3D, left: int) -> void:

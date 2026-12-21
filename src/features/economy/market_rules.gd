@@ -298,7 +298,7 @@ func register(backend: LocalBackend) -> void:
 			&"buy_decor", &"use_decor", &"store_decor", &"claim_goal", &"fill_order", &"set_price", &"away_sales", &"build_lot", &"move_in", &"buy_land", &"buy_paddy", &"build_farm", &"next_chapter", &"give_request", &"talk_customer", &"place_piece", &"move_piece", &"store_piece", &"build_blueprint",
 			&"undo_place", &"buy_plot", &"take_order", &"decline_order", &"deliver_order", &"expire_orders",
 			&"buy_seeds", &"buy_farm_item", &"use_farm_item", &"sell_goods", &"buy_sapling", &"plant_tree", &"pick_fruit",
-			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line", &"set_seller_swap", &"seller_swap"]:
+			&"gather", &"upgrade_storehouse", &"fish", &"feed_animal", &"collect_animal", &"buy_animal", &"expand_pen", &"claim_daily", &"pet", &"feed_pet", &"claim_book", &"set_trap", &"empty_trap", &"cast_line", &"set_seller_swap", &"seller_swap", &"set_shop_paused"]:
 		var handler := Callable(self, "_" + String(action))
 		backend.register(action, func(r: BackendRequest) -> BackendResult:  # (work done by staff teaches them: D90)
 			game.xp_off = r.payload.has("by")  # (D404: staff work gives the player no XP)
@@ -905,6 +905,8 @@ func _stock(r: BackendRequest) -> BackendResult:
 	var store := String(r.payload.get("store", ""))
 	var item: ItemData = game.items.get(StringName(r.payload.get("item", ""))) as ItemData
 	var n: int = int(r.payload.get("count", 1))
+	if r.payload.has("by") and game.shop_paused.has(store):
+		return _no(&"paused")  # (D1108: a paused shop's seller puts nothing out)
 	if item != null and is_building_material(game, String(item.id)):
 		return _no(&"wrong_store")  # (D750)
 	var store_level: int = int(r.payload.get("level", 1))
@@ -978,6 +980,8 @@ func _sell(r: BackendRequest) -> BackendResult:
 		return _no(&"damaged")  # (D1139: smashed by a giant: closed until repaired)
 	if GiantRules.frozen_now(game, store) and randf() < 0.5:
 		return _no(&"frozen")  # (D1128: a stall Yuki-nyūdō froze sells slowly until it thaws)
+	if game.shop_paused.has(store):
+		return _no(&"paused")  # (D1108)
 	var shelf: Dictionary = game.stock.get(store, {})
 	if shelf.is_empty():
 		return _no(&"sold_out")
@@ -1321,7 +1325,7 @@ func _away_sales(_r: BackendRequest) -> BackendResult:
 	var sold: int = 0
 	var earned: int = 0
 	for store: Variant in game.stock.keys():
-		if game.sellers_at(String(store), true).is_empty():  # (D527: whoever is put there, day or night)
+		if game.sellers_at(String(store), true).is_empty() or game.shop_paused.has(String(store)):  # (D527; D1108: paused)
 			continue
 		var shelf: Dictionary = game.stock[store]
 		var n: int = away / AWAY_SALE_SECONDS
@@ -1686,6 +1690,20 @@ func _set_seller_swap(r: BackendRequest) -> BackendResult:
 		game.seller_fixed.erase(store)
 	else:
 		game.seller_fixed[store] = true
+	return _ok()
+
+
+## D1108 (the owner: "the shop can be paused in setup, then the player can pause the shop's selling and stock"):
+## set_shop_paused {store, on}. Paused: customers buy nothing there and its sellers put nothing out (here, in
+## _helpers_restock and while away); the player's own setup still works, and what is on the shelf stays there.
+func _set_shop_paused(r: BackendRequest) -> BackendResult:
+	var store := String(r.payload.get("store", ""))
+	if store.is_empty():
+		return _no(&"bad_request")
+	if bool(r.payload.get("on", true)):
+		game.shop_paused[store] = true
+	else:
+		game.shop_paused.erase(store)
 	return _ok()
 
 

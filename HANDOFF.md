@@ -1,8 +1,9 @@
 # HANDOFF — start here
 
 ## Now (21 Dec 2026 evening): polish-05 merged into `main` and pushed; next session starts from `main`
-- Branch from `main` for new work. Not merged, kept as they are: `feature/shop-pause` (D1108, a shop paused from Setup,
-  held back earlier) and `wip/m1-cc0-characters` (parked, unfinished).
+- Branch from `main` for new work. Not merged, kept parked: `wip/m1-cc0-characters` (old placeholder characters, unfinished).
+- Also merged 21 Dec: `feature/shop-pause` (D1108): a shop can be paused from its Setup tab (no selling, no
+  restocking, a "Paused" word over it); see docs/progress/shop-pause.md.
 - Since the overnight report (D1380–D1382):
   - The sailors take 10 mochi (sweets kitchen, rice) instead of nori onigiri: the whole crew is farm-made (D1380).
   - Sail to Hoshimi-jima from any place, back to the place picked on the Map; the Map closes before "Leave the

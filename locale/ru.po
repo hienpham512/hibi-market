@@ -7347,6 +7347,18 @@ msgstr "Остановить помощников здесь"
 msgid "Pause order takers"
 msgstr "Приостановить приём"
 
+msgid "Pause this shop"
+msgstr "Приостановить лавку"
+
+msgid "Paused"
+msgstr "На паузе"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "На паузе: здесь никто не покупает, а продавцы ничего не выкладывают. Товары на полке остаются."
+
+msgid "Paused: not selling or restocking"
+msgstr "На паузе: без продаж и пополнения"
+
 msgid "Pay and keep"
 msgstr "Оплатить и сохранить"
 

@@ -7347,6 +7347,18 @@ msgstr "暂停这里的帮手"
 msgid "Pause order takers"
 msgstr "暂停接单员"
 
+msgid "Pause this shop"
+msgstr "暂停这家店"
+
+msgid "Paused"
+msgstr "暂停中"
+
+msgid "Paused: no one buys here and its sellers put nothing out. The goods on the shelf stay."
+msgstr "暂停中：没有人在这里购买，店员也不会补货。货架上的商品会保留。"
+
+msgid "Paused: not selling or restocking"
+msgstr "暂停中：不售卖也不补货"
+
 msgid "Pay and keep"
 msgstr "付款并保留"
 
