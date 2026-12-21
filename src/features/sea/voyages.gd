@@ -19,7 +19,7 @@ const MOTHERSHIP_COST: Dictionary = {"coins": 88888, "kokoro": 666,
 ## The crew, hired in this order: role -> what the hire costs.
 const CREW: Dictionary = {
 	"captain": {"coins": 5000, "rope": 30, "plank": 30},
-	"sailors": {"coins": 4000, "rope": 20, "onigiri": 10},
+	"sailors": {"coins": 4000, "rope": 20, "mochi": 10},  # (D1380: all farm-made: mochi from the sweets kitchen, not onigiri)
 }
 const CREW_ORDER: Array[String] = ["captain", "sailors"]
 ## Old save keys (tickets, passengers, voyages, wages, debt) dropped once.

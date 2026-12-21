@@ -130,7 +130,7 @@ func test_mothership_crew_travel() -> void:
 	game.coins = 0
 	assert_eq(ask(&"hire_crew", {"role": "captain"}).error, &"not_enough_coins", "the captain's pay")
 	game.coins = 20000
-	_stock({"rope": 100, "plank": 100, "onigiri": 30})
+	_stock({"rope": 100, "plank": 100, "mochi": 30})
 	assert_true(ask(&"hire_crew", {"role": "captain"}).accepted, "the captain hired")
 	assert_eq(ask(&"hire_crew", {"role": "captain"}).error, &"already", "once")
 	var r: BackendResult = ask(&"hire_crew", {"role": "sailors"})

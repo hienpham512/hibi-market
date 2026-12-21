@@ -13516,3 +13516,9 @@ restored (the sea cave is now a Chapter 18 step too) and renown reaches ★4: "H
 board's Town tab, once: the great show (fireworks without pause, the festival dressing for good), 30,000銭 + 150心付,
 and Chapter 18's last step "Hold the Hoshimi Grand Festival"; claiming it brings the existing ending card (D1309), then
 free play: the island town keeps going.
+
+## D1380 — The sailors take mochi, not onigiri (21 Dec)
+The owner: "why hire crew asking for things can not farm or make it at the farm?" The sailors asked for 10 nori onigiri:
+made only at the market's sushi stall, from nori that comes only from the sea (the fishing boats, a level-12 good)
+while the crew is hired at level 10. Now 10 mochi (rice ×3 in the farm's sweets kitchen, from level 1). The whole crew
+is farm-made: the captain plank + rope, the sailors rope + mochi (rope from bamboo, planks from wood, the craft table).
