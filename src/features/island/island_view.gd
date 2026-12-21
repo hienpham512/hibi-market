@@ -56,6 +56,7 @@ func sync() -> void:
 		town.game = game
 		add_child(town)
 	town.sync()
+	_sync_neglect()
 	for id: String in SPOTS:
 		var key: String = _key(id)
 		if key == "lighthouse" and id != "lantern_tower":
@@ -96,6 +97,42 @@ func residents() -> Array:
 	for k: int in mini(done.size(), FOLK.size()):
 		out.append([FOLK[k], Vector2(-1.0 + (k % 2) * 2.0, 33.0 + k * 2.5)])  # (D1377: on the main street)
 	return out
+
+
+## D1377 (the owner: "the task on the island is restore, make it live again"): the abandoned village: weeds through
+## the flagstones, tall grass and storm debris in the streets, fewer with every project restored, gone when all are.
+const NEGLECT: int = 70
+const NEGLECT_MODELS: Array[String] = ["weed_clump_a", "grass_tall_a", "weed_clump_a", "farm_debris_a", "grass_tall_a",
+	"beach_driftwood_a"]
+var _neglect: Array[Node3D] = []
+
+
+func _sync_neglect() -> void:
+	if place == null or place.layout == null or game == null:
+		return
+	var done: int = (game.island.get("restored", []) as Array).size()
+	var keep: int = ceili(NEGLECT * (1.0 - float(done) / maxf(1.0, float(IslandRules.places().size()))))
+	if _neglect.is_empty() and keep > 0:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1377
+		var streets: Array[Rect2] = place.layout.streets
+		for k: int in NEGLECT:
+			var r: Rect2 = streets[rng.randi_range(0, streets.size() - 1)] if not streets.is_empty() else Rect2(-20, -20, 40, 40)
+			var x: float = rng.randf_range(r.position.x - 1.5, r.end.x + 1.5)
+			var z: float = rng.randf_range(r.position.y - 1.5, r.end.y + 1.5)
+			var path: String = "res://assets/models/world/%s.glb" % NEGLECT_MODELS[k % NEGLECT_MODELS.size()]
+			if not ResourceLoader.exists(path):
+				continue
+			var n: Node3D = (load(path) as PackedScene).instantiate()
+			n.position = Vector3(x, place.terrain.height(x, z) if place.terrain != null else 0.0, z)
+			n.rotation_degrees.y = rng.randf_range(0.0, 360.0)
+			n.scale = Vector3.ONE * rng.randf_range(0.8, 1.3)
+			add_child(n)
+			ToonMaterials.apply(n)
+			_neglect.append(n)
+	for k: int in _neglect.size():  # (the first ones go first: the same ones each time)
+		if is_instance_valid(_neglect[k]):
+			_neglect[k].visible = k >= _neglect.size() - keep
 
 
 func sync_people() -> void:
