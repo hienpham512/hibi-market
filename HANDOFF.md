@@ -1,5 +1,20 @@
 # HANDOFF — start here
 
+## Now (21 Dec 2026 evening): polish-05 merged into `main` and pushed; next session starts from `main`
+- Branch from `main` for new work. Not merged, kept as they are: `feature/shop-pause` (D1108, a shop paused from Setup,
+  held back earlier) and `wip/m1-cc0-characters` (parked, unfinished).
+- Since the overnight report (D1380–D1382):
+  - The sailors take 10 mochi (sweets kitchen, rice) instead of nori onigiri: the whole crew is farm-made (D1380).
+  - Sail to Hoshimi-jima from any place, back to the place picked on the Map; the Map closes before "Leave the
+    island?" (it hid the question) (D1381). Every trip: Places.switch_to → SeaUi.sail(to_island, dest) → travel rule →
+    Places.voyage(place) behind VoyageCurtain.
+  - The crossing's own screen, painted like the world map (D1382): assets/ui/art/map/voyage_sea.png + voyage_ship_r/l.png,
+    from tools/paint/paint_voyage.py (uses paint_ezu_map.py's brushes; ship pictures rendered from
+    assets/models/world/ship_mothership.glb with render_icon.py at ICON_YAW 15/165, ICON_PITCH 12, ICON_SIZE 900).
+- Checks: 596 unit tests pass; probe tools/smoke/d1381_sail_anywhere.gd (farm → Map → island → Map → farm, --no-save).
+- Open with the owner: GodotSteam download; full-moon festival length; Tripo models for the Amami rabbit and gull; a
+  play-through from Chapter 15 to the Grand Festival; tourist income balance (balance bot).
+
 ## Latest (21 Dec 2026 night, polish-05, not pushed): D1371–D1379 — read `docs/progress/2026-12-21-overnight-island-v2.md`
 - Island trip simplified (D1375): mothership at the port → unlock → captain → sailors → sail at once; no tickets,
   tourists' liner, voyage screen, big ships or market Import shop (placed ones refunded).
