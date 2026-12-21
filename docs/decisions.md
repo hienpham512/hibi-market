@@ -13532,3 +13532,11 @@ any place (farm, forest, mountain) and back to the place chosen on the Map (not 
 rolling waves, gulls, the mothership with square sails crossing, the island (lantern tower) or the mainland's hills
 ahead, "Sailing to Hoshimi-jima…" / "Sailing back to the mainland…", about 2.5 s, over the notices. The noren curtain
 stays for the land. Probe tools/smoke/d1381_sail_anywhere.gd (farm → Map → island → Map → farm).
+
+## D1382 — The sea crossing painted like the world map (21 Dec)
+The owner: "the loading painting should look Japanese style like the map." VoyageCurtain's drawn sky and sea are gone;
+it shows a painted sea chart (assets/ui/art/map/voyage_sea.png, tools/paint/paint_voyage.py, with the map painter's own
+brushes: washi, ink-wash sea, inked waves, the mainland's port left and Hoshimi-jima right in the game's own pictures, gold
+kasumi clouds, the 星見島航路 cartouche and the 日々 seal). The mothership's model, rendered from each side in Blender
+and given the map's treatment (voyage_ship_r/l.png), sails along a red dotted route drawn in behind her, rocking on the
+swell; the paper is tinted by the hour (moonlit indigo at night, warm at dusk); a washi name plate at the bottom.
